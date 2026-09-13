@@ -52035,7 +52035,7 @@ lb_20c0c:
 	dc.w	$e700	;20c74
 	dc.w	$0000	;20c76
 	dc.w	$1fe0	;20c78
-	dc.l	lb_28900	;20c7a
+	dc.l	$28900	;20c7a
 	dc.w	$0000	;20c7e
 	dc.w	$0040	;20c80
 	dc.w	$0000	;20c82
@@ -52648,7 +52648,7 @@ lb_2108c:
 	dc.w	$e600	;21186
 	dc.w	$0000	;21188
 	dc.w	$1fe0	;2118a
-	dc.l	lb_28900	;2118c
+	dc.l	$28900	;2118c
 	dc.w	$fffe	;21190
 	dc.w	$0000	;21192
 	dc.w	$0000	;21194
@@ -53025,6 +53025,7 @@ lb_2147a:
 	dc.l	lb_2148a	;21482
 	dc.w	$0000	;21486
 	dc.w	$0000	;21488
+; droid list for mission 1
 lb_2148a:
 	dc.l	lb_214a2	;2148a
 	dc.l	ptr_21524	;2148e
@@ -53172,7 +53173,7 @@ lb_21584:
 	dc.w	$f722	;215be
 	dc.w	$0000	;215c0
 	dc.w	$0000	;215c2
-	dc.l	lb_28d36	;215c4
+	dc.l	$00028d36	;215c4		; claude reported (confirmed) fake reloc: droid disappears
 	dc.w	$fffe	;215c8
 	dc.l	lb_215e4	;215ca
 	dc.w	$fce0	;215ce
@@ -53191,7 +53192,7 @@ lb_215e4:
 	dc.w	$f722	;215e8
 	dc.w	$0000	;215ea
 	dc.w	$0000	;215ec
-	dc.l	lb_28d36	;215ee
+	dc.l	$28d36	;215ee  fake reloc (claude)
 	dc.w	$0008	;215f2
 	dc.w	$0006	;215f4
 	dc.w	$f736	;215f6
@@ -53281,7 +53282,7 @@ lb_215e4:
 	dc.w	$66f8	;216ba
 	dc.w	$0000	;216bc
 	dc.w	$0000	;216be
-	dc.l	lb_284e0	;216c0
+	dc.l	$284e0	;216c0		; wrong (claude)
 	dc.w	$0008	;216c4
 	dc.w	$0007	;216c6
 	dc.w	$60f8	;216c8
@@ -53293,7 +53294,7 @@ lb_215e4:
 	dc.w	$66f8	;216d6
 	dc.w	$0000	;216d8
 	dc.w	$0000	;216da
-	dc.l	lb_284e0	;216dc
+	dc.l	$284e0	;216dc
 	dc.w	$0008	;216e0
 	dc.w	$0007	;216e2
 	dc.w	$6710	;216e4
@@ -53812,7 +53813,7 @@ lb_21ada:
 	dc.w	$8300	;21b14
 	dc.w	$0000	;21b16
 	dc.w	$0000	;21b18
-	dc.l	lb_27ca0	;21b1a
+	dc.l	$27ca0	;21b1a  wrong reloc (claude)
 	dc.w	$fffe	;21b1e
 	dc.l	lb_21b3a	;21b20
 	dc.w	$fba0	;21b24
@@ -53833,7 +53834,7 @@ lb_21b40:
 	dc.w	$82a8	;21b44
 	dc.w	$0000	;21b46
 	dc.w	$0000	;21b48
-	dc.l	lb_28ca0	;21b4a
+	dc.l	$28ca0	;21b4a
 	dc.w	$0000	;21b4e
 	dc.w	$0006	;21b50
 	dc.w	$0000	;21b52
@@ -53981,7 +53982,7 @@ lb_21c42:
 	dc.w	$8300	;21c7c
 	dc.w	$ffff	;21c7e
 	dc.w	$f060	;21c80
-	dc.l	lb_27ca0	;21c82
+	dc.l	$27ca0	;21c82
 	dc.w	$fffe	;21c86
 	dc.l	lb_21ca2	;21c88
 	dc.w	$fb80	;21c8c
@@ -54330,7 +54331,7 @@ lb_21f24:
 	dc.w	$8300	;21f5e
 	dc.w	$ffff	;21f60
 	dc.w	$f060	;21f62
-	dc.l	lb_27ca0	;21f64
+	dc.l	$27ca0	;21f64
 	dc.w	$fffe	;21f68
 	dc.l	lb_21f84	;21f6a
 	dc.w	$fb80	;21f6e
@@ -54985,13 +54986,13 @@ lb_22526:
 	dc.w	$3d9c	;22530
 	dc.w	$0000	;22532
 	dc.w	$0000	;22534
-	dc.l	lb_28cb2	;22536
+	dc.l	$28cb2	;22536	wrong (claude)
 	dc.w	$0008	;2253a
 	dc.w	$0008	;2253c
 	dc.w	$8000	;2253e
 	dc.w	$0000	;22540
 	dc.w	$0000	;22542
-	dc.l	lb_28cb2	;22544
+	dc.l	$28cb2	;22544	wrong (claude)
 	dc.w	$0006	;22548
 	dc.w	$0000	;2254a
 	dc.w	$03e8	;2254c
@@ -55934,19 +55935,19 @@ lb_22d04:
 	dc.w	$f2f6	;22d30
 	dc.w	$0000	;22d32
 	dc.w	$0000	;22d34
-	dc.l	lb_28d04+1	;22d36
+	dc.l	$28d05	;22d36		; wrong (claude)
 	dc.w	$0008	;22d3a
 	dc.w	$0007	;22d3c
 	dc.w	$e9d1	;22d3e
 	dc.w	$0000	;22d40
 	dc.w	$0000	;22d42
-	dc.l	lb_28d10	;22d44
+	dc.l	$28d10	;22d44		; wrong (claude)
 	dc.w	$0008	;22d48
 	dc.w	$0007	;22d4a
 	dc.w	$e6ee	;22d4c
 	dc.w	$0000	;22d4e
 	dc.w	$0000	;22d50
-	dc.l	lb_28d10	;22d52
+	dc.l	$28d10	;22d52		; wrong (claude)
 	dc.w	$0006	;22d56
 	dc.w	$0000	;22d58
 	dc.w	$7530	;22d5a
@@ -55957,7 +55958,7 @@ lb_22d04:
 	dc.w	$82c0	;22d66
 	dc.w	$0000	;22d68
 	dc.w	$0000	;22d6a
-	dc.l	lb_28d10	;22d6c
+	dc.l	$28d10	;22d6c		; wrong (claude)
 	dc.w	$0008	;22d70
 	dc.w	$0007	;22d72
 	dc.w	$832d	;22d74
@@ -56012,7 +56013,7 @@ lb_22da2:
 	DC.W	$fffe			;22dd4
 	dc.l	lb_22df0	;22dd6
 	DC.W	$ffa0			;22dda
-	MOVE.L	D0,D0			;22ddc: 2000
+	dc.w	$2000			;22ddc: 2000
 	dc.l	lb_26dba			;22dde 
 	DC.W	$0fff			;22de2
 	dc.l	lb_22e6a	;22de4
@@ -56531,7 +56532,7 @@ lb_2321a:
 	dc.w	$e600	;23254
 	dc.w	$0000	;23256
 	dc.w	$1fe0	;23258
-	dc.l	lb_28900	;2325a
+	dc.l	$28900	;2325a
 	dc.w	$000c	;2325e
 	dc.l	lb_2327a	;23260
 	dc.w	$fba0	;23264
@@ -56613,7 +56614,7 @@ lb_232cc:
 	dc.w	$f600	;23306
 	dc.w	$0000	;23308
 	dc.w	$1f18	;2330a
-	dc.l	lb_27900	;2330c
+	dc.l	$27900	;2330c  wrong (claude)
 	dc.w	$000c	;23310
 	dc.l	lb_2332c	;23312
 	dc.w	$fba0	;23316
@@ -56637,7 +56638,7 @@ lb_2332c:
 	dc.w	$6ab8	;2333e
 	dc.w	$ffff	;23340
 	dc.w	$f830	;23342
-	dc.l	lb_28ca0	;23344
+	dc.l	$28ca0	;23344
 	dc.w	$0002	;23348
 	dc.l	lb_2332c	;2334a
 lb_2334e:
@@ -62494,7 +62495,6 @@ lb_278d0:
 	JSR	lb_1049c		;278f0: 4eb90001049c
 	MOVEM.W	(A7)+,D0-D2		;278f6: 4c9f0007
 	JSR	lb_10310		;278fa: 4eb900010310
-lb_27900:
 	CMPI.W	#$3700,D3		;27900: 0c433700
 	BLT.S	lb_2790a		;27904: 6d04
 	MOVE.W	#$3700,D3		;27906: 363c3700
@@ -62934,7 +62934,6 @@ lb_27c9a:
 	dc.w	$004a	;27c9a
 	dc.w	$0010	;27c9c
 	dc.w	$0044	;27c9e
-lb_27ca0:
 	dc.w	$0000	;27ca0
 	dc.w	$0000	;27ca2
 	dc.w	$0000	;27ca4
@@ -63682,7 +63681,6 @@ lb_284a8:
 	dc.w	$7630	;284da
 	dc.w	$020d	;284dc
 	dc.w	$fe07	;284de
-lb_284e0:
 	dc.w	$fd00	;284e0
 	dc.w	$2b00	;284e2
 	dc.w	$59f5	;284e4
@@ -64199,7 +64197,6 @@ lb_288f8:
 	dc.w	$0016	;288f8
 	dc.w	$0045	;288fa
 	dc.l	lb_28906	;288fc
-lb_28900:
 	dc.w	$000c	;28900
 	dc.w	$0000	;28902
 	dc.w	$0fbe	;28904
@@ -64638,7 +64635,6 @@ lb_28c8c:
 	dc.w	$1286	;28c98
 	dc.w	$0012	;28c9a
 	dc.l	lb_2914c	;28c9c
-lb_28ca0:
 	dc.w	$0000	;28ca0
 	dc.w	$0000	;28ca2
 	dc.w	$0012	;28ca4
@@ -64647,7 +64643,6 @@ lb_28ca0:
 	dc.w	$0000	;28cac
 	dc.w	$0010	;28cae
 	dc.w	$0004	;28cb0
-lb_28cb2:
 	dc.w	$0000	;28cb2
 	dc.w	$0000	;28cb4
 	dc.w	$c2a0	;28cb6
@@ -64696,7 +64691,6 @@ lb_28d04:
 	dc.w	$0042	;28d0a
 	dc.w	$0000	;28d0c
 	dc.w	$1c24	;28d0e
-lb_28d10:
 	dc.w	$0010	;28d10
 	dc.w	$0004	;28d12
 	dc.w	$0002	;28d14
