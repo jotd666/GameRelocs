@@ -49842,9 +49842,9 @@ lb_415ca:
 	BNE.S	lb_41622		;415de: 6642
 	TST.W	lb_4c23c		;415e0: 4a790004c23c
 	BNE.S	lb_41622		;415e6: 663a
-	CMPI.L	#$0002ceae,lb_2c1e4	;415e8: 0cb90002ceae0002c1e4
+	CMPI.L	#lb_2ceae,lb_2c1e4	;415e8: 0cb90002ceae0002c1e4
 	BEQ.S	lb_4160e		;415f2: 671a
-	CMPI.L	#$0002ceae,lb_2c1e8	;415f4: 0cb90002ceae0002c1e8
+	CMPI.L	#lb_2ceae,lb_2c1e8	;415f4: 0cb90002ceae0002c1e8
 	BEQ.S	lb_4160e		;415fe: 670e
 	JSR	lb_399d2		;41600: 4eb9000399d2
 	MOVE.W	#$800c,DMACON		;41606: 33fc800c00dff096
