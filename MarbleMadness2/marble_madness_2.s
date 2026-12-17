@@ -286,6 +286,67 @@ EXT_011c	EQU	$7FBC78
 EXT_011d	EQU	$7FBC7E
 EXT_011e	EQU	$7FBCB4
 stack_top_7fc000	EQU	$7FC000
+EXT_7c0200	EQU	$7C0200
+EXT_601001	EQU	$601001
+EXT_7f801c	EQU	$7F801C
+EXT_7f807a	EQU	$7F807A
+EXT_7f8156	EQU	$7F8156
+EXT_7f8400	EQU	$7F8400
+EXT_7f8188	EQU	$7F8188
+EXT_7f80de	EQU	$7F80DE
+EXT_7f80f2	EQU	$7F80F2
+EXT_7f8106	EQU	$7F8106
+EXT_7fb73e	EQU	$7FB73E
+EXT_7f811a	EQU	$7F811A
+EXT_7f812e	EQU	$7F812E
+EXT_7f8142	EQU	$7F8142
+EXT_7fb778	EQU	$7FB778
+EXT_7fbbee	EQU	$7FBBEE
+EXT_7c0300	EQU	$7C0300
+EXT_7fb580	EQU	$7FB580
+EXT_7f8006	EQU	$7F8006
+EXT_7fbb54	EQU	$7FBB54
+EXT_7fbb52	EQU	$7FBB52
+EXT_7fb744	EQU	$7FB744
+EXT_7fb6f4	EQU	$7FB6F4
+EXT_7c03c4	EQU	$7C03C4
+EXT_600060	EQU	$600060
+EXT_7da000	EQU	$7DA000
+EXT_7fbb58	EQU	$7FBB58
+EXT_7db008	EQU	$7DB008
+EXT_7da008	EQU	$7DA008
+EXT_7f8004	EQU	$7F8004
+EXT_7f8000	EQU	$7F8000
+EXT_7c0004	EQU	$7C0004
+EXT_7d9580	EQU	$7D9580
+EXT_7d8000	EQU	$7D8000
+EXT_7d807e	EQU	$7D807E
+EXT_7c0040	EQU	$7C0040
+EXT_7c0080	EQU	$7C0080
+EXT_7c0310	EQU	$7C0310
+EXT_7fb8a4	EQU	$7FB8A4
+EXT_7fbb1e	EQU	$7FBB1E
+EXT_7d9f80	EQU	$7D9F80
+EXT_7fb794	EQU	$7FB794
+EXT_7c020c	EQU	$7C020C
+EXT_7fbca4	EQU	$7FBCA4
+EXT_7fbc84	EQU	$7FBC84
+EXT_7fbc94	EQU	$7FBC94
+EXT_7fb776	EQU	$7FB776
+EXT_7c034c	EQU	$7C034C
+EXT_7c030c	EQU	$7C030C
+EXT_7dbf80	EQU	$7DBF80
+EXT_7fbb0c	EQU	$7FBB0C
+EXT_7c00a0	EQU	$7C00A0
+EXT_7fb74c	EQU	$7FB74C
+EXT_7fb700	EQU	$7FB700
+EXT_7fb746	EQU	$7FB746
+EXT_7fb6ec	EQU	$7FB6EC
+EXT_7fbb74	EQU	$7FBB74
+EXT_7fb796	EQU	$7FB796
+EXT_7f8500	EQU	$7F8500
+EXT_7fb730	EQU	$7FB730
+EXT_7fbb7a	EQU	$7FBB7A
 ; external end
 
 ;	map(0x000000, 0x07ffff).rom();
@@ -2417,8 +2478,8 @@ lb_01352:
 lb_01358:
 	LINK.W	A6,#-4			;01358: 4e56fffc
 	MOVEM.L	D2-D6/A2-A4,-(A7)	;0135c: 48e73e38
-	MOVE.L	#$007f8006,D4		;01360: 283c007f8006
-	MOVE.L	#$007f8000,D6		;01366: 2c3c007f8000
+	MOVE.L	#EXT_7f8006,D4		;01360: 283c007f8006
+	MOVE.L	#EXT_7f8000,D6		;01366: 2c3c007f8000
 	TST.B	EXT_0035		;0136c: 4a39007f8008
 	BEQ.S	lb_01394		;01372: 6720
 	MOVEA.L	D4,A0			;01374: 2044
@@ -2438,7 +2499,7 @@ lb_01394:
 lb_0139a:
 	LEA	EXT_003a,A4		;0139a: 49f9007f8012
 lb_013a0:
-	MOVE.L	#$007f8004,D3		;013a0: 263c007f8004
+	MOVE.L	#EXT_7f8004,D3		;013a0: 263c007f8004
 	BRA.S	lb_0140e		;013a6: 6066
 lb_013a8:
 	MOVEQ	#3,D0			;013a8: 7003
@@ -2916,7 +2977,7 @@ lb_017c6:
 	MOVEQ	#0,D0			;017cc: 7000
 	MOVE.W	D3,D0			;017ce: 3003
 	ASL.L	#3,D0			;017d0: e780
-	ADDI.L	#$000081de,D0		;017d2: 0680000081de
+	ADDI.L	#lb_081de,D0		;017d2: 0680000081de
 	MOVEA.L	D0,A2			;017d8: 2440
 	MOVE.W	(A2),D0			;017da: 3012
 	TST.W	D3			;017dc: 4a43
@@ -3075,7 +3136,7 @@ lb_01966:
 	MOVE.B	D0,EXT_004c		;0197c: 13c0007f81d7
 	MOVE.B	D0,EXT_004b		;01982: 13c0007f81d6
 	PEA	93.W			;01988: 4878005d
-	PEA	$007f801c		;0198c: 4879007f801c
+	PEA	EXT_7f801c		;0198c: 4879007f801c
 	CLR.L	-(A7)			;01992: 42a7
 	BSR.W	lb_029cc		;01994: 61001036
 	MOVE.L	D0,D5			;01998: 2a00
@@ -3149,13 +3210,13 @@ lb_01a34:
 	ORI.B	#$04,(A3)		;01a3e: 00130004
 	PEA	93.W			;01a42: 4878005d
 	CLR.L	-(A7)			;01a46: 42a7
-	PEA	$007f801c		;01a48: 4879007f801c
+	PEA	EXT_7f801c		;01a48: 4879007f801c
 	JSR	lb_0772a		;01a4e: 4eb90000772a
 lb_01a54:
 	ORI.B	#$01,(A3)		;01a54: 00130001
 	PEA	63.W			;01a58: 4878003f
 	CLR.L	-(A7)			;01a5c: 42a7
-	PEA	$007f807a		;01a5e: 4879007f807a
+	PEA	EXT_7f807a		;01a5e: 4879007f807a
 	JSR	lb_0772a		;01a64: 4eb90000772a
 	CLR.B	EXT_003e		;01a6a: 4239007f8074
 	JSR	lb_06a86		;01a70: 4eb900006a86
@@ -3469,7 +3530,7 @@ lb_01d7e:
 lb_01d80:
 	MOVE.W	D2,D0			;01d80: 3002
 	ASL.L	#3,D0			;01d82: e780
-	ADDI.L	#$00007fc2,D0		;01d84: 068000007fc2
+	ADDI.L	#lb_07fc2,D0		;01d84: 068000007fc2
 	MOVEA.L	D0,A1			;01d8a: 2240
 	MOVE.W	(A1),D3			;01d8c: 3611
 	SUB.W	D1,D3			;01d8e: 9641
@@ -3522,7 +3583,7 @@ lb_01e00:
 	MOVEQ	#0,D0			;01e00: 7000
 	MOVE.W	D2,D0			;01e02: 3002
 	ASL.L	#3,D0			;01e04: e780
-	ADDI.L	#$00007fc2,D0		;01e06: 068000007fc2
+	ADDI.L	#lb_07fc2,D0		;01e06: 068000007fc2
 	MOVEA.L	D0,A1			;01e0c: 2240
 	MOVEQ	#0,D2			;01e0e: 7400
 	MOVEQ	#0,D4			;01e10: 7800
@@ -3622,7 +3683,7 @@ lb_01eec:
 	MOVEQ	#0,D1			;01eec: 7200
 	MOVE.W	D3,D1			;01eee: 3203
 	ASL.L	#3,D1			;01ef0: e781
-	ADDI.L	#$00007fc2,D1		;01ef2: 068100007fc2
+	ADDI.L	#lb_07fc2,D1		;01ef2: 068100007fc2
 	MOVEA.L	D1,A3			;01ef8: 2641
 	CMP.W	2(A3),D4		;01efa: b86b0002
 	BCC.S	lb_01f22		;01efe: 6422
@@ -4784,7 +4845,7 @@ lb_0297c:
 	MOVE.L	D0,D3			;02980: 2600
 	ASL.L	#3,D0			;02982: e780
 	SUB.L	D3,D0			;02984: 9083
-	ADDI.L	#$00007fd2,D0		;02986: 068000007fd2
+	ADDI.L	#lb_07fd2,D0		;02986: 068000007fd2
 	MOVEA.L	D0,A0			;0298c: 2040
 	MOVEQ	#0,D3			;0298e: 7600
 	CMP.L	4(A0),D1		;02990: b2a80004
@@ -12476,7 +12537,7 @@ lb_07e24:
 	dc.b	"Record number out of bounds"	;07e24
 	dc.b	$00	;07e3f
 lb_07e40:
-	dc.b	"Bad High-score-table"	;07e3f
+	dc.b	"Bad High-score-table"	;07e40
 	dc.w	$0000	;07e54
 	dc.w	$233a	;07e56
 	dc.w	$0000	;07e58
@@ -12855,50 +12916,39 @@ lb_07ffe:
 lb_081de:
 	dc.w	$0000	;081de
 	dc.w	$003f	;081e0
-	dc.w	$007f	;081e2
-	dc.w	$807a	;081e4
+	dc.l	EXT_7f807a	;081e2
 	dc.w	$0000	;081e6
 	dc.w	$005d	;081e8
-	dc.w	$007f	;081ea
-	dc.w	$801c	;081ec
+	dc.l	EXT_7f801c	;081ea
 	dc.w	$0065	;081ee
 	dc.w	$005d	;081f0
-	dc.w	$007f	;081f2
-	dc.w	$801c	;081f4
+	dc.l	EXT_7f801c	;081f2
 lb_081f6:
 	dc.w	$00ca	;081f6
 	dc.w	$0014	;081f8
-	dc.w	$007f	;081fa
-	dc.w	$80de	;081fc
+	dc.l	EXT_7f80de	;081fa
 	dc.w	$00e4	;081fe
 	dc.w	$0014	;08200
-	dc.w	$007f	;08202
-	dc.w	$80f2	;08204
+	dc.l	EXT_7f80f2	;08202
 	dc.w	$00fe	;08206
 	dc.w	$0014	;08208
-	dc.w	$007f	;0820a
-	dc.w	$8106	;0820c
+	dc.l	EXT_7f8106	;0820a
 	dc.w	$0118	;0820e
 	dc.w	$0014	;08210
-	dc.w	$007f	;08212
-	dc.w	$811a	;08214
+	dc.l	EXT_7f811a	;08212
 	dc.w	$0132	;08216
 	dc.w	$0014	;08218
-	dc.w	$007f	;0821a
-	dc.w	$812e	;0821c
+	dc.l	EXT_7f812e	;0821a
 	dc.w	$014c	;0821e
 	dc.w	$0014	;08220
-	dc.w	$007f	;08222
-	dc.w	$8142	;08224
+	dc.l	EXT_7f8142	;08222
 lb_08226:
 	dc.w	$0166	;08226
 	dc.w	$0014	;08228
-	dc.w	$007f	;0822a
-	dc.w	$8156	;0822c
+	dc.l	EXT_7f8156	;0822a
 	dc.w	$0180	;0822e
 	dc.w	$0032	;08230
-	dc.w	$007f	;08232
-	dc.w	$8188	;08234
+	dc.l	EXT_7f8188	;08232
 lb_08236:
 	MOVEA.L	4(A7),A0		;08236: 206f0004
 	MOVEA.L	8(A7),A1		;0823a: 226f0008
@@ -12911,12 +12961,10 @@ lb_08242:
 	MOVE	D1,SR			;0824c: 46c1
 	RTS				;0824e: 4e75
 lb_08250:
-	dc.w	$0060	;08250
-	dc.w	$1001	;08252
+	dc.l	EXT_601001	;08250
 lb_08254:
 	dc.w	$0400	;08254
-	dc.w	$0060	;08256
-	dc.w	$0060	;08258
+	dc.l	EXT_600060	;08256
 	dc.w	$534f	;0825a
 	dc.w	$554e	;0825c
 	dc.w	$4420	;0825e
@@ -15867,6 +15915,7 @@ lb_09f4e:
 	dc.w	$0000	;09ffa
 	dc.w	$0000	;09ffc
 	dc.w	$0000	;09ffe
+lb_0a000:
 	dc.w	$0102	;0a000
 	dc.w	$0000	;0a002
 	dc.w	$0011	;0a004
@@ -15876,6 +15925,7 @@ lb_0a008:
 	dc.w	$0000	;0a00a
 	dc.w	$0000	;0a00c
 	dc.w	$0126	;0a00e
+lb_0a010:
 	dc.w	$0102	;0a010
 	dc.w	$0000	;0a012
 	dc.w	$0011	;0a014
@@ -16045,12 +16095,14 @@ lb_0a118:
 	dc.w	$f400	;0a11a
 	dc.w	$f452	;0a11c
 	dc.w	$052d	;0a11e
+lb_0a120:
 	dc.w	$0114	;0a120
 	dc.w	$d800	;0a122
 	dc.w	$f9b1	;0a124
 	dc.w	$053f	;0a126
 	dc.w	$0000	;0a128
 	dc.w	$0000	;0a12a
+lb_0a12c:
 	dc.w	$0206	;0a12c
 	dc.w	$f400	;0a12e
 	dc.w	$f452	;0a130
@@ -16060,6 +16112,7 @@ lb_0a134:
 	dc.w	$f400	;0a136
 	dc.w	$f452	;0a138
 	dc.w	$0579	;0a13a
+lb_0a13c:
 	dc.w	$0107	;0a13c
 	dc.w	$f180	;0a13e
 	dc.w	$f861	;0a140
@@ -16069,6 +16122,7 @@ lb_0a134:
 	dc.w	$f402	;0a148
 	dc.w	$0599	;0a14a
 	dc.w	$0000	;0a14c
+lb_0a14e:
 	dc.w	$0205	;0a14e
 	dc.w	$f600	;0a150
 	dc.w	$f442	;0a152
@@ -16079,15 +16133,18 @@ lb_0a156:
 	dc.w	$f402	;0a15a
 	dc.w	$05c3	;0a15c
 	dc.w	$0000	;0a15e
+lb_0a160:
 	dc.w	$0101	;0a160
 	dc.w	$0000	;0a162
 	dc.w	$f901	;0a164
 	dc.w	$05de	;0a166
+lb_0a168:
 	dc.w	$000e	;0a168
 	dc.w	$e400	;0a16a
 	dc.w	$fc50	;0a16c
 	dc.w	$05e0	;0a16e
 	dc.w	$0000	;0a170
+lb_0a172:
 	dc.w	$011b	;0a172
 	dc.w	$ca00	;0a174
 	dc.w	$f9a1	;0a176
@@ -16095,18 +16152,22 @@ lb_0a156:
 	dc.w	$0000	;0a17a
 	dc.w	$0000	;0a17c
 	dc.w	$0000	;0a17e
+lb_0a180:
 	dc.w	$0106	;0a180
 	dc.w	$f400	;0a182
 	dc.w	$f851	;0a184
 	dc.w	$0624	;0a186
+lb_0a188:
 	dc.w	$0206	;0a188
 	dc.w	$f400	;0a18a
 	dc.w	$f452	;0a18c
 	dc.w	$0630	;0a18e
+lb_0a190:
 	dc.w	$0208	;0a190
 	dc.w	$f000	;0a192
 	dc.w	$f472	;0a194
 	dc.w	$0642	;0a196
+lb_0a198:
 	dc.w	$020a	;0a198
 	dc.w	$ec00	;0a19a
 	dc.w	$f412	;0a19c
@@ -16231,6 +16292,7 @@ lb_0a25c:
 	dc.w	$f931	;0a260
 	dc.w	$07fc	;0a262
 	dc.w	$0000	;0a264
+lb_0a266:
 	dc.w	$0102	;0a266
 	dc.w	$0000	;0a268
 	dc.w	$ff91	;0a26a
@@ -16484,6 +16546,7 @@ lb_0a3f6:
 	dc.w	$0960	;0a3fc
 	dc.w	$0000	;0a3fe
 	dc.w	$0000	;0a400
+lb_0a402:
 	dc.w	$010e	;0a402
 	dc.w	$e400	;0a404
 	dc.w	$f951	;0a406
@@ -16502,16 +16565,19 @@ lb_0a3f6:
 	dc.w	$0000	;0a420
 	dc.w	$0000	;0a422
 	dc.w	$0000	;0a424
+lb_0a426:
 	dc.w	$010c	;0a426
 	dc.w	$e800	;0a428
 	dc.w	$f931	;0a42a
 	dc.w	$0a0c	;0a42c
 	dc.w	$0000	;0a42e
+lb_0a430:
 	dc.w	$010c	;0a430
 	dc.w	$e800	;0a432
 	dc.w	$f931	;0a434
 	dc.w	$0a24	;0a436
 	dc.w	$0000	;0a438
+lb_0a43a:
 	dc.w	$011f	;0a43a
 	dc.w	$c200	;0a43c
 	dc.w	$f9e1	;0a43e
@@ -16519,6 +16585,7 @@ lb_0a3f6:
 	dc.w	$0000	;0a442
 	dc.w	$0000	;0a444
 	dc.w	$0000	;0a446
+lb_0a448:
 	dc.w	$011f	;0a448
 	dc.w	$c200	;0a44a
 	dc.w	$f9e1	;0a44c
@@ -16660,6 +16727,7 @@ lb_0a45c:
 	dc.w	$fd80	;0a558
 	dc.w	$0011	;0a55a
 	dc.w	$0bd1	;0a55c
+lb_0a55e:
 	dc.w	$0102	;0a55e
 	dc.w	$fc80	;0a560
 	dc.w	$0011	;0a562
@@ -16895,6 +16963,7 @@ lb_0a64e:
 	dc.w	$ff80	;0a72a
 	dc.w	$f893	;0a72c
 	dc.w	$0d91	;0a72e
+lb_0a730:
 	dc.w	$0001	;0a730
 	dc.w	$0000	;0a732
 	dc.w	$0000	;0a734
@@ -17447,6 +17516,7 @@ lb_0a94a:
 	dc.w	$fd80	;0ab6a
 	dc.w	$fd00	;0ab6c
 	dc.w	$915a	;0ab6e
+lb_0ab70:
 	dc.w	$0001	;0ab70
 	dc.w	$fe80	;0ab72
 	dc.w	$fe80	;0ab74
@@ -17982,6 +18052,7 @@ lb_0ae70:
 	dc.w	$fa80	;0af96
 	dc.w	$fea2	;0af98
 	dc.w	$18e7	;0af9a
+lb_0af9c:
 	dc.w	$0103	;0af9c
 	dc.w	$fb00	;0af9e
 	dc.w	$fba1	;0afa0
@@ -18223,10 +18294,12 @@ lb_0afec:
 	dc.w	$f900	;0b166
 	dc.w	$fdb5	;0b168
 	dc.w	$1a9a	;0b16a
+lb_0b16c:
 	dc.w	$0304	;0b16c
 	dc.w	$f900	;0b16e
 	dc.w	$fcb3	;0b170
 	dc.w	$1ab2	;0b172
+lb_0b174:
 	dc.w	$0304	;0b174
 	dc.w	$f900	;0b176
 	dc.w	$fd33	;0b178
@@ -21772,13 +21845,13 @@ lb_0cdb6:
 	MOVEM.L	D2-D6/A2-A4,-(A7)	;0cdba: 48e73e38
 	MOVEA.L	8(A6),A2		;0cdbe: 246e0008
 	LEA	EXT_00da,A4		;0cdc2: 49f9007fbb16
-	MOVE.L	#$0000dcfa,D5		;0cdc8: 2a3c0000dcfa
+	MOVE.L	#lb_0dcfa,D5		;0cdc8: 2a3c0000dcfa
 	CMPI.W	#$0004,EXT_0099		;0cdce: 0c790004007fb744
 	BEQ.S	lb_0cde4		;0cdd6: 670c
 	CMPI.W	#$fffd,EXT_0099		;0cdd8: 0c79fffd007fb744
 	BNE.W	lb_0db92		;0cde0: 66000db0
 lb_0cde4:
-	MOVE.L	#$007fb794,EXT_00d6	;0cde4: 23fc007fb794007fbb0c
+	MOVE.L	#EXT_7fb794,EXT_00d6	;0cde4: 23fc007fb794007fbb0c
 	LEA	EXT_007c,A3		;0cdee: 47f9007fb400
 	MOVE.B	37(A2),D3		;0cdf4: 162a0025
 	MOVEQ	#0,D0			;0cdf8: 7000
@@ -21927,7 +22000,7 @@ lb_0cf70:
 	ADDQ.L	#8,A7			;0cfb0: 508f
 lb_0cfb2:
 	MOVEA.L	(A4),A0			;0cfb2: 2054
-	MOVE.L	#$0000e98e,20(A0)	;0cfb4: 217c0000e98e0014
+	MOVE.L	#lb_0e98e,20(A0)	;0cfb4: 217c0000e98e0014
 	MOVE.W	#$0001,40(A0)		;0cfbc: 317c00010028
 	MOVE.L	(A4),-(A7)		;0cfc2: 2f14
 	JSR	lb_41c98		;0cfc4: 4eb900041c98
@@ -22881,7 +22954,7 @@ lb_0db2c:
 	JSR	lb_4ff76		;0db2c: 4eb90004ff76
 	ADDQ.L	#4,A7			;0db32: 588f
 lb_0db34:
-	MOVE.L	#$0004c78c,(A2)		;0db34: 24bc0004c78c
+	MOVE.L	#lb_4c78c,(A2)		;0db34: 24bc0004c78c
 	CLR.B	44(A2)			;0db3a: 422a002c
 lb_0db3e:
 	MOVEQ	#-1,D0			;0db3e: 70ff
@@ -23211,14 +23284,14 @@ lb_0de5e:
 	LINK.W	A6,#-8			;0de5e: 4e56fff8
 	MOVEM.L	D2-D6/A2-A4,-(A7)	;0de62: 48e73e38
 	MOVEA.L	8(A6),A2		;0de66: 246e0008
-	MOVE.L	#$007fbb0c,D6		;0de6a: 2c3c007fbb0c
+	MOVE.L	#EXT_7fbb0c,D6		;0de6a: 2c3c007fbb0c
 	MOVEQ	#3,D5			;0de70: 7a03
 	MOVEQ	#64,D2			;0de72: 7440
 	MOVEQ	#65,D3			;0de74: 7641
 	MOVEQ	#-1,D4			;0de76: 78ff
 	CLR.L	EXT_00da		;0de78: 42b9007fbb16
 	MOVEA.L	D6,A0			;0de7e: 2046
-	MOVE.L	#$007fb794,(A0)		;0de80: 20bc007fb794
+	MOVE.L	#EXT_7fb794,(A0)		;0de80: 20bc007fb794
 	LEA	EXT_0074,A4		;0de86: 49f9007f8400
 	CLR.W	-6(A6)			;0de8c: 426efffa
 	LEA	EXT_00d7,A3		;0de90: 47f9007fbb10
@@ -23381,7 +23454,7 @@ lb_0e03e:
 	LINK.W	A6,#-40			;0e03e: 4e56ffd8
 	MOVE.L	8(A6),D0		;0e042: 202e0008
 	PEA	4.W			;0e046: 48780004
-	PEA	$00010906		;0e04a: 487900010906
+	PEA	lb_10906		;0e04a: 487900010906
 	PEA	-38(A6)			;0e050: 486effda
 	MOVE.L	D0,-(A7)		;0e054: 2f00
 	JSR	lb_4df9c		;0e056: 4eb90004df9c
@@ -23394,7 +23467,7 @@ lb_0e06e:
 	LINK.W	A6,#-40			;0e06e: 4e56ffd8
 	MOVE.L	8(A6),D0		;0e072: 202e0008
 	PEA	4.W			;0e076: 48780004
-	PEA	$0001090e		;0e07a: 48790001090e
+	PEA	lb_1090e		;0e07a: 48790001090e
 	PEA	-38(A6)			;0e080: 486effda
 	MOVE.L	D0,-(A7)		;0e084: 2f00
 	JSR	lb_4df9c		;0e086: 4eb90004df9c
@@ -23451,7 +23524,7 @@ lb_0e122:
 	MOVE.L	#$00010916,D0		;0e132: 203c00010916
 	BRA.S	lb_0e140		;0e138: 6006
 lb_0e13a:
-	MOVE.L	#$0001091e,D0		;0e13a: 203c0001091e
+	MOVE.L	#lb_1091e,D0		;0e13a: 203c0001091e
 lb_0e140:
 	PEA	4.W			;0e140: 48780004
 	MOVE.L	D0,-(A7)		;0e144: 2f00
@@ -23466,7 +23539,7 @@ lb_0e140:
 lb_0e164:
 	LINK.W	A6,#-16			;0e164: 4e56fff0
 	MOVEM.L	D2-D5/D7/A2-A5,-(A7)	;0e168: 48e73d3c
-	MOVE.L	#$007fbbee,D4		;0e16c: 283c007fbbee
+	MOVE.L	#EXT_7fbbee,D4		;0e16c: 283c007fbbee
 	MOVEA.L	D4,A0			;0e172: 2044
 	MOVE.W	(A0),D1			;0e174: 3210
 	BLT.W	lb_0e2e6		;0e176: 6d00016e
@@ -23636,6 +23709,7 @@ lb_0e35e:
 	dc.w	$05a6	;0e370
 	dc.w	$0016	;0e372
 	dc.w	$ff00	;0e374
+lb_0e376:
 	dc.w	$0301	;0e376
 	dc.w	$0000	;0e378
 	dc.w	$0300	;0e37a
@@ -23680,6 +23754,7 @@ lb_0e3c0:
 	dc.w	$0301	;0e3c4
 	dc.w	$0566	;0e3c6
 	dc.w	$ff00	;0e3c8
+lb_0e3ca:
 	dc.w	$0c72	;0e3ca
 	dc.w	$0301	;0e3cc
 	dc.w	$0000	;0e3ce
@@ -23699,6 +23774,7 @@ lb_0e3c0:
 	dc.w	$0788	;0e3ea
 	dc.w	$0006	;0e3ec
 	dc.w	$ff00	;0e3ee
+lb_0e3f0:
 	dc.w	$0c72	;0e3f0
 	dc.w	$0301	;0e3f2
 	dc.w	$0000	;0e3f4
@@ -23732,6 +23808,7 @@ lb_0e416:
 	dc.w	$058e	;0e42a
 	dc.w	$0003	;0e42c
 	dc.w	$0700	;0e42e
+lb_0e430:
 	dc.w	$0301	;0e430
 	dc.w	$0000	;0e432
 	dc.w	$0c8d	;0e434
@@ -23810,6 +23887,7 @@ lb_0e48e:
 	dc.w	$048e	;0e4c4
 	dc.w	$0005	;0e4c6
 	dc.w	$0700	;0e4c8
+lb_0e4ca:
 	dc.w	$0300	;0e4ca
 	dc.w	$04a6	;0e4cc
 	dc.w	$0005	;0e4ce
@@ -23818,8 +23896,8 @@ lb_0e48e:
 	dc.w	$0005	;0e4d4
 	dc.w	$0c55	;0e4d6
 	dc.w	$0500	;0e4d8
-	dc.w	$0000	;0e4da
-	dc.w	$e354	;0e4dc
+	dc.l	lb_0e354	;0e4da
+lb_0e4de:
 	dc.w	$0c8e	;0e4de
 	dc.w	$0301	;0e4e0
 	dc.w	$0000	;0e4e2
@@ -24035,6 +24113,7 @@ lb_0e48e:
 	dc.w	$06e0	;0e686
 	dc.w	$0004	;0e688
 	dc.w	$ff00	;0e68a
+lb_0e68c:
 	dc.w	$0300	;0e68c
 	dc.w	$0618	;0e68e
 	dc.w	$0005	;0e690
@@ -24057,8 +24136,7 @@ lb_0e48e:
 	dc.w	$0648	;0e6b2
 	dc.w	$0005	;0e6b4
 	dc.w	$0500	;0e6b6
-	dc.w	$0000	;0e6b8
-	dc.w	$e354	;0e6ba
+	dc.l	lb_0e354	;0e6b8
 	dc.w	$0301	;0e6bc
 	dc.w	$0000	;0e6be
 	dc.w	$0300	;0e6c0
@@ -24092,6 +24170,7 @@ lb_0e48e:
 	dc.w	$0300	;0e6f8
 	dc.w	$0000	;0e6fa
 	dc.w	$ff00	;0e6fc
+lb_0e6fe:
 	dc.w	$0301	;0e6fe
 	dc.w	$0000	;0e700
 	dc.w	$0300	;0e702
@@ -24157,6 +24236,7 @@ lb_0e48e:
 	dc.w	$0790	;0e77a
 	dc.w	$0004	;0e77c
 	dc.w	$ff00	;0e77e
+lb_0e780:
 	dc.w	$0301	;0e780
 	dc.w	$0000	;0e782
 	dc.w	$0c8a	;0e784
@@ -24182,6 +24262,7 @@ lb_0e48e:
 	dc.w	$0536	;0e7ac
 	dc.w	$0008	;0e7ae
 	dc.w	$ff00	;0e7b0
+lb_0e7b2:
 	dc.w	$06ff	;0e7b2
 	dc.w	$0300	;0e7b4
 	dc.w	$08e0	;0e7b6
@@ -24205,6 +24286,7 @@ lb_0e7c0:
 	dc.w	$0918	;0e7d8
 	dc.w	$000c	;0e7da
 	dc.w	$0700	;0e7dc
+lb_0e7de:
 	dc.w	$06ff	;0e7de
 	dc.w	$0300	;0e7e0
 	dc.w	$08e0	;0e7e2
@@ -24227,6 +24309,7 @@ lb_0e7c0:
 	dc.w	$0938	;0e804
 	dc.w	$0008	;0e806
 	dc.w	$0700	;0e808
+lb_0e80a:
 	dc.w	$06ff	;0e80a
 	dc.w	$0300	;0e80c
 	dc.w	$08e0	;0e80e
@@ -24249,6 +24332,7 @@ lb_0e7c0:
 	dc.w	$0958	;0e830
 	dc.w	$0008	;0e832
 	dc.w	$0700	;0e834
+lb_0e836:
 	dc.w	$06ff	;0e836
 	dc.w	$0300	;0e838
 	dc.w	$08e0	;0e83a
@@ -24271,6 +24355,7 @@ lb_0e7c0:
 	dc.w	$0978	;0e85c
 	dc.w	$0008	;0e85e
 	dc.w	$0700	;0e860
+lb_0e862:
 	dc.w	$06ff	;0e862
 	dc.w	$0300	;0e864
 	dc.w	$08e0	;0e866
@@ -24315,6 +24400,7 @@ lb_0e7c0:
 	dc.w	$09b8	;0e8b4
 	dc.w	$0008	;0e8b6
 	dc.w	$0700	;0e8b8
+lb_0e8ba:
 	dc.w	$06ff	;0e8ba
 	dc.w	$0300	;0e8bc
 	dc.w	$0830	;0e8be
@@ -24330,49 +24416,38 @@ lb_0e8c0:
 	dc.w	$0848	;0e8d0
 	dc.w	$000c	;0e8d2
 	dc.w	$0700	;0e8d4
+lb_0e8d6:
 	dc.w	$0620	;0e8d6
 	dc.w	$0800	;0e8d8
-	dc.w	$0000	;0e8da
-	dc.w	$e92c	;0e8dc
+	dc.l	lb_0e92c	;0e8da
 	dc.w	$0800	;0e8de
-	dc.w	$0000	;0e8e0
-	dc.w	$e92c	;0e8e2
+	dc.l	lb_0e92c	;0e8e0
 	dc.w	$0800	;0e8e4
-	dc.w	$0000	;0e8e6
-	dc.w	$e92c	;0e8e8
+	dc.l	lb_0e92c	;0e8e6
 	dc.w	$0623	;0e8ea
 	dc.w	$0800	;0e8ec
-	dc.w	$0000	;0e8ee
-	dc.w	$e946	;0e8f0
+	dc.l	lb_0e946	;0e8ee
 	dc.w	$0800	;0e8f2
-	dc.w	$0000	;0e8f4
-	dc.w	$e946	;0e8f6
+	dc.l	lb_0e946	;0e8f4
 	dc.w	$0800	;0e8f8
-	dc.w	$0000	;0e8fa
-	dc.w	$e946	;0e8fc
+	dc.l	lb_0e946	;0e8fa
 	dc.w	$0622	;0e8fe
 	dc.w	$0800	;0e900
-	dc.w	$0000	;0e902
-	dc.w	$e960	;0e904
+	dc.l	lb_0e960	;0e902
 	dc.w	$0800	;0e906
-	dc.w	$0000	;0e908
-	dc.w	$e960	;0e90a
+	dc.l	lb_0e960	;0e908
 	dc.w	$0800	;0e90c
-	dc.w	$0000	;0e90e
-	dc.w	$e960	;0e910
+	dc.l	lb_0e960	;0e90e
 	dc.w	$0621	;0e912
 	dc.w	$0800	;0e914
-	dc.w	$0000	;0e916
-	dc.w	$e97a	;0e918
+	dc.l	lb_0e97a	;0e916
 	dc.w	$0800	;0e91a
-	dc.w	$0000	;0e91c
-	dc.w	$e97a	;0e91e
+	dc.l	lb_0e97a	;0e91c
 	dc.w	$0800	;0e920
-	dc.w	$0000	;0e922
-	dc.w	$e97a	;0e924
+	dc.l	lb_0e97a	;0e922
 	dc.w	$0500	;0e926
-	dc.w	$0000	;0e928
-	dc.w	$e8d6	;0e92a
+	dc.l	lb_0e8d6	;0e928
+lb_0e92c:
 	dc.w	$0300	;0e92c
 	dc.w	$0dd0	;0e92e
 	dc.w	$0005	;0e930
@@ -24386,6 +24461,7 @@ lb_0e8c0:
 	dc.w	$0dd8	;0e940
 	dc.w	$0005	;0e942
 	dc.w	$0900	;0e944
+lb_0e946:
 	dc.w	$0300	;0e946
 	dc.w	$0db8	;0e948
 	dc.w	$0005	;0e94a
@@ -24399,6 +24475,7 @@ lb_0e8c0:
 	dc.w	$0dc0	;0e95a
 	dc.w	$0005	;0e95c
 	dc.w	$0900	;0e95e
+lb_0e960:
 	dc.w	$0300	;0e960
 	dc.w	$0e34	;0e962
 	dc.w	$0005	;0e964
@@ -24412,6 +24489,7 @@ lb_0e8c0:
 	dc.w	$0e3c	;0e974
 	dc.w	$0005	;0e976
 	dc.w	$0900	;0e978
+lb_0e97a:
 	dc.w	$0300	;0e97a
 	dc.w	$0cb0	;0e97c
 	dc.w	$0007	;0e97e
@@ -24422,6 +24500,7 @@ lb_0e8c0:
 	dc.w	$0cc0	;0e988
 	dc.w	$0006	;0e98a
 	dc.w	$0900	;0e98c
+lb_0e98e:
 	dc.w	$0ca9	;0e98e
 	dc.w	$0300	;0e990
 	dc.w	$0c60	;0e992
@@ -24607,6 +24686,7 @@ lb_0eac0:
 	dc.w	$0300	;0eaf0
 	dc.w	$0000	;0eaf2
 	dc.w	$ff00	;0eaf4
+lb_0eaf6:
 	dc.w	$06ff	;0eaf6
 	dc.w	$0300	;0eaf8
 	dc.w	$0ac0	;0eafa
@@ -24637,6 +24717,7 @@ lb_0eac0:
 	dc.w	$0005	;0eb2c
 	dc.w	$0700	;0eb2e
 	dc.w	$ff00	;0eb30
+lb_0eb32:
 	dc.w	$06ff	;0eb32
 	dc.w	$0300	;0eb34
 	dc.w	$0ac8	;0eb36
@@ -24667,6 +24748,7 @@ lb_0eac0:
 	dc.w	$0005	;0eb68
 	dc.w	$0700	;0eb6a
 	dc.w	$ff00	;0eb6c
+lb_0eb6e:
 	dc.w	$06ff	;0eb6e
 	dc.w	$0c27	;0eb70
 	dc.w	$0300	;0eb72
@@ -24676,23 +24758,17 @@ lb_0eac0:
 	dc.w	$08b8	;0eb7a
 	dc.w	$0005	;0eb7c
 	dc.w	$0800	;0eb7e
-	dc.w	$0000	;0eb80
-	dc.w	$ec1a	;0eb82
+	dc.l	lb_0ec1a	;0eb80
 	dc.w	$0800	;0eb84
-	dc.w	$0000	;0eb86
-	dc.w	$ec1a	;0eb88
+	dc.l	lb_0ec1a	;0eb86
 	dc.w	$0800	;0eb8a
-	dc.w	$0000	;0eb8c
-	dc.w	$ec1a	;0eb8e
+	dc.l	lb_0ec1a	;0eb8c
 	dc.w	$0800	;0eb90
-	dc.w	$0000	;0eb92
-	dc.w	$ec1a	;0eb94
+	dc.l	lb_0ec1a	;0eb92
 	dc.w	$0800	;0eb96
-	dc.w	$0000	;0eb98
-	dc.w	$ec1a	;0eb9a
+	dc.l	lb_0ec1a	;0eb98
 	dc.w	$0800	;0eb9c
-	dc.w	$0000	;0eb9e
-	dc.w	$ec1a	;0eba0
+	dc.l	lb_0ec1a	;0eb9e
 	dc.w	$0300	;0eba2
 	dc.w	$0898	;0eba4
 	dc.w	$0005	;0eba6
@@ -24753,6 +24829,7 @@ lb_0eac0:
 	dc.w	$0000	;0ec14
 	dc.w	$0014	;0ec16
 	dc.w	$ff00	;0ec18
+lb_0ec1a:
 	dc.w	$0300	;0ec1a
 	dc.w	$0880	;0ec1c
 	dc.w	$0003	;0ec1e
@@ -24935,6 +25012,7 @@ lb_0ed2a:
 	dc.w	$15dc	;0ed78
 	dc.w	$0001	;0ed7a
 	dc.w	$ff00	;0ed7c
+lb_0ed7e:
 	dc.w	$0301	;0ed7e
 	dc.w	$16a4	;0ed80
 	dc.w	$06ff	;0ed82
@@ -24951,6 +25029,7 @@ lb_0ed2a:
 	dc.w	$169c	;0ed98
 	dc.w	$0006	;0ed9a
 	dc.w	$0700	;0ed9c
+lb_0ed9e:
 	dc.w	$06ff	;0ed9e
 	dc.w	$0300	;0eda0
 	dc.w	$1684	;0eda2
@@ -24989,6 +25068,7 @@ lb_0ed2a:
 	dc.w	$16ac	;0ede4
 	dc.w	$0006	;0ede6
 	dc.w	$0700	;0ede8
+lb_0edea:
 	dc.w	$0300	;0edea
 	dc.w	$16bc	;0edec
 	dc.w	$0001	;0edee
@@ -25100,6 +25180,7 @@ lb_0ee94:
 	dc.w	$1454	;0eeba
 	dc.w	$0003	;0eebc
 	dc.w	$ff00	;0eebe
+lb_0eec0:
 	dc.w	$0300	;0eec0
 	dc.w	$1454	;0eec2
 	dc.w	$0008	;0eec4
@@ -25132,6 +25213,7 @@ lb_0ee94:
 	dc.w	$14fc	;0eefa
 	dc.w	$0006	;0eefc
 	dc.w	$ff00	;0eefe
+lb_0ef00:
 	dc.w	$0300	;0ef00
 	dc.w	$1434	;0ef02
 	dc.w	$0008	;0ef04
@@ -25186,6 +25268,7 @@ lb_0ee94:
 	dc.w	$0300	;0ef66
 	dc.w	$0000	;0ef68
 	dc.w	$ff00	;0ef6a
+lb_0ef6c:
 	dc.w	$0300	;0ef6c
 	dc.w	$1474	;0ef6e
 	dc.w	$0004	;0ef70
@@ -25202,6 +25285,7 @@ lb_0ee94:
 	dc.w	$1474	;0ef86
 	dc.w	$0004	;0ef88
 	dc.w	$ff00	;0ef8a
+lb_0ef8c:
 	dc.w	$0300	;0ef8c
 	dc.w	$14bc	;0ef8e
 	dc.w	$0004	;0ef90
@@ -25218,6 +25302,7 @@ lb_0ee94:
 	dc.w	$14bc	;0efa6
 	dc.w	$0004	;0efa8
 	dc.w	$ff00	;0efaa
+lb_0efac:
 	dc.w	$0600	;0efac
 	dc.w	$0300	;0efae
 	dc.w	$1574	;0efb0
@@ -25262,6 +25347,7 @@ lb_0ee94:
 	dc.w	$1554	;0effe
 	dc.w	$0002	;0f000
 	dc.w	$0700	;0f002
+lb_0f004:
 	dc.w	$06ff	;0f004
 	dc.w	$0c51	;0f006
 	dc.w	$0300	;0f008
@@ -25312,6 +25398,7 @@ lb_0f032:
 	dc.w	$0300	;0f060
 	dc.w	$0000	;0f062
 	dc.w	$ff00	;0f064
+lb_0f066:
 	dc.w	$0300	;0f066
 	dc.w	$141c	;0f068
 	dc.w	$0a00	;0f06a
@@ -25374,6 +25461,7 @@ lb_0f032:
 	dc.w	$0500	;0f0dc
 	dc.w	$0000	;0f0de
 	dc.w	$f07c	;0f0e0
+lb_0f0e2:
 	dc.w	$0f00	;0f0e2
 	dc.w	$0300	;0f0e4
 	dc.w	$101c	;0f0e6
@@ -25445,6 +25533,7 @@ lb_0f032:
 	dc.w	$1074	;0f16a
 	dc.w	$0002	;0f16c
 	dc.w	$ff00	;0f16e
+lb_0f170:
 	dc.w	$06ff	;0f170
 	dc.w	$0f00	;0f172
 	dc.w	$0300	;0f174
@@ -25537,6 +25626,7 @@ lb_0f032:
 	dc.w	$0300	;0f222
 	dc.w	$0000	;0f224
 	dc.w	$ff00	;0f226
+lb_0f228:
 	dc.w	$0a00	;0f228
 	dc.w	$0000	;0f22a
 	dc.w	$0000	;0f22c
@@ -25580,9 +25670,9 @@ lb_0f032:
 	dc.w	$1294	;0f278
 	dc.w	$0004	;0f27a
 	dc.w	$0900	;0f27c
+lb_0f27e:
 	dc.w	$0800	;0f27e
-	dc.w	$0000	;0f280
-	dc.w	$f228	;0f282
+	dc.l	lb_0f228	;0f280
 	dc.w	$0a00	;0f284
 	dc.w	$fe00	;0f286
 	dc.w	$fe00	;0f288
@@ -25606,11 +25696,10 @@ lb_0f032:
 	dc.w	$0001	;0f2ac
 	dc.w	$0700	;0f2ae
 	dc.w	$0500	;0f2b0
-	dc.w	$0000	;0f2b2
-	dc.w	$f2ee	;0f2b4
+	dc.l	lb_0f2ee	;0f2b2
+lb_0f2b6:
 	dc.w	$0800	;0f2b6
-	dc.w	$0000	;0f2b8
-	dc.w	$f228	;0f2ba
+	dc.l	lb_0f228	;0f2b8
 	dc.w	$0a00	;0f2bc
 	dc.w	$0200	;0f2be
 	dc.w	$fe00	;0f2c0
@@ -25634,8 +25723,8 @@ lb_0f032:
 	dc.w	$0001	;0f2e4
 	dc.w	$0700	;0f2e6
 	dc.w	$0500	;0f2e8
-	dc.w	$0000	;0f2ea
-	dc.w	$f2ee	;0f2ec
+	dc.l	lb_0f2ee	;0f2ea
+lb_0f2ee:
 	dc.w	$0300	;0f2ee
 	dc.w	$1294	;0f2f0
 	dc.w	$0004	;0f2f2
@@ -25673,6 +25762,7 @@ lb_0f316:
 	dc.w	$0300	;0f330
 	dc.w	$0000	;0f332
 	dc.w	$ff00	;0f334
+lb_0f336:
 	dc.w	$0300	;0f336
 	dc.w	$138c	;0f338
 	dc.w	$0006	;0f33a
@@ -25699,6 +25789,7 @@ lb_0f316:
 	dc.w	$1394	;0f364
 	dc.w	$0006	;0f366
 	dc.w	$ff00	;0f368
+lb_0f36a:
 	dc.w	$0a00	;0f36a
 	dc.w	$fe00	;0f36c
 	dc.w	$0200	;0f36e
@@ -25729,6 +25820,7 @@ lb_0f316:
 	dc.w	$1000	;0f3a0
 	dc.w	$0006	;0f3a2
 	dc.w	$ff00	;0f3a4
+lb_0f3a6:
 	dc.w	$0a00	;0f3a6
 	dc.w	$0200	;0f3a8
 	dc.w	$0200	;0f3aa
@@ -25759,6 +25851,7 @@ lb_0f316:
 	dc.w	$1000	;0f3dc
 	dc.w	$0006	;0f3de
 	dc.w	$ff00	;0f3e0
+lb_0f3e2:
 	dc.w	$0a00	;0f3e2
 	dc.w	$fe00	;0f3e4
 	dc.w	$fe00	;0f3e6
@@ -25788,6 +25881,7 @@ lb_0f316:
 	dc.w	$1000	;0f416
 	dc.w	$0006	;0f418
 	dc.w	$ff00	;0f41a
+lb_0f41c:
 	dc.w	$0a00	;0f41c
 	dc.w	$0200	;0f41e
 	dc.w	$fe00	;0f420
@@ -25909,6 +26003,7 @@ lb_0f4fe:
 	dc.w	$0000	;0f506
 	dc.w	$0000	;0f508
 	dc.w	$0000	;0f50a
+lb_0f50c:
 	dc.w	$0604	;0f50c
 	dc.w	$0300	;0f50e
 	dc.w	$0e6c	;0f510
@@ -25951,8 +26046,7 @@ lb_0f4fe:
 	dc.w	$1000	;0f55a
 	dc.w	$0002	;0f55c
 	dc.w	$0500	;0f55e
-	dc.w	$0000	;0f560
-	dc.w	$f50c	;0f562
+	dc.l	lb_0f50c	;0f560
 lb_0f564:
 	dc.w	$0d30	;0f564
 	dc.w	$0e30	;0f566
@@ -25961,6 +26055,7 @@ lb_0f564:
 	dc.w	$0000	;0f56c
 	dc.w	$0000	;0f56e
 	dc.w	$0000	;0f570
+lb_0f572:
 	dc.w	$0609	;0f572
 	dc.w	$0300	;0f574
 	dc.w	$0e94	;0f576
@@ -26003,8 +26098,7 @@ lb_0f564:
 	dc.w	$1000	;0f5c0
 	dc.w	$0002	;0f5c2
 	dc.w	$0500	;0f5c4
-	dc.w	$0000	;0f5c6
-	dc.w	$f572	;0f5c8
+	dc.l	lb_0f572	;0f5c6
 lb_0f5ca:
 	dc.w	$0d04	;0f5ca
 	dc.w	$0e04	;0f5cc
@@ -26276,6 +26370,7 @@ lb_0f79e:
 	dc.w	$1144	;0f7ca
 	dc.w	$0004	;0f7cc
 	dc.w	$ff00	;0f7ce
+lb_0f7d0:
 	dc.w	$06ff	;0f7d0
 	dc.w	$0300	;0f7d2
 	dc.w	$1194	;0f7d4
@@ -26291,6 +26386,7 @@ lb_0f79e:
 	dc.w	$0008	;0f7e8
 	dc.w	$0700	;0f7ea
 	dc.w	$ff00	;0f7ec
+lb_0f7ee:
 	dc.w	$0300	;0f7ee
 	dc.w	$1144	;0f7f0
 	dc.w	$0004	;0f7f2
@@ -26491,6 +26587,7 @@ lb_0f91c:
 	dc.w	$111c	;0f970
 	dc.w	$0008	;0f972
 	dc.w	$0700	;0f974
+lb_0f976:
 	dc.w	$06ff	;0f976
 	dc.w	$0300	;0f978
 	dc.w	$139c	;0f97a
@@ -27228,6 +27325,7 @@ lb_0fee2:
 	dc.w	$0300	;0ff02
 	dc.w	$19fc	;0ff04
 	dc.w	$ff00	;0ff06
+lb_0ff08:
 	dc.w	$06ff	;0ff08
 	dc.w	$0300	;0ff0a
 	dc.w	$1a4c	;0ff0c
@@ -27242,6 +27340,7 @@ lb_0fee2:
 	dc.w	$1a64	;0ff1e
 	dc.w	$0003	;0ff20
 	dc.w	$0700	;0ff22
+lb_0ff24:
 	dc.w	$0300	;0ff24
 	dc.w	$1a2c	;0ff26
 	dc.w	$0003	;0ff28
@@ -27255,6 +27354,7 @@ lb_0fee2:
 	dc.w	$1a44	;0ff38
 	dc.w	$0003	;0ff3a
 	dc.w	$ff00	;0ff3c
+lb_0ff3e:
 	dc.w	$0d00	;0ff3e
 	dc.w	$06ff	;0ff40
 	dc.w	$0300	;0ff42
@@ -27285,6 +27385,7 @@ lb_0fee2:
 	dc.w	$1a9c	;0ff74
 	dc.w	$0004	;0ff76
 	dc.w	$0700	;0ff78
+lb_0ff7a:
 	dc.w	$0c60	;0ff7a
 	dc.w	$0d08	;0ff7c
 	dc.w	$0300	;0ff7e
@@ -27614,44 +27715,31 @@ lb_1032a:
 	dc.w	$01e0	;10336
 lb_10338:
 	dc.w	$0500	;10338
-	dc.w	$0001	;1033a
-	dc.w	$04a0	;1033c
+	dc.l	lb_104a0	;1033a
 	dc.w	$0400	;1033e
-	dc.w	$0001	;10340
-	dc.w	$04be	;10342
+	dc.l	lb_104be	;10340
 	dc.w	$0500	;10344
-	dc.w	$0001	;10346
-	dc.w	$04dc	;10348
+	dc.l	lb_104dc	;10346
 	dc.w	$0400	;1034a
-	dc.w	$0001	;1034c
-	dc.w	$04fa	;1034e
+	dc.l	lb_104fa	;1034c
 	dc.w	$0500	;10350
-	dc.w	$0001	;10352
-	dc.w	$0518	;10354
+	dc.l	lb_10518	;10352
 	dc.w	$0400	;10356
-	dc.w	$0001	;10358
-	dc.w	$0536	;1035a
+	dc.l	lb_10536	;10358
 	dc.w	$0500	;1035c
-	dc.w	$0001	;1035e
-	dc.w	$0554	;10360
+	dc.l	lb_10554	;1035e
 	dc.w	$0400	;10362
-	dc.w	$0001	;10364
-	dc.w	$0572	;10366
+	dc.l	lb_10572	;10364
 	dc.w	$0400	;10368
-	dc.w	$0001	;1036a
-	dc.w	$0590	;1036c
+	dc.l	lb_10590	;1036a
 	dc.w	$0500	;1036e
-	dc.w	$0001	;10370
-	dc.w	$05ae	;10372
+	dc.l	lb_105ae	;10370
 	dc.w	$0400	;10374
-	dc.w	$0001	;10376
-	dc.w	$05cc	;10378
+	dc.l	lb_105cc	;10376
 	dc.w	$0500	;1037a
-	dc.w	$0001	;1037c
-	dc.w	$05ea	;1037e
+	dc.l	lb_105ea	;1037c
 	dc.w	$0400	;10380
-	dc.w	$0001	;10382
-	dc.w	$0608	;10384
+	dc.l	lb_10608	;10382
 	dc.w	$0000	;10386
 	dc.w	$0000	;10388
 	dc.w	$0000	;1038a
@@ -27793,6 +27881,7 @@ lb_10338:
 	dc.w	$0000	;1049a
 	dc.w	$0000	;1049c
 	dc.w	$0000	;1049e
+lb_104a0:
 	dc.w	$4761	;104a0
 	dc.w	$6d65	;104a2
 	dc.w	$2f47	;104a4
@@ -27808,6 +27897,7 @@ lb_10338:
 	dc.w	$7369	;104b8
 	dc.w	$676e	;104ba
 	dc.w	$3a00	;104bc
+lb_104be:
 	dc.w	$2020	;104be
 	dc.w	$2020	;104c0
 	dc.w	$2020	;104c2
@@ -27823,6 +27913,7 @@ lb_10338:
 	dc.w	$616e	;104d6
 	dc.w	$2020	;104d8
 	dc.w	$2000	;104da
+lb_104dc:
 	dc.w	$4761	;104dc
 	dc.w	$6d65	;104de
 	dc.w	$2f50	;104e0
@@ -27838,6 +27929,7 @@ lb_10338:
 	dc.w	$2020	;104f4
 	dc.w	$2020	;104f6
 	dc.w	$2000	;104f8
+lb_104fa:
 	dc.w	$2020	;104fa
 	dc.w	$2020	;104fc
 	dc.w	$2020	;104fe
@@ -27853,6 +27945,7 @@ lb_10338:
 	dc.w	$2020	;10512
 	dc.w	$2020	;10514
 	dc.w	$2000	;10516
+lb_10518:
 	dc.w	$416e	;10518
 	dc.w	$696d	;1051a
 	dc.w	$6174	;1051c
@@ -27868,6 +27961,7 @@ lb_10338:
 	dc.w	$2020	;10530
 	dc.w	$2020	;10532
 	dc.w	$2000	;10534
+lb_10536:
 	dc.w	$2020	;10536
 	dc.w	$2020	;10538
 	dc.w	$2020	;1053a
@@ -27883,6 +27977,7 @@ lb_10338:
 	dc.w	$646d	;1054e
 	dc.w	$616e	;10550
 	dc.w	$6e00	;10552
+lb_10554:
 	dc.w	$4175	;10554
 	dc.w	$6469	;10556
 	dc.w	$6f20	;10558
@@ -27898,6 +27993,7 @@ lb_10338:
 	dc.w	$2020	;1056c
 	dc.w	$2020	;1056e
 	dc.w	$2000	;10570
+lb_10572:
 	dc.w	$2020	;10572
 	dc.w	$2020	;10574
 	dc.w	$2020	;10576
@@ -27913,6 +28009,7 @@ lb_10338:
 	dc.w	$7220	;1058a
 	dc.w	$2020	;1058c
 	dc.w	$2000	;1058e
+lb_10590:
 	dc.w	$2020	;10590
 	dc.w	$2020	;10592
 	dc.w	$2020	;10594
@@ -27928,6 +28025,7 @@ lb_10338:
 	dc.w	$2020	;105a8
 	dc.w	$2020	;105aa
 	dc.w	$2000	;105ac
+lb_105ae:
 	dc.w	$4761	;105ae
 	dc.w	$6d65	;105b0
 	dc.w	$2048	;105b2
@@ -27943,6 +28041,7 @@ lb_10338:
 	dc.w	$2020	;105c6
 	dc.w	$2020	;105c8
 	dc.w	$2000	;105ca
+lb_105cc:
 	dc.w	$2020	;105cc
 	dc.w	$2020	;105ce
 	dc.w	$2020	;105d0
@@ -27958,6 +28057,7 @@ lb_10338:
 	dc.w	$7374	;105e4
 	dc.w	$6579	;105e6
 	dc.w	$2000	;105e8
+lb_105ea:
 	dc.w	$5465	;105ea
 	dc.w	$6368	;105ec
 	dc.w	$6e69	;105ee
@@ -27973,6 +28073,7 @@ lb_10338:
 	dc.w	$2020	;10602
 	dc.w	$2020	;10604
 	dc.w	$2000	;10606
+lb_10608:
 	dc.w	$2020	;10608
 	dc.w	$2020	;1060a
 	dc.w	$2020	;1060c
@@ -28067,6 +28168,7 @@ lb_10884:
 	dc.l	lb_0ee3c	;10888
 	dc.l	lb_0ee94	;1088c
 	dc.l	lb_0ee68	;10890
+lb_10894:
 	dc.l	lb_0baf4	;10894
 lb_10898:
 	dc.l	lb_0baec	;10898
@@ -28132,10 +28234,12 @@ lb_108e6:
 	dc.w	$0c04	;10900
 	dc.w	$040c	;10902
 	dc.w	$f4fc	;10904
+lb_10906:
 	dc.w	$00f0	;10906
 	dc.w	$1000	;10908
 	dc.w	$0010	;1090a
 	dc.w	$f000	;1090c
+lb_1090e:
 	dc.w	$00ee	;1090e
 	dc.w	$1200	;10910
 	dc.w	$0012	;10912
@@ -28144,6 +28248,7 @@ lb_108e6:
 	dc.w	$0404	;10918
 	dc.w	$ec1c	;1091a
 	dc.w	$e414	;1091c
+lb_1091e:
 	dc.w	$04fc	;1091e
 	dc.w	$fc04	;10920
 	dc.w	$141c	;10922
@@ -28174,7 +28279,9 @@ lb_10956:
 	dc.l	lb_0fe04	;1095a
 	dc.l	lb_0fd7e	;1095e
 	dc.l	lb_0fd38	;10962
+lb_10966:
 	dc.w	$0202	;10966
+lb_10968:
 	dc.w	$02fe	;10968
 lb_1096a:
 	dc.w	$0000	;1096a
@@ -28182,8 +28289,10 @@ lb_1096a:
 	dc.w	$03fd	;1096e
 lb_10970:
 	dc.w	$0000	;10970
+lb_10972:
 	dc.w	$0400	;10972
 	dc.w	$0000	;10974
+lb_10976:
 	dc.w	$0004	;10976
 	dc.w	$0000	;10978
 lb_1097a:
@@ -29176,8 +29285,7 @@ lb_113fa:
 	dc.w	$3880	;11406
 	dc.w	$4d48	;11408
 	dc.w	$2000	;1140a
-	dc.w	$0001	;1140c
-	dc.w	$09a0	;1140e
+	dc.l	lb_109a0	;1140c
 	dc.w	$4245	;11410
 	dc.w	$2000	;11412
 	dc.w	$0000	;11414
@@ -29229,8 +29337,7 @@ lb_1144c:
 	dc.w	$f5d0	;1146e
 	dc.w	$504d	;11470
 	dc.w	$2000	;11472
-	dc.w	$0002	;11474
-	dc.w	$d2a8	;11476
+	dc.l	lb_2d2a8	;11474
 	dc.w	$4142	;11478
 	dc.w	$2000	;1147a
 	dc.w	$0002	;1147c
@@ -29323,22 +29430,18 @@ lb_1159e:
 	dc.w	$0000	;115b0
 	dc.w	$0000	;115b2
 	dc.w	$0000	;115b4
-	dc.w	$0000	;115b6
-	dc.w	$e7de	;115b8
+	dc.l	lb_0e7de	;115b6
 	dc.w	$0000	;115ba
 	dc.w	$0000	;115bc
-	dc.w	$0000	;115be
-	dc.w	$e80a	;115c0
+	dc.l	lb_0e80a	;115be
 	dc.w	$0000	;115c2
 	dc.w	$0000	;115c4
 	dc.w	$0000	;115c6
 	dc.w	$0000	;115c8
-	dc.w	$0000	;115ca
-	dc.w	$e836	;115cc
+	dc.l	lb_0e836	;115ca
 	dc.w	$0000	;115ce
 	dc.w	$0000	;115d0
-	dc.w	$0000	;115d2
-	dc.w	$e862	;115d4
+	dc.l	lb_0e862	;115d2
 	dc.w	$0000	;115d6
 	dc.w	$0000	;115d8
 	dc.w	$0000	;115da
@@ -29347,8 +29450,7 @@ lb_1159e:
 	dc.w	$0000	;115e0
 	dc.w	$0000	;115e2
 	dc.w	$0000	;115e4
-	dc.w	$0000	;115e6
-	dc.w	$e35c	;115e8
+	dc.l	lb_0e35c	;115e6
 	dc.w	$0000	;115ea
 	dc.w	$0000	;115ec
 	dc.w	$0000	;115ee
@@ -29365,14 +29467,10 @@ lb_11602:
 	dc.w	$a3b3	;11602
 	dc.w	$a3cc	;11604
 lb_11606:
-	dc.w	$0000	;11606
-	dc.w	$f3e2	;11608
-	dc.w	$0000	;1160a
-	dc.w	$f41c	;1160c
-	dc.w	$0000	;1160e
-	dc.w	$f36a	;11610
-	dc.w	$0000	;11612
-	dc.w	$f3a6	;11614
+	dc.l	lb_0f3e2	;11606
+	dc.l	lb_0f41c	;1160a
+	dc.l	lb_0f36a	;1160e
+	dc.l	lb_0f3a6	;11612
 lb_11616:
 	dc.w	$0723	;11616
 	dc.w	$1500	;11618
@@ -29863,7 +29961,7 @@ lb_11b92:
 	AND.L	D1,D0			;11ba0: c081
 	BEQ.S	lb_11bae		;11ba2: 670a
 lb_11ba4:
-	MOVE.L	#$0000af9c,48(A0)	;11ba4: 217c0000af9c0030
+	MOVE.L	#lb_0af9c,48(A0)	;11ba4: 217c0000af9c0030
 	BRA.S	lb_11bd4		;11bac: 6026
 lb_11bae:
 	CMPI.W	#$000a,EXT_00ae		;11bae: 0c79000a007fb776
@@ -30030,7 +30128,7 @@ lb_11d14:
 	dc.b	"poly.c : SetupSPoly() : too many vertices"	;11d7a
 	dc.b	$00	;11da3
 lb_11da4:
-	dc.b	"poly.c : OkPolyRect() : poly point out of rect"	;11da3
+	dc.b	"poly.c : OkPolyRect() : poly point out of rect"	;11da4
 lb_11dd2:
 	ORI.B	#$88,D0			;11dd2: 00000088
 	DC.W	$00c8			;11dd6
@@ -30200,6 +30298,7 @@ lb_11f78:
 	dc.l	$0			;11ff4: 00000000
 	dc.l	$0			;11ff8: 00000000
 	dc.l	$0			;11ffc: 00000000
+lb_12000:
 	dc.l	$0			;12000: 00000000
 	dc.l	$0			;12004: 00000000
 	dc.l	$0			;12008: 00000000
@@ -30436,6 +30535,7 @@ lb_1220a:
 	dc.w	$0000	;12214
 	dc.w	$0000	;12216
 	dc.w	$0000	;12218
+lb_1221a:
 	dc.w	$0018	;1221a
 	dc.w	$e800	;1221c
 	dc.w	$1830	;1221e
@@ -30444,6 +30544,7 @@ lb_1220a:
 	dc.w	$d000	;12224
 	dc.w	$0000	;12226
 	dc.w	$0000	;12228
+lb_1222a:
 	dc.w	$0018	;1222a
 	dc.w	$e800	;1222c
 	dc.w	$e800	;1222e
@@ -30476,9 +30577,9 @@ lb_12256:
 	MOVE.L	#lb_4dc44,-4(A6)	;1226a: 2d7c0004dc44fffc
 	MOVE.L	#lb_4dc9c,-8(A6)	;12272: 2d7c0004dc9cfff8
 	MOVEQ	#1,D4			;1227a: 7801
-	MOVE.L	#$007fbc84,-20(A6)	;1227c: 2d7c007fbc84ffec
-	MOVE.L	#$007fbc94,-24(A6)	;12284: 2d7c007fbc94ffe8
-	MOVE.L	#$007fbca4,D6		;1228c: 2c3c007fbca4
+	MOVE.L	#EXT_7fbc84,-20(A6)	;1227c: 2d7c007fbc84ffec
+	MOVE.L	#EXT_7fbc94,-24(A6)	;12284: 2d7c007fbc94ffe8
+	MOVE.L	#EXT_7fbca4,D6		;1228c: 2c3c007fbca4
 	MOVE.L	24(A6),D0		;12292: 202e0018
 	ADDI.L	#$00000080,D0		;12296: 068000000080
 	ASR.L	#8,D0			;1229c: e080
@@ -31087,6 +31188,7 @@ lb_12848:
 	dc.w	$1914	;12878
 	dc.w	$0f2d	;1287a
 	dc.w	$2800	;1287c
+lb_1287e:
 	dc.w	$1e28	;1287e
 	dc.w	$0f0a	;12880
 	dc.w	$051e	;12882
@@ -31119,8 +31221,7 @@ lb_128b4:
 	dc.w	$285a	;128b6
 	dc.w	$0001	;128b8
 	dc.w	$286c	;128ba
-	dc.w	$0001	;128bc
-	dc.w	$287e	;128be
+	dc.l	lb_1287e	;128bc
 	dc.w	$0001	;128c0
 	dc.w	$2890	;128c2
 	dc.w	$0001	;128c4
@@ -31151,6 +31252,7 @@ lb_128e6:
 	dc.w	$1616	;128f2
 	dc.w	$1600	;128f4
 	dc.w	$0000	;128f6
+lb_128f8:
 	dc.w	$03e8	;128f8
 	dc.w	$0150	;128fa
 	dc.w	$00f0	;128fc
@@ -31164,6 +31266,7 @@ lb_128e6:
 	dc.w	$0003	;1290c
 	dc.w	$0015	;1290e
 	dc.w	$0003	;12910
+lb_12912:
 	dc.w	$03e8	;12912
 	dc.w	$0150	;12914
 	dc.w	$00f0	;12916
@@ -31207,10 +31310,8 @@ lb_12960:
 	dc.w	$0458	;12960
 	dc.w	$0150	;12962
 	dc.w	$034f	;12964
-	dc.w	$0005	;12966
-	dc.w	$c9b4	;12968
-	dc.w	$0001	;1296a
-	dc.w	$a800	;1296c
+	dc.l	lb_5c9b4	;12966
+	dc.l	lb_1a800	;1296a
 	dc.w	$0005	;1296e
 	dc.w	$0003	;12970
 	dc.w	$0025	;12972
@@ -31220,10 +31321,8 @@ lb_12960:
 	dc.w	$041a	;1297a
 	dc.w	$0150	;1297c
 	dc.w	$02f4	;1297e
-	dc.w	$0005	;12980
-	dc.w	$e370	;12982
-	dc.w	$0001	;12984
-	dc.w	$d522	;12986
+	dc.l	lb_5e370	;12980
+	dc.l	lb_1d522	;12984
 	dc.w	$0003	;12988
 	dc.w	$000f	;1298a
 	dc.w	$0009	;1298c
@@ -31233,10 +31332,8 @@ lb_12960:
 	dc.w	$0456	;12994
 	dc.w	$0150	;12996
 	dc.w	$031d	;12998
-	dc.w	$0005	;1299a
-	dc.w	$f8f4	;1299c
-	dc.w	$0001	;1299e
-	dc.w	$e662	;129a0
+	dc.l	lb_5f8f4	;1299a
+	dc.l	lb_1e662	;1299e
 	dc.w	$0003	;129a2
 	dc.w	$0007	;129a4
 	dc.w	$0027	;129a6
@@ -31246,10 +31343,8 @@ lb_12960:
 	dc.w	$0460	;129ae
 	dc.w	$0150	;129b0
 	dc.w	$038c	;129b2
-	dc.w	$0006	;129b4
-	dc.w	$0f2c	;129b6
-	dc.w	$0002	;129b8
-	dc.w	$0266	;129ba
+	dc.l	lb_60f2c	;129b4
+	dc.l	lb_20266	;129b8
 	dc.w	$0007	;129bc
 	dc.w	$0007	;129be
 	dc.w	$0023	;129c0
@@ -31259,10 +31354,8 @@ lb_12960:
 	dc.w	$0460	;129c8
 	dc.w	$0150	;129ca
 	dc.w	$03c8	;129cc
-	dc.w	$0006	;129ce
-	dc.w	$2944	;129d0
-	dc.w	$0002	;129d2
-	dc.w	$28f0	;129d4
+	dc.l	lb_62944	;129ce
+	dc.l	lb_228f0	;129d2
 	dc.w	$0009	;129d6
 	dc.w	$000f	;129d8
 	dc.w	$0021	;129da
@@ -31272,10 +31365,8 @@ lb_12960:
 	dc.w	$03fc	;129e2
 	dc.w	$0150	;129e4
 	dc.w	$00f0	;129e6
-	dc.w	$0006	;129e8
-	dc.w	$e654	;129ea
-	dc.w	$0002	;129ec
-	dc.w	$f0e2	;129ee
+	dc.l	lb_6e654	;129e8
+	dc.l	lb_2f0e2	;129ec
 	dc.w	$0003	;129f0
 	dc.w	$0007	;129f2
 	dc.w	$0027	;129f4
@@ -31285,10 +31376,8 @@ lb_12960:
 	dc.w	$044c	;129fc
 	dc.w	$0150	;129fe
 	dc.w	$04b0	;12a00
-	dc.w	$0006	;12a02
-	dc.w	$4c2e	;12a04
-	dc.w	$0002	;12a06
-	dc.w	$6b10	;12a08
+	dc.l	lb_64c2e	;12a02
+	dc.l	lb_26b10	;12a06
 	dc.w	$0005	;12a0a
 	dc.w	$0007	;12a0c
 	dc.w	$0025	;12a0e
@@ -31298,10 +31387,8 @@ lb_12960:
 	dc.w	$044c	;12a16
 	dc.w	$0150	;12a18
 	dc.w	$04b0	;12a1a
-	dc.w	$0006	;12a1c
-	dc.w	$73c2	;12a1e
-	dc.w	$0002	;12a20
-	dc.w	$8dde	;12a22
+	dc.l	lb_673c2	;12a1c
+	dc.l	lb_28dde	;12a20
 	dc.w	$0007	;12a24
 	dc.w	$0003	;12a26
 	dc.w	$0023	;12a28
@@ -31311,10 +31398,8 @@ lb_12960:
 	dc.w	$0424	;12a30
 	dc.w	$0150	;12a32
 	dc.w	$0482	;12a34
-	dc.w	$0006	;12a36
-	dc.w	$9e06	;12a38
-	dc.w	$0002	;12a3a
-	dc.w	$af2a	;12a3c
+	dc.l	lb_69e06	;12a36
+	dc.l	lb_2af2a	;12a3a
 	dc.w	$0003	;12a3e
 	dc.w	$000b	;12a40
 	dc.w	$0007	;12a42
@@ -31324,10 +31409,8 @@ lb_12960:
 	dc.w	$044c	;12a4a
 	dc.w	$0150	;12a4c
 	dc.w	$0487	;12a4e
-	dc.w	$0006	;12a50
-	dc.w	$c2e2	;12a52
-	dc.w	$0002	;12a54
-	dc.w	$cebe	;12a56
+	dc.l	lb_6c2e2	;12a50
+	dc.l	lb_2cebe	;12a54
 	dc.w	$0009	;12a58
 	dc.w	$0015	;12a5a
 	dc.w	$0021	;12a5c
@@ -31337,11 +31420,9 @@ lb_12960:
 	dc.w	$03fc	;12a64
 	dc.w	$0150	;12a66
 	dc.w	$00f0	;12a68
-	dc.w	$0006	;12a6a
-	dc.w	$42d8	;12a6c
-	dc.w	$0002	;12a6e
-lb_12a70:
-	dc.w	$600c	;12a70
+	dc.l	lb_642d8	;12a6a
+	dc.l	lb_2600c	;12a6e
+lb_12a70	EQU	$12a70
 	dc.w	$0004	;12a72
 	dc.w	$0004	;12a74
 	dc.w	$0026	;12a76
@@ -31351,10 +31432,8 @@ lb_12a70:
 	dc.w	$041a	;12a7e
 	dc.w	$0150	;12a80
 	dc.w	$0477	;12a82
-	dc.w	$0007	;12a84
-	dc.w	$45a6	;12a86
-	dc.w	$0003	;12a88
-	dc.w	$433a	;12a8a
+	dc.l	lb_745a6	;12a84
+	dc.l	lb_3433a	;12a88
 	dc.w	$0013	;12a8c
 	dc.w	$0016	;12a8e
 	dc.w	$0017	;12a90
@@ -31364,10 +31443,8 @@ lb_12a70:
 	dc.w	$041a	;12a98
 	dc.w	$0150	;12a9a
 	dc.w	$0570	;12a9c
-	dc.w	$0006	;12a9e
-	dc.w	$efc0	;12aa0
-	dc.w	$0002	;12aa2
-	dc.w	$f99e	;12aa4
+	dc.l	lb_6efc0	;12a9e
+	dc.l	lb_2f99e	;12aa2
 	dc.w	$0009	;12aa6
 	dc.w	$0006	;12aa8
 	dc.w	$0021	;12aaa
@@ -31377,10 +31454,8 @@ lb_12a70:
 	dc.w	$0640	;12ab2
 	dc.w	$0150	;12ab4
 	dc.w	$04ae	;12ab6
-	dc.w	$0007	;12ab8
-	dc.w	$230c	;12aba
-	dc.w	$0003	;12abc
-	dc.w	$27ae	;12abe
+	dc.l	lb_7230c	;12ab8
+	dc.l	lb_327ae	;12abc
 	dc.w	$0011	;12ac0
 	dc.w	$0004	;12ac2
 	dc.w	$001b	;12ac4
@@ -31390,10 +31465,8 @@ lb_12a70:
 	dc.w	$041a	;12acc
 	dc.w	$0150	;12ace
 	dc.w	$04f8	;12ad0
-	dc.w	$0007	;12ad2
-	dc.w	$6a9a	;12ad4
-	dc.w	$0003	;12ad6
-	dc.w	$720a	;12ad8
+	dc.l	lb_76a9a	;12ad2
+	dc.l	lb_3720a	;12ad6
 	dc.w	$0023	;12ada
 	dc.w	$00e7	;12adc
 	dc.w	$0027	;12ade
@@ -31403,11 +31476,9 @@ lb_12a70:
 	dc.w	$03fc	;12ae6
 	dc.w	$0150	;12ae8
 	dc.w	$00f0	;12aea
-	dc.w	$0007	;12aec
-	dc.w	$963a	;12aee
-	dc.w	$0003	;12af0
-lb_12af2:
-	dc.w	$9f04	;12af2
+	dc.l	lb_7963a	;12aec
+	dc.l	lb_39f04	;12af0
+lb_12af2	EQU	$12af2
 	dc.w	$0002	;12af4
 	dc.w	$0006	;12af6
 	dc.w	$0028	;12af8
@@ -31417,10 +31488,8 @@ lb_12af2:
 	dc.w	$0546	;12b00
 	dc.w	$0150	;12b02
 	dc.w	$08df	;12b04
-	dc.w	$0007	;12b06
-	dc.w	$9f32	;12b08
-	dc.w	$0003	;12b0a
-	dc.w	$ae5e	;12b0c
+	dc.l	lb_79f32	;12b06
+	dc.l	lb_3ae5e	;12b0a
 	dc.w	$0004	;12b0e
 	dc.w	$018c	;12b10
 	dc.w	$0008	;12b12
@@ -31523,6 +31592,7 @@ lb_12bc4:
 	dc.w	$f904	;12bce
 	dc.w	$fa01	;12bd0
 	dc.w	$fc05	;12bd2
+lb_12bd4:
 	dc.w	$06ff	;12bd4
 	dc.w	$0300	;12bd6
 	dc.w	$270c	;12bd8
@@ -31544,6 +31614,7 @@ lb_12bc4:
 	dc.w	$0010	;12bf8
 	dc.w	$0700	;12bfa
 	dc.w	$ff00	;12bfc
+lb_12bfe:
 	dc.w	$06ff	;12bfe
 	dc.w	$0300	;12c00
 	dc.w	$2714	;12c02
@@ -31565,6 +31636,7 @@ lb_12bc4:
 	dc.w	$0010	;12c22
 	dc.w	$0700	;12c24
 	dc.w	$ff00	;12c26
+lb_12c28:
 	dc.w	$0300	;12c28
 	dc.w	$275c	;12c2a
 	dc.w	$0008	;12c2c
@@ -31595,6 +31667,7 @@ lb_12bc4:
 	dc.w	$27dc	;12c5e
 	dc.w	$0004	;12c60
 	dc.w	$ff00	;12c62
+lb_12c64:
 	dc.w	$0300	;12c64
 	dc.w	$2764	;12c66
 	dc.w	$0008	;12c68
@@ -31625,6 +31698,7 @@ lb_12bc4:
 	dc.w	$27e4	;12c9a
 	dc.w	$0004	;12c9c
 	dc.w	$ff00	;12c9e
+lb_12ca0:
 	dc.w	$0300	;12ca0
 	dc.w	$27ec	;12ca2
 	dc.w	$0008	;12ca4
@@ -31641,6 +31715,7 @@ lb_12bc4:
 	dc.w	$27ec	;12cba
 	dc.w	$0008	;12cbc
 	dc.w	$ff00	;12cbe
+lb_12cc0:
 	dc.w	$0300	;12cc0
 	dc.w	$27f4	;12cc2
 	dc.w	$0008	;12cc4
@@ -31765,6 +31840,7 @@ lb_12d4a:
 	dc.w	$005a	;12dae
 	dc.w	$0700	;12db0
 	dc.w	$ff00	;12db2
+lb_12db4:
 	dc.w	$06ff	;12db4
 	dc.w	$0300	;12db6
 	dc.w	$2908	;12db8
@@ -31795,6 +31871,7 @@ lb_12d4a:
 	dc.w	$0002	;12dea
 	dc.w	$0700	;12dec
 	dc.w	$ff00	;12dee
+lb_12df0:
 	dc.w	$06ff	;12df0
 	dc.w	$0300	;12df2
 	dc.w	$2900	;12df4
@@ -31825,6 +31902,7 @@ lb_12d4a:
 	dc.w	$0002	;12e26
 	dc.w	$0700	;12e28
 	dc.w	$ff00	;12e2a
+lb_12e2c:
 	dc.w	$0300	;12e2c
 	dc.w	$2910	;12e2e
 	dc.w	$000c	;12e30
@@ -32630,6 +32708,7 @@ lb_133b0:
 	dc.w	$0000	;1342a
 	dc.w	$dbbf	;1342c
 	dc.w	$ffef	;1342e
+lb_13430:
 	dc.w	$b9ce	;13430
 	dc.w	$ce73	;13432
 	dc.w	$ffe0	;13434
@@ -33207,6 +33286,7 @@ lb_13810:
 	dc.w	$0000	;1388a
 	dc.w	$318c	;1388c
 	dc.w	$ffff	;1388e
+lb_13890:
 	dc.w	$254c	;13890
 	dc.w	$212b	;13892
 	dc.w	$212a	;13894
@@ -33336,6 +33416,7 @@ lb_1390e:
 	dc.w	$ec16	;1398a
 	dc.w	$f1eb	;1398c
 	dc.w	$ffe0	;1398e
+lb_13990:
 	dc.w	$7f00	;13990
 	dc.w	$7e00	;13992
 	dc.w	$dee0	;13994
@@ -33894,8 +33975,7 @@ lb_13dca:
 	dc.w	$222f	;13dca
 	dc.w	$0004	;13dcc
 	dc.w	$41f9	;13dce
-	dc.w	$007f	;13dd0
-	dc.w	$b73e	;13dd2
+	dc.l	EXT_7fb73e	;13dd0
 	dc.w	$3010	;13dd4
 	dc.w	$c1fc	;13dd6
 	dc.w	$3619	;13dd8
@@ -34178,76 +34258,43 @@ lb_13f08:
 	dc.w	$0000	;13ffc
 	dc.w	$0000	;13ffe
 lb_14000:
-	dc.w	$0001	;14000
-	dc.w	$4088	;14002
-	dc.w	$0001	;14004
-	dc.w	$41c6	;14006
-	dc.w	$0001	;14008
-	dc.w	$43b8	;1400a
-	dc.w	$0001	;1400c
-	dc.w	$4730	;1400e
-	dc.w	$0001	;14010
-	dc.w	$4b96	;14012
-	dc.w	$0001	;14014
-	dc.w	$760c	;14016
-	dc.w	$0001	;14018
-	dc.w	$5256	;1401a
-	dc.w	$0001	;1401c
-	dc.w	$5bd4	;1401e
-	dc.w	$0001	;14020
-	dc.w	$6212	;14022
-	dc.w	$0001	;14024
-	dc.w	$6b88	;14026
-	dc.w	$0001	;14028
-	dc.w	$506a	;1402a
-	dc.w	$0001	;1402c
-	dc.w	$8952	;1402e
-	dc.w	$0001	;14030
-	dc.w	$7816	;14032
-	dc.w	$0001	;14034
-	dc.w	$80ce	;14036
-	dc.w	$0001	;14038
-	dc.w	$93f4	;1403a
-	dc.w	$0001	;1403c
-	dc.w	$9e56	;1403e
-	dc.w	$0001	;14040
-	dc.w	$a050	;14042
+	dc.l	lb_14088	;14000
+	dc.l	lb_141c6	;14004
+	dc.l	lb_143b8	;14008
+	dc.l	lb_14730	;1400c
+	dc.l	lb_14b96	;14010
+	dc.l	lb_1760c	;14014
+	dc.l	lb_15256	;14018
+	dc.l	lb_15bd4	;1401c
+	dc.l	lb_16212	;14020
+	dc.l	lb_16b88	;14024
+	dc.l	lb_1506a	;14028
+	dc.l	lb_18952	;1402c
+	dc.l	lb_17816	;14030
+	dc.l	lb_180ce	;14034
+	dc.l	lb_193f4	;14038
+	dc.l	lb_19e56	;1403c
+	dc.l	lb_1a050	;14040
 lb_14044:
-	dc.w	$0001	;14044
-	dc.w	$40f6	;14046
-	dc.w	$0001	;14048
-	dc.w	$42d4	;1404a
-	dc.w	$0001	;1404c
-	dc.w	$45fc	;1404e
-	dc.w	$0001	;14050
-	dc.w	$4a72	;14052
-	dc.w	$0001	;14054
-	dc.w	$4ef2	;14056
-	dc.w	$0001	;14058
-	dc.w	$7806	;1405a
-	dc.w	$0001	;1405c
-	dc.w	$5964	;1405e
-	dc.w	$0001	;14060
-	dc.w	$5faa	;14062
-	dc.w	$0001	;14064
-	dc.w	$69a0	;14066
-	dc.w	$0001	;14068
-	dc.w	$73ec	;1406a
-	dc.w	$0001	;1406c
-	dc.w	$5246	;1406e
-	dc.w	$0001	;14070
-	dc.w	$91e0	;14072
-	dc.w	$0001	;14074
-	dc.w	$7e86	;14076
-	dc.w	$0001	;14078
-	dc.w	$873a	;1407a
-	dc.w	$0001	;1407c
-	dc.w	$9c9a	;1407e
-	dc.w	$0001	;14080
-lb_14082:
-	dc.w	$a040	;14082
-	dc.w	$0001	;14084
-	dc.w	$a2b2	;14086
+	dc.l	lb_140f6	;14044
+	dc.l	lb_142d4	;14048
+	dc.l	lb_145fc	;1404c
+	dc.l	lb_14a72	;14050
+	dc.l	lb_14ef2	;14054
+	dc.l	lb_17806	;14058
+	dc.l	lb_15964	;1405c
+	dc.l	lb_15faa	;14060
+	dc.l	lb_169a0	;14064
+	dc.l	lb_173ec	;14068
+	dc.l	lb_15246	;1406c
+	dc.l	lb_191e0	;14070
+	dc.l	lb_17e86	;14074
+	dc.l	lb_1873a	;14078
+	dc.l	lb_19c9a	;1407c
+	dc.l	lb_1a040	;14080
+lb_14082	EQU	$14082
+	dc.l	lb_1a2b2	;14084
+lb_14088:
 	dc.w	$30ff	;14088
 	dc.w	$0050	;1408a
 	dc.w	$0158	;1408c
@@ -34303,6 +34350,7 @@ lb_14082:
 	dc.w	$010f	;140f0
 	dc.w	$04e0	;140f2
 	dc.w	$ff00	;140f4
+lb_140f6:
 	dc.w	$00a8	;140f6
 	dc.w	$0070	;140f8
 	dc.w	$0040	;140fa
@@ -34408,6 +34456,7 @@ lb_14102:
 	dc.w	$04c0	;141c0
 	dc.w	$0000	;141c2
 	dc.w	$0000	;141c4
+lb_141c6:
 	dc.w	$30ff	;141c6
 	dc.w	$0058	;141c8
 	dc.w	$0088	;141ca
@@ -34543,6 +34592,7 @@ lb_14102:
 	dc.w	$0080	;142ce
 	dc.w	$03b0	;142d0
 	dc.w	$ff00	;142d2
+lb_142d4:
 	dc.w	$0050	;142d4
 	dc.w	$0030	;142d6
 	dc.w	$0070	;142d8
@@ -34657,6 +34707,7 @@ lb_14102:
 	dc.w	$0388	;143b2
 	dc.w	$0000	;143b4
 	dc.w	$0000	;143b6
+lb_143b8:
 	dc.w	$30ff	;143b8
 	dc.w	$0048	;143ba
 	dc.w	$0068	;143bc
@@ -34726,29 +34777,23 @@ lb_14102:
 	dc.w	$1100	;1443c
 	dc.w	$00e8	;1443e
 	dc.w	$0178	;14440
-	dc.w	$0001	;14442
-	dc.w	$454c	;14444
-	dc.w	$0001	;14446
-	dc.w	$44da	;14448
+	dc.l	lb_1454c	;14442
+	dc.l	lb_144da	;14446
 	dc.w	$1100	;1444a
 	dc.w	$0100	;1444c
 	dc.w	$0200	;1444e
-	dc.w	$0001	;14450
-	dc.w	$4572	;14452
-	dc.w	$0001	;14454
-	dc.w	$44e0	;14456
+	dc.l	lb_14572	;14450
+	dc.l	lb_144e0	;14454
 	dc.w	$1100	;14458
 	dc.w	$00a8	;1445a
 	dc.w	$02c0	;1445c
-	dc.w	$0001	;1445e
-	dc.w	$459c	;14460
+	dc.l	lb_1459c	;1445e
 	dc.w	$0001	;14462
 	dc.w	$44e6	;14464
 	dc.w	$1100	;14466
 	dc.w	$0118	;14468
 	dc.w	$0358	;1446a
-	dc.w	$0001	;1446c
-	dc.w	$45d2	;1446e
+	dc.l	lb_145d2	;1446c
 	dc.w	$0001	;14470
 	dc.w	$44ec	;14472
 	dc.w	$1200	;14474
@@ -34756,37 +34801,32 @@ lb_14102:
 	dc.w	$00c8	;14478
 	dc.w	$0000	;1447a
 	dc.w	$0000	;1447c
-	dc.w	$0001	;1447e
-	dc.w	$44f2	;14480
+	dc.l	lb_144f2	;1447e
 	dc.w	$1200	;14482
 	dc.w	$0040	;14484
 	dc.w	$0220	;14486
 	dc.w	$0000	;14488
 	dc.w	$0000	;1448a
-	dc.w	$0001	;1448c
-	dc.w	$4504	;1448e
+	dc.l	lb_14504	;1448c
 	dc.w	$1200	;14490
 	dc.w	$0030	;14492
 	dc.w	$02f0	;14494
 	dc.w	$0000	;14496
 	dc.w	$0000	;14498
-	dc.w	$0001	;1449a
-	dc.w	$4516	;1449c
+	dc.l	lb_14516	;1449a
 	dc.w	$1200	;1449e
 lb_144a0:
 	dc.w	$00a0	;144a0
 	dc.w	$02f0	;144a2
 	dc.w	$0000	;144a4
 	dc.w	$0000	;144a6
-	dc.w	$0001	;144a8
-	dc.w	$4528	;144aa
+	dc.l	lb_14528	;144a8
 	dc.w	$1200	;144ac
 	dc.w	$00e8	;144ae
 	dc.w	$0318	;144b0
 	dc.w	$0000	;144b2
 	dc.w	$0000	;144b4
-	dc.w	$0001	;144b6
-	dc.w	$453a	;144b8
+	dc.l	lb_1453a	;144b6
 	dc.w	$3222	;144ba
 	dc.w	$0010	;144bc
 	dc.w	$0160	;144be
@@ -34803,9 +34843,11 @@ lb_144a0:
 	dc.w	$0090	;144d4
 	dc.w	$03d0	;144d6
 	dc.w	$ff00	;144d8
+lb_144da:
 	dc.w	$0002	;144da
 	dc.w	$00e8	;144dc
 	dc.w	$0178	;144de
+lb_144e0:
 	dc.w	$0002	;144e0
 	dc.w	$0100	;144e2
 	dc.w	$0200	;144e4
@@ -34815,6 +34857,7 @@ lb_144a0:
 	dc.w	$0002	;144ec
 	dc.w	$0118	;144ee
 	dc.w	$0358	;144f0
+lb_144f2:
 	dc.w	$0008	;144f2
 	dc.w	$0028	;144f4
 	dc.w	$00c8	;144f6
@@ -34824,6 +34867,7 @@ lb_144a0:
 	dc.w	$0108	;144fe
 	dc.w	$0088	;14500
 	dc.w	$0128	;14502
+lb_14504:
 	dc.w	$0008	;14504
 	dc.w	$0008	;14506
 	dc.w	$0218	;14508
@@ -34833,6 +34877,7 @@ lb_144a0:
 	dc.w	$0218	;14510
 	dc.w	$0020	;14512
 	dc.w	$0200	;14514
+lb_14516:
 	dc.w	$0008	;14516
 	dc.w	$0030	;14518
 	dc.w	$02f0	;1451a
@@ -34842,6 +34887,7 @@ lb_144a0:
 	dc.w	$02f0	;14522
 	dc.w	$0068	;14524
 	dc.w	$0328	;14526
+lb_14528:
 	dc.w	$0008	;14528
 	dc.w	$00a0	;1452a
 	dc.w	$02f0	;1452c
@@ -34851,6 +34897,7 @@ lb_144a0:
 	dc.w	$02f0	;14534
 	dc.w	$0068	;14536
 	dc.w	$02b8	;14538
+lb_1453a:
 	dc.w	$0008	;1453a
 	dc.w	$0100	;1453c
 	dc.w	$0330	;1453e
@@ -34860,6 +34907,7 @@ lb_144a0:
 	dc.w	$0300	;14546
 	dc.w	$00e8	;14548
 	dc.w	$0318	;1454a
+lb_1454c:
 	dc.w	$0000	;1454c
 	dc.w	$0000	;1454e
 	dc.w	$0000	;14550
@@ -34879,6 +34927,7 @@ lb_144a0:
 	dc.w	$00b0	;1456c
 	dc.w	$0130	;1456e
 	dc.w	$0130	;14570
+lb_14572:
 	dc.w	$0000	;14572
 	dc.w	$0000	;14574
 	dc.w	$0000	;14576
@@ -34900,6 +34949,7 @@ lb_144a0:
 	dc.w	$0220	;14596
 	dc.w	$0128	;14598
 	dc.w	$0248	;1459a
+lb_1459c:
 	dc.w	$0000	;1459c
 	dc.w	$0000	;1459e
 	dc.w	$0000	;145a0
@@ -34927,6 +34977,7 @@ lb_144a0:
 	dc.w	$0280	;145cc
 	dc.w	$00a8	;145ce
 	dc.w	$0298	;145d0
+lb_145d2:
 	dc.w	$0000	;145d2
 	dc.w	$0000	;145d4
 	dc.w	$0000	;145d6
@@ -34948,6 +34999,7 @@ lb_144a0:
 	dc.w	$0390	;145f6
 	dc.w	$0130	;145f8
 	dc.w	$0390	;145fa
+lb_145fc:
 	dc.w	$0018	;145fc
 	dc.w	$0038	;145fe
 	dc.w	$00a8	;14600
@@ -35102,6 +35154,7 @@ lb_144a0:
 	dc.w	$03b0	;1472a
 	dc.w	$0000	;1472c
 	dc.w	$0000	;1472e
+lb_14730:
 	dc.w	$30ff	;14730
 	dc.w	$0090	;14732
 	dc.w	$00c0	;14734
@@ -35171,113 +35224,91 @@ lb_144a0:
 	dc.w	$1000	;147b4
 	dc.w	$0040	;147b6
 	dc.w	$00c0	;147b8
-	dc.w	$0001	;147ba
-	dc.w	$4920	;147bc
-	dc.w	$0001	;147be
-	dc.w	$48b4	;147c0
+	dc.l	lb_14920	;147ba
+	dc.l	lb_148b4	;147be
 	dc.w	$1000	;147c2
 	dc.w	$0110	;147c4
 	dc.w	$00c0	;147c6
-	dc.w	$0001	;147c8
-	dc.w	$494a	;147ca
-	dc.w	$0001	;147cc
-	dc.w	$48ba	;147ce
+	dc.l	lb_1494a	;147c8
+	dc.l	lb_148ba	;147cc
 	dc.w	$1000	;147d0
 	dc.w	$0040	;147d2
 	dc.w	$02d0	;147d4
-	dc.w	$0001	;147d6
-	dc.w	$4974	;147d8
+	dc.l	lb_14974	;147d6
 	dc.w	$0001	;147da
 	dc.w	$48c0	;147dc
 	dc.w	$0f00	;147de
 	dc.w	$0148	;147e0
 	dc.w	$0168	;147e2
-	dc.w	$0001	;147e4
-	dc.w	$499a	;147e6
-	dc.w	$0001	;147e8
-	dc.w	$48c6	;147ea
+	dc.l	lb_1499a	;147e4
+	dc.l	lb_148c6	;147e8
 	dc.w	$0f00	;147ec
 	dc.w	$00a8	;147ee
 	dc.w	$0178	;147f0
-	dc.w	$0001	;147f2
-	dc.w	$499a	;147f4
-	dc.w	$0001	;147f6
-	dc.w	$48d0	;147f8
+	dc.l	lb_1499a	;147f2
+	dc.l	lb_148d0	;147f6
 	dc.w	$0f00	;147fa
 	dc.w	$00a8	;147fc
 	dc.w	$0178	;147fe
-	dc.w	$0001	;14800
-	dc.w	$499a	;14802
-	dc.w	$0001	;14804
-	dc.w	$48da	;14806
+	dc.l	lb_1499a	;14800
+	dc.l	lb_148da	;14804
 	dc.w	$0f00	;14808
 	dc.w	$0100	;1480a
 	dc.w	$01d0	;1480c
-	dc.w	$0001	;1480e
-	dc.w	$499a	;14810
-	dc.w	$0001	;14812
-	dc.w	$48e4	;14814
+	dc.l	lb_1499a	;1480e
+	dc.l	lb_148e4	;14812
 	dc.w	$0f00	;14816
 	dc.w	$0030	;14818
 	dc.w	$0290	;1481a
-	dc.w	$0001	;1481c
-	dc.w	$49dc	;1481e
+	dc.l	lb_149dc	;1481c
 	dc.w	$0001	;14820
 	dc.w	$48ee	;14822
 	dc.w	$0f00	;14824
 	dc.w	$0098	;14826
 	dc.w	$02a8	;14828
-	dc.w	$0001	;1482a
-	dc.w	$49dc	;1482c
+	dc.l	lb_149dc	;1482a
 	dc.w	$0001	;1482e
 	dc.w	$48f8	;14830
 	dc.w	$0f00	;14832
 	dc.w	$00b8	;14834
 	dc.w	$02a8	;14836
-	dc.w	$0001	;14838
-	dc.w	$49dc	;1483a
+	dc.l	lb_149dc	;14838
 	dc.w	$0001	;1483c
 	dc.w	$4902	;1483e
 	dc.w	$0f00	;14840
 	dc.w	$0020	;14842
 	dc.w	$0330	;14844
-	dc.w	$0001	;14846
-	dc.w	$49dc	;14848
+	dc.l	lb_149dc	;14846
 	dc.w	$0001	;1484a
 	dc.w	$490c	;1484c
 	dc.w	$0f00	;1484e
 	dc.w	$0130	;14850
 	dc.w	$0330	;14852
-	dc.w	$0001	;14854
-	dc.w	$49dc	;14856
+	dc.l	lb_149dc	;14854
 	dc.w	$0001	;14858
 	dc.w	$4916	;1485a
 	dc.w	$0e00	;1485c
 	dc.w	$00d8	;1485e
 	dc.w	$0368	;14860
-	dc.w	$0001	;14862
-	dc.w	$4a26	;14864
+	dc.l	lb_14a26	;14862
 	dc.w	$0000	;14866
 	dc.w	$0000	;14868
 	dc.w	$0e00	;1486a
 	dc.w	$0108	;1486c
 	dc.w	$0398	;1486e
-	dc.w	$0001	;14870
-	dc.w	$4a26	;14872
+	dc.l	lb_14a26	;14870
 	dc.w	$0000	;14874
 	dc.w	$0000	;14876
 	dc.w	$0900	;14878
 	dc.w	$00f8	;1487a
 	dc.w	$03e8	;1487c
-	dc.w	$0001	;1487e
-	dc.w	$4a4c	;14880
+	dc.l	lb_14a4c	;1487e
 	dc.w	$0000	;14882
 	dc.w	$0000	;14884
 	dc.w	$0900	;14886
 	dc.w	$00c8	;14888
 	dc.w	$0418	;1488a
-	dc.w	$0001	;1488c
-	dc.w	$4a4c	;1488e
+	dc.l	lb_14a4c	;1488c
 	dc.w	$0000	;14890
 	dc.w	$0000	;14892
 	dc.w	$3222	;14894
@@ -35296,30 +35327,37 @@ lb_144a0:
 	dc.w	$00e0	;148ae
 	dc.w	$0490	;148b0
 	dc.w	$ff00	;148b2
+lb_148b4:
 	dc.w	$0002	;148b4
 	dc.w	$0040	;148b6
 	dc.w	$00c0	;148b8
+lb_148ba:
 	dc.w	$0002	;148ba
 	dc.w	$0110	;148bc
 	dc.w	$00c0	;148be
+lb_148c0:
 	dc.w	$0002	;148c0
 	dc.w	$0040	;148c2
 	dc.w	$02d0	;148c4
+lb_148c6:
 	dc.w	$0004	;148c6
 	dc.w	$0148	;148c8
 	dc.w	$0168	;148ca
 	dc.w	$00a8	;148cc
 	dc.w	$00c8	;148ce
+lb_148d0:
 	dc.w	$0004	;148d0
 	dc.w	$00a8	;148d2
 	dc.w	$0178	;148d4
 	dc.w	$0040	;148d6
 	dc.w	$0110	;148d8
+lb_148da:
 	dc.w	$0004	;148da
 	dc.w	$00a8	;148dc
 	dc.w	$0178	;148de
 	dc.w	$0110	;148e0
 	dc.w	$0110	;148e2
+lb_148e4:
 	dc.w	$0004	;148e4
 	dc.w	$0100	;148e6
 	dc.w	$01d0	;148e8
@@ -35350,6 +35388,7 @@ lb_144a0:
 	dc.w	$0330	;1491a
 	dc.w	$00a0	;1491c
 	dc.w	$02a0	;1491e
+lb_14920:
 	dc.w	$0000	;14920
 	dc.w	$0000	;14922
 	dc.w	$0000	;14924
@@ -35371,6 +35410,7 @@ lb_144a0:
 	dc.w	$0100	;14944
 	dc.w	$0000	;14946
 	dc.w	$00c0	;14948
+lb_1494a:
 	dc.w	$0000	;1494a
 	dc.w	$0000	;1494c
 	dc.w	$0000	;1494e
@@ -35392,6 +35432,7 @@ lb_144a0:
 	dc.w	$00c0	;1496e
 	dc.w	$0110	;14970
 	dc.w	$0100	;14972
+lb_14974:
 	dc.w	$0000	;14974
 	dc.w	$0000	;14976
 	dc.w	$0000	;14978
@@ -35411,6 +35452,7 @@ lb_144a0:
 	dc.w	$02c0	;14994
 	dc.w	$0000	;14996
 	dc.w	$0360	;14998
+lb_1499a:
 	dc.w	$0000	;1499a
 	dc.w	$0000	;1499c
 	dc.w	$0000	;1499e
@@ -35444,6 +35486,7 @@ lb_144a0:
 	dc.w	$01e0	;149d6
 	dc.w	$0000	;149d8
 	dc.w	$0190	;149da
+lb_149dc:
 	dc.w	$0000	;149dc
 	dc.w	$0000	;149de
 	dc.w	$0000	;149e0
@@ -35481,6 +35524,7 @@ lb_144a0:
 	dc.w	$02f0	;14a20
 	dc.w	$0000	;14a22
 	dc.w	$0360	;14a24
+lb_14a26:
 	dc.w	$0000	;14a26
 	dc.w	$0000	;14a28
 	dc.w	$0000	;14a2a
@@ -35500,6 +35544,7 @@ lb_144a0:
 	dc.w	$03b8	;14a46
 	dc.w	$0000	;14a48
 	dc.w	$03b8	;14a4a
+lb_14a4c:
 	dc.w	$0000	;14a4c
 	dc.w	$0000	;14a4e
 	dc.w	$0000	;14a50
@@ -35519,6 +35564,7 @@ lb_144a0:
 	dc.w	$0448	;14a6c
 	dc.w	$00a8	;14a6e
 	dc.w	$0448	;14a70
+lb_14a72:
 	dc.w	$0020	;14a72
 	dc.w	$0090	;14a74
 	dc.w	$0130	;14a76
@@ -35665,6 +35711,7 @@ lb_144a0:
 	dc.w	$0430	;14b90
 	dc.w	$0000	;14b92
 	dc.w	$0000	;14b94
+lb_14b96:
 	dc.w	$30ff	;14b96
 	dc.w	$0080	;14b98
 	dc.w	$0098	;14b9a
@@ -35751,15 +35798,13 @@ lb_144a0:
 	dc.w	$01c8	;14c3c
 	dc.w	$0000	;14c3e
 	dc.w	$0000	;14c40
-	dc.w	$0001	;14c42
-	dc.w	$4dd4	;14c44
+	dc.l	lb_14dd4	;14c42
 	dc.w	$1300	;14c46
 	dc.w	$00f8	;14c48
 	dc.w	$01c8	;14c4a
 	dc.w	$0000	;14c4c
 	dc.w	$0000	;14c4e
-	dc.w	$0001	;14c50
-	dc.w	$4de6	;14c52
+	dc.l	lb_14de6	;14c50
 	dc.w	$1300	;14c54
 	dc.w	$0030	;14c56
 	dc.w	$0370	;14c58
@@ -35777,107 +35822,92 @@ lb_144a0:
 	dc.w	$1400	;14c70
 	dc.w	$0028	;14c72
 	dc.w	$02a8	;14c74
-	dc.w	$0001	;14c76
-	dc.w	$4e1c	;14c78
+	dc.l	lb_14e1c	;14c76
 	dc.w	$0000	;14c7a
 	dc.w	$0000	;14c7c
 	dc.w	$1400	;14c7e
 	dc.w	$0128	;14c80
 	dc.w	$02a8	;14c82
-	dc.w	$0001	;14c84
-	dc.w	$4e3e	;14c86
+	dc.l	lb_14e3e	;14c84
 	dc.w	$0000	;14c88
 	dc.w	$0000	;14c8a
 	dc.w	$1400	;14c8c
 	dc.w	$00a8	;14c8e
 	dc.w	$0470	;14c90
-	dc.w	$0001	;14c92
-	dc.w	$4e60	;14c94
+	dc.l	lb_14e60	;14c92
 	dc.w	$0000	;14c96
 	dc.w	$0000	;14c98
 	dc.w	$1b00	;14c9a
 	dc.w	$0058	;14c9c
 	dc.w	$0158	;14c9e
-	dc.w	$0001	;14ca0
-	dc.w	$4ea6	;14ca2
+	dc.l	lb_14ea6	;14ca0
 	dc.w	$0000	;14ca4
 	dc.w	$0001	;14ca6
 	dc.w	$1c00	;14ca8
 	dc.w	$0058	;14caa
 	dc.w	$0158	;14cac
-	dc.w	$0001	;14cae
-	dc.w	$4ea6	;14cb0
+	dc.l	lb_14ea6	;14cae
 	dc.w	$0000	;14cb2
 	dc.w	$0001	;14cb4
 	dc.w	$1d00	;14cb6
 	dc.w	$0058	;14cb8
 	dc.w	$0158	;14cba
-	dc.w	$0001	;14cbc
-	dc.w	$4ea6	;14cbe
+	dc.l	lb_14ea6	;14cbc
 	dc.w	$0000	;14cc0
 	dc.w	$0001	;14cc2
 	dc.w	$1b00	;14cc4
 	dc.w	$0058	;14cc6
 	dc.w	$0158	;14cc8
-	dc.w	$0001	;14cca
-	dc.w	$4ea6	;14ccc
+	dc.l	lb_14ea6	;14cca
 	dc.w	$0000	;14cce
 	dc.w	$0001	;14cd0
 lb_14cd2:
 	dc.w	$1c00	;14cd2
 	dc.w	$0058	;14cd4
 	dc.w	$0158	;14cd6
-	dc.w	$0001	;14cd8
-	dc.w	$4ea6	;14cda
+	dc.l	lb_14ea6	;14cd8
 	dc.w	$0000	;14cdc
 	dc.w	$0001	;14cde
 	dc.w	$1d00	;14ce0
 	dc.w	$0058	;14ce2
 	dc.w	$0158	;14ce4
-	dc.w	$0001	;14ce6
-	dc.w	$4ea6	;14ce8
+	dc.l	lb_14ea6	;14ce6
 	dc.w	$0000	;14cea
 	dc.w	$0001	;14cec
 	dc.w	$1b00	;14cee
 	dc.w	$00f8	;14cf0
 	dc.w	$0158	;14cf2
-	dc.w	$0001	;14cf4
-	dc.w	$4ecc	;14cf6
+	dc.l	lb_14ecc	;14cf4
 	dc.w	$0000	;14cf8
 	dc.w	$0002	;14cfa
 	dc.w	$1c00	;14cfc
 	dc.w	$00f8	;14cfe
 	dc.w	$0158	;14d00
-	dc.w	$0001	;14d02
-	dc.w	$4ecc	;14d04
+	dc.l	lb_14ecc	;14d02
 	dc.w	$0000	;14d06
 	dc.w	$0002	;14d08
 	dc.w	$1d00	;14d0a
 	dc.w	$00f8	;14d0c
 	dc.w	$0158	;14d0e
-	dc.w	$0001	;14d10
-	dc.w	$4ecc	;14d12
+	dc.l	lb_14ecc	;14d10
 	dc.w	$0000	;14d14
 	dc.w	$0002	;14d16
 	dc.w	$1b00	;14d18
 	dc.w	$00f8	;14d1a
 	dc.w	$0158	;14d1c
-	dc.w	$0001	;14d1e
-	dc.w	$4ecc	;14d20
+	dc.l	lb_14ecc	;14d1e
 	dc.w	$0000	;14d22
 	dc.w	$0002	;14d24
 	dc.w	$1c00	;14d26
 	dc.w	$00f8	;14d28
 	dc.w	$0158	;14d2a
-	dc.w	$0001	;14d2c
-	dc.w	$4ecc	;14d2e
+	dc.l	lb_14ecc	;14d2c
 	dc.w	$0000	;14d30
 	dc.w	$0002	;14d32
 	dc.w	$1d00	;14d34
 	dc.w	$00f8	;14d36
 	dc.w	$0158	;14d38
-	dc.w	$0001	;14d3a
-	dc.w	$4ecc	;14d3c
+	dc.l	lb_14ecc	;14d3a
 	dc.w	$0000	;14d3e
 	dc.w	$0002	;14d40
 	dc.w	$3700	;14d42
@@ -35953,6 +35983,7 @@ lb_14cd2:
 	dc.w	$00e0	;14dce
 	dc.w	$0570	;14dd0
 	dc.w	$ff00	;14dd2
+lb_14dd4:
 	dc.w	$0008	;14dd4
 	dc.w	$0058	;14dd6
 	dc.w	$01c8	;14dd8
@@ -35962,6 +35993,7 @@ lb_14cd2:
 	dc.w	$01f8	;14de0
 	dc.w	$0068	;14de2
 	dc.w	$01b8	;14de4
+lb_14de6:
 	dc.w	$0008	;14de6
 	dc.w	$00f8	;14de8
 	dc.w	$01c8	;14dea
@@ -35989,6 +36021,7 @@ lb_14cd2:
 	dc.w	$03b8	;14e16
 	dc.w	$00e8	;14e18
 	dc.w	$03a8	;14e1a
+lb_14e1c:
 	dc.w	$0000	;14e1c
 	dc.w	$0000	;14e1e
 	dc.w	$0000	;14e20
@@ -36006,6 +36039,7 @@ lb_14cd2:
 	dc.w	$02a0	;14e38
 	dc.w	$0000	;14e3a
 	dc.w	$0320	;14e3c
+lb_14e3e:
 	dc.w	$0000	;14e3e
 	dc.w	$0000	;14e40
 	dc.w	$0000	;14e42
@@ -36023,6 +36057,7 @@ lb_14cd2:
 	dc.w	$0320	;14e5a
 	dc.w	$00d0	;14e5c
 	dc.w	$02a0	;14e5e
+lb_14e60:
 	dc.w	$0000	;14e60
 	dc.w	$0000	;14e62
 	dc.w	$0000	;14e64
@@ -36058,6 +36093,7 @@ lb_14cd2:
 	dc.w	$0468	;14ea0
 	dc.w	$0040	;14ea2
 	dc.w	$0440	;14ea4
+lb_14ea6:
 	dc.w	$0000	;14ea6
 	dc.w	$0000	;14ea8
 	dc.w	$0000	;14eaa
@@ -36077,6 +36113,7 @@ lb_14cd2:
 	dc.w	$0118	;14ec6
 	dc.w	$0088	;14ec8
 	dc.w	$0168	;14eca
+lb_14ecc:
 	dc.w	$0000	;14ecc
 	dc.w	$0000	;14ece
 	dc.w	$0000	;14ed0
@@ -36096,6 +36133,7 @@ lb_14cd2:
 	dc.w	$0198	;14eec
 	dc.w	$00c8	;14eee
 	dc.w	$0168	;14ef0
+lb_14ef2:
 	dc.w	$0098	;14ef2
 	dc.w	$0020	;14ef4
 	dc.w	$00b8	;14ef6
@@ -36284,6 +36322,7 @@ lb_14cd2:
 	dc.w	$0530	;15064
 	dc.w	$0000	;15066
 	dc.w	$0000	;15068
+lb_1506a:
 	dc.w	$4e00	;1506a
 	dc.w	$0028	;1506c
 	dc.w	$000a	;1506e
@@ -36464,18 +36503,17 @@ lb_14cd2:
 	dc.w	$4000	;151cc
 	dc.w	$0074	;151ce
 	dc.w	$01a4	;151d0
-	dc.w	$0001	;151d2
-	dc.w	$51ea	;151d4
+	dc.l	lb_151ea	;151d2
 	dc.w	$0000	;151d6
 	dc.w	$0000	;151d8
 	dc.w	$4100	;151da
 	dc.w	$00dc	;151dc
 	dc.w	$01a4	;151de
-	dc.w	$0001	;151e0
-	dc.w	$5218	;151e2
+	dc.l	lb_15218	;151e0
 	dc.w	$0000	;151e4
 	dc.w	$0000	;151e6
 	dc.w	$ff00	;151e8
+lb_151ea:
 	dc.w	$0000	;151ea
 	dc.w	$0000	;151ec
 	dc.w	$0000	;151ee
@@ -36499,6 +36537,7 @@ lb_14cd2:
 	dc.w	$01c0	;15212
 	dc.w	$0090	;15214
 	dc.w	$01c0	;15216
+lb_15218:
 	dc.w	$0000	;15218
 	dc.w	$0000	;1521a
 	dc.w	$0000	;1521c
@@ -36522,6 +36561,7 @@ lb_14cd2:
 	dc.w	$0170	;15240
 	dc.w	$00f0	;15242
 	dc.w	$0170	;15244
+lb_15246:
 	dc.w	$0020	;15246
 	dc.w	$0020	;15248
 	dc.w	$0130	;1524a
@@ -36530,6 +36570,7 @@ lb_14cd2:
 	dc.w	$0068	;15250
 	dc.w	$0000	;15252
 	dc.w	$0000	;15254
+lb_15256:
 	dc.w	$30ff	;15256
 	dc.w	$0068	;15258
 	dc.w	$0068	;1525a
@@ -36656,162 +36697,121 @@ lb_14cd2:
 	dc.w	$0600	;1534c
 	dc.w	$0058	;1534e
 	dc.w	$0068	;15350
-	dc.w	$0001	;15352
-	dc.w	$55ac	;15354
-	dc.w	$0001	;15356
-	dc.w	$5506	;15358
+	dc.l	lb_155ac	;15352
+	dc.l	lb_15506	;15356
 	dc.w	$0600	;1535a
 	dc.w	$00f8	;1535c
 	dc.w	$0068	;1535e
-	dc.w	$0001	;15360
-	dc.w	$55d2	;15362
-	dc.w	$0001	;15364
-	dc.w	$550c	;15366
+	dc.l	lb_155d2	;15360
+	dc.l	lb_1550c	;15364
 	dc.w	$0600	;15368
 	dc.w	$00e0	;1536a
 	dc.w	$00f0	;1536c
-	dc.w	$0001	;1536e
-	dc.w	$55f8	;15370
-	dc.w	$0001	;15372
-	dc.w	$5512	;15374
+	dc.l	lb_155f8	;1536e
+	dc.l	lb_15512	;15372
 	dc.w	$0600	;15376
 	dc.w	$0020	;15378
 	dc.w	$0200	;1537a
-	dc.w	$0001	;1537c
-	dc.w	$5622	;1537e
-	dc.w	$0001	;15380
-	dc.w	$5518	;15382
+	dc.l	lb_15622	;1537c
+	dc.l	lb_15518	;15380
 	dc.w	$0600	;15384
 	dc.w	$0130	;15386
 	dc.w	$0200	;15388
-	dc.w	$0001	;1538a
-	dc.w	$5648	;1538c
-	dc.w	$0001	;1538e
-	dc.w	$551e	;15390
+	dc.l	lb_15648	;1538a
+	dc.l	lb_1551e	;1538e
 	dc.w	$0600	;15392
 	dc.w	$0038	;15394
 	dc.w	$0268	;15396
-	dc.w	$0001	;15398
-	dc.w	$566e	;1539a
-	dc.w	$0001	;1539c
-	dc.w	$5524	;1539e
+	dc.l	lb_1566e	;15398
+	dc.l	lb_15524	;1539c
 	dc.w	$0600	;153a0
 	dc.w	$00c0	;153a2
 	dc.w	$0270	;153a4
-	dc.w	$0001	;153a6
-	dc.w	$5698	;153a8
-	dc.w	$0001	;153aa
-	dc.w	$552a	;153ac
+	dc.l	lb_15698	;153a6
+	dc.l	lb_1552a	;153aa
 	dc.w	$0600	;153ae
 	dc.w	$00a8	;153b0
 	dc.w	$02d8	;153b2
-	dc.w	$0001	;153b4
-	dc.w	$56c2	;153b6
-	dc.w	$0001	;153b8
-	dc.w	$5530	;153ba
+	dc.l	lb_156c2	;153b4
+	dc.l	lb_15530	;153b8
 	dc.w	$0600	;153bc
 	dc.w	$0028	;153be
 	dc.w	$0318	;153c0
-	dc.w	$0001	;153c2
-	dc.w	$56f4	;153c4
-	dc.w	$0001	;153c6
-	dc.w	$5536	;153c8
+	dc.l	lb_156f4	;153c2
+	dc.l	lb_15536	;153c6
 	dc.w	$0600	;153ca
 	dc.w	$0100	;153cc
 	dc.w	$0370	;153ce
-	dc.w	$0001	;153d0
-	dc.w	$571e	;153d2
+	dc.l	lb_1571e	;153d0
 	dc.w	$0001	;153d4
 	dc.w	$553c	;153d6
 	dc.w	$0600	;153d8
 	dc.w	$0048	;153da
 	dc.w	$03e8	;153dc
-	dc.w	$0001	;153de
-	dc.w	$5744	;153e0
+	dc.l	lb_15744	;153de
 	dc.w	$0001	;153e2
 	dc.w	$5542	;153e4
 	dc.w	$0600	;153e6
 	dc.w	$0030	;153e8
 	dc.w	$0460	;153ea
-	dc.w	$0001	;153ec
-	dc.w	$576e	;153ee
+	dc.l	lb_1576e	;153ec
 	dc.w	$0001	;153f0
 	dc.w	$5548	;153f2
 	dc.w	$0600	;153f4
 	dc.w	$0098	;153f6
 	dc.w	$04b8	;153f8
-	dc.w	$0001	;153fa
-	dc.w	$5794	;153fc
+	dc.l	lb_15794	;153fa
 	dc.w	$0001	;153fe
 	dc.w	$554e	;15400
 	dc.w	$0700	;15402
 	dc.w	$00a8	;15404
 	dc.w	$00d8	;15406
-	dc.w	$0001	;15408
-	dc.w	$57e0	;1540a
-	dc.w	$0001	;1540c
-	dc.w	$5554	;1540e
+	dc.l	lb_157e0	;15408
+	dc.l	lb_15554	;1540c
 	dc.w	$0700	;15410
 	dc.w	$00a8	;15412
 	dc.w	$0168	;15414
-	dc.w	$0001	;15416
-	dc.w	$5806	;15418
-	dc.w	$0001	;1541a
-	dc.w	$555e	;1541c
+	dc.l	lb_15806	;15416
+	dc.l	lb_1555e	;1541a
 	dc.w	$0700	;1541e
 	dc.w	$00a8	;15420
 	dc.w	$0168	;15422
-	dc.w	$0001	;15424
-	dc.w	$5834	;15426
-	dc.w	$0001	;15428
-	dc.w	$5568	;1542a
+	dc.l	lb_15834	;15424
+	dc.l	lb_15568	;15428
 	dc.w	$0700	;1542c
 	dc.w	$0068	;1542e
 	dc.w	$01a8	;15430
-	dc.w	$0001	;15432
-	dc.w	$585a	;15434
-	dc.w	$0001	;15436
-	dc.w	$5572	;15438
+	dc.l	lb_1585a	;15432
+	dc.l	lb_15572	;15436
 	dc.w	$0700	;1543a
 	dc.w	$0110	;1543c
 	dc.w	$02a0	;1543e
-	dc.w	$0001	;15440
-	dc.w	$5880	;15442
-	dc.w	$0001	;15444
-	dc.w	$557c	;15446
+	dc.l	lb_15880	;15440
+	dc.l	lb_1557c	;15444
 	dc.w	$0700	;15448
 	dc.w	$0070	;1544a
 	dc.w	$0310	;1544c
-	dc.w	$0001	;1544e
-	dc.w	$58ae	;15450
-	dc.w	$0001	;15452
-	dc.w	$5586	;15454
+	dc.l	lb_158ae	;1544e
+	dc.l	lb_15586	;15452
 	dc.w	$0700	;15456
 	dc.w	$00a0	;15458
 	dc.w	$0340	;1545a
-	dc.w	$0001	;1545c
-	dc.w	$58d4	;1545e
-	dc.w	$0001	;15460
-	dc.w	$5590	;15462
+	dc.l	lb_158d4	;1545c
+	dc.l	lb_15590	;15460
 	dc.w	$0300	;15464
 	dc.w	$0038	;15466
 	dc.w	$00d0	;15468
-	dc.w	$0001	;1546a
-	dc.w	$58fa	;1546c
-	dc.w	$0001	;1546e
-	dc.w	$559a	;15470
+	dc.l	lb_158fa	;1546a
+	dc.l	lb_1559a	;1546e
 	dc.w	$0300	;15472
 	dc.w	$0118	;15474
 	dc.w	$00d0	;15476
-	dc.w	$0001	;15478
-	dc.w	$591c	;1547a
-	dc.w	$0001	;1547c
-	dc.w	$55a0	;1547e
+	dc.l	lb_1591c	;15478
+	dc.l	lb_155a0	;1547c
 	dc.w	$0300	;15480
 	dc.w	$00d8	;15482
 	dc.w	$0478	;15484
-	dc.w	$0001	;15486
-	dc.w	$593e	;15488
+	dc.l	lb_1593e	;15486
 	dc.w	$0001	;1548a
 	dc.w	$55a6	;1548c
 	dc.w	$0800	;1548e
@@ -36874,30 +36874,39 @@ lb_14cd2:
 	dc.w	$00f0	;15500
 	dc.w	$05a1	;15502
 	dc.w	$ff00	;15504
+lb_15506:
 	dc.w	$0002	;15506
 	dc.w	$0058	;15508
 	dc.w	$0068	;1550a
+lb_1550c:
 	dc.w	$0002	;1550c
 	dc.w	$00f8	;1550e
 	dc.w	$0068	;15510
+lb_15512:
 	dc.w	$0002	;15512
 	dc.w	$00e0	;15514
 	dc.w	$00f0	;15516
+lb_15518:
 	dc.w	$0002	;15518
 	dc.w	$0020	;1551a
 	dc.w	$0200	;1551c
+lb_1551e:
 	dc.w	$0002	;1551e
 	dc.w	$0130	;15520
 	dc.w	$0200	;15522
+lb_15524:
 	dc.w	$0002	;15524
 	dc.w	$0038	;15526
 	dc.w	$0268	;15528
+lb_1552a:
 	dc.w	$0002	;1552a
 	dc.w	$00c0	;1552c
 	dc.w	$0270	;1552e
+lb_15530:
 	dc.w	$0002	;15530
 	dc.w	$00a8	;15532
 	dc.w	$02d8	;15534
+lb_15536:
 	dc.w	$0002	;15536
 	dc.w	$0028	;15538
 	dc.w	$0318	;1553a
@@ -36913,50 +36922,60 @@ lb_14cd2:
 	dc.w	$0002	;1554e
 	dc.w	$0098	;15550
 	dc.w	$04b8	;15552
+lb_15554:
 	dc.w	$0004	;15554
 	dc.w	$00a8	;15556
 	dc.w	$00d8	;15558
 	dc.w	$00c8	;1555a
 	dc.w	$00f8	;1555c
+lb_1555e:
 	dc.w	$0004	;1555e
 	dc.w	$00a8	;15560
 	dc.w	$0168	;15562
 	dc.w	$0068	;15564
 	dc.w	$01a8	;15566
+lb_15568:
 	dc.w	$0004	;15568
 	dc.w	$00a8	;1556a
 	dc.w	$0168	;1556c
 	dc.w	$00e8	;1556e
 	dc.w	$01a8	;15570
+lb_15572:
 	dc.w	$0004	;15572
 	dc.w	$0068	;15574
 	dc.w	$01a8	;15576
 	dc.w	$00a8	;15578
 	dc.w	$01e8	;1557a
+lb_1557c:
 	dc.w	$0004	;1557c
 	dc.w	$0110	;1557e
 	dc.w	$02a0	;15580
 	dc.w	$0140	;15582
 	dc.w	$02d0	;15584
+lb_15586:
 	dc.w	$0004	;15586
 	dc.w	$0070	;15588
 	dc.w	$0310	;1558a
 	dc.w	$0050	;1558c
 	dc.w	$0330	;1558e
+lb_15590:
 	dc.w	$0004	;15590
 	dc.w	$00a0	;15592
 	dc.w	$0340	;15594
 	dc.w	$00d0	;15596
 	dc.w	$0370	;15598
+lb_1559a:
 	dc.w	$0002	;1559a
 	dc.w	$0038	;1559c
 	dc.w	$00d0	;1559e
+lb_155a0:
 	dc.w	$0002	;155a0
 	dc.w	$0118	;155a2
 	dc.w	$00d0	;155a4
 	dc.w	$0002	;155a6
 	dc.w	$00d8	;155a8
 	dc.w	$0478	;155aa
+lb_155ac:
 	dc.w	$0000	;155ac
 	dc.w	$0000	;155ae
 	dc.w	$0000	;155b0
@@ -36976,6 +36995,7 @@ lb_14cd2:
 	dc.w	$0060	;155cc
 	dc.w	$0060	;155ce
 	dc.w	$00a0	;155d0
+lb_155d2:
 	dc.w	$0000	;155d2
 	dc.w	$0000	;155d4
 	dc.w	$0000	;155d6
@@ -37017,6 +37037,7 @@ lb_155f8:
 	dc.w	$0120	;1561c
 	dc.w	$0098	;1561e
 	dc.w	$00f8	;15620
+lb_15622:
 	dc.w	$0000	;15622
 	dc.w	$0000	;15624
 	dc.w	$0000	;15626
@@ -37036,6 +37057,7 @@ lb_155f8:
 	dc.w	$0230	;15642
 	dc.w	$0000	;15644
 	dc.w	$0230	;15646
+lb_15648:
 	dc.w	$0000	;15648
 	dc.w	$0000	;1564a
 	dc.w	$0000	;1564c
@@ -37055,6 +37077,7 @@ lb_155f8:
 	dc.w	$01d0	;15668
 	dc.w	$0150	;1566a
 	dc.w	$01d0	;1566c
+lb_1566e:
 	dc.w	$0000	;1566e
 	dc.w	$0000	;15670
 	dc.w	$0000	;15672
@@ -37076,6 +37099,7 @@ lb_155f8:
 	dc.w	$0280	;15692
 	dc.w	$0000	;15694
 	dc.w	$0280	;15696
+lb_15698:
 	dc.w	$0000	;15698
 	dc.w	$0000	;1569a
 	dc.w	$0000	;1569c
@@ -37097,6 +37121,7 @@ lb_155f8:
 	dc.w	$02b0	;156bc
 	dc.w	$00a0	;156be
 	dc.w	$02b0	;156c0
+lb_156c2:
 	dc.w	$0000	;156c2
 	dc.w	$0000	;156c4
 	dc.w	$0000	;156c6
@@ -37122,6 +37147,7 @@ lb_155f8:
 	dc.w	$0308	;156ee
 	dc.w	$0058	;156f0
 	dc.w	$02c8	;156f2
+lb_156f4:
 	dc.w	$0000	;156f4
 	dc.w	$0000	;156f6
 	dc.w	$0000	;156f8
@@ -37143,6 +37169,7 @@ lb_155f8:
 	dc.w	$0380	;15718
 	dc.w	$0000	;1571a
 	dc.w	$0380	;1571c
+lb_1571e:
 	dc.w	$0000	;1571e
 	dc.w	$0000	;15720
 	dc.w	$0000	;15722
@@ -37162,6 +37189,7 @@ lb_155f8:
 	dc.w	$0368	;1573e
 	dc.w	$00f0	;15740
 	dc.w	$03a0	;15742
+lb_15744:
 	dc.w	$0000	;15744
 	dc.w	$0000	;15746
 	dc.w	$0000	;15748
@@ -37183,6 +37211,7 @@ lb_155f8:
 	dc.w	$03e0	;15768
 	dc.w	$0040	;1576a
 	dc.w	$0410	;1576c
+lb_1576e:
 	dc.w	$0000	;1576e
 	dc.w	$0000	;15770
 	dc.w	$0000	;15772
@@ -37202,6 +37231,7 @@ lb_155f8:
 	dc.w	$0438	;1578e
 	dc.w	$0030	;15790
 	dc.w	$0480	;15792
+lb_15794:
 	dc.w	$0000	;15794
 	dc.w	$0000	;15796
 	dc.w	$0000	;15798
@@ -37240,6 +37270,7 @@ lb_155f8:
 	dc.w	$00f0	;157da
 	dc.w	$00a0	;157dc
 	dc.w	$0110	;157de
+lb_157e0:
 	dc.w	$0000	;157e0
 lb_157e2:
 	dc.w	$0000	;157e2
@@ -37260,6 +37291,7 @@ lb_157e2:
 	dc.w	$00c0	;15800
 	dc.w	$00e0	;15802
 	dc.w	$00e0	;15804
+lb_15806:
 	dc.w	$0000	;15806
 	dc.w	$0000	;15808
 	dc.w	$0000	;1580a
@@ -37283,6 +37315,7 @@ lb_157e2:
 	dc.w	$0168	;1582e
 	dc.w	$0080	;15830
 	dc.w	$0140	;15832
+lb_15834:
 	dc.w	$0000	;15834
 	dc.w	$0000	;15836
 	dc.w	$0000	;15838
@@ -37302,6 +37335,7 @@ lb_157e2:
 	dc.w	$01a0	;15854
 	dc.w	$00e0	;15856
 	dc.w	$01b0	;15858
+lb_1585a:
 	dc.w	$0000	;1585a
 	dc.w	$0000	;1585c
 	dc.w	$0000	;1585e
@@ -37322,6 +37356,7 @@ lb_15862:
 	dc.w	$01e8	;1587a
 	dc.w	$00a8	;1587c
 	dc.w	$0208	;1587e
+lb_15880:
 	dc.w	$0000	;15880
 	dc.w	$0000	;15882
 	dc.w	$0000	;15884
@@ -37345,6 +37380,7 @@ lb_15862:
 	dc.w	$02d0	;158a8
 	dc.w	$0100	;158aa
 	dc.w	$02f0	;158ac
+lb_158ae:
 	dc.w	$0000	;158ae
 	dc.w	$0000	;158b0
 	dc.w	$0000	;158b2
@@ -37364,6 +37400,7 @@ lb_15862:
 	dc.w	$0348	;158ce
 	dc.w	$0028	;158d0
 	dc.w	$0318	;158d2
+lb_158d4:
 	dc.w	$0000	;158d4
 	dc.w	$0000	;158d6
 	dc.w	$0000	;158d8
@@ -37384,6 +37421,7 @@ lb_158e4:
 	dc.w	$03a0	;158f4
 	dc.w	$0078	;158f6
 	dc.w	$0358	;158f8
+lb_158fa:
 	dc.w	$0000	;158fa
 	dc.w	$0000	;158fc
 	dc.w	$0000	;158fe
@@ -37401,6 +37439,7 @@ lb_158e4:
 	dc.w	$00b0	;15916
 	dc.w	$0000	;15918
 	dc.w	$0120	;1591a
+lb_1591c:
 	dc.w	$0000	;1591c
 	dc.w	$0000	;1591e
 	dc.w	$0000	;15920
@@ -37418,6 +37457,7 @@ lb_158e4:
 	dc.w	$0120	;15938
 	dc.w	$00e0	;1593a
 	dc.w	$00b0	;1593c
+lb_1593e:
 	dc.w	$0000	;1593e
 	dc.w	$0000	;15940
 	dc.w	$0000	;15942
@@ -37754,6 +37794,7 @@ lb_15b68:
 	dc.w	$05c0	;15bce
 	dc.w	$0000	;15bd0
 	dc.w	$0000	;15bd2
+lb_15bd4:
 	dc.w	$30ff	;15bd4
 	dc.w	$0050	;15bd6
 	dc.w	$00e0	;15bd8
@@ -37885,9 +37926,8 @@ lb_15c6a:
 	dc.w	$00b0	;15ce4
 	dc.w	$0000	;15ce6
 	dc.w	$0000	;15ce8
-	dc.w	$0001	;15cea
-lb_15cec:
-	dc.w	$5dee	;15cec
+	dc.l	lb_15dee	;15cea
+lb_15cec	EQU	$15cec
 	dc.w	$0500	;15cee
 	dc.w	$00f0	;15cf0
 	dc.w	$00c0	;15cf2
@@ -38252,6 +38292,7 @@ lb_15f84:
 	dc.w	$0460	;15fa4
 	dc.w	$00a0	;15fa6
 	dc.w	$04c0	;15fa8
+lb_15faa:
 	dc.w	$0038	;15faa
 	dc.w	$0048	;15fac
 	dc.w	$0118	;15fae
@@ -38565,6 +38606,7 @@ lb_161f6:
 	dc.w	$0628	;1620c
 	dc.w	$0000	;1620e
 	dc.w	$0000	;16210
+lb_16212:
 	dc.w	$30ff	;16212
 	dc.w	$0058	;16214
 	dc.w	$0078	;16216
@@ -38696,292 +38738,251 @@ lb_162f8:
 	dc.w	$1600	;1630e
 	dc.w	$0010	;16310
 	dc.w	$0180	;16312
-	dc.w	$0001	;16314
-	dc.w	$6608	;16316
+	dc.l	lb_16608	;16314
 	dc.w	$0000	;16318
 	dc.w	$0000	;1631a
 	dc.w	$1600	;1631c
 	dc.w	$0148	;1631e
 	dc.w	$0348	;16320
-	dc.w	$0001	;16322
-	dc.w	$6636	;16324
+	dc.l	lb_16636	;16322
 	dc.w	$0000	;16326
 	dc.w	$0000	;16328
 	dc.w	$1600	;1632a
 	dc.w	$0008	;1632c
 	dc.w	$0308	;1632e
-	dc.w	$0001	;16330
-	dc.w	$665c	;16332
+	dc.l	lb_1665c	;16330
 	dc.w	$0000	;16334
 	dc.w	$0000	;16336
 	dc.w	$1600	;16338
 	dc.w	$0138	;1633a
 	dc.w	$03f8	;1633c
-	dc.w	$0001	;1633e
-	dc.w	$6686	;16340
+	dc.l	lb_16686	;1633e
 	dc.w	$0000	;16342
 	dc.w	$0000	;16344
 	dc.w	$1600	;16346
 	dc.w	$0010	;16348
 	dc.w	$0480	;1634a
-	dc.w	$0001	;1634c
-	dc.w	$66b8	;1634e
+	dc.l	lb_166b8	;1634c
 	dc.w	$0000	;16350
 	dc.w	$0000	;16352
 	dc.w	$1600	;16354
 	dc.w	$0130	;16356
 	dc.w	$0480	;16358
-	dc.w	$0001	;1635a
-	dc.w	$66e2	;1635c
+	dc.l	lb_166e2	;1635a
 	dc.w	$0000	;1635e
 	dc.w	$0000	;16360
 	dc.w	$1500	;16362
 	dc.w	$00a0	;16364
 	dc.w	$0040	;16366
-	dc.w	$0001	;16368
-	dc.w	$6708	;1636a
+	dc.l	lb_16708	;16368
 	dc.w	$0001	;1636c
 	dc.w	$6572	;1636e
 	dc.w	$1500	;16370
 	dc.w	$00c0	;16372
 	dc.w	$0050	;16374
-	dc.w	$0001	;16376
-lb_16378:
-	dc.w	$6708	;16378
+	dc.l	lb_16708	;16376
+lb_16378	EQU	$16378
 	dc.w	$0001	;1637a
 	dc.w	$6578	;1637c
 	dc.w	$1500	;1637e
 	dc.w	$00a0	;16380
 	dc.w	$0070	;16382
-	dc.w	$0001	;16384
-	dc.w	$6708	;16386
+	dc.l	lb_16708	;16384
 	dc.w	$0001	;16388
 	dc.w	$657e	;1638a
 	dc.w	$1500	;1638c
 	dc.w	$0138	;1638e
 	dc.w	$00d8	;16390
-	dc.w	$0001	;16392
-	dc.w	$672e	;16394
+	dc.l	lb_1672e	;16392
 	dc.w	$0001	;16396
 	dc.w	$6584	;16398
 	dc.w	$1500	;1639a
 	dc.w	$0148	;1639c
 	dc.w	$0100	;1639e
-	dc.w	$0001	;163a0
-	dc.w	$672e	;163a2
+	dc.l	lb_1672e	;163a0
 	dc.w	$0001	;163a4
 	dc.w	$658a	;163a6
 	dc.w	$1500	;163a8
 	dc.w	$0128	;163aa
 	dc.w	$0128	;163ac
-	dc.w	$0001	;163ae
-	dc.w	$672e	;163b0
+	dc.l	lb_1672e	;163ae
 	dc.w	$0001	;163b2
 	dc.w	$6590	;163b4
 	dc.w	$1500	;163b6
 	dc.w	$00c0	;163b8
 	dc.w	$0108	;163ba
-	dc.w	$0001	;163bc
-	dc.w	$675c	;163be
+	dc.l	lb_1675c	;163bc
 	dc.w	$0001	;163c0
 	dc.w	$6596	;163c2
 	dc.w	$1500	;163c4
 	dc.w	$00a0	;163c6
 	dc.w	$0160	;163c8
-	dc.w	$0001	;163ca
-	dc.w	$675c	;163cc
+	dc.l	lb_1675c	;163ca
 	dc.w	$0001	;163ce
 	dc.w	$659c	;163d0
 	dc.w	$1500	;163d2
 	dc.w	$0130	;163d4
 	dc.w	$01e0	;163d6
-	dc.w	$0001	;163d8
-	dc.w	$6782	;163da
+	dc.l	lb_16782	;163d8
 	dc.w	$0001	;163dc
 	dc.w	$65a2	;163de
 	dc.w	$1500	;163e0
 	dc.w	$0148	;163e2
 	dc.w	$01f8	;163e4
-	dc.w	$0001	;163e6
-	dc.w	$6782	;163e8
+	dc.l	lb_16782	;163e6
 	dc.w	$0001	;163ea
 	dc.w	$65a8	;163ec
 	dc.w	$1500	;163ee
 	dc.w	$0130	;163f0
 	dc.w	$0220	;163f2
-	dc.w	$0001	;163f4
-	dc.w	$6782	;163f6
+	dc.l	lb_16782	;163f4
 	dc.w	$0001	;163f8
 lb_163fa:
 	dc.w	$65ae	;163fa
 	dc.w	$1500	;163fc
 	dc.w	$0010	;163fe
 	dc.w	$04e8	;16400
-	dc.w	$0001	;16402
-	dc.w	$67a4	;16404
+	dc.l	lb_167a4	;16402
 	dc.w	$0001	;16406
 	dc.w	$65b4	;16408
 	dc.w	$1500	;1640a
 	dc.w	$0030	;1640c
 	dc.w	$0508	;1640e
-	dc.w	$0001	;16410
-	dc.w	$67a4	;16412
+	dc.l	lb_167a4	;16410
 	dc.w	$0001	;16414
 	dc.w	$65ba	;16416
 	dc.w	$1500	;16418
 	dc.w	$0050	;1641a
 	dc.w	$0528	;1641c
-	dc.w	$0001	;1641e
-	dc.w	$67a4	;16420
+	dc.l	lb_167a4	;1641e
 	dc.w	$0001	;16422
 	dc.w	$65c0	;16424
 	dc.w	$1500	;16426
 	dc.w	$0010	;16428
 	dc.w	$0528	;1642a
-	dc.w	$0001	;1642c
-	dc.w	$67c6	;1642e
+	dc.l	lb_167c6	;1642c
 	dc.w	$0001	;16430
 	dc.w	$65c6	;16432
 	dc.w	$1500	;16434
 	dc.w	$0020	;16436
 	dc.w	$0538	;16438
-	dc.w	$0001	;1643a
-	dc.w	$67c6	;1643c
+	dc.l	lb_167c6	;1643a
 	dc.w	$0001	;1643e
 	dc.w	$65cc	;16440
 	dc.w	$1500	;16442
 	dc.w	$0130	;16444
 	dc.w	$04e8	;16446
-	dc.w	$0001	;16448
-	dc.w	$67e8	;1644a
+	dc.l	lb_167e8	;16448
 	dc.w	$0001	;1644c
 	dc.w	$65d2	;1644e
 	dc.w	$1500	;16450
 	dc.w	$0110	;16452
 	dc.w	$0508	;16454
-	dc.w	$0001	;16456
-	dc.w	$67e8	;16458
+	dc.l	lb_167e8	;16456
 	dc.w	$0001	;1645a
 	dc.w	$65d8	;1645c
 	dc.w	$1500	;1645e
 	dc.w	$00f0	;16460
 	dc.w	$0528	;16462
-	dc.w	$0001	;16464
-	dc.w	$67e8	;16466
+	dc.l	lb_167e8	;16464
 	dc.w	$0001	;16468
 	dc.w	$65de	;1646a
 	dc.w	$1500	;1646c
 	dc.w	$0138	;1646e
 	dc.w	$0520	;16470
-	dc.w	$0001	;16472
-	dc.w	$680a	;16474
+	dc.l	lb_1680a	;16472
 	dc.w	$0001	;16476
 	dc.w	$65e4	;16478
 lb_1647a:
 	dc.w	$1500	;1647a
 	dc.w	$0128	;1647c
 	dc.w	$0530	;1647e
-	dc.w	$0001	;16480
-	dc.w	$680a	;16482
+	dc.l	lb_1680a	;16480
 	dc.w	$0001	;16484
 	dc.w	$65ea	;16486
 	dc.w	$1500	;16488
 	dc.w	$0068	;1648a
 	dc.w	$05e0	;1648c
-	dc.w	$0001	;1648e
-	dc.w	$682c	;16490
+	dc.l	lb_1682c	;1648e
 	dc.w	$0001	;16492
 	dc.w	$65f0	;16494
 	dc.w	$1500	;16496
 	dc.w	$0058	;16498
 	dc.w	$05f0	;1649a
-	dc.w	$0001	;1649c
-	dc.w	$682c	;1649e
+	dc.l	lb_1682c	;1649c
 	dc.w	$0001	;164a0
 	dc.w	$65f6	;164a2
 	dc.w	$1700	;164a4
 	dc.w	$00d0	;164a6
 	dc.w	$01a0	;164a8
-	dc.w	$0001	;164aa
-	dc.w	$6852	;164ac
+	dc.l	lb_16852	;164aa
 	dc.w	$0000	;164ae
 	dc.w	$0000	;164b0
 	dc.w	$1700	;164b2
 	dc.w	$00a0	;164b4
 	dc.w	$01a8	;164b6
-	dc.w	$0001	;164b8
-	dc.w	$6852	;164ba
+	dc.l	lb_16852	;164b8
 	dc.w	$0000	;164bc
 	dc.w	$0000	;164be
 	dc.w	$1700	;164c0
 	dc.w	$00c0	;164c2
 	dc.w	$01b8	;164c4
-	dc.w	$0001	;164c6
-	dc.w	$6852	;164c8
+	dc.l	lb_16852	;164c6
 	dc.w	$0000	;164ca
 	dc.w	$0000	;164cc
 	dc.w	$1700	;164ce
 	dc.w	$00e0	;164d0
 	dc.w	$01e8	;164d2
-	dc.w	$0001	;164d4
-	dc.w	$6852	;164d6
+	dc.l	lb_16852	;164d4
 	dc.w	$0000	;164d8
 	dc.w	$0000	;164da
 	dc.w	$1700	;164dc
 	dc.w	$0090	;164de
 	dc.w	$0200	;164e0
-	dc.w	$0001	;164e2
-	dc.w	$6878	;164e4
+	dc.l	lb_16878	;164e2
 	dc.w	$0000	;164e6
 	dc.w	$0000	;164e8
 	dc.w	$1700	;164ea
 	dc.w	$00d0	;164ec
 	dc.w	$0350	;164ee
-	dc.w	$0001	;164f0
-	dc.w	$689e	;164f2
+	dc.l	lb_1689e	;164f0
 	dc.w	$0000	;164f4
 	dc.w	$0000	;164f6
 	dc.w	$1700	;164f8
 	dc.w	$0050	;164fa
 lb_164fc:
 	dc.w	$0388	;164fc
-	dc.w	$0001	;164fe
-	dc.w	$68c4	;16500
+	dc.l	lb_168c4	;164fe
 	dc.w	$0000	;16502
 	dc.w	$0000	;16504
 	dc.w	$1700	;16506
 	dc.w	$0040	;16508
 	dc.w	$0428	;1650a
-	dc.w	$0001	;1650c
-	dc.w	$68ea	;1650e
+	dc.l	lb_168ea	;1650c
 	dc.w	$0000	;16510
 	dc.w	$0000	;16512
 	dc.w	$1700	;16514
 	dc.w	$00a0	;16516
 	dc.w	$0428	;16518
-	dc.w	$0001	;1651a
-	dc.w	$6910	;1651c
+	dc.l	lb_16910	;1651a
 	dc.w	$0000	;1651e
 	dc.w	$0000	;16520
 	dc.w	$1700	;16522
 	dc.w	$0100	;16524
 	dc.w	$0428	;16526
-	dc.w	$0001	;16528
-	dc.w	$6936	;1652a
+	dc.l	lb_16936	;16528
 	dc.w	$0000	;1652c
 	dc.w	$0000	;1652e
 	dc.w	$0300	;16530
 	dc.w	$0038	;16532
 	dc.w	$0229	;16534
-	dc.w	$0001	;16536
-	dc.w	$695c	;16538
+	dc.l	lb_1695c	;16536
 	dc.w	$0001	;1653a
 	dc.w	$65fc	;1653c
 	dc.w	$0300	;1653e
 	dc.w	$00d0	;16540
 	dc.w	$03f8	;16542
-	dc.w	$0001	;16544
-	dc.w	$697e	;16546
+	dc.l	lb_1697e	;16544
 	dc.w	$0001	;16548
 	dc.w	$6602	;1654a
 	dc.w	$3222	;1654c
@@ -39003,9 +39004,11 @@ lb_164fc:
 	dc.w	$00d8	;1656c
 	dc.w	$0617	;1656e
 	dc.w	$ff00	;16570
+lb_16572:
 	dc.w	$0002	;16572
 	dc.w	$00a0	;16574
 	dc.w	$0040	;16576
+lb_16578:
 	dc.w	$0002	;16578
 	dc.w	$00c0	;1657a
 lb_1657c:
@@ -39079,6 +39082,7 @@ lb_1657c:
 	dc.w	$0002	;16602
 	dc.w	$00d0	;16604
 	dc.w	$03f8	;16606
+lb_16608:
 	dc.w	$0000	;16608
 	dc.w	$0000	;1660a
 	dc.w	$0000	;1660c
@@ -39102,6 +39106,7 @@ lb_1657c:
 	dc.w	$02f0	;16630
 	dc.w	$0000	;16632
 	dc.w	$01a0	;16634
+lb_16636:
 	dc.w	$0000	;16636
 	dc.w	$0000	;16638
 	dc.w	$0000	;1663a
@@ -39121,6 +39126,7 @@ lb_1657c:
 	dc.w	$0380	;16656
 	dc.w	$0000	;16658
 	dc.w	$0380	;1665a
+lb_1665c:
 	dc.w	$0000	;1665c
 	dc.w	$0000	;1665e
 	dc.w	$0000	;16660
@@ -39142,6 +39148,7 @@ lb_1657c:
 	dc.w	$03f0	;16680
 	dc.w	$0000	;16682
 	dc.w	$0350	;16684
+lb_16686:
 	dc.w	$0000	;16686
 	dc.w	$0000	;16688
 	dc.w	$0000	;1668a
@@ -39167,6 +39174,7 @@ lb_1657c:
 	dc.w	$0430	;166b2
 	dc.w	$0000	;166b4
 	dc.w	$0300	;166b6
+lb_166b8:
 	dc.w	$0000	;166b8
 	dc.w	$0000	;166ba
 	dc.w	$0000	;166bc
@@ -39188,6 +39196,7 @@ lb_1657c:
 	dc.w	$0480	;166dc
 	dc.w	$00a0	;166de
 	dc.w	$0530	;166e0
+lb_166e2:
 	dc.w	$0000	;166e2
 	dc.w	$0000	;166e4
 	dc.w	$0000	;166e6
@@ -39208,6 +39217,7 @@ lb_166fe:
 	dc.w	$03e0	;16702
 	dc.w	$0000	;16704
 	dc.w	$0480	;16706
+lb_16708:
 	dc.w	$0000	;16708
 	dc.w	$0000	;1670a
 	dc.w	$0000	;1670c
@@ -39227,6 +39237,7 @@ lb_166fe:
 	dc.w	$0050	;16728
 	dc.w	$0088	;1672a
 	dc.w	$0098	;1672c
+lb_1672e:
 	dc.w	$0000	;1672e
 	dc.w	$0000	;16730
 	dc.w	$0000	;16732
@@ -39250,6 +39261,7 @@ lb_166fe:
 	dc.w	$00d0	;16756
 	dc.w	$0150	;16758
 	dc.w	$0180	;1675a
+lb_1675c:
 	dc.w	$0000	;1675c
 	dc.w	$0000	;1675e
 	dc.w	$0000	;16760
@@ -39270,6 +39282,7 @@ lb_166fe:
 lb_1677e:
 	dc.w	$00c0	;1677e
 	dc.w	$0120	;16780
+lb_16782:
 	dc.w	$0000	;16782
 	dc.w	$0000	;16784
 	dc.w	$0000	;16786
@@ -39287,6 +39300,7 @@ lb_1677e:
 	dc.w	$0270	;1679e
 	dc.w	$00e0	;167a0
 	dc.w	$0200	;167a2
+lb_167a4:
 	dc.w	$0000	;167a4
 	dc.w	$0000	;167a6
 	dc.w	$0000	;167a8
@@ -39304,6 +39318,7 @@ lb_1677e:
 	dc.w	$0560	;167c0
 	dc.w	$0000	;167c2
 	dc.w	$0560	;167c4
+lb_167c6:
 	dc.w	$0000	;167c6
 	dc.w	$0000	;167c8
 	dc.w	$0000	;167ca
@@ -39321,6 +39336,7 @@ lb_1677e:
 	dc.w	$0560	;167e2
 	dc.w	$0000	;167e4
 	dc.w	$0560	;167e6
+lb_167e8:
 	dc.w	$0000	;167e8
 	dc.w	$0000	;167ea
 	dc.w	$0000	;167ec
@@ -39338,6 +39354,7 @@ lb_1677e:
 	dc.w	$0550	;16804
 	dc.w	$0150	;16806
 	dc.w	$0550	;16808
+lb_1680a:
 	dc.w	$0000	;1680a
 	dc.w	$0000	;1680c
 	dc.w	$0000	;1680e
@@ -39355,6 +39372,7 @@ lb_1677e:
 	dc.w	$0560	;16826
 	dc.w	$0150	;16828
 	dc.w	$0560	;1682a
+lb_1682c:
 	dc.w	$0000	;1682c
 	dc.w	$0000	;1682e
 	dc.w	$0000	;16830
@@ -39374,6 +39392,7 @@ lb_1677e:
 	dc.w	$05f0	;1684c
 	dc.w	$0000	;1684e
 	dc.w	$05b0	;16850
+lb_16852:
 	dc.w	$0000	;16852
 	dc.w	$0000	;16854
 	dc.w	$0000	;16856
@@ -39393,6 +39412,7 @@ lb_1677e:
 	dc.w	$0200	;16872
 	dc.w	$0080	;16874
 	dc.w	$01a0	;16876
+lb_16878:
 	dc.w	$0000	;16878
 	dc.w	$0000	;1687a
 	dc.w	$0000	;1687c
@@ -39412,6 +39432,7 @@ lb_1677e:
 	dc.w	$0210	;16898
 	dc.w	$0060	;1689a
 	dc.w	$01e0	;1689c
+lb_1689e:
 	dc.w	$0000	;1689e
 	dc.w	$0000	;168a0
 	dc.w	$0000	;168a2
@@ -39431,6 +39452,7 @@ lb_1677e:
 	dc.w	$0338	;168be
 	dc.w	$00d0	;168c0
 	dc.w	$02f0	;168c2
+lb_168c4:
 	dc.w	$0000	;168c4
 	dc.w	$0000	;168c6
 	dc.w	$0000	;168c8
@@ -39450,6 +39472,7 @@ lb_1677e:
 	dc.w	$0388	;168e4
 	dc.w	$0000	;168e6
 	dc.w	$0350	;168e8
+lb_168ea:
 	dc.w	$0000	;168ea
 	dc.w	$0000	;168ec
 	dc.w	$0000	;168ee
@@ -39469,6 +39492,7 @@ lb_1677e:
 	dc.w	$03b8	;1690a
 	dc.w	$0088	;1690c
 	dc.w	$03f8	;1690e
+lb_16910:
 	dc.w	$0000	;16910
 	dc.w	$0000	;16912
 	dc.w	$0000	;16914
@@ -39488,6 +39512,7 @@ lb_1677e:
 	dc.w	$03b0	;16930
 	dc.w	$00e8	;16932
 	dc.w	$03f8	;16934
+lb_16936:
 	dc.w	$0000	;16936
 	dc.w	$0000	;16938
 	dc.w	$0000	;1693a
@@ -39507,6 +39532,7 @@ lb_1677e:
 	dc.w	$0398	;16956
 	dc.w	$0148	;16958
 	dc.w	$03f8	;1695a
+lb_1695c:
 	dc.w	$0000	;1695c
 	dc.w	$0000	;1695e
 	dc.w	$0000	;16960
@@ -39524,6 +39550,7 @@ lb_1677e:
 	dc.w	$0228	;16978
 	dc.w	$0000	;1697a
 	dc.w	$0280	;1697c
+lb_1697e:
 	dc.w	$0000	;1697e
 	dc.w	$0000	;16980
 	dc.w	$0000	;16982
@@ -39541,6 +39568,7 @@ lb_1677e:
 	dc.w	$0350	;1699a
 	dc.w	$0150	;1699c
 	dc.w	$0400	;1699e
+lb_169a0:
 	dc.w	$00e0	;169a0
 	dc.w	$0030	;169a2
 	dc.w	$0110	;169a4
@@ -39785,6 +39813,7 @@ lb_1677e:
 	dc.w	$0608	;16b82
 	dc.w	$0000	;16b84
 	dc.w	$0000	;16b86
+lb_16b88:
 	dc.w	$30ff	;16b88
 	dc.w	$0097	;16b8a
 	dc.w	$00a8	;16b8c
@@ -39899,295 +39928,248 @@ lb_1677e:
 	dc.w	$1900	;16c66
 	dc.w	$00a8	;16c68
 	dc.w	$0158	;16c6a
-	dc.w	$0001	;16c6c
-	dc.w	$6fa6	;16c6e
-	dc.w	$0001	;16c70
-	dc.w	$6efc	;16c72
+	dc.l	lb_16fa6	;16c6c
+	dc.l	lb_16efc	;16c70
 	dc.w	$1900	;16c74
 	dc.w	$0130	;16c76
 	dc.w	$0170	;16c78
-	dc.w	$0001	;16c7a
-	dc.w	$6fd4	;16c7c
-	dc.w	$0001	;16c7e
-	dc.w	$6f02	;16c80
+	dc.l	lb_16fd4	;16c7a
+	dc.l	lb_16f02	;16c7e
 	dc.w	$1900	;16c82
 	dc.w	$0080	;16c84
 	dc.w	$01b0	;16c86
-	dc.w	$0001	;16c88
-	dc.w	$6ffa	;16c8a
+	dc.l	lb_16ffa	;16c88
 	dc.w	$0001	;16c8c
 	dc.w	$6f08	;16c8e
 	dc.w	$1900	;16c90
 	dc.w	$00d0	;16c92
 	dc.w	$01b0	;16c94
-	dc.w	$0001	;16c96
-	dc.w	$7024	;16c98
-	dc.w	$0001	;16c9a
-	dc.w	$6f0e	;16c9c
+	dc.l	lb_17024	;16c96
+	dc.l	lb_16f0e	;16c9a
 	dc.w	$1900	;16c9e
 	dc.w	$0010	;16ca0
 	dc.w	$01d0	;16ca2
-	dc.w	$0001	;16ca4
-	dc.w	$704e	;16ca6
+	dc.l	lb_1704e	;16ca4
 	dc.w	$0001	;16ca8
 	dc.w	$6f14	;16caa
 	dc.w	$1900	;16cac
 	dc.w	$0140	;16cae
 	dc.w	$01d0	;16cb0
-	dc.w	$0001	;16cb2
-	dc.w	$7074	;16cb4
+	dc.l	lb_17074	;16cb2
 	dc.w	$0001	;16cb6
 	dc.w	$6f1a	;16cb8
 	dc.w	$1900	;16cba
 	dc.w	$0078	;16cbc
 	dc.w	$0208	;16cbe
-	dc.w	$0001	;16cc0
-	dc.w	$709a	;16cc2
+	dc.l	lb_1709a	;16cc0
 	dc.w	$0001	;16cc4
 	dc.w	$6f20	;16cc6
 	dc.w	$1900	;16cc8
 	dc.w	$0060	;16cca
 	dc.w	$0250	;16ccc
-	dc.w	$0001	;16cce
-	dc.w	$70c0	;16cd0
+	dc.l	lb_170c0	;16cce
 	dc.w	$0001	;16cd2
 	dc.w	$6f26	;16cd4
 	dc.w	$1900	;16cd6
 	dc.w	$00d8	;16cd8
 	dc.w	$0260	;16cda
-	dc.w	$0001	;16cdc
-	dc.w	$70e6	;16cde
+	dc.l	lb_170e6	;16cdc
 	dc.w	$0001	;16ce0
 	dc.w	$6f2c	;16ce2
 	dc.w	$1900	;16ce4
 	dc.w	$0088	;16ce6
 	dc.w	$0388	;16ce8
-	dc.w	$0001	;16cea
-	dc.w	$710c	;16cec
+	dc.l	lb_1710c	;16cea
 	dc.w	$0001	;16cee
 	dc.w	$6f32	;16cf0
 	dc.w	$1900	;16cf2
 	dc.w	$00c8	;16cf4
 	dc.w	$0388	;16cf6
-	dc.w	$0001	;16cf8
-	dc.w	$710c	;16cfa
+	dc.l	lb_1710c	;16cf8
 	dc.w	$0001	;16cfc
 	dc.w	$6f38	;16cfe
 	dc.w	$1900	;16d00
 	dc.w	$0030	;16d02
 	dc.w	$0410	;16d04
-	dc.w	$0001	;16d06
-	dc.w	$7132	;16d08
+	dc.l	lb_17132	;16d06
 	dc.w	$0001	;16d0a
 	dc.w	$6f3e	;16d0c
 	dc.w	$1900	;16d0e
 	dc.w	$0060	;16d10
 	dc.w	$0400	;16d12
-	dc.w	$0001	;16d14
-	dc.w	$7132	;16d16
+	dc.l	lb_17132	;16d14
 	dc.w	$0001	;16d18
 	dc.w	$6f44	;16d1a
 	dc.w	$1900	;16d1c
 	dc.w	$0120	;16d1e
 	dc.w	$0410	;16d20
-	dc.w	$0001	;16d22
-	dc.w	$7160	;16d24
+	dc.l	lb_17160	;16d22
 	dc.w	$0001	;16d26
 	dc.w	$6f4a	;16d28
 	dc.w	$1900	;16d2a
 	dc.w	$00f0	;16d2c
 	dc.w	$0400	;16d2e
-	dc.w	$0001	;16d30
-	dc.w	$7160	;16d32
+	dc.l	lb_17160	;16d30
 	dc.w	$0001	;16d34
 	dc.w	$6f50	;16d36
 	dc.w	$1900	;16d38
 	dc.w	$0040	;16d3a
 	dc.w	$04d0	;16d3c
-	dc.w	$0001	;16d3e
-	dc.w	$718e	;16d40
+	dc.l	lb_1718e	;16d3e
 	dc.w	$0001	;16d42
 	dc.w	$6f56	;16d44
 	dc.w	$1900	;16d46
 	dc.w	$0110	;16d48
 	dc.w	$04d0	;16d4a
-	dc.w	$0001	;16d4c
-	dc.w	$71b4	;16d4e
+	dc.l	lb_171b4	;16d4c
 	dc.w	$0001	;16d50
 	dc.w	$6f5c	;16d52
 	dc.w	$1900	;16d54
 	dc.w	$0048	;16d56
 	dc.w	$0558	;16d58
-	dc.w	$0001	;16d5a
-	dc.w	$71da	;16d5c
+	dc.l	lb_171da	;16d5a
 	dc.w	$0001	;16d5e
 	dc.w	$6f62	;16d60
 	dc.w	$1900	;16d62
 	dc.w	$0060	;16d64
 	dc.w	$0570	;16d66
-	dc.w	$0001	;16d68
-	dc.w	$71da	;16d6a
+	dc.l	lb_171da	;16d68
 	dc.w	$0001	;16d6c
 	dc.w	$6f68	;16d6e
 	dc.w	$1900	;16d70
 	dc.w	$0108	;16d72
 	dc.w	$0558	;16d74
-	dc.w	$0001	;16d76
-	dc.w	$7218	;16d78
+	dc.l	lb_17218	;16d76
 	dc.w	$0001	;16d7a
 	dc.w	$6f6e	;16d7c
 	dc.w	$1900	;16d7e
 	dc.w	$00f0	;16d80
 	dc.w	$0570	;16d82
-	dc.w	$0001	;16d84
-	dc.w	$7218	;16d86
+	dc.l	lb_17218	;16d84
 	dc.w	$0001	;16d88
 	dc.w	$6f74	;16d8a
 	dc.w	$1900	;16d8c
 	dc.w	$0070	;16d8e
 	dc.w	$0600	;16d90
-	dc.w	$0001	;16d92
-	dc.w	$7256	;16d94
+	dc.l	lb_17256	;16d92
 	dc.w	$0001	;16d96
 	dc.w	$6f7a	;16d98
 	dc.w	$1800	;16d9a
 	dc.w	$0028	;16d9c
 	dc.w	$01f8	;16d9e
-	dc.w	$0001	;16da0
-	dc.w	$7280	;16da2
-	dc.w	$0001	;16da4
-	dc.w	$6ed8	;16da6
+	dc.l	lb_17280	;16da0
+	dc.l	lb_16ed8	;16da4
 	dc.w	$1800	;16da8
 	dc.w	$0128	;16daa
 	dc.w	$01f8	;16dac
-	dc.w	$0001	;16dae
-	dc.w	$72ae	;16db0
-	dc.w	$0001	;16db2
-	dc.w	$6ede	;16db4
+	dc.l	lb_172ae	;16dae
+	dc.l	lb_16ede	;16db2
 	dc.w	$1800	;16db6
 	dc.w	$00a8	;16db8
 	dc.w	$0358	;16dba
-	dc.w	$0001	;16dbc
-	dc.w	$72dc	;16dbe
+	dc.l	lb_172dc	;16dbc
 	dc.w	$0001	;16dc0
 	dc.w	$6ee4	;16dc2
 	dc.w	$1800	;16dc4
 	dc.w	$0048	;16dc6
 	dc.w	$0428	;16dc8
-	dc.w	$0001	;16dca
-	dc.w	$72fe	;16dcc
+	dc.l	lb_172fe	;16dca
 	dc.w	$0001	;16dce
 	dc.w	$6eea	;16dd0
 	dc.w	$1800	;16dd2
 	dc.w	$00c0	;16dd4
 	dc.w	$05a8	;16dd6
-	dc.w	$0001	;16dd8
-	dc.w	$7328	;16dda
+	dc.l	lb_17328	;16dd8
 	dc.w	$0001	;16ddc
 	dc.w	$6ef0	;16dde
 	dc.w	$1a00	;16de0
 	dc.w	$00a8	;16de2
 	dc.w	$0038	;16de4
-	dc.w	$0001	;16de6
-	dc.w	$7366	;16de8
+	dc.l	lb_17366	;16de6
 	dc.w	$0000	;16dea
 	dc.w	$0000	;16dec
 	dc.w	$1a00	;16dee
 	dc.w	$00a8	;16df0
 	dc.w	$0460	;16df2
-	dc.w	$0001	;16df4
-	dc.w	$738c	;16df6
+	dc.l	lb_1738c	;16df4
 	dc.w	$0000	;16df8
 	dc.w	$0000	;16dfa
 	dc.w	$0300	;16dfc
 	dc.w	$0030	;16dfe
 	dc.w	$02e8	;16e00
-	dc.w	$0001	;16e02
-	dc.w	$6f80	;16e04
+	dc.l	lb_16f80	;16e02
 	dc.w	$0001	;16e06
 	dc.w	$6ef6	;16e08
 	dc.w	$1b00	;16e0a
 	dc.w	$0020	;16e0c
 	dc.w	$02d0	;16e0e
-	dc.w	$0001	;16e10
-	dc.w	$73b2	;16e12
+	dc.l	lb_173b2	;16e10
 	dc.w	$0000	;16e14
 	dc.w	$0001	;16e16
 	dc.w	$1c00	;16e18
 	dc.w	$0020	;16e1a
 	dc.w	$02d0	;16e1c
-	dc.w	$0001	;16e1e
-	dc.w	$73b2	;16e20
+	dc.l	lb_173b2	;16e1e
 	dc.w	$0000	;16e22
 	dc.w	$0001	;16e24
 	dc.w	$1d00	;16e26
 	dc.w	$0020	;16e28
 	dc.w	$02d0	;16e2a
-	dc.w	$0001	;16e2c
-	dc.w	$73b2	;16e2e
+	dc.l	lb_173b2	;16e2c
 	dc.w	$0000	;16e30
 	dc.w	$0001	;16e32
 	dc.w	$1b00	;16e34
 	dc.w	$0020	;16e36
 	dc.w	$02d0	;16e38
-	dc.w	$0001	;16e3a
-	dc.w	$73b2	;16e3c
+	dc.l	lb_173b2	;16e3a
 	dc.w	$0000	;16e3e
 	dc.w	$0001	;16e40
 	dc.w	$1c00	;16e42
 	dc.w	$0020	;16e44
 	dc.w	$02d0	;16e46
-	dc.w	$0001	;16e48
-	dc.w	$73b2	;16e4a
+	dc.l	lb_173b2	;16e48
 	dc.w	$0000	;16e4c
 	dc.w	$0001	;16e4e
 	dc.w	$1d00	;16e50
 	dc.w	$0020	;16e52
 	dc.w	$02d0	;16e54
-	dc.w	$0001	;16e56
-	dc.w	$73b2	;16e58
+	dc.l	lb_173b2	;16e56
 	dc.w	$0000	;16e5a
 	dc.w	$0001	;16e5c
 	dc.w	$1b00	;16e5e
 	dc.w	$0130	;16e60
 	dc.w	$02d0	;16e62
-	dc.w	$0001	;16e64
-	dc.w	$73b2	;16e66
+	dc.l	lb_173b2	;16e64
 	dc.w	$0000	;16e68
 	dc.w	$0002	;16e6a
 	dc.w	$1c00	;16e6c
 	dc.w	$0130	;16e6e
 	dc.w	$02d0	;16e70
-	dc.w	$0001	;16e72
-	dc.w	$73b2	;16e74
+	dc.l	lb_173b2	;16e72
 	dc.w	$0000	;16e76
 	dc.w	$0002	;16e78
 	dc.w	$1d00	;16e7a
 	dc.w	$0130	;16e7c
 	dc.w	$02d0	;16e7e
-	dc.w	$0001	;16e80
-	dc.w	$73b2	;16e82
+	dc.l	lb_173b2	;16e80
 	dc.w	$0000	;16e84
 	dc.w	$0002	;16e86
 	dc.w	$1b00	;16e88
 	dc.w	$0130	;16e8a
 	dc.w	$02d0	;16e8c
-	dc.w	$0001	;16e8e
-	dc.w	$73b2	;16e90
+	dc.l	lb_173b2	;16e8e
 	dc.w	$0000	;16e92
 	dc.w	$0002	;16e94
 	dc.w	$1c00	;16e96
 	dc.w	$0130	;16e98
 	dc.w	$02d0	;16e9a
-	dc.w	$0001	;16e9c
-	dc.w	$73b2	;16e9e
+	dc.l	lb_173b2	;16e9c
 	dc.w	$0000	;16ea0
 	dc.w	$0002	;16ea2
 	dc.w	$1d00	;16ea4
 	dc.w	$0130	;16ea6
 	dc.w	$02d0	;16ea8
-	dc.w	$0001	;16eaa
-	dc.w	$73b2	;16eac
+	dc.l	lb_173b2	;16eaa
 	dc.w	$0000	;16eae
 	dc.w	$0002	;16eb0
 	dc.w	$3600	;16eb2
@@ -40209,9 +40191,11 @@ lb_1677e:
 	dc.w	$00d8	;16ed2
 	dc.w	$0618	;16ed4
 	dc.w	$ff00	;16ed6
+lb_16ed8:
 	dc.w	$0002	;16ed8
 	dc.w	$0028	;16eda
 	dc.w	$01f8	;16edc
+lb_16ede:
 	dc.w	$0002	;16ede
 	dc.w	$0128	;16ee0
 	dc.w	$01f8	;16ee2
@@ -40227,15 +40211,18 @@ lb_1677e:
 	dc.w	$0002	;16ef6
 	dc.w	$0030	;16ef8
 	dc.w	$02e8	;16efa
+lb_16efc:
 	dc.w	$0002	;16efc
 	dc.w	$00a8	;16efe
 	dc.w	$0158	;16f00
+lb_16f02:
 	dc.w	$0002	;16f02
 	dc.w	$0130	;16f04
 	dc.w	$0170	;16f06
 	dc.w	$0002	;16f08
 	dc.w	$0080	;16f0a
 	dc.w	$01b0	;16f0c
+lb_16f0e:
 	dc.w	$0002	;16f0e
 	dc.w	$00d0	;16f10
 	dc.w	$01b0	;16f12
@@ -40293,6 +40280,7 @@ lb_1677e:
 	dc.w	$0002	;16f7a
 	dc.w	$0070	;16f7c
 	dc.w	$0600	;16f7e
+lb_16f80:
 	dc.w	$0000	;16f80
 	dc.w	$0000	;16f82
 	dc.w	$0000	;16f84
@@ -40312,6 +40300,7 @@ lb_1677e:
 	dc.w	$0340	;16fa0
 	dc.w	$0000	;16fa2
 	dc.w	$0340	;16fa4
+lb_16fa6:
 	dc.w	$0000	;16fa6
 	dc.w	$0000	;16fa8
 	dc.w	$0000	;16faa
@@ -40335,6 +40324,7 @@ lb_1677e:
 	dc.w	$0180	;16fce
 	dc.w	$00da	;16fd0
 	dc.w	$0180	;16fd2
+lb_16fd4:
 	dc.w	$0000	;16fd4
 	dc.w	$0000	;16fd6
 	dc.w	$0000	;16fd8
@@ -40354,6 +40344,7 @@ lb_1677e:
 	dc.w	$0190	;16ff4
 	dc.w	$0100	;16ff6
 	dc.w	$0170	;16ff8
+lb_16ffa:
 	dc.w	$0000	;16ffa
 	dc.w	$0000	;16ffc
 	dc.w	$0000	;16ffe
@@ -40375,6 +40366,7 @@ lb_1677e:
 	dc.w	$01a8	;1701e
 	dc.w	$0078	;17020
 	dc.w	$01d8	;17022
+lb_17024:
 	dc.w	$0000	;17024
 	dc.w	$0000	;17026
 	dc.w	$0000	;17028
@@ -40396,6 +40388,7 @@ lb_1677e:
 	dc.w	$0180	;17048
 	dc.w	$0100	;1704a
 	dc.w	$01b0	;1704c
+lb_1704e:
 	dc.w	$0000	;1704e
 	dc.w	$0000	;17050
 	dc.w	$0000	;17052
@@ -40415,6 +40408,7 @@ lb_1677e:
 	dc.w	$01c8	;1706e
 	dc.w	$0000	;17070
 	dc.w	$0230	;17072
+lb_17074:
 	dc.w	$0000	;17074
 	dc.w	$0000	;17076
 	dc.w	$0000	;17078
@@ -40434,6 +40428,7 @@ lb_1677e:
 	dc.w	$0190	;17094
 	dc.w	$0150	;17096
 	dc.w	$0230	;17098
+lb_1709a:
 	dc.w	$0000	;1709a
 	dc.w	$0000	;1709c
 	dc.w	$0000	;1709e
@@ -40453,6 +40448,7 @@ lb_1677e:
 	dc.w	$0208	;170ba
 	dc.w	$00a8	;170bc
 	dc.w	$0258	;170be
+lb_170c0:
 	dc.w	$0000	;170c0
 	dc.w	$0000	;170c2
 	dc.w	$0000	;170c4
@@ -40472,6 +40468,7 @@ lb_1677e:
 	dc.w	$0288	;170e0
 	dc.w	$0000	;170e2
 	dc.w	$0200	;170e4
+lb_170e6:
 	dc.w	$0000	;170e6
 	dc.w	$0000	;170e8
 	dc.w	$0000	;170ea
@@ -40491,6 +40488,7 @@ lb_1677e:
 	dc.w	$0288	;17106
 	dc.w	$00a8	;17108
 	dc.w	$0268	;1710a
+lb_1710c:
 	dc.w	$0000	;1710c
 	dc.w	$0000	;1710e
 	dc.w	$0000	;17110
@@ -40510,6 +40508,7 @@ lb_1677e:
 	dc.w	$03d8	;1712c
 	dc.w	$0060	;1712e
 	dc.w	$0390	;17130
+lb_17132:
 	dc.w	$0000	;17132
 	dc.w	$0000	;17134
 	dc.w	$0000	;17136
@@ -40533,6 +40532,7 @@ lb_1677e:
 	dc.w	$0400	;1715a
 	dc.w	$0000	;1715c
 	dc.w	$03b0	;1715e
+lb_17160:
 	dc.w	$0000	;17160
 	dc.w	$0000	;17162
 	dc.w	$0000	;17164
@@ -40556,6 +40556,7 @@ lb_1677e:
 	dc.w	$03e8	;17188
 	dc.w	$00b8	;1718a
 	dc.w	$03c8	;1718c
+lb_1718e:
 	dc.w	$0000	;1718e
 	dc.w	$0000	;17190
 	dc.w	$0000	;17192
@@ -40575,6 +40576,7 @@ lb_1677e:
 	dc.w	$04e0	;171ae
 	dc.w	$0020	;171b0
 	dc.w	$04e0	;171b2
+lb_171b4:
 	dc.w	$0000	;171b4
 	dc.w	$0000	;171b6
 	dc.w	$0000	;171b8
@@ -40594,6 +40596,7 @@ lb_1677e:
 	dc.w	$04e0	;171d4
 	dc.w	$00d8	;171d6
 	dc.w	$04c8	;171d8
+lb_171da:
 	dc.w	$0000	;171da
 	dc.w	$0000	;171dc
 	dc.w	$0000	;171de
@@ -40625,6 +40628,7 @@ lb_1677e:
 	dc.w	$0588	;17212
 	dc.w	$0030	;17214
 	dc.w	$0570	;17216
+lb_17218:
 	dc.w	$0000	;17218
 	dc.w	$0000	;1721a
 	dc.w	$0000	;1721c
@@ -40656,6 +40660,7 @@ lb_1677e:
 	dc.w	$0558	;17250
 	dc.w	$00f0	;17252
 	dc.w	$0540	;17254
+lb_17256:
 	dc.w	$0000	;17256
 	dc.w	$0000	;17258
 	dc.w	$0000	;1725a
@@ -40677,6 +40682,7 @@ lb_1677e:
 	dc.w	$05b8	;1727a
 	dc.w	$0078	;1727c
 	dc.w	$0618	;1727e
+lb_17280:
 	dc.w	$0000	;17280
 	dc.w	$0000	;17282
 	dc.w	$0000	;17284
@@ -40700,6 +40706,7 @@ lb_1677e:
 	dc.w	$0230	;172a8
 	dc.w	$0000	;172aa
 	dc.w	$01c0	;172ac
+lb_172ae:
 	dc.w	$0000	;172ae
 	dc.w	$0000	;172b0
 	dc.w	$0000	;172b2
@@ -40723,6 +40730,7 @@ lb_1677e:
 	dc.w	$01f8	;172d6
 	dc.w	$00d0	;172d8
 	dc.w	$01e0	;172da
+lb_172dc:
 	dc.w	$0000	;172dc
 	dc.w	$0000	;172de
 	dc.w	$0000	;172e0
@@ -40740,6 +40748,7 @@ lb_1677e:
 	dc.w	$0330	;172f8
 	dc.w	$00a8	;172fa
 	dc.w	$0368	;172fc
+lb_172fe:
 	dc.w	$0000	;172fe
 	dc.w	$0000	;17300
 	dc.w	$0000	;17302
@@ -40761,6 +40770,7 @@ lb_1677e:
 	dc.w	$0440	;17322
 	dc.w	$0000	;17324
 	dc.w	$0400	;17326
+lb_17328:
 	dc.w	$0000	;17328
 	dc.w	$0000	;1732a
 	dc.w	$0000	;1732c
@@ -40792,6 +40802,7 @@ lb_1677e:
 	dc.w	$05b8	;17360
 	dc.w	$0078	;17362
 	dc.w	$0598	;17364
+lb_17366:
 	dc.w	$0000	;17366
 	dc.w	$0000	;17368
 	dc.w	$0000	;1736a
@@ -40811,6 +40822,7 @@ lb_1677e:
 	dc.w	$0120	;17386
 	dc.w	$0000	;17388
 	dc.w	$0120	;1738a
+lb_1738c:
 	dc.w	$0000	;1738c
 	dc.w	$0000	;1738e
 	dc.w	$0000	;17390
@@ -40830,6 +40842,7 @@ lb_1677e:
 	dc.w	$0540	;173ac
 	dc.w	$0000	;173ae
 	dc.w	$0540	;173b0
+lb_173b2:
 	dc.w	$0000	;173b2
 	dc.w	$0000	;173b4
 	dc.w	$0000	;173b6
@@ -40859,6 +40872,7 @@ lb_1677e:
 	dc.w	$02c8	;173e6
 	dc.w	$0070	;173e8
 	dc.w	$0300	;173ea
+lb_173ec:
 	dc.w	$00a8	;173ec
 	dc.w	$0038	;173ee
 	dc.w	$0048	;173f0
@@ -41131,6 +41145,7 @@ lb_1677e:
 	dc.w	$0600	;17606
 	dc.w	$0000	;17608
 	dc.w	$0000	;1760a
+lb_1760c:
 	dc.w	$4400	;1760c
 	dc.w	$0040	;1760e
 	dc.w	$000b	;17610
@@ -41236,15 +41251,13 @@ lb_1677e:
 	dc.w	$4000	;176d8
 	dc.w	$000c	;176da
 	dc.w	$00f4	;176dc
-	dc.w	$0001	;176de
-	dc.w	$77aa	;176e0
+	dc.l	lb_177aa	;176de
 	dc.w	$0000	;176e2
 	dc.w	$0000	;176e4
 	dc.w	$4100	;176e6
 	dc.w	$0144	;176e8
 	dc.w	$00f4	;176ea
-	dc.w	$0001	;176ec
-	dc.w	$77d8	;176ee
+	dc.l	lb_177d8	;176ec
 	dc.w	$0000	;176f0
 	dc.w	$0000	;176f2
 	dc.w	$4d00	;176f4
@@ -41280,18 +41293,17 @@ lb_1677e:
 	dc.w	$4000	;17730
 	dc.w	$0074	;17732
 	dc.w	$01a4	;17734
-	dc.w	$0001	;17736
-	dc.w	$774e	;17738
+	dc.l	lb_1774e	;17736
 	dc.w	$0000	;1773a
 	dc.w	$0000	;1773c
 	dc.w	$4100	;1773e
 	dc.w	$00dc	;17740
 	dc.w	$01a4	;17742
-	dc.w	$0001	;17744
-	dc.w	$777c	;17746
+	dc.l	lb_1777c	;17744
 	dc.w	$0000	;17748
 	dc.w	$0000	;1774a
 	dc.w	$ff00	;1774c
+lb_1774e:
 	dc.w	$0000	;1774e
 	dc.w	$0000	;17750
 	dc.w	$0000	;17752
@@ -41315,6 +41327,7 @@ lb_1677e:
 	dc.w	$01c0	;17776
 	dc.w	$0090	;17778
 	dc.w	$01c0	;1777a
+lb_1777c:
 	dc.w	$0000	;1777c
 	dc.w	$0000	;1777e
 	dc.w	$0000	;17780
@@ -41338,6 +41351,7 @@ lb_1677e:
 	dc.w	$0170	;177a4
 	dc.w	$00f0	;177a6
 	dc.w	$0170	;177a8
+lb_177aa:
 	dc.w	$0000	;177aa
 	dc.w	$0000	;177ac
 	dc.w	$0000	;177ae
@@ -41361,6 +41375,7 @@ lb_1677e:
 	dc.w	$00f8	;177d2
 	dc.w	$0028	;177d4
 	dc.w	$0118	;177d6
+lb_177d8:
 	dc.w	$0000	;177d8
 	dc.w	$0000	;177da
 	dc.w	$0000	;177dc
@@ -41384,6 +41399,7 @@ lb_1677e:
 	dc.w	$00c8	;17800
 	dc.w	$0150	;17802
 	dc.w	$00c8	;17804
+lb_17806:
 	dc.w	$00a8	;17806
 	dc.w	$0028	;17808
 	dc.w	$0018	;1780a
@@ -41392,6 +41408,7 @@ lb_1677e:
 	dc.w	$0038	;17810
 	dc.w	$0000	;17812
 	dc.w	$0000	;17814
+lb_17816:
 	dc.w	$300b	;17816
 	dc.w	$00a8	;17818
 	dc.w	$00e8	;1781a
@@ -41667,134 +41684,114 @@ lb_1677e:
 	dc.w	$2200	;17a36
 	dc.w	$00d8	;17a38
 	dc.w	$0150	;17a3a
-	dc.w	$0001	;17a3c
-	dc.w	$7c0e	;17a3e
+	dc.l	lb_17c0e	;17a3c
 	dc.w	$0000	;17a40
 	dc.w	$0000	;17a42
 	dc.w	$2300	;17a44
 	dc.w	$0090	;17a46
 	dc.w	$0188	;17a48
-	dc.w	$0001	;17a4a
-	dc.w	$7c34	;17a4c
+	dc.l	lb_17c34	;17a4a
 	dc.w	$0000	;17a4e
 	dc.w	$0000	;17a50
 	dc.w	$2200	;17a52
 	dc.w	$00c0	;17a54
 	dc.w	$0188	;17a56
-	dc.w	$0001	;17a58
-	dc.w	$7c5a	;17a5a
+	dc.l	lb_17c5a	;17a58
 	dc.w	$0000	;17a5c
 	dc.w	$0000	;17a5e
 	dc.w	$2300	;17a60
 	dc.w	$0068	;17a62
 	dc.w	$0230	;17a64
-	dc.w	$0001	;17a66
-	dc.w	$7c80	;17a68
+	dc.l	lb_17c80	;17a66
 	dc.w	$0000	;17a6a
 	dc.w	$0000	;17a6c
 	dc.w	$2200	;17a6e
 	dc.w	$00e8	;17a70
 	dc.w	$0230	;17a72
-	dc.w	$0001	;17a74
-	dc.w	$7ca6	;17a76
+	dc.l	lb_17ca6	;17a74
 	dc.w	$0000	;17a78
 	dc.w	$0000	;17a7a
 	dc.w	$2200	;17a7c
 	dc.w	$00d0	;17a7e
 	dc.w	$0278	;17a80
-	dc.w	$0001	;17a82
-	dc.w	$7ccc	;17a84
+	dc.l	lb_17ccc	;17a82
 	dc.w	$0000	;17a86
 	dc.w	$0000	;17a88
 	dc.w	$2300	;17a8a
 	dc.w	$0088	;17a8c
 	dc.w	$02b0	;17a8e
-	dc.w	$0001	;17a90
-	dc.w	$7cf2	;17a92
+	dc.l	lb_17cf2	;17a90
 	dc.w	$0000	;17a94
 	dc.w	$0000	;17a96
 	dc.w	$2200	;17a98
 	dc.w	$0030	;17a9a
 	dc.w	$0498	;17a9c
-	dc.w	$0001	;17a9e
-	dc.w	$7d18	;17aa0
+	dc.l	lb_17d18	;17a9e
 	dc.w	$0000	;17aa2
 	dc.w	$0000	;17aa4
 	dc.w	$2300	;17aa6
 	dc.w	$0120	;17aa8
 	dc.w	$0498	;17aaa
-	dc.w	$0001	;17aac
-	dc.w	$7d3e	;17aae
+	dc.l	lb_17d3e	;17aac
 	dc.w	$0000	;17ab0
 	dc.w	$0000	;17ab2
 	dc.w	$2300	;17ab4
 	dc.w	$0058	;17ab6
 	dc.w	$0550	;17ab8
-	dc.w	$0001	;17aba
-	dc.w	$7d64	;17abc
+	dc.l	lb_17d64	;17aba
 	dc.w	$0000	;17abe
 	dc.w	$0000	;17ac0
 	dc.w	$2200	;17ac2
 	dc.w	$00f8	;17ac4
 	dc.w	$0550	;17ac6
-	dc.w	$0001	;17ac8
-	dc.w	$7d8a	;17aca
+	dc.l	lb_17d8a	;17ac8
 	dc.w	$0000	;17acc
 	dc.w	$0000	;17ace
 	dc.w	$2200	;17ad0
 	dc.w	$0018	;17ad2
 	dc.w	$0620	;17ad4
-	dc.w	$0001	;17ad6
-	dc.w	$7db0	;17ad8
+	dc.l	lb_17db0	;17ad6
 	dc.w	$0000	;17ada
 	dc.w	$0000	;17adc
 	dc.w	$2300	;17ade
 	dc.w	$0138	;17ae0
 	dc.w	$0620	;17ae2
-	dc.w	$0001	;17ae4
-	dc.w	$7dd6	;17ae6
+	dc.l	lb_17dd6	;17ae4
 	dc.w	$0000	;17ae8
 	dc.w	$0000	;17aea
 	dc.w	$2d00	;17aec
 	dc.w	$0028	;17aee
 	dc.w	$0338	;17af0
-	dc.w	$0001	;17af2
-	dc.w	$7dfc	;17af4
+	dc.l	lb_17dfc	;17af2
 	dc.w	$0001	;17af6
 	dc.w	$7b66	;17af8
 	dc.w	$2d00	;17afa
 	dc.w	$00a8	;17afc
 	dc.w	$03b8	;17afe
-	dc.w	$0001	;17b00
-	dc.w	$7dfc	;17b02
+	dc.l	lb_17dfc	;17b00
 	dc.w	$0001	;17b04
 	dc.w	$7b80	;17b06
 	dc.w	$2d00	;17b08
 	dc.w	$0078	;17b0a
 	dc.w	$03e8	;17b0c
-	dc.w	$0001	;17b0e
-	dc.w	$7e22	;17b10
+	dc.l	lb_17e22	;17b0e
 	dc.w	$0001	;17b12
 	dc.w	$7b92	;17b14
 	dc.w	$2d00	;17b16
 	dc.w	$0070	;17b18
 	dc.w	$04e0	;17b1a
-	dc.w	$0001	;17b1c
-	dc.w	$7e54	;17b1e
+	dc.l	lb_17e54	;17b1c
 	dc.w	$0001	;17b20
 	dc.w	$7ba4	;17b22
 	dc.w	$0300	;17b24
 	dc.w	$00a8	;17b26
 	dc.w	$01f0	;17b28
-	dc.w	$0001	;17b2a
-	dc.w	$7bbe	;17b2c
-	dc.w	$0001	;17b2e
-	dc.w	$7b5a	;17b30
+	dc.l	lb_17bbe	;17b2a
+	dc.l	lb_17b5a	;17b2e
 	dc.w	$0300	;17b32
 	dc.w	$00a8	;17b34
 	dc.w	$0460	;17b36
-	dc.w	$0001	;17b38
-	dc.w	$7be4	;17b3a
+	dc.l	lb_17be4	;17b38
 	dc.w	$0001	;17b3c
 	dc.w	$7b60	;17b3e
 	dc.w	$3100	;17b40
@@ -41810,6 +41807,7 @@ lb_1677e:
 	dc.w	$0107	;17b54
 	dc.w	$0678	;17b56
 	dc.w	$ff00	;17b58
+lb_17b5a:
 	dc.w	$0002	;17b5a
 	dc.w	$00a8	;17b5c
 	dc.w	$01f0	;17b5e
@@ -41860,6 +41858,7 @@ lb_1677e:
 	dc.w	$0530	;17bb8
 	dc.w	$0058	;17bba
 	dc.w	$04f8	;17bbc
+lb_17bbe:
 	dc.w	$0000	;17bbe
 	dc.w	$0000	;17bc0
 	dc.w	$0000	;17bc2
@@ -41879,6 +41878,7 @@ lb_1677e:
 	dc.w	$01f0	;17bde
 	dc.w	$00a8	;17be0
 	dc.w	$0228	;17be2
+lb_17be4:
 	dc.w	$0000	;17be4
 	dc.w	$0000	;17be6
 	dc.w	$0000	;17be8
@@ -41900,6 +41900,7 @@ lb_1677e:
 	dc.w	$04e0	;17c08
 	dc.w	$0050	;17c0a
 	dc.w	$04a0	;17c0c
+lb_17c0e:
 	dc.w	$0000	;17c0e
 	dc.w	$0000	;17c10
 	dc.w	$0000	;17c12
@@ -41919,6 +41920,7 @@ lb_1677e:
 	dc.w	$0190	;17c2e
 	dc.w	$0118	;17c30
 	dc.w	$01c8	;17c32
+lb_17c34:
 	dc.w	$0000	;17c34
 	dc.w	$0000	;17c36
 	dc.w	$0000	;17c38
@@ -41938,6 +41940,7 @@ lb_1677e:
 	dc.w	$01f0	;17c54
 	dc.w	$0040	;17c56
 	dc.w	$01f0	;17c58
+lb_17c5a:
 	dc.w	$0000	;17c5a
 	dc.w	$0000	;17c5c
 	dc.w	$0000	;17c5e
@@ -41957,6 +41960,7 @@ lb_1677e:
 	dc.w	$01f0	;17c7a
 	dc.w	$0040	;17c7c
 	dc.w	$01f0	;17c7e
+lb_17c80:
 	dc.w	$0000	;17c80
 	dc.w	$0000	;17c82
 	dc.w	$0000	;17c84
@@ -41976,6 +41980,7 @@ lb_1677e:
 	dc.w	$0250	;17ca0
 	dc.w	$0048	;17ca2
 	dc.w	$0238	;17ca4
+lb_17ca6:
 	dc.w	$0000	;17ca6
 	dc.w	$0000	;17ca8
 	dc.w	$0000	;17caa
@@ -41995,6 +42000,7 @@ lb_1677e:
 	dc.w	$0250	;17cc6
 	dc.w	$00d8	;17cc8
 	dc.w	$0238	;17cca
+lb_17ccc:
 	dc.w	$0000	;17ccc
 	dc.w	$0000	;17cce
 	dc.w	$0000	;17cd0
@@ -42014,6 +42020,7 @@ lb_1677e:
 	dc.w	$0298	;17cec
 	dc.w	$00c0	;17cee
 	dc.w	$0280	;17cf0
+lb_17cf2:
 	dc.w	$0000	;17cf2
 	dc.w	$0000	;17cf4
 	dc.w	$0000	;17cf6
@@ -42033,6 +42040,7 @@ lb_1677e:
 	dc.w	$02e0	;17d12
 	dc.w	$0058	;17d14
 	dc.w	$02b8	;17d16
+lb_17d18:
 	dc.w	$0000	;17d18
 	dc.w	$0000	;17d1a
 	dc.w	$0000	;17d1c
@@ -42052,6 +42060,7 @@ lb_1677e:
 	dc.w	$04c0	;17d38
 	dc.w	$0018	;17d3a
 	dc.w	$04a8	;17d3c
+lb_17d3e:
 	dc.w	$0000	;17d3e
 	dc.w	$0000	;17d40
 	dc.w	$0000	;17d42
@@ -42071,6 +42080,7 @@ lb_1677e:
 	dc.w	$04c0	;17d5e
 	dc.w	$00a8	;17d60
 	dc.w	$0448	;17d62
+lb_17d64:
 	dc.w	$0000	;17d64
 	dc.w	$0000	;17d66
 	dc.w	$0000	;17d68
@@ -42090,6 +42100,7 @@ lb_1677e:
 	dc.w	$0590	;17d84
 	dc.w	$0000	;17d86
 	dc.w	$0540	;17d88
+lb_17d8a:
 	dc.w	$0000	;17d8a
 	dc.w	$0000	;17d8c
 	dc.w	$0000	;17d8e
@@ -42109,6 +42120,7 @@ lb_1677e:
 	dc.w	$0540	;17daa
 	dc.w	$0100	;17dac
 	dc.w	$0590	;17dae
+lb_17db0:
 	dc.w	$0000	;17db0
 	dc.w	$0000	;17db2
 	dc.w	$0000	;17db4
@@ -42128,6 +42140,7 @@ lb_1677e:
 	dc.w	$0650	;17dd0
 	dc.w	$0000	;17dd2
 	dc.w	$0630	;17dd4
+lb_17dd6:
 	dc.w	$0000	;17dd6
 	dc.w	$0000	;17dd8
 	dc.w	$0000	;17dda
@@ -42147,6 +42160,7 @@ lb_1677e:
 	dc.w	$0630	;17df6
 	dc.w	$0130	;17df8
 	dc.w	$0650	;17dfa
+lb_17dfc:
 	dc.w	$0000	;17dfc
 	dc.w	$0000	;17dfe
 	dc.w	$0000	;17e00
@@ -42166,6 +42180,7 @@ lb_1677e:
 	dc.w	$03b0	;17e1c
 	dc.w	$0000	;17e1e
 	dc.w	$03b0	;17e20
+lb_17e22:
 	dc.w	$0000	;17e22
 	dc.w	$0000	;17e24
 	dc.w	$0000	;17e26
@@ -42191,6 +42206,7 @@ lb_1677e:
 	dc.w	$03f8	;17e4e
 	dc.w	$0050	;17e50
 	dc.w	$0450	;17e52
+lb_17e54:
 	dc.w	$0000	;17e54
 	dc.w	$0000	;17e56
 	dc.w	$0000	;17e58
@@ -42216,6 +42232,7 @@ lb_1677e:
 	dc.w	$0568	;17e80
 	dc.w	$0040	;17e82
 	dc.w	$0500	;17e84
+lb_17e86:
 	dc.w	$0028	;17e86
 	dc.w	$00c8	;17e88
 	dc.w	$0128	;17e8a
@@ -42508,6 +42525,7 @@ lb_1677e:
 	dc.w	$0650	;180c8
 	dc.w	$0000	;180ca
 	dc.w	$0000	;180cc
+lb_180ce:
 	dc.w	$3006	;180ce
 	dc.w	$0010	;180d0
 	dc.w	$00c0	;180d2
@@ -42586,15 +42604,13 @@ lb_1677e:
 	dc.w	$2500	;18164
 	dc.w	$00b8	;18166
 	dc.w	$0070	;18168
-	dc.w	$0001	;1816a
-	dc.w	$858c	;1816c
+	dc.l	lb_1858c	;1816a
 	dc.w	$0000	;1816e
 	dc.w	$0000	;18170
 	dc.w	$2400	;18172
 	dc.w	$0058	;18174
 	dc.w	$0090	;18176
-	dc.w	$0001	;18178
-	dc.w	$85b6	;1817a
+	dc.l	lb_185b6	;18178
 	dc.w	$0000	;1817c
 	dc.w	$0000	;1817e
 	dc.w	$2400	;18180
@@ -42765,8 +42781,7 @@ lb_18244:
 	dc.w	$0300	;182fa
 	dc.w	$00a0	;182fc
 	dc.w	$0160	;182fe
-	dc.w	$0001	;18300
-	dc.w	$83d2	;18302
+	dc.l	lb_183d2	;18300
 	dc.w	$0001	;18304
 lb_18306:
 	dc.w	$833c	;18306
@@ -42879,6 +42894,7 @@ lb_183c6:
 	dc.w	$0380	;183cc
 	dc.w	$00b0	;183ce
 	dc.w	$0398	;183d0
+lb_183d2:
 	dc.w	$0000	;183d2
 	dc.w	$0000	;183d4
 	dc.w	$0000	;183d6
@@ -43112,6 +43128,7 @@ lb_18566:
 	dc.w	$0398	;18586
 	dc.w	$0098	;18588
 	dc.w	$03b8	;1858a
+lb_1858c:
 	dc.w	$0000	;1858c
 	dc.w	$0000	;1858e
 	dc.w	$0000	;18590
@@ -43133,6 +43150,7 @@ lb_18566:
 	dc.w	$0090	;185b0
 	dc.w	$0060	;185b2
 	dc.w	$0090	;185b4
+lb_185b6:
 	dc.w	$0000	;185b6
 	dc.w	$0000	;185b8
 	dc.w	$0000	;185ba
@@ -43337,6 +43355,7 @@ lb_18714:
 	dc.w	$02c0	;18734
 	dc.w	$0040	;18736
 	dc.w	$0310	;18738
+lb_1873a:
 	dc.w	$0070	;1873a
 	dc.w	$0060	;1873c
 	dc.w	$0098	;1873e
@@ -43608,11 +43627,11 @@ lb_1890e:
 	dc.w	$0448	;1894c
 	dc.w	$0000	;1894e
 	dc.w	$0000	;18950
+lb_18952:
 	dc.w	$4700	;18952
 	dc.w	$0000	;18954
 	dc.w	$0000	;18956
-	dc.w	$0001	;18958
-	dc.w	$8c86	;1895a
+	dc.l	lb_18c86	;18958
 	dc.w	$3008	;1895c
 	dc.w	$0138	;1895e
 	dc.w	$0040	;18960
@@ -43695,248 +43714,215 @@ lb_189ce:
 	dc.w	$1f00	;189f8
 	dc.w	$0088	;189fa
 	dc.w	$0080	;189fc
-	dc.w	$0001	;189fe
-	dc.w	$8d06	;18a00
+	dc.l	lb_18d06	;189fe
 	dc.w	$0000	;18a02
 	dc.w	$0000	;18a04
 	dc.w	$1f00	;18a06
 	dc.w	$0060	;18a08
 	dc.w	$00e8	;18a0a
-	dc.w	$0001	;18a0c
-	dc.w	$8d28	;18a0e
+	dc.l	lb_18d28	;18a0c
 	dc.w	$0000	;18a10
 	dc.w	$0000	;18a12
 	dc.w	$1f00	;18a14
 	dc.w	$0090	;18a16
 	dc.w	$0118	;18a18
-	dc.w	$0001	;18a1a
-	dc.w	$8d4e	;18a1c
+	dc.l	lb_18d4e	;18a1a
 	dc.w	$0000	;18a1e
 	dc.w	$0000	;18a20
 	dc.w	$1f00	;18a22
 	dc.w	$0128	;18a24
 	dc.w	$0140	;18a26
-	dc.w	$0001	;18a28
-	dc.w	$8d70	;18a2a
+	dc.l	lb_18d70	;18a28
 	dc.w	$0000	;18a2c
 	dc.w	$0000	;18a2e
 	dc.w	$1f00	;18a30
 	dc.w	$0048	;18a32
 	dc.w	$0180	;18a34
-	dc.w	$0001	;18a36
-	dc.w	$8d92	;18a38
+	dc.l	lb_18d92	;18a36
 	dc.w	$0000	;18a3a
 	dc.w	$0000	;18a3c
 	dc.w	$1f00	;18a3e
 	dc.w	$0138	;18a40
 	dc.w	$01c0	;18a42
-	dc.w	$0001	;18a44
-	dc.w	$8e00	;18a46
+	dc.l	lb_18e00	;18a44
 	dc.w	$0000	;18a48
 	dc.w	$0000	;18a4a
 	dc.w	$1f00	;18a4c
 	dc.w	$00c8	;18a4e
 	dc.w	$01d0	;18a50
-	dc.w	$0001	;18a52
-	dc.w	$8db8	;18a54
+	dc.l	lb_18db8	;18a52
 	dc.w	$0000	;18a56
 	dc.w	$0000	;18a58
 	dc.w	$1f00	;18a5a
 	dc.w	$0018	;18a5c
 	dc.w	$01f0	;18a5e
-	dc.w	$0001	;18a60
-	dc.w	$8dde	;18a62
+	dc.l	lb_18dde	;18a60
 	dc.w	$0000	;18a64
 	dc.w	$0000	;18a66
 	dc.w	$1f00	;18a68
 	dc.w	$0068	;18a6a
 	dc.w	$0240	;18a6c
-	dc.w	$0001	;18a6e
-	dc.w	$8e22	;18a70
+	dc.l	lb_18e22	;18a6e
 	dc.w	$0000	;18a72
 	dc.w	$0000	;18a74
 	dc.w	$1f00	;18a76
 	dc.w	$00d8	;18a78
 	dc.w	$0380	;18a7a
-	dc.w	$0001	;18a7c
-	dc.w	$8e48	;18a7e
+	dc.l	lb_18e48	;18a7c
 	dc.w	$0000	;18a80
 	dc.w	$0000	;18a82
 	dc.w	$1f00	;18a84
 	dc.w	$00b0	;18a86
 	dc.w	$0388	;18a88
-	dc.w	$0001	;18a8a
-	dc.w	$8e48	;18a8c
+	dc.l	lb_18e48	;18a8a
 	dc.w	$0000	;18a8e
 lb_18a90:
 	dc.w	$0000	;18a90
 	dc.w	$1f00	;18a92
 	dc.w	$0010	;18a94
 	dc.w	$0388	;18a96
-	dc.w	$0001	;18a98
-	dc.w	$8eba	;18a9a
+	dc.l	lb_18eba	;18a98
 	dc.w	$0000	;18a9c
 	dc.w	$0000	;18a9e
 	dc.w	$1f00	;18aa0
 	dc.w	$00d0	;18aa2
 	dc.w	$03e8	;18aa4
-	dc.w	$0001	;18aa6
-	dc.w	$8e6e	;18aa8
+	dc.l	lb_18e6e	;18aa6
 	dc.w	$0000	;18aaa
 	dc.w	$0000	;18aac
 	dc.w	$1f00	;18aae
 	dc.w	$00d8	;18ab0
 	dc.w	$04b0	;18ab2
-	dc.w	$0001	;18ab4
-	dc.w	$8e94	;18ab6
+	dc.l	lb_18e94	;18ab4
 	dc.w	$0000	;18ab8
 	dc.w	$0000	;18aba
 	dc.w	$1f00	;18abc
 	dc.w	$0128	;18abe
 	dc.w	$0520	;18ac0
-	dc.w	$0001	;18ac2
-	dc.w	$8edc	;18ac4
+	dc.l	lb_18edc	;18ac2
 	dc.w	$0000	;18ac6
 	dc.w	$0000	;18ac8
 	dc.w	$1f00	;18aca
 	dc.w	$0020	;18acc
 	dc.w	$0538	;18ace
-	dc.w	$0001	;18ad0
-	dc.w	$8f02	;18ad2
+	dc.l	lb_18f02	;18ad0
 	dc.w	$0000	;18ad4
 	dc.w	$0000	;18ad6
 	dc.w	$2e00	;18ad8
 	dc.w	$0100	;18ada
 	dc.w	$0060	;18adc
-	dc.w	$0001	;18ade
-	dc.w	$8f70	;18ae0
-	dc.w	$0001	;18ae2
-	dc.w	$8ca0	;18ae4
+	dc.l	lb_18f70	;18ade
+	dc.l	lb_18ca0	;18ae2
 	dc.w	$2e00	;18ae6
 	dc.w	$00a0	;18ae8
 	dc.w	$0450	;18aea
-	dc.w	$0001	;18aec
-	dc.w	$8f9a	;18aee
+	dc.l	lb_18f9a	;18aec
 	dc.w	$0001	;18af0
 	dc.w	$8ca6	;18af2
 	dc.w	$2e00	;18af4
 	dc.w	$0098	;18af6
 	dc.w	$0558	;18af8
-	dc.w	$0001	;18afa
-	dc.w	$8fc0	;18afc
+	dc.l	lb_18fc0	;18afa
 	dc.w	$0001	;18afe
 	dc.w	$8cac	;18b00
 	dc.w	$2e00	;18b02
 	dc.w	$00e0	;18b04
 	dc.w	$0540	;18b06
-	dc.w	$0001	;18b08
-	dc.w	$8fc0	;18b0a
+	dc.l	lb_18fc0	;18b08
 	dc.w	$0001	;18b0c
 	dc.w	$8cb2	;18b0e
 	dc.w	$2000	;18b10
 	dc.w	$00d8	;18b12
 	dc.w	$0220	;18b14
-	dc.w	$0001	;18b16
-	dc.w	$8ff2	;18b18
-	dc.w	$0001	;18b1a
-	dc.w	$8cb8	;18b1c
+	dc.l	lb_18ff2	;18b16
+	dc.l	lb_18cb8	;18b1a
 	dc.w	$2000	;18b1e
 	dc.w	$0048	;18b20
 	dc.w	$00b8	;18b22
-	dc.w	$0001	;18b24
-	dc.w	$9018	;18b26
-	dc.w	$0001	;18b28
-	dc.w	$8cbe	;18b2a
+	dc.l	lb_19018	;18b24
+	dc.l	lb_18cbe	;18b28
 	dc.w	$2000	;18b2c
 	dc.w	$0138	;18b2e
 	dc.w	$0258	;18b30
-	dc.w	$0001	;18b32
-	dc.w	$903e	;18b34
+	dc.l	lb_1903e	;18b32
 	dc.w	$0001	;18b36
 	dc.w	$8cc4	;18b38
 	dc.w	$2000	;18b3a
 	dc.w	$00d0	;18b3c
 	dc.w	$0278	;18b3e
-	dc.w	$0001	;18b40
-	dc.w	$9064	;18b42
+	dc.l	lb_19064	;18b40
 	dc.w	$0001	;18b44
 	dc.w	$8cca	;18b46
 	dc.w	$2000	;18b48
 	dc.w	$00c8	;18b4a
 	dc.w	$02b8	;18b4c
-	dc.w	$0001	;18b4e
-lb_18b50:
-	dc.w	$908a	;18b50
+	dc.l	lb_1908a	;18b4e
+lb_18b50	EQU	$18b50
+EXT_7c0398	EQU	$7C0398
+EXT_7fbbd4	EQU	$7FBBD4
+EXT_7c038c	EQU	$7C038C
+EXT_7c03cc	EQU	$7C03CC
+EXT_7c02cc	EQU	$7C02CC
+EXT_7f8580	EQU	$7F8580
 	dc.w	$0001	;18b52
 	dc.w	$8cd0	;18b54
 	dc.w	$2000	;18b56
 	dc.w	$0040	;18b58
 	dc.w	$0350	;18b5a
-	dc.w	$0001	;18b5c
-	dc.w	$90b0	;18b5e
+	dc.l	lb_190b0	;18b5c
 	dc.w	$0001	;18b60
 	dc.w	$8cd6	;18b62
 	dc.w	$2000	;18b64
 	dc.w	$00c0	;18b66
 	dc.w	$02e0	;18b68
-	dc.w	$0001	;18b6a
-	dc.w	$90d6	;18b6c
+	dc.l	lb_190d6	;18b6a
 	dc.w	$0001	;18b6e
 	dc.w	$8cdc	;18b70
 	dc.w	$2000	;18b72
 	dc.w	$00c0	;18b74
 	dc.w	$0320	;18b76
-	dc.w	$0001	;18b78
-	dc.w	$90fc	;18b7a
+	dc.l	lb_190fc	;18b78
 	dc.w	$0001	;18b7c
 	dc.w	$8ce2	;18b7e
 	dc.w	$2000	;18b80
 	dc.w	$0118	;18b82
 	dc.w	$0368	;18b84
-	dc.w	$0001	;18b86
-	dc.w	$9122	;18b88
+	dc.l	lb_19122	;18b86
 	dc.w	$0001	;18b8a
 	dc.w	$8ce8	;18b8c
 	dc.w	$2000	;18b8e
 	dc.w	$0100	;18b90
 	dc.w	$0410	;18b92
-	dc.w	$0001	;18b94
-	dc.w	$914c	;18b96
+	dc.l	lb_1914c	;18b94
 	dc.w	$0001	;18b98
 	dc.w	$8cee	;18b9a
 	dc.w	$2000	;18b9c
 	dc.w	$0018	;18b9e
 	dc.w	$0488	;18ba0
-	dc.w	$0001	;18ba2
-	dc.w	$9172	;18ba4
+	dc.l	lb_19172	;18ba2
 	dc.w	$0001	;18ba6
 	dc.w	$8cf4	;18ba8
 	dc.w	$2000	;18baa
 	dc.w	$00c0	;18bac
 	dc.w	$0510	;18bae
-	dc.w	$0001	;18bb0
-	dc.w	$9194	;18bb2
+	dc.l	lb_19194	;18bb0
 	dc.w	$0001	;18bb4
 	dc.w	$8cfa	;18bb6
 	dc.w	$2000	;18bb8
 	dc.w	$0088	;18bba
 	dc.w	$03e8	;18bbc
-	dc.w	$0001	;18bbe
-	dc.w	$91ba	;18bc0
+	dc.l	lb_191ba	;18bbe
 	dc.w	$0001	;18bc2
 	dc.w	$8d00	;18bc4
 	dc.w	$0300	;18bc6
 	dc.w	$0020	;18bc8
 	dc.w	$0280	;18bca
-	dc.w	$0001	;18bcc
-	dc.w	$8f24	;18bce
-	dc.w	$0001	;18bd0
-	dc.w	$8c94	;18bd2
+	dc.l	lb_18f24	;18bcc
+	dc.l	lb_18c94	;18bd0
 	dc.w	$0300	;18bd4
 	dc.w	$0120	;18bd6
 	dc.w	$0498	;18bd8
-	dc.w	$0001	;18bda
-	dc.w	$8f4a	;18bdc
+	dc.l	lb_18f4a	;18bda
 	dc.w	$0001	;18bde
 	dc.w	$8c9a	;18be0
 	dc.w	$3400	;18be2
@@ -44022,6 +44008,7 @@ lb_18c12:
 	dc.w	$012f	;18c80
 	dc.w	$0580	;18c82
 	dc.w	$ff00	;18c84
+lb_18c86:
 	dc.w	$0006	;18c86
 	dc.w	$ffb8	;18c88
 	dc.w	$0258	;18c8a
@@ -44029,12 +44016,14 @@ lb_18c12:
 	dc.w	$0350	;18c8e
 	dc.w	$0100	;18c90
 	dc.w	$04b0	;18c92
+lb_18c94:
 	dc.w	$0002	;18c94
 	dc.w	$0020	;18c96
 	dc.w	$0280	;18c98
 	dc.w	$0002	;18c9a
 	dc.w	$0120	;18c9c
 	dc.w	$0498	;18c9e
+lb_18ca0:
 	dc.w	$0002	;18ca0
 	dc.w	$0100	;18ca2
 	dc.w	$0060	;18ca4
@@ -44047,9 +44036,11 @@ lb_18c12:
 	dc.w	$0002	;18cb2
 	dc.w	$00e0	;18cb4
 	dc.w	$0540	;18cb6
+lb_18cb8:
 	dc.w	$0002	;18cb8
 	dc.w	$00d8	;18cba
 	dc.w	$0220	;18cbc
+lb_18cbe:
 	dc.w	$0002	;18cbe
 	dc.w	$0048	;18cc0
 	dc.w	$00b8	;18cc2
@@ -44086,6 +44077,7 @@ lb_18c12:
 	dc.w	$0002	;18d00
 	dc.w	$0088	;18d02
 	dc.w	$03e8	;18d04
+lb_18d06:
 	dc.w	$0000	;18d06
 	dc.w	$0000	;18d08
 	dc.w	$0000	;18d0a
@@ -44103,6 +44095,7 @@ lb_18c12:
 	dc.w	$0000	;18d22
 	dc.w	$0090	;18d24
 	dc.w	$0090	;18d26
+lb_18d28:
 	dc.w	$0000	;18d28
 	dc.w	$0000	;18d2a
 	dc.w	$0000	;18d2c
@@ -44122,6 +44115,7 @@ lb_18c12:
 	dc.w	$00e0	;18d48
 	dc.w	$0070	;18d4a
 	dc.w	$0110	;18d4c
+lb_18d4e:
 	dc.w	$0000	;18d4e
 	dc.w	$0000	;18d50
 	dc.w	$0000	;18d52
@@ -44140,6 +44134,7 @@ lb_18d54:
 	dc.w	$0160	;18d6a
 	dc.w	$0000	;18d6c
 	dc.w	$0160	;18d6e
+lb_18d70:
 	dc.w	$0000	;18d70
 	dc.w	$0000	;18d72
 	dc.w	$0000	;18d74
@@ -44157,6 +44152,7 @@ lb_18d54:
 	dc.w	$01c0	;18d8c
 	dc.w	$00d0	;18d8e
 	dc.w	$0140	;18d90
+lb_18d92:
 	dc.w	$0000	;18d92
 	dc.w	$0000	;18d94
 	dc.w	$0000	;18d96
@@ -44176,6 +44172,7 @@ lb_18d54:
 	dc.w	$0180	;18db2
 	dc.w	$0068	;18db4
 	dc.w	$01b8	;18db6
+lb_18db8:
 	dc.w	$0000	;18db8
 	dc.w	$0000	;18dba
 	dc.w	$0000	;18dbc
@@ -44195,6 +44192,7 @@ lb_18d54:
 	dc.w	$0208	;18dd8
 	dc.w	$0078	;18dda
 	dc.w	$01b8	;18ddc
+lb_18dde:
 	dc.w	$0000	;18dde
 	dc.w	$0000	;18de0
 	dc.w	$0000	;18de2
@@ -44212,6 +44210,7 @@ lb_18d54:
 	dc.w	$01e0	;18dfa
 	dc.w	$0000	;18dfc
 	dc.w	$0260	;18dfe
+lb_18e00:
 	dc.w	$0000	;18e00
 	dc.w	$0000	;18e02
 	dc.w	$0000	;18e04
@@ -44230,6 +44229,7 @@ lb_18e14:
 	dc.w	$01a8	;18e1c
 	dc.w	$0150	;18e1e
 	dc.w	$0140	;18e20
+lb_18e22:
 	dc.w	$0000	;18e22
 	dc.w	$0000	;18e24
 	dc.w	$0000	;18e26
@@ -44249,6 +44249,7 @@ lb_18e14:
 	dc.w	$0350	;18e42
 	dc.w	$0098	;18e44
 	dc.w	$0328	;18e46
+lb_18e48:
 	dc.w	$0000	;18e48
 	dc.w	$0000	;18e4a
 	dc.w	$0000	;18e4c
@@ -44268,6 +44269,7 @@ lb_18e14:
 	dc.w	$03c0	;18e68
 	dc.w	$0060	;18e6a
 	dc.w	$0360	;18e6c
+lb_18e6e:
 	dc.w	$0000	;18e6e
 	dc.w	$0000	;18e70
 	dc.w	$0000	;18e72
@@ -44287,6 +44289,7 @@ lb_18e14:
 	dc.w	$0480	;18e8e
 	dc.w	$0048	;18e90
 	dc.w	$0378	;18e92
+lb_18e94:
 	dc.w	$0000	;18e94
 	dc.w	$0000	;18e96
 	dc.w	$0000	;18e98
@@ -44306,6 +44309,7 @@ lb_18e14:
 	dc.w	$04a8	;18eb4
 	dc.w	$00c0	;18eb6
 	dc.w	$04e0	;18eb8
+lb_18eba:
 	dc.w	$0000	;18eba
 	dc.w	$0000	;18ebc
 	dc.w	$0000	;18ebe
@@ -44324,6 +44328,7 @@ lb_18ed6:
 	dc.w	$03c0	;18ed6
 	dc.w	$0000	;18ed8
 	dc.w	$0440	;18eda
+lb_18edc:
 	dc.w	$0000	;18edc
 	dc.w	$0000	;18ede
 	dc.w	$0000	;18ee0
@@ -44343,6 +44348,7 @@ lb_18ed6:
 	dc.w	$04d0	;18efc
 	dc.w	$0150	;18efe
 	dc.w	$0570	;18f00
+lb_18f02:
 	dc.w	$0000	;18f02
 	dc.w	$0000	;18f04
 	dc.w	$0000	;18f06
@@ -44360,6 +44366,7 @@ lb_18ed6:
 	dc.w	$0510	;18f1e
 	dc.w	$0000	;18f20
 	dc.w	$0570	;18f22
+lb_18f24:
 	dc.w	$0000	;18f24
 	dc.w	$0000	;18f26
 	dc.w	$0000	;18f28
@@ -44379,6 +44386,7 @@ lb_18ed6:
 	dc.w	$0260	;18f44
 	dc.w	$0078	;18f46
 	dc.w	$02c8	;18f48
+lb_18f4a:
 	dc.w	$0000	;18f4a
 	dc.w	$0000	;18f4c
 	dc.w	$0000	;18f4e
@@ -44398,6 +44406,7 @@ lb_18ed6:
 	dc.w	$0510	;18f6a
 	dc.w	$00c0	;18f6c
 	dc.w	$04f0	;18f6e
+lb_18f70:
 	dc.w	$0000	;18f70
 	dc.w	$0000	;18f72
 	dc.w	$0000	;18f74
@@ -44420,6 +44429,7 @@ lb_18ed6:
 lb_18f96:
 	dc.w	$0138	;18f96
 	dc.w	$00c8	;18f98
+lb_18f9a:
 	dc.w	$0000	;18f9a
 	dc.w	$0000	;18f9c
 	dc.w	$0000	;18f9e
@@ -44439,6 +44449,7 @@ lb_18f96:
 	dc.w	$0450	;18fba
 	dc.w	$00c0	;18fbc
 	dc.w	$04a0	;18fbe
+lb_18fc0:
 	dc.w	$0000	;18fc0
 	dc.w	$0000	;18fc2
 	dc.w	$0000	;18fc4
@@ -44464,6 +44475,7 @@ lb_18f96:
 	dc.w	$05a0	;18fec
 	dc.w	$0060	;18fee
 	dc.w	$0540	;18ff0
+lb_18ff2:
 	dc.w	$0000	;18ff2
 	dc.w	$0000	;18ff4
 	dc.w	$0000	;18ff6
@@ -44483,6 +44495,7 @@ lb_18f96:
 	dc.w	$0220	;19012
 	dc.w	$00e8	;19014
 	dc.w	$0258	;19016
+lb_19018:
 	dc.w	$0000	;19018
 	dc.w	$0000	;1901a
 	dc.w	$0000	;1901c
@@ -44502,6 +44515,7 @@ lb_18f96:
 	dc.w	$00e0	;19038
 	dc.w	$0000	;1903a
 	dc.w	$00a0	;1903c
+lb_1903e:
 	dc.w	$0000	;1903e
 	dc.w	$0000	;19040
 	dc.w	$0000	;19042
@@ -44522,6 +44536,7 @@ lb_19058:
 	dc.w	$0200	;1905e
 	dc.w	$0150	;19060
 	dc.w	$02a0	;19062
+lb_19064:
 	dc.w	$0000	;19064
 	dc.w	$0000	;19066
 	dc.w	$0000	;19068
@@ -44541,6 +44556,7 @@ lb_19058:
 	dc.w	$0280	;19084
 	dc.w	$00e0	;19086
 	dc.w	$02b0	;19088
+lb_1908a:
 	dc.w	$0000	;1908a
 	dc.w	$0000	;1908c
 	dc.w	$0000	;1908e
@@ -44560,6 +44576,7 @@ lb_19058:
 	dc.w	$02f0	;190aa
 	dc.w	$0098	;190ac
 	dc.w	$02a8	;190ae
+lb_190b0:
 	dc.w	$0000	;190b0
 	dc.w	$0000	;190b2
 	dc.w	$0000	;190b4
@@ -44579,6 +44596,7 @@ lb_19058:
 	dc.w	$0380	;190d0
 	dc.w	$0000	;190d2
 	dc.w	$0340	;190d4
+lb_190d6:
 	dc.w	$0000	;190d6
 	dc.w	$0000	;190d8
 	dc.w	$0000	;190da
@@ -44598,6 +44616,7 @@ lb_19058:
 	dc.w	$0310	;190f6
 	dc.w	$0098	;190f8
 	dc.w	$02e8	;190fa
+lb_190fc:
 	dc.w	$0000	;190fc
 	dc.w	$0000	;190fe
 	dc.w	$0000	;19100
@@ -44618,6 +44637,7 @@ lb_19118:
 	dc.w	$0328	;1911c
 	dc.w	$00b0	;1911e
 	dc.w	$0360	;19120
+lb_19122:
 	dc.w	$0000	;19122
 	dc.w	$0000	;19124
 	dc.w	$0000	;19126
@@ -44639,6 +44659,7 @@ lb_19118:
 	dc.w	$0380	;19146
 	dc.w	$0130	;19148
 	dc.w	$03a0	;1914a
+lb_1914c:
 	dc.w	$0000	;1914c
 	dc.w	$0000	;1914e
 	dc.w	$0000	;19150
@@ -44658,6 +44679,7 @@ lb_19118:
 	dc.w	$0420	;1916c
 	dc.w	$0120	;1916e
 	dc.w	$0450	;19170
+lb_19172:
 	dc.w	$0000	;19172
 	dc.w	$0000	;19174
 	dc.w	$0000	;19176
@@ -44675,6 +44697,7 @@ lb_19118:
 	dc.w	$0478	;1918e
 	dc.w	$0000	;19190
 	dc.w	$04c0	;19192
+lb_19194:
 	dc.w	$0000	;19194
 	dc.w	$0000	;19196
 	dc.w	$0000	;19198
@@ -44694,6 +44717,7 @@ lb_19118:
 	dc.w	$0530	;191b4
 	dc.w	$0098	;191b6
 	dc.w	$0508	;191b8
+lb_191ba:
 	dc.w	$0000	;191ba
 	dc.w	$0000	;191bc
 	dc.w	$0000	;191be
@@ -44714,6 +44738,7 @@ lb_191da:
 	dc.w	$0450	;191da
 	dc.w	$0038	;191dc
 	dc.w	$0418	;191de
+lb_191e0:
 	dc.w	$0118	;191e0
 	dc.w	$0030	;191e2
 	dc.w	$0100	;191e4
@@ -44982,6 +45007,7 @@ lb_1935c:
 	dc.w	$0568	;193ee
 	dc.w	$0000	;193f0
 	dc.w	$0000	;193f2
+lb_193f4:
 	dc.w	$3008	;193f4
 	dc.w	$0138	;193f6
 	dc.w	$0650	;193f8
@@ -45046,114 +45072,83 @@ lb_1941c:
 	dc.w	$2f00	;1946c
 	dc.w	$0100	;1946e
 	dc.w	$0668	;19470
-	dc.w	$0001	;19472
-	dc.w	$99be	;19474
-	dc.w	$0001	;19476
-	dc.w	$979a	;19478
+	dc.l	lb_199be	;19472
+	dc.l	lb_1979a	;19476
 	dc.w	$2f00	;1947a
 	dc.w	$00a8	;1947c
 	dc.w	$0630	;1947e
-	dc.w	$0001	;19480
-	dc.w	$99be	;19482
-	dc.w	$0001	;19484
-	dc.w	$97c4	;19486
+	dc.l	lb_199be	;19480
+	dc.l	lb_197c4	;19484
 	dc.w	$2f00	;19488
 	dc.w	$00e0	;1948a
 	dc.w	$0618	;1948c
-	dc.w	$0001	;1948e
-	dc.w	$99be	;19490
-	dc.w	$0001	;19492
-	dc.w	$97ee	;19494
+	dc.l	lb_199be	;1948e
+	dc.l	lb_197ee	;19492
 	dc.w	$2f00	;19496
 	dc.w	$0130	;19498
 	dc.w	$0638	;1949a
-	dc.w	$0001	;1949c
-	dc.w	$99be	;1949e
-	dc.w	$0001	;194a0
-	dc.w	$9818	;194a2
+	dc.l	lb_199be	;1949c
+	dc.l	lb_19818	;194a0
 	dc.w	$2f00	;194a4
 	dc.w	$0088	;194a6
 	dc.w	$0560	;194a8
-	dc.w	$0001	;194aa
-	dc.w	$99e4	;194ac
-	dc.w	$0001	;194ae
-	dc.w	$9842	;194b0
+	dc.l	lb_199e4	;194aa
+	dc.l	lb_19842	;194ae
 	dc.w	$2f00	;194b2
 	dc.w	$0040	;194b4
 	dc.w	$04d8	;194b6
-	dc.w	$0001	;194b8
-	dc.w	$9a30	;194ba
-	dc.w	$0001	;194bc
-	dc.w	$9888	;194be
+	dc.l	lb_19a30	;194b8
+	dc.l	lb_19888	;194bc
 	dc.w	$2f00	;194c0
 	dc.w	$00a0	;194c2
 	dc.w	$03f8	;194c4
-	dc.w	$0001	;194c6
-	dc.w	$9a0a	;194c8
-	dc.w	$0001	;194ca
-	dc.w	$9854	;194cc
+	dc.l	lb_19a0a	;194c6
+	dc.l	lb_19854	;194ca
 	dc.w	$2f00	;194ce
 	dc.w	$00f0	;194d0
 	dc.w	$0518	;194d2
-	dc.w	$0001	;194d4
-	dc.w	$9a52	;194d6
-	dc.w	$0001	;194d8
-	dc.w	$9892	;194da
+	dc.l	lb_19a52	;194d4
+	dc.l	lb_19892	;194d8
 	dc.w	$2f00	;194dc
 lb_194de:
 	dc.w	$0048	;194de
 	dc.w	$0480	;194e0
-	dc.w	$0001	;194e2
-	dc.w	$9a78	;194e4
-	dc.w	$0001	;194e6
-	dc.w	$989c	;194e8
+	dc.l	lb_19a78	;194e2
+	dc.l	lb_1989c	;194e6
 	dc.w	$2f00	;194ea
 	dc.w	$0050	;194ec
 	dc.w	$0488	;194ee
-	dc.w	$0001	;194f0
-	dc.w	$9a78	;194f2
-	dc.w	$0001	;194f4
-	dc.w	$98a6	;194f6
+	dc.l	lb_19a78	;194f0
+	dc.l	lb_198a6	;194f4
 	dc.w	$2f00	;194f8
 	dc.w	$0070	;194fa
 	dc.w	$04a8	;194fc
-	dc.w	$0001	;194fe
-	dc.w	$9a78	;19500
-	dc.w	$0001	;19502
-	dc.w	$98b0	;19504
+	dc.l	lb_19a78	;194fe
+	dc.l	lb_198b0	;19502
 	dc.w	$2f00	;19506
 	dc.w	$0010	;19508
 	dc.w	$0298	;1950a
-	dc.w	$0001	;1950c
-	dc.w	$9a9e	;1950e
-	dc.w	$0001	;19510
-	dc.w	$98ba	;19512
+	dc.l	lb_19a9e	;1950c
+	dc.l	lb_198ba	;19510
 	dc.w	$2f00	;19514
 	dc.w	$0028	;19516
 	dc.w	$0240	;19518
-	dc.w	$0001	;1951a
-	dc.w	$9a9e	;1951c
-	dc.w	$0001	;1951e
-	dc.w	$98c4	;19520
+	dc.l	lb_19a9e	;1951a
+	dc.l	lb_198c4	;1951e
 	dc.w	$2f00	;19522
 	dc.w	$0128	;19524
 	dc.w	$02a0	;19526
-	dc.w	$0001	;19528
-	dc.w	$9ac4	;1952a
-	dc.w	$0001	;1952c
-	dc.w	$98ce	;1952e
+	dc.l	lb_19ac4	;19528
+	dc.l	lb_198ce	;1952c
 	dc.w	$2f00	;19530
 	dc.w	$00d0	;19532
 	dc.w	$0278	;19534
-	dc.w	$0001	;19536
-	dc.w	$9aea	;19538
-	dc.w	$0001	;1953a
-	dc.w	$98e0	;1953c
+	dc.l	lb_19aea	;19536
+	dc.l	lb_198e0	;1953a
 	dc.w	$2100	;1953e
 	dc.w	$0090	;19540
 	dc.w	$0478	;19542
-	dc.w	$0001	;19544
-	dc.w	$9b10	;19546
+	dc.l	lb_19b10	;19544
 	dc.w	$0001	;19548
 	dc.w	$98f2	;1954a
 	dc.w	$fb00	;1954c
@@ -45161,8 +45156,7 @@ lb_194de:
 	dc.w	$2100	;19550
 	dc.w	$00b0	;19552
 	dc.w	$0458	;19554
-	dc.w	$0001	;19556
-	dc.w	$9b10	;19558
+	dc.l	lb_19b10	;19556
 	dc.w	$0001	;1955a
 	dc.w	$98fc	;1955c
 	dc.w	$fd00	;1955e
@@ -45170,8 +45164,7 @@ lb_194de:
 	dc.w	$2100	;19562
 	dc.w	$00d0	;19564
 	dc.w	$0438	;19566
-	dc.w	$0001	;19568
-	dc.w	$9b10	;1956a
+	dc.l	lb_19b10	;19568
 	dc.w	$0001	;1956c
 	dc.w	$9906	;1956e
 	dc.w	$fb00	;19570
@@ -45179,8 +45172,7 @@ lb_194de:
 	dc.w	$2100	;19574
 	dc.w	$00f0	;19576
 	dc.w	$0378	;19578
-	dc.w	$0001	;1957a
-	dc.w	$9b46	;1957c
+	dc.l	lb_19b46	;1957a
 	dc.w	$0001	;1957e
 	dc.w	$9910	;19580
 	dc.w	$0500	;19582
@@ -45188,8 +45180,7 @@ lb_194de:
 	dc.w	$2100	;19586
 	dc.w	$0100	;19588
 	dc.w	$0388	;1958a
-	dc.w	$0001	;1958c
-	dc.w	$9b46	;1958e
+	dc.l	lb_19b46	;1958c
 	dc.w	$0001	;19590
 	dc.w	$991a	;19592
 	dc.w	$0300	;19594
@@ -45198,8 +45189,7 @@ lb_194de:
 	dc.w	$0110	;1959a
 	dc.w	$0398	;1959c
 lb_1959e:
-	dc.w	$0001	;1959e
-	dc.w	$9b46	;195a0
+	dc.l	lb_19b46	;1959e
 	dc.w	$0001	;195a2
 	dc.w	$9924	;195a4
 	dc.w	$0300	;195a6
@@ -45207,8 +45197,7 @@ lb_1959e:
 	dc.w	$2100	;195aa
 	dc.w	$0048	;195ac
 	dc.w	$0340	;195ae
-	dc.w	$0001	;195b0
-	dc.w	$9b78	;195b2
+	dc.l	lb_19b78	;195b0
 	dc.w	$0001	;195b4
 	dc.w	$992e	;195b6
 	dc.w	$fd00	;195b8
@@ -45216,8 +45205,7 @@ lb_1959e:
 	dc.w	$2100	;195bc
 	dc.w	$0058	;195be
 	dc.w	$0330	;195c0
-	dc.w	$0001	;195c2
-	dc.w	$9b78	;195c4
+	dc.l	lb_19b78	;195c2
 	dc.w	$0001	;195c6
 	dc.w	$9938	;195c8
 	dc.w	$fd00	;195ca
@@ -45225,8 +45213,7 @@ lb_1959e:
 	dc.w	$2100	;195ce
 	dc.w	$0068	;195d0
 	dc.w	$0320	;195d2
-	dc.w	$0001	;195d4
-	dc.w	$9b78	;195d6
+	dc.l	lb_19b78	;195d4
 	dc.w	$0001	;195d8
 	dc.w	$9942	;195da
 	dc.w	$fb00	;195dc
@@ -45234,8 +45221,7 @@ lb_1959e:
 	dc.w	$2100	;195e0
 	dc.w	$00c0	;195e2
 	dc.w	$0228	;195e4
-	dc.w	$0001	;195e6
-	dc.w	$9baa	;195e8
+	dc.l	lb_19baa	;195e6
 	dc.w	$0001	;195ea
 	dc.w	$994c	;195ec
 	dc.w	$fc00	;195ee
@@ -45243,8 +45229,7 @@ lb_1959e:
 	dc.w	$2100	;195f2
 	dc.w	$00d0	;195f4
 	dc.w	$0218	;195f6
-	dc.w	$0001	;195f8
-	dc.w	$9baa	;195fa
+	dc.l	lb_19baa	;195f8
 	dc.w	$0001	;195fc
 	dc.w	$9956	;195fe
 	dc.w	$fc00	;19600
@@ -45252,8 +45237,7 @@ lb_1959e:
 	dc.w	$2100	;19604
 	dc.w	$00e0	;19606
 	dc.w	$0208	;19608
-	dc.w	$0001	;1960a
-	dc.w	$9baa	;1960c
+	dc.l	lb_19baa	;1960a
 	dc.w	$0001	;1960e
 	dc.w	$9960	;19610
 	dc.w	$fc00	;19612
@@ -45261,8 +45245,7 @@ lb_1959e:
 	dc.w	$2100	;19616
 	dc.w	$0068	;19618
 	dc.w	$0210	;1961a
-	dc.w	$0001	;1961c
-	dc.w	$9baa	;1961e
+	dc.l	lb_19baa	;1961c
 	dc.w	$0001	;19620
 	dc.w	$999c	;19622
 	dc.w	$0300	;19624
@@ -45270,8 +45253,7 @@ lb_1959e:
 	dc.w	$2100	;19628
 	dc.w	$0050	;1962a
 	dc.w	$01f8	;1962c
-	dc.w	$0001	;1962e
-	dc.w	$9baa	;19630
+	dc.l	lb_19baa	;1962e
 	dc.w	$0001	;19632
 	dc.w	$9992	;19634
 	dc.w	$0300	;19636
@@ -45279,8 +45261,7 @@ lb_1959e:
 	dc.w	$2100	;1963a
 	dc.w	$0038	;1963c
 	dc.w	$01e0	;1963e
-	dc.w	$0001	;19640
-	dc.w	$9baa	;19642
+	dc.l	lb_19baa	;19640
 	dc.w	$0001	;19644
 	dc.w	$9988	;19646
 	dc.w	$0300	;19648
@@ -45288,8 +45269,7 @@ lb_1959e:
 	dc.w	$2100	;1964c
 	dc.w	$0108	;1964e
 	dc.w	$01e0	;19650
-	dc.w	$0001	;19652
-	dc.w	$9baa	;19654
+	dc.l	lb_19baa	;19652
 	dc.w	$0001	;19656
 	dc.w	$996a	;19658
 	dc.w	$fa00	;1965a
@@ -45298,8 +45278,7 @@ lb_1959e:
 lb_19660:
 	dc.w	$0118	;19660
 	dc.w	$01d0	;19662
-	dc.w	$0001	;19664
-	dc.w	$9baa	;19666
+	dc.l	lb_19baa	;19664
 	dc.w	$0001	;19668
 	dc.w	$9974	;1966a
 	dc.w	$fa00	;1966c
@@ -45307,8 +45286,7 @@ lb_19660:
 	dc.w	$2100	;19670
 	dc.w	$0128	;19672
 	dc.w	$01c0	;19674
-	dc.w	$0001	;19676
-	dc.w	$9baa	;19678
+	dc.l	lb_19baa	;19676
 	dc.w	$0001	;1967a
 	dc.w	$997e	;1967c
 	dc.w	$fa00	;1967e
@@ -45316,71 +45294,60 @@ lb_19660:
 	dc.w	$0300	;19682
 	dc.w	$0018	;19684
 	dc.w	$05e0	;19686
-	dc.w	$0001	;19688
-	dc.w	$9bfa	;1968a
-	dc.w	$0001	;1968c
-	dc.w	$99a6	;1968e
+	dc.l	lb_19bfa	;19688
+	dc.l	lb_199a6	;1968c
 	dc.w	$0300	;19690
 	dc.w	$0010	;19692
 	dc.w	$0548	;19694
-	dc.w	$0001	;19696
-	dc.w	$9c28	;19698
+	dc.l	lb_19c28	;19696
 	dc.w	$0001	;1969a
 	dc.w	$99ac	;1969c
 	dc.w	$0300	;1969e
 	dc.w	$0120	;196a0
 	dc.w	$0568	;196a2
-	dc.w	$0001	;196a4
-	dc.w	$9c4e	;196a6
+	dc.l	lb_19c4e	;196a4
 	dc.w	$0001	;196a8
 	dc.w	$99b2	;196aa
 	dc.w	$0300	;196ac
 	dc.w	$00c0	;196ae
 	dc.w	$02e0	;196b0
-	dc.w	$0001	;196b2
-	dc.w	$9c74	;196b4
+	dc.l	lb_19c74	;196b2
 	dc.w	$0001	;196b6
 	dc.w	$99b8	;196b8
 	dc.w	$1b00	;196ba
 	dc.w	$0030	;196bc
 	dc.w	$0410	;196be
-	dc.w	$0001	;196c0
-	dc.w	$9bd0	;196c2
+	dc.l	lb_19bd0	;196c0
 	dc.w	$0000	;196c4
 	dc.w	$0003	;196c6
 	dc.w	$1c00	;196c8
 	dc.w	$0030	;196ca
 	dc.w	$0410	;196cc
-	dc.w	$0001	;196ce
-	dc.w	$9bd0	;196d0
+	dc.l	lb_19bd0	;196ce
 	dc.w	$0000	;196d2
 	dc.w	$0003	;196d4
 	dc.w	$1d00	;196d6
 	dc.w	$0030	;196d8
 	dc.w	$0410	;196da
-	dc.w	$0001	;196dc
-	dc.w	$9bd0	;196de
+	dc.l	lb_19bd0	;196dc
 	dc.w	$0000	;196e0
 	dc.w	$0003	;196e2
 	dc.w	$1b00	;196e4
 	dc.w	$0030	;196e6
 	dc.w	$0410	;196e8
-	dc.w	$0001	;196ea
-	dc.w	$9bd0	;196ec
+	dc.l	lb_19bd0	;196ea
 	dc.w	$0000	;196ee
 	dc.w	$0003	;196f0
 	dc.w	$1c00	;196f2
 	dc.w	$0030	;196f4
 	dc.w	$0410	;196f6
-	dc.w	$0001	;196f8
-	dc.w	$9bd0	;196fa
+	dc.l	lb_19bd0	;196f8
 	dc.w	$0000	;196fc
 	dc.w	$0003	;196fe
 	dc.w	$1d00	;19700
 	dc.w	$0030	;19702
 	dc.w	$0410	;19704
-	dc.w	$0001	;19706
-	dc.w	$9bd0	;19708
+	dc.l	lb_19bd0	;19706
 	dc.w	$0000	;1970a
 	dc.w	$0003	;1970c
 	dc.w	$3600	;1970e
@@ -45454,6 +45421,7 @@ lb_19720:
 	dc.w	$0108	;19794
 	dc.w	$00a0	;19796
 	dc.w	$ff00	;19798
+lb_1979a:
 	dc.w	$0014	;1979a
 	dc.w	$0100	;1979c
 	dc.w	$0668	;1979e
@@ -45475,6 +45443,7 @@ lb_19720:
 	dc.w	$0600	;197be
 	dc.w	$0130	;197c0
 	dc.w	$0638	;197c2
+lb_197c4:
 	dc.w	$0014	;197c4
 	dc.w	$00a8	;197c6
 	dc.w	$0630	;197c8
@@ -45496,6 +45465,7 @@ lb_19720:
 	dc.w	$0648	;197e8
 	dc.w	$00c0	;197ea
 	dc.w	$0618	;197ec
+lb_197ee:
 	dc.w	$0014	;197ee
 	dc.w	$00e0	;197f0
 	dc.w	$0618	;197f2
@@ -45517,6 +45487,7 @@ lb_19720:
 	dc.w	$0608	;19812
 	dc.w	$00a8	;19814
 	dc.w	$05e0	;19816
+lb_19818:
 	dc.w	$0014	;19818
 	dc.w	$0130	;1981a
 	dc.w	$0638	;1981c
@@ -45538,6 +45509,7 @@ lb_19720:
 	dc.w	$0618	;1983c
 	dc.w	$00f8	;1983e
 	dc.w	$0600	;19840
+lb_19842:
 	dc.w	$0008	;19842
 	dc.w	$0088	;19844
 	dc.w	$0560	;19846
@@ -45547,6 +45519,7 @@ lb_19720:
 	dc.w	$0560	;1984e
 	dc.w	$0070	;19850
 	dc.w	$0578	;19852
+lb_19854:
 	dc.w	$0008	;19854
 	dc.w	$00a0	;19856
 	dc.w	$03f8	;19858
@@ -45573,41 +45546,49 @@ lb_19720:
 	dc.w	$0410	;19882
 	dc.w	$00d0	;19884
 	dc.w	$03f8	;19886
+lb_19888:
 	dc.w	$0004	;19888
 	dc.w	$0040	;1988a
 	dc.w	$04d8	;1988c
 	dc.w	$0020	;1988e
 	dc.w	$04f8	;19890
+lb_19892:
 	dc.w	$0004	;19892
 	dc.w	$00f0	;19894
 	dc.w	$0518	;19896
 	dc.w	$00d0	;19898
 	dc.w	$0538	;1989a
+lb_1989c:
 	dc.w	$0004	;1989c
 	dc.w	$0028	;1989e
 	dc.w	$0460	;198a0
 	dc.w	$0048	;198a2
 	dc.w	$0480	;198a4
+lb_198a6:
 	dc.w	$0004	;198a6
 	dc.w	$0050	;198a8
 	dc.w	$0488	;198aa
 	dc.w	$0068	;198ac
 	dc.w	$04a0	;198ae
+lb_198b0:
 	dc.w	$0004	;198b0
 	dc.w	$0070	;198b2
 	dc.w	$04a8	;198b4
 	dc.w	$0048	;198b6
 	dc.w	$04d0	;198b8
+lb_198ba:
 	dc.w	$0004	;198ba
 	dc.w	$0010	;198bc
 	dc.w	$0298	;198be
 	dc.w	$0040	;198c0
 	dc.w	$0268	;198c2
+lb_198c4:
 	dc.w	$0004	;198c4
 	dc.w	$0028	;198c6
 	dc.w	$0240	;198c8
 	dc.w	$0050	;198ca
 	dc.w	$0268	;198cc
+lb_198ce:
 	dc.w	$0008	;198ce
 	dc.w	$0138	;198d0
 	dc.w	$0290	;198d2
@@ -45617,6 +45598,7 @@ lb_19720:
 	dc.w	$02e0	;198da
 	dc.w	$0110	;198dc
 	dc.w	$02b8	;198de
+lb_198e0:
 	dc.w	$0008	;198e0
 	dc.w	$00d0	;198e2
 	dc.w	$0278	;198e4
@@ -45716,6 +45698,7 @@ lb_19720:
 	dc.w	$0210	;199a0
 	dc.w	$0130	;199a2
 	dc.w	$0148	;199a4
+lb_199a6:
 	dc.w	$0002	;199a6
 	dc.w	$0018	;199a8
 	dc.w	$05e0	;199aa
@@ -45728,6 +45711,7 @@ lb_19720:
 	dc.w	$0002	;199b8
 	dc.w	$00c0	;199ba
 	dc.w	$02e0	;199bc
+lb_199be:
 	dc.w	$0000	;199be
 	dc.w	$0000	;199c0
 	dc.w	$0000	;199c2
@@ -45747,6 +45731,7 @@ lb_19720:
 	dc.w	$0620	;199de
 	dc.w	$0150	;199e0
 	dc.w	$0700	;199e2
+lb_199e4:
 	dc.w	$0000	;199e4
 	dc.w	$0000	;199e6
 	dc.w	$0000	;199e8
@@ -45766,6 +45751,7 @@ lb_19720:
 	dc.w	$0540	;19a04
 	dc.w	$00b0	;19a06
 	dc.w	$0580	;19a08
+lb_19a0a:
 	dc.w	$0000	;19a0a
 	dc.w	$0000	;19a0c
 	dc.w	$0000	;19a0e
@@ -45785,6 +45771,7 @@ lb_19720:
 	dc.w	$0410	;19a2a
 	dc.w	$00a0	;19a2c
 	dc.w	$0460	;19a2e
+lb_19a30:
 	dc.w	$0000	;19a30
 	dc.w	$0000	;19a32
 	dc.w	$0000	;19a34
@@ -45802,6 +45789,7 @@ lb_19720:
 	dc.w	$04e8	;19a4c
 	dc.w	$0000	;19a4e
 	dc.w	$0540	;19a50
+lb_19a52:
 	dc.w	$0000	;19a52
 	dc.w	$0000	;19a54
 	dc.w	$0000	;19a56
@@ -45821,6 +45809,7 @@ lb_19720:
 	dc.w	$0510	;19a72
 	dc.w	$00e8	;19a74
 	dc.w	$0578	;19a76
+lb_19a78:
 	dc.w	$0000	;19a78
 	dc.w	$0000	;19a7a
 	dc.w	$0000	;19a7c
@@ -45840,6 +45829,7 @@ lb_19720:
 	dc.w	$04d8	;19a98
 	dc.w	$0000	;19a9a
 	dc.w	$0490	;19a9c
+lb_19a9e:
 	dc.w	$0000	;19a9e
 	dc.w	$0000	;19aa0
 	dc.w	$0000	;19aa2
@@ -45859,6 +45849,7 @@ lb_19720:
 	dc.w	$0260	;19abe
 	dc.w	$0040	;19ac0
 	dc.w	$02b0	;19ac2
+lb_19ac4:
 	dc.w	$0000	;19ac4
 	dc.w	$0000	;19ac6
 	dc.w	$0000	;19ac8
@@ -45878,6 +45869,7 @@ lb_19720:
 	dc.w	$02d0	;19ae4
 	dc.w	$0118	;19ae6
 	dc.w	$0308	;19ae8
+lb_19aea:
 	dc.w	$0000	;19aea
 	dc.w	$0000	;19aec
 	dc.w	$0000	;19aee
@@ -45897,6 +45889,7 @@ lb_19720:
 	dc.w	$02a0	;19b0a
 	dc.w	$0108	;19b0c
 	dc.w	$02b8	;19b0e
+lb_19b10:
 	dc.w	$0000	;19b10
 	dc.w	$0000	;19b12
 	dc.w	$0000	;19b14
@@ -45924,6 +45917,7 @@ lb_19720:
 	dc.w	$0430	;19b40
 	dc.w	$00b8	;19b42
 	dc.w	$03d8	;19b44
+lb_19b46:
 	dc.w	$0000	;19b46
 	dc.w	$0000	;19b48
 	dc.w	$0000	;19b4a
@@ -45949,6 +45943,7 @@ lb_19720:
 	dc.w	$03a0	;19b72
 	dc.w	$00e8	;19b74
 	dc.w	$0408	;19b76
+lb_19b78:
 	dc.w	$0000	;19b78
 	dc.w	$0000	;19b7a
 	dc.w	$0000	;19b7c
@@ -45974,6 +45969,7 @@ lb_19720:
 	dc.w	$0348	;19ba4
 	dc.w	$0050	;19ba6
 	dc.w	$0380	;19ba8
+lb_19baa:
 	dc.w	$0000	;19baa
 	dc.w	$0000	;19bac
 	dc.w	$0000	;19bae
@@ -45993,6 +45989,7 @@ lb_19720:
 	dc.w	$00f8	;19bca
 	dc.w	$0150	;19bcc
 	dc.w	$0190	;19bce
+lb_19bd0:
 	dc.w	$0000	;19bd0
 	dc.w	$0000	;19bd2
 	dc.w	$0000	;19bd4
@@ -46014,6 +46011,7 @@ lb_19720:
 	dc.w	$03f0	;19bf4
 	dc.w	$0028	;19bf6
 	dc.w	$0458	;19bf8
+lb_19bfa:
 	dc.w	$0000	;19bfa
 	dc.w	$0000	;19bfc
 	dc.w	$0000	;19bfe
@@ -46037,6 +46035,7 @@ lb_19720:
 	dc.w	$0630	;19c22
 	dc.w	$0000	;19c24
 	dc.w	$0610	;19c26
+lb_19c28:
 	dc.w	$0000	;19c28
 	dc.w	$0000	;19c2a
 	dc.w	$0000	;19c2c
@@ -46056,6 +46055,7 @@ lb_19720:
 	dc.w	$0590	;19c48
 	dc.w	$0000	;19c4a
 	dc.w	$0570	;19c4c
+lb_19c4e:
 	dc.w	$0000	;19c4e
 	dc.w	$0000	;19c50
 	dc.w	$0000	;19c52
@@ -46075,6 +46075,7 @@ lb_19720:
 	dc.w	$05a0	;19c6e
 	dc.w	$00e8	;19c70
 	dc.w	$0578	;19c72
+lb_19c74:
 	dc.w	$0000	;19c74
 	dc.w	$0000	;19c76
 	dc.w	$0000	;19c78
@@ -46094,6 +46095,7 @@ lb_19720:
 	dc.w	$02e8	;19c94
 	dc.w	$00b0	;19c96
 	dc.w	$0340	;19c98
+lb_19c9a:
 	dc.w	$00f8	;19c9a
 	dc.w	$0718	;19c9c
 	dc.w	$00e0	;19c9e
@@ -46316,6 +46318,7 @@ lb_19720:
 	dc.w	$0120	;19e50
 	dc.w	$0000	;19e52
 	dc.w	$0000	;19e54
+lb_19e56:
 	dc.w	$4200	;19e56
 	dc.w	$0018	;19e58
 	dc.w	$0010	;19e5a
@@ -46457,18 +46460,17 @@ lb_19720:
 	dc.w	$4000	;19f6a
 	dc.w	$0074	;19f6c
 	dc.w	$01a4	;19f6e
-	dc.w	$0001	;19f70
-	dc.w	$9f88	;19f72
+	dc.l	lb_19f88	;19f70
 	dc.w	$0000	;19f74
 	dc.w	$0000	;19f76
 	dc.w	$4100	;19f78
 	dc.w	$00dc	;19f7a
 	dc.w	$01a4	;19f7c
-	dc.w	$0001	;19f7e
-	dc.w	$9fb6	;19f80
+	dc.l	lb_19fb6	;19f7e
 	dc.w	$0000	;19f82
 	dc.w	$0000	;19f84
 	dc.w	$ff00	;19f86
+lb_19f88:
 	dc.w	$0000	;19f88
 	dc.w	$0000	;19f8a
 	dc.w	$0000	;19f8c
@@ -46492,6 +46494,7 @@ lb_19720:
 	dc.w	$01c0	;19fb0
 	dc.w	$0090	;19fb2
 	dc.w	$01c0	;19fb4
+lb_19fb6:
 	dc.w	$0000	;19fb6
 	dc.w	$0000	;19fb8
 	dc.w	$0000	;19fba
@@ -46561,6 +46564,7 @@ lb_19720:
 	dc.w	$00c8	;1a03a
 	dc.w	$0148	;1a03c
 	dc.w	$00c8	;1a03e
+lb_1a040:
 	dc.w	$0010	;1a040
 	dc.w	$0030	;1a042
 	dc.w	$00a8	;1a044
@@ -46569,6 +46573,7 @@ lb_19720:
 	dc.w	$0030	;1a04a
 	dc.w	$0000	;1a04c
 	dc.w	$0000	;1a04e
+lb_1a050:
 	dc.w	$2b00	;1a050
 	dc.w	$00b8	;1a052
 	dc.w	$0c98	;1a054
@@ -46874,6 +46879,7 @@ lb_19720:
 	dc.w	$00e0	;1a2ac
 	dc.w	$0080	;1a2ae
 	dc.w	$ff00	;1a2b0
+lb_1a2b2:
 	dc.w	$0088	;1a2b2
 	dc.w	$0cf8	;1a2b4
 	dc.w	$00a8	;1a2b6
@@ -47553,563 +47559,287 @@ lb_19720:
 	dc.w	$0000	;1a7fa
 	dc.w	$0000	;1a7fc
 	dc.w	$0000	;1a7fe
+lb_1a800:
 	dc.w	$0116	;1a800
-	dc.w	$0001	;1a802
-	dc.w	$ac5a	;1a804
-	dc.w	$0001	;1a806
-	dc.w	$ac80	;1a808
-	dc.w	$0001	;1a80a
-	dc.w	$aca2	;1a80c
-	dc.w	$0001	;1a80e
-	dc.w	$acc4	;1a810
-	dc.w	$0001	;1a812
-	dc.w	$acea	;1a814
-	dc.w	$0001	;1a816
-	dc.w	$ad10	;1a818
-	dc.w	$0001	;1a81a
-	dc.w	$ad36	;1a81c
-	dc.w	$0001	;1a81e
-	dc.w	$ad5c	;1a820
-	dc.w	$0001	;1a822
-	dc.w	$ad82	;1a824
-	dc.w	$0001	;1a826
-	dc.w	$ada4	;1a828
-	dc.w	$0001	;1a82a
-	dc.w	$adc6	;1a82c
-	dc.w	$0001	;1a82e
-	dc.w	$adec	;1a830
-	dc.w	$0001	;1a832
-	dc.w	$ae12	;1a834
-	dc.w	$0001	;1a836
-	dc.w	$ae40	;1a838
-	dc.w	$0001	;1a83a
-	dc.w	$ae6e	;1a83c
-	dc.w	$0001	;1a83e
-	dc.w	$ae94	;1a840
-	dc.w	$0001	;1a842
-	dc.w	$aeba	;1a844
-	dc.w	$0001	;1a846
-	dc.w	$aee0	;1a848
-	dc.w	$0001	;1a84a
-	dc.w	$af02	;1a84c
-	dc.w	$0001	;1a84e
-	dc.w	$af30	;1a850
-	dc.w	$0001	;1a852
-	dc.w	$af52	;1a854
-	dc.w	$0001	;1a856
-	dc.w	$af7c	;1a858
-	dc.w	$0001	;1a85a
-	dc.w	$afa6	;1a85c
-	dc.w	$0001	;1a85e
-	dc.w	$afcc	;1a860
-	dc.w	$0001	;1a862
-	dc.w	$aff2	;1a864
-	dc.w	$0001	;1a866
-	dc.w	$b018	;1a868
-	dc.w	$0001	;1a86a
-	dc.w	$b03a	;1a86c
-	dc.w	$0001	;1a86e
-	dc.w	$b064	;1a870
-	dc.w	$0001	;1a872
-	dc.w	$b086	;1a874
-	dc.w	$0001	;1a876
-	dc.w	$b0ac	;1a878
-	dc.w	$0001	;1a87a
-	dc.w	$b0d6	;1a87c
-	dc.w	$0001	;1a87e
-	dc.w	$b100	;1a880
-	dc.w	$0001	;1a882
-	dc.w	$b12e	;1a884
-	dc.w	$0001	;1a886
-	dc.w	$b158	;1a888
-	dc.w	$0001	;1a88a
-	dc.w	$b182	;1a88c
-	dc.w	$0001	;1a88e
-	dc.w	$b1a8	;1a890
-	dc.w	$0001	;1a892
-	dc.w	$b1ce	;1a894
-	dc.w	$0001	;1a896
-	dc.w	$b1f0	;1a898
-	dc.w	$0001	;1a89a
-	dc.w	$b216	;1a89c
-	dc.w	$0001	;1a89e
-	dc.w	$b23c	;1a8a0
-	dc.w	$0001	;1a8a2
-	dc.w	$b262	;1a8a4
-	dc.w	$0001	;1a8a6
-	dc.w	$b288	;1a8a8
-	dc.w	$0001	;1a8aa
-	dc.w	$b2b2	;1a8ac
-	dc.w	$0001	;1a8ae
-	dc.w	$b2d8	;1a8b0
-	dc.w	$0001	;1a8b2
-	dc.w	$b2fe	;1a8b4
-	dc.w	$0001	;1a8b6
-	dc.w	$b324	;1a8b8
-	dc.w	$0001	;1a8ba
-	dc.w	$b34a	;1a8bc
-	dc.w	$0001	;1a8be
-	dc.w	$b370	;1a8c0
-	dc.w	$0001	;1a8c2
-	dc.w	$b396	;1a8c4
-	dc.w	$0001	;1a8c6
-	dc.w	$b3bc	;1a8c8
-	dc.w	$0001	;1a8ca
-	dc.w	$b3e2	;1a8cc
-	dc.w	$0001	;1a8ce
-	dc.w	$b408	;1a8d0
-	dc.w	$0001	;1a8d2
-	dc.w	$b42a	;1a8d4
-	dc.w	$0001	;1a8d6
-	dc.w	$b450	;1a8d8
-	dc.w	$0001	;1a8da
-	dc.w	$b472	;1a8dc
-	dc.w	$0001	;1a8de
-	dc.w	$b498	;1a8e0
-	dc.w	$0001	;1a8e2
-	dc.w	$b4be	;1a8e4
-	dc.w	$0001	;1a8e6
-	dc.w	$b4e0	;1a8e8
-	dc.w	$0001	;1a8ea
-	dc.w	$b506	;1a8ec
-	dc.w	$0001	;1a8ee
-	dc.w	$b528	;1a8f0
-	dc.w	$0001	;1a8f2
-	dc.w	$b54a	;1a8f4
-	dc.w	$0001	;1a8f6
-	dc.w	$b56c	;1a8f8
-	dc.w	$0001	;1a8fa
-	dc.w	$b58e	;1a8fc
-	dc.w	$0001	;1a8fe
-	dc.w	$b5b8	;1a900
-	dc.w	$0001	;1a902
-	dc.w	$b5e2	;1a904
-	dc.w	$0001	;1a906
-	dc.w	$b604	;1a908
-	dc.w	$0001	;1a90a
-	dc.w	$b626	;1a90c
-	dc.w	$0001	;1a90e
-	dc.w	$b64c	;1a910
-	dc.w	$0001	;1a912
-	dc.w	$b672	;1a914
-	dc.w	$0001	;1a916
-	dc.w	$b698	;1a918
-	dc.w	$0001	;1a91a
-	dc.w	$b6be	;1a91c
-	dc.w	$0001	;1a91e
-	dc.w	$b6e4	;1a920
-	dc.w	$0001	;1a922
-	dc.w	$b70a	;1a924
-	dc.w	$0001	;1a926
-	dc.w	$b730	;1a928
-	dc.w	$0001	;1a92a
-	dc.w	$b752	;1a92c
-	dc.w	$0001	;1a92e
-	dc.w	$b77c	;1a930
-	dc.w	$0001	;1a932
-	dc.w	$b7a2	;1a934
-	dc.w	$0001	;1a936
-	dc.w	$b7c8	;1a938
-	dc.w	$0001	;1a93a
-	dc.w	$b7ee	;1a93c
-	dc.w	$0001	;1a93e
-	dc.w	$b810	;1a940
-	dc.w	$0001	;1a942
-	dc.w	$b832	;1a944
-	dc.w	$0001	;1a946
-	dc.w	$b858	;1a948
-	dc.w	$0001	;1a94a
-	dc.w	$b87e	;1a94c
-	dc.w	$0001	;1a94e
-	dc.w	$b8a4	;1a950
-	dc.w	$0001	;1a952
-	dc.w	$b8ca	;1a954
-	dc.w	$0001	;1a956
-	dc.w	$b8f0	;1a958
-	dc.w	$0001	;1a95a
-	dc.w	$b916	;1a95c
-	dc.w	$0001	;1a95e
-	dc.w	$b938	;1a960
-	dc.w	$0001	;1a962
-	dc.w	$b95e	;1a964
-	dc.w	$0001	;1a966
-	dc.w	$b984	;1a968
-	dc.w	$0001	;1a96a
-	dc.w	$b9aa	;1a96c
-	dc.w	$0001	;1a96e
-	dc.w	$b9cc	;1a970
-	dc.w	$0001	;1a972
-	dc.w	$b9f2	;1a974
-	dc.w	$0001	;1a976
-	dc.w	$ba14	;1a978
-	dc.w	$0001	;1a97a
-	dc.w	$ba3a	;1a97c
-	dc.w	$0001	;1a97e
-	dc.w	$ba60	;1a980
-	dc.w	$0001	;1a982
-	dc.w	$ba86	;1a984
-	dc.w	$0001	;1a986
-	dc.w	$baac	;1a988
-	dc.w	$0001	;1a98a
-	dc.w	$bad2	;1a98c
-	dc.w	$0001	;1a98e
-	dc.w	$baf8	;1a990
-	dc.w	$0001	;1a992
-	dc.w	$bb1a	;1a994
-	dc.w	$0001	;1a996
-	dc.w	$bb3c	;1a998
-	dc.w	$0001	;1a99a
-	dc.w	$bb5e	;1a99c
-	dc.w	$0001	;1a99e
-	dc.w	$bb88	;1a9a0
-	dc.w	$0001	;1a9a2
-	dc.w	$bbae	;1a9a4
-	dc.w	$0001	;1a9a6
-	dc.w	$bbd4	;1a9a8
-	dc.w	$0001	;1a9aa
-	dc.w	$bbf6	;1a9ac
-	dc.w	$0001	;1a9ae
-	dc.w	$bc18	;1a9b0
-	dc.w	$0001	;1a9b2
-	dc.w	$bc3a	;1a9b4
-	dc.w	$0001	;1a9b6
-	dc.w	$bc5c	;1a9b8
-	dc.w	$0001	;1a9ba
-	dc.w	$bc82	;1a9bc
-	dc.w	$0001	;1a9be
-	dc.w	$bca8	;1a9c0
-	dc.w	$0001	;1a9c2
-	dc.w	$bcca	;1a9c4
-	dc.w	$0001	;1a9c6
-	dc.w	$bcf0	;1a9c8
-	dc.w	$0001	;1a9ca
-	dc.w	$bd16	;1a9cc
-	dc.w	$0001	;1a9ce
-	dc.w	$bd3c	;1a9d0
-	dc.w	$0001	;1a9d2
-	dc.w	$bd62	;1a9d4
-	dc.w	$0001	;1a9d6
-	dc.w	$bd88	;1a9d8
-	dc.w	$0001	;1a9da
-	dc.w	$bdaa	;1a9dc
-	dc.w	$0001	;1a9de
-	dc.w	$bdd0	;1a9e0
-	dc.w	$0001	;1a9e2
-	dc.w	$bdf6	;1a9e4
-	dc.w	$0001	;1a9e6
-	dc.w	$be1c	;1a9e8
-	dc.w	$0001	;1a9ea
-	dc.w	$be42	;1a9ec
-	dc.w	$0001	;1a9ee
-	dc.w	$be68	;1a9f0
-	dc.w	$0001	;1a9f2
-	dc.w	$be8a	;1a9f4
-	dc.w	$0001	;1a9f6
-	dc.w	$beac	;1a9f8
-	dc.w	$0001	;1a9fa
-	dc.w	$bece	;1a9fc
-	dc.w	$0001	;1a9fe
-	dc.w	$bef4	;1aa00
-	dc.w	$0001	;1aa02
-	dc.w	$bf1a	;1aa04
-	dc.w	$0001	;1aa06
-	dc.w	$bf3c	;1aa08
-	dc.w	$0001	;1aa0a
-	dc.w	$bf5e	;1aa0c
-	dc.w	$0001	;1aa0e
-	dc.w	$bf80	;1aa10
-	dc.w	$0001	;1aa12
-	dc.w	$bfa2	;1aa14
-	dc.w	$0001	;1aa16
-	dc.w	$bfc4	;1aa18
-	dc.w	$0001	;1aa1a
-	dc.w	$bfea	;1aa1c
-	dc.w	$0001	;1aa1e
-	dc.w	$c010	;1aa20
-	dc.w	$0001	;1aa22
-	dc.w	$c036	;1aa24
-	dc.w	$0001	;1aa26
-	dc.w	$c05c	;1aa28
-	dc.w	$0001	;1aa2a
-	dc.w	$c082	;1aa2c
-	dc.w	$0001	;1aa2e
-	dc.w	$c0a8	;1aa30
-	dc.w	$0001	;1aa32
-	dc.w	$c0ce	;1aa34
-	dc.w	$0001	;1aa36
-	dc.w	$c0f4	;1aa38
-	dc.w	$0001	;1aa3a
-	dc.w	$c11a	;1aa3c
-	dc.w	$0001	;1aa3e
-	dc.w	$c140	;1aa40
-	dc.w	$0001	;1aa42
-	dc.w	$c166	;1aa44
-	dc.w	$0001	;1aa46
-	dc.w	$c18c	;1aa48
-	dc.w	$0001	;1aa4a
-	dc.w	$c1b2	;1aa4c
-	dc.w	$0001	;1aa4e
-	dc.w	$c1d8	;1aa50
-	dc.w	$0001	;1aa52
-	dc.w	$c1fa	;1aa54
-	dc.w	$0001	;1aa56
-	dc.w	$c21c	;1aa58
-	dc.w	$0001	;1aa5a
-	dc.w	$c23e	;1aa5c
-	dc.w	$0001	;1aa5e
-	dc.w	$c264	;1aa60
-	dc.w	$0001	;1aa62
-	dc.w	$c28a	;1aa64
-	dc.w	$0001	;1aa66
-	dc.w	$c2b0	;1aa68
-	dc.w	$0001	;1aa6a
-	dc.w	$c2d2	;1aa6c
-	dc.w	$0001	;1aa6e
-	dc.w	$c2f4	;1aa70
-	dc.w	$0001	;1aa72
-	dc.w	$c316	;1aa74
-	dc.w	$0001	;1aa76
-	dc.w	$c33c	;1aa78
-	dc.w	$0001	;1aa7a
-	dc.w	$c362	;1aa7c
-	dc.w	$0001	;1aa7e
-	dc.w	$c388	;1aa80
-	dc.w	$0001	;1aa82
-	dc.w	$c3ae	;1aa84
-	dc.w	$0001	;1aa86
-	dc.w	$c3d4	;1aa88
-	dc.w	$0001	;1aa8a
-	dc.w	$c3fa	;1aa8c
-	dc.w	$0001	;1aa8e
-	dc.w	$c420	;1aa90
-	dc.w	$0001	;1aa92
-	dc.w	$c446	;1aa94
-	dc.w	$0001	;1aa96
-	dc.w	$c46c	;1aa98
-	dc.w	$0001	;1aa9a
-	dc.w	$c48e	;1aa9c
-	dc.w	$0001	;1aa9e
-	dc.w	$c4b4	;1aaa0
-	dc.w	$0001	;1aaa2
-	dc.w	$c4d6	;1aaa4
-	dc.w	$0001	;1aaa6
-	dc.w	$c4f8	;1aaa8
-	dc.w	$0001	;1aaaa
-	dc.w	$c51a	;1aaac
-	dc.w	$0001	;1aaae
-	dc.w	$c53c	;1aab0
-	dc.w	$0001	;1aab2
-	dc.w	$c55e	;1aab4
-	dc.w	$0001	;1aab6
-	dc.w	$c584	;1aab8
-	dc.w	$0001	;1aaba
-	dc.w	$c5ae	;1aabc
-	dc.w	$0001	;1aabe
-	dc.w	$c5d4	;1aac0
-	dc.w	$0001	;1aac2
-	dc.w	$c5fe	;1aac4
-	dc.w	$0001	;1aac6
-	dc.w	$c624	;1aac8
-	dc.w	$0001	;1aaca
-	dc.w	$c64a	;1aacc
-	dc.w	$0001	;1aace
-	dc.w	$c670	;1aad0
-	dc.w	$0001	;1aad2
-	dc.w	$c69a	;1aad4
-	dc.w	$0001	;1aad6
-	dc.w	$c6c0	;1aad8
-	dc.w	$0001	;1aada
-	dc.w	$c6e6	;1aadc
-	dc.w	$0001	;1aade
-	dc.w	$c70c	;1aae0
-	dc.w	$0001	;1aae2
-	dc.w	$c732	;1aae4
-	dc.w	$0001	;1aae6
-	dc.w	$c758	;1aae8
-	dc.w	$0001	;1aaea
-	dc.w	$c77e	;1aaec
-	dc.w	$0001	;1aaee
-	dc.w	$c7ac	;1aaf0
-	dc.w	$0001	;1aaf2
-	dc.w	$c7d2	;1aaf4
-	dc.w	$0001	;1aaf6
-	dc.w	$c7f4	;1aaf8
-	dc.w	$0001	;1aafa
-	dc.w	$c816	;1aafc
-	dc.w	$0001	;1aafe
-	dc.w	$c840	;1ab00
-	dc.w	$0001	;1ab02
-	dc.w	$c866	;1ab04
-	dc.w	$0001	;1ab06
-	dc.w	$c890	;1ab08
-	dc.w	$0001	;1ab0a
-	dc.w	$c8ba	;1ab0c
-	dc.w	$0001	;1ab0e
-	dc.w	$c8e8	;1ab10
-	dc.w	$0001	;1ab12
-	dc.w	$c90e	;1ab14
-	dc.w	$0001	;1ab16
-	dc.w	$c93c	;1ab18
-	dc.w	$0001	;1ab1a
-	dc.w	$c95e	;1ab1c
-	dc.w	$0001	;1ab1e
-	dc.w	$c980	;1ab20
-	dc.w	$0001	;1ab22
-	dc.w	$c9aa	;1ab24
-	dc.w	$0001	;1ab26
-	dc.w	$c9d0	;1ab28
-	dc.w	$0001	;1ab2a
-	dc.w	$c9f6	;1ab2c
-	dc.w	$0001	;1ab2e
-	dc.w	$ca1c	;1ab30
-	dc.w	$0001	;1ab32
-	dc.w	$ca42	;1ab34
-	dc.w	$0001	;1ab36
-	dc.w	$ca68	;1ab38
-	dc.w	$0001	;1ab3a
-	dc.w	$ca8e	;1ab3c
-	dc.w	$0001	;1ab3e
-	dc.w	$cab4	;1ab40
-	dc.w	$0001	;1ab42
-	dc.w	$cad6	;1ab44
-	dc.w	$0001	;1ab46
-	dc.w	$cb00	;1ab48
-	dc.w	$0001	;1ab4a
-	dc.w	$cb2a	;1ab4c
-	dc.w	$0001	;1ab4e
-	dc.w	$cb54	;1ab50
-	dc.w	$0001	;1ab52
-	dc.w	$cb7e	;1ab54
-	dc.w	$0001	;1ab56
-	dc.w	$cba0	;1ab58
-	dc.w	$0001	;1ab5a
-	dc.w	$cbc6	;1ab5c
-	dc.w	$0001	;1ab5e
-	dc.w	$cbf4	;1ab60
-	dc.w	$0001	;1ab62
-	dc.w	$cc1e	;1ab64
-	dc.w	$0001	;1ab66
-	dc.w	$cc44	;1ab68
-	dc.w	$0001	;1ab6a
-	dc.w	$cc66	;1ab6c
-	dc.w	$0001	;1ab6e
-	dc.w	$cc88	;1ab70
-	dc.w	$0001	;1ab72
-	dc.w	$ccae	;1ab74
-	dc.w	$0001	;1ab76
-	dc.w	$ccd0	;1ab78
-	dc.w	$0001	;1ab7a
-	dc.w	$ccf2	;1ab7c
-	dc.w	$0001	;1ab7e
-	dc.w	$cd20	;1ab80
-	dc.w	$0001	;1ab82
-	dc.w	$cd46	;1ab84
-	dc.w	$0001	;1ab86
-	dc.w	$cd6c	;1ab88
-	dc.w	$0001	;1ab8a
-	dc.w	$cd96	;1ab8c
-	dc.w	$0001	;1ab8e
-	dc.w	$cdbc	;1ab90
-	dc.w	$0001	;1ab92
-	dc.w	$cde2	;1ab94
-	dc.w	$0001	;1ab96
-	dc.w	$ce0c	;1ab98
-	dc.w	$0001	;1ab9a
-	dc.w	$ce36	;1ab9c
-	dc.w	$0001	;1ab9e
-	dc.w	$ce64	;1aba0
-	dc.w	$0001	;1aba2
-	dc.w	$ce8e	;1aba4
-	dc.w	$0001	;1aba6
-	dc.w	$ceb4	;1aba8
-	dc.w	$0001	;1abaa
-	dc.w	$ceda	;1abac
-	dc.w	$0001	;1abae
-	dc.w	$cf00	;1abb0
-	dc.w	$0001	;1abb2
-	dc.w	$cf26	;1abb4
-	dc.w	$0001	;1abb6
-	dc.w	$cf48	;1abb8
-	dc.w	$0001	;1abba
-	dc.w	$cf6e	;1abbc
-	dc.w	$0001	;1abbe
-	dc.w	$cf94	;1abc0
-	dc.w	$0001	;1abc2
-	dc.w	$cfb6	;1abc4
-	dc.w	$0001	;1abc6
-	dc.w	$cfdc	;1abc8
-	dc.w	$0001	;1abca
-	dc.w	$cffe	;1abcc
-	dc.w	$0001	;1abce
-	dc.w	$d024	;1abd0
-	dc.w	$0001	;1abd2
-	dc.w	$d04a	;1abd4
-	dc.w	$0001	;1abd6
-	dc.w	$d06c	;1abd8
-	dc.w	$0001	;1abda
-	dc.w	$d092	;1abdc
-	dc.w	$0001	;1abde
-	dc.w	$d0b4	;1abe0
-	dc.w	$0001	;1abe2
-	dc.w	$d0da	;1abe4
-	dc.w	$0001	;1abe6
-	dc.w	$d0fc	;1abe8
-	dc.w	$0001	;1abea
-	dc.w	$d122	;1abec
-	dc.w	$0001	;1abee
-	dc.w	$d144	;1abf0
-	dc.w	$0001	;1abf2
-	dc.w	$d16a	;1abf4
-	dc.w	$0001	;1abf6
-	dc.w	$d190	;1abf8
-	dc.w	$0001	;1abfa
-	dc.w	$d1b6	;1abfc
-	dc.w	$0001	;1abfe
-	dc.w	$d1d8	;1ac00
-	dc.w	$0001	;1ac02
-	dc.w	$d1fe	;1ac04
-	dc.w	$0001	;1ac06
-	dc.w	$d224	;1ac08
-	dc.w	$0001	;1ac0a
-	dc.w	$d246	;1ac0c
-	dc.w	$0001	;1ac0e
-	dc.w	$d26c	;1ac10
-	dc.w	$0001	;1ac12
-	dc.w	$d292	;1ac14
-	dc.w	$0001	;1ac16
-	dc.w	$d2b8	;1ac18
-	dc.w	$0001	;1ac1a
-	dc.w	$d2de	;1ac1c
-	dc.w	$0001	;1ac1e
-	dc.w	$d300	;1ac20
-	dc.w	$0001	;1ac22
-	dc.w	$d326	;1ac24
-	dc.w	$0001	;1ac26
-	dc.w	$d348	;1ac28
-	dc.w	$0001	;1ac2a
-	dc.w	$d36e	;1ac2c
-	dc.w	$0001	;1ac2e
-	dc.w	$d394	;1ac30
-	dc.w	$0001	;1ac32
-	dc.w	$d3ba	;1ac34
-	dc.w	$0001	;1ac36
-	dc.w	$d3dc	;1ac38
-	dc.w	$0001	;1ac3a
-	dc.w	$d3fe	;1ac3c
-	dc.w	$0001	;1ac3e
-	dc.w	$d420	;1ac40
-	dc.w	$0001	;1ac42
-	dc.w	$d446	;1ac44
-	dc.w	$0001	;1ac46
-	dc.w	$d46c	;1ac48
-	dc.w	$0001	;1ac4a
-	dc.w	$d48e	;1ac4c
-	dc.w	$0001	;1ac4e
-	dc.w	$d4b4	;1ac50
-	dc.w	$0001	;1ac52
-	dc.w	$d4da	;1ac54
-	dc.w	$0001	;1ac56
-	dc.w	$d500	;1ac58
+	dc.l	lb_1ac5a	;1a802
+	dc.l	lb_1ac80	;1a806
+	dc.l	lb_1aca2	;1a80a
+	dc.l	lb_1acc4	;1a80e
+	dc.l	lb_1acea	;1a812
+	dc.l	lb_1ad10	;1a816
+	dc.l	lb_1ad36	;1a81a
+	dc.l	lb_1ad5c	;1a81e
+	dc.l	lb_1ad82	;1a822
+	dc.l	lb_1ada4	;1a826
+	dc.l	lb_1adc6	;1a82a
+	dc.l	lb_1adec	;1a82e
+	dc.l	lb_1ae12	;1a832
+	dc.l	lb_1ae40	;1a836
+	dc.l	lb_1ae6e	;1a83a
+	dc.l	lb_1ae94	;1a83e
+	dc.l	lb_1aeba	;1a842
+	dc.l	lb_1aee0	;1a846
+	dc.l	lb_1af02	;1a84a
+	dc.l	lb_1af30	;1a84e
+	dc.l	lb_1af52	;1a852
+	dc.l	lb_1af7c	;1a856
+	dc.l	lb_1afa6	;1a85a
+	dc.l	lb_1afcc	;1a85e
+	dc.l	lb_1aff2	;1a862
+	dc.l	lb_1b018	;1a866
+	dc.l	lb_1b03a	;1a86a
+	dc.l	lb_1b064	;1a86e
+	dc.l	lb_1b086	;1a872
+	dc.l	lb_1b0ac	;1a876
+	dc.l	lb_1b0d6	;1a87a
+	dc.l	lb_1b100	;1a87e
+	dc.l	lb_1b12e	;1a882
+	dc.l	lb_1b158	;1a886
+	dc.l	lb_1b182	;1a88a
+	dc.l	lb_1b1a8	;1a88e
+	dc.l	lb_1b1ce	;1a892
+	dc.l	lb_1b1f0	;1a896
+	dc.l	lb_1b216	;1a89a
+	dc.l	lb_1b23c	;1a89e
+	dc.l	lb_1b262	;1a8a2
+	dc.l	lb_1b288	;1a8a6
+	dc.l	lb_1b2b2	;1a8aa
+	dc.l	lb_1b2d8	;1a8ae
+	dc.l	lb_1b2fe	;1a8b2
+	dc.l	lb_1b324	;1a8b6
+	dc.l	lb_1b34a	;1a8ba
+	dc.l	lb_1b370	;1a8be
+	dc.l	lb_1b396	;1a8c2
+	dc.l	lb_1b3bc	;1a8c6
+	dc.l	lb_1b3e2	;1a8ca
+	dc.l	lb_1b408	;1a8ce
+	dc.l	lb_1b42a	;1a8d2
+	dc.l	lb_1b450	;1a8d6
+	dc.l	lb_1b472	;1a8da
+	dc.l	lb_1b498	;1a8de
+	dc.l	lb_1b4be	;1a8e2
+	dc.l	lb_1b4e0	;1a8e6
+	dc.l	lb_1b506	;1a8ea
+	dc.l	lb_1b528	;1a8ee
+	dc.l	lb_1b54a	;1a8f2
+	dc.l	lb_1b56c	;1a8f6
+	dc.l	lb_1b58e	;1a8fa
+	dc.l	lb_1b5b8	;1a8fe
+	dc.l	lb_1b5e2	;1a902
+	dc.l	lb_1b604	;1a906
+	dc.l	lb_1b626	;1a90a
+	dc.l	lb_1b64c	;1a90e
+	dc.l	lb_1b672	;1a912
+	dc.l	lb_1b698	;1a916
+	dc.l	lb_1b6be	;1a91a
+	dc.l	lb_1b6e4	;1a91e
+	dc.l	lb_1b70a	;1a922
+	dc.l	lb_1b730	;1a926
+	dc.l	lb_1b752	;1a92a
+	dc.l	lb_1b77c	;1a92e
+	dc.l	lb_1b7a2	;1a932
+	dc.l	lb_1b7c8	;1a936
+	dc.l	lb_1b7ee	;1a93a
+	dc.l	lb_1b810	;1a93e
+	dc.l	lb_1b832	;1a942
+	dc.l	lb_1b858	;1a946
+	dc.l	lb_1b87e	;1a94a
+	dc.l	lb_1b8a4	;1a94e
+	dc.l	lb_1b8ca	;1a952
+	dc.l	lb_1b8f0	;1a956
+	dc.l	lb_1b916	;1a95a
+	dc.l	lb_1b938	;1a95e
+	dc.l	lb_1b95e	;1a962
+	dc.l	lb_1b984	;1a966
+	dc.l	lb_1b9aa	;1a96a
+	dc.l	lb_1b9cc	;1a96e
+	dc.l	lb_1b9f2	;1a972
+	dc.l	lb_1ba14	;1a976
+	dc.l	lb_1ba3a	;1a97a
+	dc.l	lb_1ba60	;1a97e
+	dc.l	lb_1ba86	;1a982
+	dc.l	lb_1baac	;1a986
+	dc.l	lb_1bad2	;1a98a
+	dc.l	lb_1baf8	;1a98e
+	dc.l	lb_1bb1a	;1a992
+	dc.l	lb_1bb3c	;1a996
+	dc.l	lb_1bb5e	;1a99a
+	dc.l	lb_1bb88	;1a99e
+	dc.l	lb_1bbae	;1a9a2
+	dc.l	lb_1bbd4	;1a9a6
+	dc.l	lb_1bbf6	;1a9aa
+	dc.l	lb_1bc18	;1a9ae
+	dc.l	lb_1bc3a	;1a9b2
+	dc.l	lb_1bc5c	;1a9b6
+	dc.l	lb_1bc82	;1a9ba
+	dc.l	lb_1bca8	;1a9be
+	dc.l	lb_1bcca	;1a9c2
+	dc.l	lb_1bcf0	;1a9c6
+	dc.l	lb_1bd16	;1a9ca
+	dc.l	lb_1bd3c	;1a9ce
+	dc.l	lb_1bd62	;1a9d2
+	dc.l	lb_1bd88	;1a9d6
+	dc.l	lb_1bdaa	;1a9da
+	dc.l	lb_1bdd0	;1a9de
+	dc.l	lb_1bdf6	;1a9e2
+	dc.l	lb_1be1c	;1a9e6
+	dc.l	lb_1be42	;1a9ea
+	dc.l	lb_1be68	;1a9ee
+	dc.l	lb_1be8a	;1a9f2
+	dc.l	lb_1beac	;1a9f6
+	dc.l	lb_1bece	;1a9fa
+	dc.l	lb_1bef4	;1a9fe
+	dc.l	lb_1bf1a	;1aa02
+	dc.l	lb_1bf3c	;1aa06
+	dc.l	lb_1bf5e	;1aa0a
+	dc.l	lb_1bf80	;1aa0e
+	dc.l	lb_1bfa2	;1aa12
+	dc.l	lb_1bfc4	;1aa16
+	dc.l	lb_1bfea	;1aa1a
+	dc.l	lb_1c010	;1aa1e
+	dc.l	lb_1c036	;1aa22
+	dc.l	lb_1c05c	;1aa26
+	dc.l	lb_1c082	;1aa2a
+	dc.l	lb_1c0a8	;1aa2e
+	dc.l	lb_1c0ce	;1aa32
+	dc.l	lb_1c0f4	;1aa36
+	dc.l	lb_1c11a	;1aa3a
+	dc.l	lb_1c140	;1aa3e
+	dc.l	lb_1c166	;1aa42
+	dc.l	lb_1c18c	;1aa46
+	dc.l	lb_1c1b2	;1aa4a
+	dc.l	lb_1c1d8	;1aa4e
+	dc.l	lb_1c1fa	;1aa52
+	dc.l	lb_1c21c	;1aa56
+	dc.l	lb_1c23e	;1aa5a
+	dc.l	lb_1c264	;1aa5e
+	dc.l	lb_1c28a	;1aa62
+	dc.l	lb_1c2b0	;1aa66
+	dc.l	lb_1c2d2	;1aa6a
+	dc.l	lb_1c2f4	;1aa6e
+	dc.l	lb_1c316	;1aa72
+	dc.l	lb_1c33c	;1aa76
+	dc.l	lb_1c362	;1aa7a
+	dc.l	lb_1c388	;1aa7e
+	dc.l	lb_1c3ae	;1aa82
+	dc.l	lb_1c3d4	;1aa86
+	dc.l	lb_1c3fa	;1aa8a
+	dc.l	lb_1c420	;1aa8e
+	dc.l	lb_1c446	;1aa92
+	dc.l	lb_1c46c	;1aa96
+	dc.l	lb_1c48e	;1aa9a
+	dc.l	lb_1c4b4	;1aa9e
+	dc.l	lb_1c4d6	;1aaa2
+	dc.l	lb_1c4f8	;1aaa6
+	dc.l	lb_1c51a	;1aaaa
+	dc.l	lb_1c53c	;1aaae
+	dc.l	lb_1c55e	;1aab2
+	dc.l	lb_1c584	;1aab6
+	dc.l	lb_1c5ae	;1aaba
+	dc.l	lb_1c5d4	;1aabe
+	dc.l	lb_1c5fe	;1aac2
+	dc.l	lb_1c624	;1aac6
+	dc.l	lb_1c64a	;1aaca
+	dc.l	lb_1c670	;1aace
+	dc.l	lb_1c69a	;1aad2
+	dc.l	lb_1c6c0	;1aad6
+	dc.l	lb_1c6e6	;1aada
+	dc.l	lb_1c70c	;1aade
+	dc.l	lb_1c732	;1aae2
+	dc.l	lb_1c758	;1aae6
+	dc.l	lb_1c77e	;1aaea
+	dc.l	lb_1c7ac	;1aaee
+	dc.l	lb_1c7d2	;1aaf2
+	dc.l	lb_1c7f4	;1aaf6
+	dc.l	lb_1c816	;1aafa
+	dc.l	lb_1c840	;1aafe
+	dc.l	lb_1c866	;1ab02
+	dc.l	lb_1c890	;1ab06
+	dc.l	lb_1c8ba	;1ab0a
+	dc.l	lb_1c8e8	;1ab0e
+	dc.l	lb_1c90e	;1ab12
+	dc.l	lb_1c93c	;1ab16
+	dc.l	lb_1c95e	;1ab1a
+	dc.l	lb_1c980	;1ab1e
+	dc.l	lb_1c9aa	;1ab22
+	dc.l	lb_1c9d0	;1ab26
+	dc.l	lb_1c9f6	;1ab2a
+	dc.l	lb_1ca1c	;1ab2e
+	dc.l	lb_1ca42	;1ab32
+	dc.l	lb_1ca68	;1ab36
+	dc.l	lb_1ca8e	;1ab3a
+	dc.l	lb_1cab4	;1ab3e
+	dc.l	lb_1cad6	;1ab42
+	dc.l	lb_1cb00	;1ab46
+	dc.l	lb_1cb2a	;1ab4a
+	dc.l	lb_1cb54	;1ab4e
+	dc.l	lb_1cb7e	;1ab52
+	dc.l	lb_1cba0	;1ab56
+	dc.l	lb_1cbc6	;1ab5a
+	dc.l	lb_1cbf4	;1ab5e
+	dc.l	lb_1cc1e	;1ab62
+	dc.l	lb_1cc44	;1ab66
+	dc.l	lb_1cc66	;1ab6a
+	dc.l	lb_1cc88	;1ab6e
+	dc.l	lb_1ccae	;1ab72
+	dc.l	lb_1ccd0	;1ab76
+	dc.l	lb_1ccf2	;1ab7a
+	dc.l	lb_1cd20	;1ab7e
+	dc.l	lb_1cd46	;1ab82
+	dc.l	lb_1cd6c	;1ab86
+	dc.l	lb_1cd96	;1ab8a
+	dc.l	lb_1cdbc	;1ab8e
+	dc.l	lb_1cde2	;1ab92
+	dc.l	lb_1ce0c	;1ab96
+	dc.l	lb_1ce36	;1ab9a
+	dc.l	lb_1ce64	;1ab9e
+	dc.l	lb_1ce8e	;1aba2
+	dc.l	lb_1ceb4	;1aba6
+	dc.l	lb_1ceda	;1abaa
+	dc.l	lb_1cf00	;1abae
+	dc.l	lb_1cf26	;1abb2
+	dc.l	lb_1cf48	;1abb6
+	dc.l	lb_1cf6e	;1abba
+	dc.l	lb_1cf94	;1abbe
+	dc.l	lb_1cfb6	;1abc2
+	dc.l	lb_1cfdc	;1abc6
+	dc.l	lb_1cffe	;1abca
+	dc.l	lb_1d024	;1abce
+	dc.l	lb_1d04a	;1abd2
+	dc.l	lb_1d06c	;1abd6
+	dc.l	lb_1d092	;1abda
+	dc.l	lb_1d0b4	;1abde
+	dc.l	lb_1d0da	;1abe2
+	dc.l	lb_1d0fc	;1abe6
+	dc.l	lb_1d122	;1abea
+	dc.l	lb_1d144	;1abee
+	dc.l	lb_1d16a	;1abf2
+	dc.l	lb_1d190	;1abf6
+	dc.l	lb_1d1b6	;1abfa
+	dc.l	lb_1d1d8	;1abfe
+	dc.l	lb_1d1fe	;1ac02
+	dc.l	lb_1d224	;1ac06
+	dc.l	lb_1d246	;1ac0a
+	dc.l	lb_1d26c	;1ac0e
+	dc.l	lb_1d292	;1ac12
+	dc.l	lb_1d2b8	;1ac16
+	dc.l	lb_1d2de	;1ac1a
+	dc.l	lb_1d300	;1ac1e
+	dc.l	lb_1d326	;1ac22
+	dc.l	lb_1d348	;1ac26
+	dc.l	lb_1d36e	;1ac2a
+	dc.l	lb_1d394	;1ac2e
+	dc.l	lb_1d3ba	;1ac32
+	dc.l	lb_1d3dc	;1ac36
+	dc.l	lb_1d3fe	;1ac3a
+	dc.l	lb_1d420	;1ac3e
+	dc.l	lb_1d446	;1ac42
+	dc.l	lb_1d46c	;1ac46
+	dc.l	lb_1d48e	;1ac4a
+	dc.l	lb_1d4b4	;1ac4e
+	dc.l	lb_1d4da	;1ac52
+	dc.l	lb_1d500	;1ac56
+lb_1ac5a:
 	dc.w	$0308	;1ac5a
 	dc.w	$0000	;1ac5c
 	dc.w	$0000	;1ac5e
@@ -48129,6 +47859,7 @@ lb_19720:
 	dc.w	$0570	;1ac7a
 	dc.w	$0000	;1ac7c
 	dc.w	$0570	;1ac7e
+lb_1ac80:
 	dc.w	$0308	;1ac80
 	dc.w	$0000	;1ac82
 	dc.w	$0000	;1ac84
@@ -48146,6 +47877,7 @@ lb_19720:
 	dc.w	$0520	;1ac9c
 	dc.w	$0150	;1ac9e
 	dc.w	$0540	;1aca0
+lb_1aca2:
 	dc.w	$0308	;1aca2
 	dc.w	$0000	;1aca4
 	dc.w	$0000	;1aca6
@@ -48163,6 +47895,7 @@ lb_19720:
 	dc.w	$0540	;1acbe
 	dc.w	$0000	;1acc0
 	dc.w	$0540	;1acc2
+lb_1acc4:
 	dc.w	$0901	;1acc4
 	dc.w	$0000	;1acc6
 	dc.w	$0000	;1acc8
@@ -48182,6 +47915,7 @@ lb_19720:
 	dc.w	$0540	;1ace4
 	dc.w	$00f0	;1ace6
 	dc.w	$0500	;1ace8
+lb_1acea:
 	dc.w	$0901	;1acea
 	dc.w	$0000	;1acec
 	dc.w	$0000	;1acee
@@ -48201,6 +47935,7 @@ lb_19720:
 	dc.w	$0500	;1ad0a
 	dc.w	$0020	;1ad0c
 	dc.w	$0540	;1ad0e
+lb_1ad10:
 	dc.w	$0308	;1ad10
 	dc.w	$0000	;1ad12
 	dc.w	$0000	;1ad14
@@ -48220,6 +47955,7 @@ lb_19720:
 	dc.w	$0540	;1ad30
 	dc.w	$0020	;1ad32
 	dc.w	$0540	;1ad34
+lb_1ad36:
 	dc.w	$0101	;1ad36
 	dc.w	$0000	;1ad38
 	dc.w	$0000	;1ad3a
@@ -48239,6 +47975,7 @@ lb_19720:
 	dc.w	$04e0	;1ad56
 	dc.w	$00f0	;1ad58
 	dc.w	$0500	;1ad5a
+lb_1ad5c:
 	dc.w	$0101	;1ad5c
 	dc.w	$0000	;1ad5e
 	dc.w	$0000	;1ad60
@@ -48258,6 +47995,7 @@ lb_19720:
 	dc.w	$0500	;1ad7c
 	dc.w	$0040	;1ad7e
 	dc.w	$04e0	;1ad80
+lb_1ad82:
 	dc.w	$030c	;1ad82
 	dc.w	$0000	;1ad84
 	dc.w	$0000	;1ad86
@@ -48275,6 +48013,7 @@ lb_19720:
 	dc.w	$0520	;1ad9e
 	dc.w	$0100	;1ada0
 	dc.w	$04d0	;1ada2
+lb_1ada4:
 	dc.w	$030c	;1ada4
 	dc.w	$0000	;1ada6
 	dc.w	$0000	;1ada8
@@ -48292,6 +48031,7 @@ lb_19720:
 	dc.w	$04d0	;1adc0
 	dc.w	$0000	;1adc2
 	dc.w	$0520	;1adc4
+lb_1adc6:
 	dc.w	$0101	;1adc6
 	dc.w	$0000	;1adc8
 	dc.w	$0000	;1adca
@@ -48311,6 +48051,7 @@ lb_19720:
 	dc.w	$04d0	;1ade6
 	dc.w	$0060	;1ade8
 	dc.w	$04d0	;1adea
+lb_1adec:
 	dc.w	$0109	;1adec
 	dc.w	$0000	;1adee
 	dc.w	$0000	;1adf0
@@ -48330,6 +48071,7 @@ lb_19720:
 	dc.w	$04b8	;1ae0c
 	dc.w	$0078	;1ae0e
 	dc.w	$04b8	;1ae10
+lb_1ae12:
 	dc.w	$0100	;1ae12
 	dc.w	$0000	;1ae14
 	dc.w	$0000	;1ae16
@@ -48353,6 +48095,7 @@ lb_19720:
 	dc.w	$04d0	;1ae3a
 	dc.w	$00d8	;1ae3c
 	dc.w	$04b8	;1ae3e
+lb_1ae40:
 	dc.w	$0100	;1ae40
 	dc.w	$0000	;1ae42
 	dc.w	$0000	;1ae44
@@ -48376,6 +48119,7 @@ lb_19720:
 	dc.w	$04d0	;1ae68
 	dc.w	$0000	;1ae6a
 	dc.w	$0480	;1ae6c
+lb_1ae6e:
 	dc.w	$0101	;1ae6e
 	dc.w	$0000	;1ae70
 	dc.w	$e361	;1ae72
@@ -48395,6 +48139,7 @@ lb_19720:
 	dc.w	$0498	;1ae8e
 	dc.w	$0078	;1ae90
 	dc.w	$0498	;1ae92
+lb_1ae94:
 	dc.w	$0101	;1ae94
 	dc.w	$f0eb	;1ae96
 	dc.w	$f0eb	;1ae98
@@ -48414,6 +48159,7 @@ lb_19720:
 	dc.w	$0498	;1aeb4
 	dc.w	$00c0	;1aeb6
 	dc.w	$0480	;1aeb8
+lb_1aeba:
 	dc.w	$0101	;1aeba
 	dc.w	$0f15	;1aebc
 	dc.w	$f0eb	;1aebe
@@ -48433,6 +48179,7 @@ lb_19720:
 	dc.w	$0498	;1aeda
 	dc.w	$0068	;1aedc
 	dc.w	$0488	;1aede
+lb_1aee0:
 	dc.w	$0108	;1aee0
 	dc.w	$e361	;1aee2
 	dc.w	$0000	;1aee4
@@ -48450,6 +48197,7 @@ lb_19720:
 	dc.w	$0488	;1aefc
 	dc.w	$00d0	;1aefe
 	dc.w	$0470	;1af00
+lb_1af02:
 	dc.w	$030c	;1af02
 	dc.w	$0000	;1af04
 	dc.w	$d2f6	;1af06
@@ -48473,6 +48221,7 @@ lb_19720:
 	dc.w	$0480	;1af2a
 	dc.w	$0090	;1af2c
 	dc.w	$0480	;1af2e
+lb_1af30:
 	dc.w	$0108	;1af30
 	dc.w	$1c9f	;1af32
 	dc.w	$0000	;1af34
@@ -48490,6 +48239,7 @@ lb_19720:
 	dc.w	$0470	;1af4c
 	dc.w	$0068	;1af4e
 	dc.w	$0488	;1af50
+lb_1af52:
 	dc.w	$0108	;1af52
 	dc.w	$0000	;1af54
 	dc.w	$0000	;1af56
@@ -48511,6 +48261,7 @@ lb_19720:
 	dc.w	$0450	;1af76
 	dc.w	$00e8	;1af78
 	dc.w	$0488	;1af7a
+lb_1af7c:
 	dc.w	$0108	;1af7c
 	dc.w	$0000	;1af7e
 	dc.w	$0000	;1af80
@@ -48532,6 +48283,7 @@ lb_19720:
 	dc.w	$0458	;1afa0
 	dc.w	$0068	;1afa2
 	dc.w	$0488	;1afa4
+lb_1afa6:
 	dc.w	$0100	;1afa6
 	dc.w	$f0eb	;1afa8
 	dc.w	$0f15	;1afaa
@@ -48551,6 +48303,7 @@ lb_19720:
 	dc.w	$0458	;1afc6
 	dc.w	$00d0	;1afc8
 	dc.w	$0470	;1afca
+lb_1afcc:
 	dc.w	$0100	;1afcc
 	dc.w	$0f15	;1afce
 	dc.w	$0f15	;1afd0
@@ -48570,6 +48323,7 @@ lb_19720:
 	dc.w	$0460	;1afec
 	dc.w	$0080	;1afee
 	dc.w	$0470	;1aff0
+lb_1aff2:
 	dc.w	$0100	;1aff2
 	dc.w	$0000	;1aff4
 	dc.w	$1c9f	;1aff6
@@ -48589,6 +48343,7 @@ lb_19720:
 	dc.w	$0460	;1b012
 	dc.w	$0090	;1b014
 	dc.w	$0460	;1b016
+lb_1b018:
 	dc.w	$0201	;1b018
 	dc.w	$0000	;1b01a
 	dc.w	$0000	;1b01c
@@ -48606,6 +48361,7 @@ lb_19720:
 	dc.w	$0480	;1b034
 	dc.w	$0110	;1b036
 	dc.w	$0440	;1b038
+lb_1b03a:
 	dc.w	$0108	;1b03a
 	dc.w	$0000	;1b03c
 	dc.w	$0000	;1b03e
@@ -48627,6 +48383,7 @@ lb_19720:
 	dc.w	$0448	;1b05e
 	dc.w	$0068	;1b060
 	dc.w	$0458	;1b062
+lb_1b064:
 	dc.w	$0201	;1b064
 	dc.w	$0000	;1b066
 	dc.w	$0000	;1b068
@@ -48644,6 +48401,7 @@ lb_19720:
 	dc.w	$0440	;1b080
 	dc.w	$0000	;1b082
 	dc.w	$0480	;1b084
+lb_1b086:
 	dc.w	$0108	;1b086
 	dc.w	$0000	;1b088
 	dc.w	$0000	;1b08a
@@ -48663,6 +48421,7 @@ lb_19720:
 	dc.w	$0440	;1b0a6
 	dc.w	$00e8	;1b0a8
 	dc.w	$0458	;1b0aa
+lb_1b0ac:
 	dc.w	$010c	;1b0ac
 	dc.w	$0000	;1b0ae
 	dc.w	$0000	;1b0b0
@@ -48684,6 +48443,7 @@ lb_19720:
 	dc.w	$0440	;1b0d0
 	dc.w	$0100	;1b0d2
 	dc.w	$0430	;1b0d4
+lb_1b0d6:
 	dc.w	$010c	;1b0d6
 	dc.w	$0000	;1b0d8
 	dc.w	$0000	;1b0da
@@ -48705,6 +48465,7 @@ lb_19720:
 	dc.w	$0440	;1b0fa
 	dc.w	$0000	;1b0fc
 	dc.w	$0400	;1b0fe
+lb_1b100:
 	dc.w	$0108	;1b100
 	dc.w	$0000	;1b102
 	dc.w	$0000	;1b104
@@ -48728,6 +48489,7 @@ lb_19720:
 	dc.w	$0448	;1b128
 	dc.w	$0058	;1b12a
 	dc.w	$0428	;1b12c
+lb_1b12e:
 	dc.w	$0108	;1b12e
 	dc.w	$0000	;1b130
 	dc.w	$0000	;1b132
@@ -48749,6 +48511,7 @@ lb_19720:
 	dc.w	$0430	;1b152
 	dc.w	$0100	;1b154
 	dc.w	$0400	;1b156
+lb_1b158:
 	dc.w	$0108	;1b158
 	dc.w	$0000	;1b15a
 	dc.w	$0000	;1b15c
@@ -48770,6 +48533,7 @@ lb_19720:
 	dc.w	$03c0	;1b17c
 	dc.w	$0020	;1b17e
 	dc.w	$03a0	;1b180
+lb_1b182:
 	dc.w	$0109	;1b182
 	dc.w	$0000	;1b184
 	dc.w	$0000	;1b186
@@ -48789,6 +48553,7 @@ lb_19720:
 	dc.w	$03e0	;1b1a2
 	dc.w	$0100	;1b1a4
 	dc.w	$0400	;1b1a6
+lb_1b1a8:
 	dc.w	$0109	;1b1a8
 	dc.w	$0000	;1b1aa
 	dc.w	$0000	;1b1ac
@@ -48808,6 +48573,7 @@ lb_19720:
 	dc.w	$03e0	;1b1c8
 	dc.w	$0080	;1b1ca
 	dc.w	$0400	;1b1cc
+lb_1b1ce:
 	dc.w	$0100	;1b1ce
 	dc.w	$0000	;1b1d0
 	dc.w	$0000	;1b1d2
@@ -48825,6 +48591,7 @@ lb_19720:
 	dc.w	$03b0	;1b1ea
 	dc.w	$0150	;1b1ec
 	dc.w	$03d0	;1b1ee
+lb_1b1f0:
 	dc.w	$0101	;1b1f0
 	dc.w	$dd96	;1b1f2
 	dc.w	$226a	;1b1f4
@@ -48844,6 +48611,7 @@ lb_19720:
 	dc.w	$03c0	;1b210
 	dc.w	$0120	;1b212
 	dc.w	$03e0	;1b214
+lb_1b216:
 	dc.w	$0101	;1b216
 	dc.w	$226a	;1b218
 	dc.w	$226a	;1b21a
@@ -48863,6 +48631,7 @@ lb_19720:
 	dc.w	$03e0	;1b236
 	dc.w	$00c0	;1b238
 	dc.w	$03c0	;1b23a
+lb_1b23c:
 	dc.w	$0101	;1b23c
 	dc.w	$dd96	;1b23e
 	dc.w	$226a	;1b240
@@ -48882,6 +48651,7 @@ lb_19720:
 	dc.w	$03e0	;1b25c
 	dc.w	$0080	;1b25e
 	dc.w	$03c0	;1b260
+lb_1b262:
 	dc.w	$0101	;1b262
 	dc.w	$226a	;1b264
 	dc.w	$226a	;1b266
@@ -48901,6 +48671,7 @@ lb_19720:
 	dc.w	$03e0	;1b282
 	dc.w	$0040	;1b284
 	dc.w	$03c0	;1b286
+lb_1b288:
 	dc.w	$0101	;1b288
 	dc.w	$0000	;1b28a
 	dc.w	$0000	;1b28c
@@ -48922,6 +48693,7 @@ lb_19720:
 	dc.w	$03c0	;1b2ac
 	dc.w	$0120	;1b2ae
 	dc.w	$03a0	;1b2b0
+lb_1b2b2:
 	dc.w	$030c	;1b2b2
 	dc.w	$0001	;1b2b4
 	dc.w	$cbbf	;1b2b6
@@ -48941,6 +48713,7 @@ lb_19720:
 	dc.w	$0380	;1b2d2
 	dc.w	$0120	;1b2d4
 	dc.w	$03a0	;1b2d6
+lb_1b2d8:
 	dc.w	$0109	;1b2d8
 	dc.w	$0000	;1b2da
 	dc.w	$0000	;1b2dc
@@ -48960,6 +48733,7 @@ lb_19720:
 	dc.w	$03a0	;1b2f8
 	dc.w	$00c0	;1b2fa
 	dc.w	$03c0	;1b2fc
+lb_1b2fe:
 	dc.w	$030c	;1b2fe
 	dc.w	$0001	;1b300
 	dc.w	$cbbf	;1b302
@@ -48979,6 +48753,7 @@ lb_19720:
 	dc.w	$0380	;1b31e
 	dc.w	$00a0	;1b320
 	dc.w	$03a0	;1b322
+lb_1b324:
 	dc.w	$0101	;1b324
 	dc.w	$0000	;1b326
 	dc.w	$0000	;1b328
@@ -48998,6 +48773,7 @@ lb_19720:
 	dc.w	$03a0	;1b344
 	dc.w	$0040	;1b346
 	dc.w	$03c0	;1b348
+lb_1b34a:
 	dc.w	$0100	;1b34a
 	dc.w	$0000	;1b34c
 	dc.w	$0000	;1b34e
@@ -49017,6 +48793,7 @@ lb_19720:
 	dc.w	$0380	;1b36a
 	dc.w	$0000	;1b36c
 	dc.w	$03c0	;1b36e
+lb_1b370:
 	dc.w	$0104	;1b370
 	dc.w	$edb5	;1b372
 	dc.w	$124b	;1b374
@@ -49036,6 +48813,7 @@ lb_19720:
 	dc.w	$03a0	;1b390
 	dc.w	$0110	;1b392
 	dc.w	$0390	;1b394
+lb_1b396:
 	dc.w	$0104	;1b396
 	dc.w	$124b	;1b398
 	dc.w	$124b	;1b39a
@@ -49055,6 +48833,7 @@ lb_19720:
 	dc.w	$0390	;1b3b6
 	dc.w	$00e0	;1b3b8
 	dc.w	$03a0	;1b3ba
+lb_1b3bc:
 	dc.w	$0104	;1b3bc
 	dc.w	$edb5	;1b3be
 	dc.w	$124b	;1b3c0
@@ -49074,6 +48853,7 @@ lb_19720:
 	dc.w	$03a0	;1b3dc
 	dc.w	$0090	;1b3de
 	dc.w	$0390	;1b3e0
+lb_1b3e2:
 	dc.w	$0104	;1b3e2
 	dc.w	$124b	;1b3e4
 	dc.w	$124b	;1b3e6
@@ -49093,6 +48873,7 @@ lb_19720:
 	dc.w	$03a0	;1b402
 	dc.w	$0040	;1b404
 	dc.w	$0380	;1b406
+lb_1b408:
 	dc.w	$0100	;1b408
 	dc.w	$0000	;1b40a
 	dc.w	$0000	;1b40c
@@ -49110,6 +48891,7 @@ lb_19720:
 	dc.w	$0360	;1b424
 	dc.w	$0150	;1b426
 	dc.w	$0390	;1b428
+lb_1b42a:
 	dc.w	$0100	;1b42a
 	dc.w	$edb5	;1b42c
 	dc.w	$124b	;1b42e
@@ -49129,6 +48911,7 @@ lb_19720:
 	dc.w	$0390	;1b44a
 	dc.w	$0100	;1b44c
 	dc.w	$0380	;1b44e
+lb_1b450:
 	dc.w	$0200	;1b450
 	dc.w	$0000	;1b452
 	dc.w	$0000	;1b454
@@ -49146,6 +48929,7 @@ lb_19720:
 	dc.w	$0370	;1b46c
 	dc.w	$0100	;1b46e
 	dc.w	$0380	;1b470
+lb_1b472:
 	dc.w	$0100	;1b472
 	dc.w	$124b	;1b474
 	dc.w	$124b	;1b476
@@ -49165,6 +48949,7 @@ lb_19720:
 	dc.w	$0390	;1b492
 	dc.w	$00d0	;1b494
 	dc.w	$0370	;1b496
+lb_1b498:
 	dc.w	$0100	;1b498
 	dc.w	$edb5	;1b49a
 	dc.w	$124b	;1b49c
@@ -49184,6 +48969,7 @@ lb_19720:
 	dc.w	$0390	;1b4b8
 	dc.w	$0080	;1b4ba
 	dc.w	$0380	;1b4bc
+lb_1b4be:
 	dc.w	$0200	;1b4be
 	dc.w	$0000	;1b4c0
 	dc.w	$0000	;1b4c2
@@ -49201,6 +48987,7 @@ lb_19720:
 	dc.w	$0370	;1b4da
 	dc.w	$0080	;1b4dc
 	dc.w	$0380	;1b4de
+lb_1b4e0:
 	dc.w	$0100	;1b4e0
 	dc.w	$124b	;1b4e2
 	dc.w	$124b	;1b4e4
@@ -49220,6 +49007,7 @@ lb_19720:
 	dc.w	$0390	;1b500
 	dc.w	$0050	;1b502
 	dc.w	$0370	;1b504
+lb_1b506:
 	dc.w	$0108	;1b506
 	dc.w	$0000	;1b508
 	dc.w	$0000	;1b50a
@@ -49237,6 +49025,7 @@ lb_19720:
 	dc.w	$0360	;1b522
 	dc.w	$00c0	;1b524
 	dc.w	$0380	;1b526
+lb_1b528:
 	dc.w	$0108	;1b528
 	dc.w	$0000	;1b52a
 	dc.w	$0000	;1b52c
@@ -49254,6 +49043,7 @@ lb_19720:
 	dc.w	$0380	;1b544
 	dc.w	$0020	;1b546
 	dc.w	$0360	;1b548
+lb_1b54a:
 	dc.w	$0201	;1b54a
 	dc.w	$0000	;1b54c
 	dc.w	$0000	;1b54e
@@ -49271,6 +49061,7 @@ lb_19720:
 	dc.w	$0360	;1b566
 	dc.w	$0000	;1b568
 	dc.w	$0380	;1b56a
+lb_1b56c:
 	dc.w	$010c	;1b56c
 	dc.w	$0000	;1b56e
 	dc.w	$0000	;1b570
@@ -49288,6 +49079,7 @@ lb_19720:
 	dc.w	$0350	;1b588
 	dc.w	$0140	;1b58a
 	dc.w	$0360	;1b58c
+lb_1b58e:
 	dc.w	$0201	;1b58e
 	dc.w	$0000	;1b590
 	dc.w	$0000	;1b592
@@ -49309,6 +49101,7 @@ lb_19720:
 	dc.w	$0370	;1b5b2
 	dc.w	$00e0	;1b5b4
 	dc.w	$0360	;1b5b6
+lb_1b5b8:
 	dc.w	$0201	;1b5b8
 	dc.w	$0000	;1b5ba
 	dc.w	$0000	;1b5bc
@@ -49330,6 +49123,7 @@ lb_19720:
 	dc.w	$0370	;1b5dc
 	dc.w	$0060	;1b5de
 	dc.w	$0360	;1b5e0
+lb_1b5e2:
 	dc.w	$010c	;1b5e2
 	dc.w	$0000	;1b5e4
 	dc.w	$0000	;1b5e6
@@ -49347,6 +49141,7 @@ lb_19720:
 	dc.w	$0340	;1b5fe
 	dc.w	$00e0	;1b600
 	dc.w	$0360	;1b602
+lb_1b604:
 	dc.w	$010c	;1b604
 	dc.w	$0000	;1b606
 	dc.w	$0000	;1b608
@@ -49364,6 +49159,7 @@ lb_19720:
 	dc.w	$0340	;1b620
 	dc.w	$0060	;1b622
 	dc.w	$0360	;1b624
+lb_1b626:
 	dc.w	$0108	;1b626
 	dc.w	$0000	;1b628
 	dc.w	$0000	;1b62a
@@ -49383,6 +49179,7 @@ lb_19720:
 	dc.w	$0360	;1b646
 	dc.w	$0140	;1b648
 	dc.w	$0360	;1b64a
+lb_1b64c:
 	dc.w	$010c	;1b64c
 	dc.w	$124b	;1b64e
 	dc.w	$124b	;1b650
@@ -49402,6 +49199,7 @@ lb_19720:
 	dc.w	$0360	;1b66c
 	dc.w	$0100	;1b66e
 	dc.w	$0340	;1b670
+lb_1b672:
 	dc.w	$010c	;1b672
 	dc.w	$edb5	;1b674
 	dc.w	$124b	;1b676
@@ -49421,6 +49219,7 @@ lb_19720:
 	dc.w	$0360	;1b692
 	dc.w	$00c0	;1b694
 	dc.w	$0340	;1b696
+lb_1b698:
 	dc.w	$010c	;1b698
 	dc.w	$124b	;1b69a
 	dc.w	$124b	;1b69c
@@ -49440,6 +49239,7 @@ lb_19720:
 	dc.w	$0360	;1b6b8
 	dc.w	$0080	;1b6ba
 	dc.w	$0340	;1b6bc
+lb_1b6be:
 	dc.w	$010c	;1b6be
 	dc.w	$edb5	;1b6c0
 	dc.w	$124b	;1b6c2
@@ -49459,6 +49259,7 @@ lb_19720:
 	dc.w	$0360	;1b6de
 	dc.w	$0040	;1b6e0
 	dc.w	$0340	;1b6e2
+lb_1b6e4:
 	dc.w	$010c	;1b6e4
 	dc.w	$124b	;1b6e6
 	dc.w	$124b	;1b6e8
@@ -49478,6 +49279,7 @@ lb_19720:
 	dc.w	$0340	;1b704
 	dc.w	$0020	;1b706
 	dc.w	$0320	;1b708
+lb_1b70a:
 	dc.w	$0108	;1b70a
 	dc.w	$124b	;1b70c
 	dc.w	$124b	;1b70e
@@ -49497,6 +49299,7 @@ lb_19720:
 	dc.w	$0350	;1b72a
 	dc.w	$0110	;1b72c
 	dc.w	$0330	;1b72e
+lb_1b730:
 	dc.w	$0108	;1b730
 	dc.w	$0000	;1b732
 	dc.w	$0000	;1b734
@@ -49514,6 +49317,7 @@ lb_19720:
 	dc.w	$0320	;1b74c
 	dc.w	$0100	;1b74e
 	dc.w	$0340	;1b750
+lb_1b752:
 	dc.w	$0201	;1b752
 	dc.w	$0000	;1b754
 	dc.w	$0000	;1b756
@@ -49535,6 +49339,7 @@ lb_19720:
 	dc.w	$0320	;1b776
 	dc.w	$0140	;1b778
 	dc.w	$0300	;1b77a
+lb_1b77c:
 	dc.w	$0108	;1b77c
 	dc.w	$0000	;1b77e
 	dc.w	$21eb	;1b780
@@ -49554,6 +49359,7 @@ lb_19720:
 	dc.w	$0340	;1b79c
 	dc.w	$00a0	;1b79e
 	dc.w	$0320	;1b7a0
+lb_1b7a2:
 	dc.w	$0108	;1b7a2
 	dc.w	$0000	;1b7a4
 	dc.w	$0000	;1b7a6
@@ -49573,6 +49379,7 @@ lb_19720:
 	dc.w	$0340	;1b7c2
 	dc.w	$0060	;1b7c4
 	dc.w	$0320	;1b7c6
+lb_1b7c8:
 	dc.w	$0108	;1b7c8
 	dc.w	$0000	;1b7ca
 	dc.w	$21eb	;1b7cc
@@ -49592,6 +49399,7 @@ lb_19720:
 	dc.w	$0340	;1b7e8
 	dc.w	$0020	;1b7ea
 	dc.w	$0320	;1b7ec
+lb_1b7ee:
 	dc.w	$0108	;1b7ee
 	dc.w	$0000	;1b7f0
 	dc.w	$0000	;1b7f2
@@ -49609,6 +49417,7 @@ lb_19720:
 	dc.w	$0320	;1b80a
 	dc.w	$0000	;1b80c
 	dc.w	$0340	;1b80e
+lb_1b810:
 	dc.w	$010c	;1b810
 	dc.w	$0000	;1b812
 	dc.w	$0000	;1b814
@@ -49626,6 +49435,7 @@ lb_19720:
 	dc.w	$0320	;1b82c
 	dc.w	$00e0	;1b82e
 	dc.w	$0320	;1b830
+lb_1b832:
 	dc.w	$0104	;1b832
 	dc.w	$edb5	;1b834
 	dc.w	$124b	;1b836
@@ -49645,6 +49455,7 @@ lb_19720:
 	dc.w	$0320	;1b852
 	dc.w	$0100	;1b854
 	dc.w	$0300	;1b856
+lb_1b858:
 	dc.w	$0108	;1b858
 	dc.w	$124b	;1b85a
 	dc.w	$124b	;1b85c
@@ -49664,6 +49475,7 @@ lb_19720:
 	dc.w	$0320	;1b878
 	dc.w	$00c0	;1b87a
 	dc.w	$0300	;1b87c
+lb_1b87e:
 	dc.w	$0108	;1b87e
 	dc.w	$edb5	;1b880
 	dc.w	$124b	;1b882
@@ -49683,6 +49495,7 @@ lb_19720:
 	dc.w	$0320	;1b89e
 	dc.w	$0080	;1b8a0
 	dc.w	$0300	;1b8a2
+lb_1b8a4:
 	dc.w	$0108	;1b8a4
 	dc.w	$124b	;1b8a6
 	dc.w	$124b	;1b8a8
@@ -49702,6 +49515,7 @@ lb_19720:
 	dc.w	$0320	;1b8c4
 	dc.w	$0040	;1b8c6
 	dc.w	$0300	;1b8c8
+lb_1b8ca:
 	dc.w	$0108	;1b8ca
 	dc.w	$edb5	;1b8cc
 	dc.w	$124b	;1b8ce
@@ -49721,6 +49535,7 @@ lb_19720:
 	dc.w	$0320	;1b8ea
 	dc.w	$0000	;1b8ec
 	dc.w	$0300	;1b8ee
+lb_1b8f0:
 	dc.w	$0108	;1b8f0
 	dc.w	$0000	;1b8f2
 	dc.w	$0000	;1b8f4
@@ -49740,6 +49555,7 @@ lb_19720:
 	dc.w	$02f0	;1b910
 	dc.w	$0040	;1b912
 	dc.w	$0300	;1b914
+lb_1b916:
 	dc.w	$0100	;1b916
 	dc.w	$0000	;1b918
 	dc.w	$0000	;1b91a
@@ -49757,6 +49573,7 @@ lb_19720:
 	dc.w	$0310	;1b932
 	dc.w	$0120	;1b934
 	dc.w	$02e0	;1b936
+lb_1b938:
 	dc.w	$0108	;1b938
 	dc.w	$0000	;1b93a
 	dc.w	$21eb	;1b93c
@@ -49776,6 +49593,7 @@ lb_19720:
 	dc.w	$0300	;1b958
 	dc.w	$00e0	;1b95a
 	dc.w	$02e0	;1b95c
+lb_1b95e:
 	dc.w	$0108	;1b95e
 	dc.w	$0000	;1b960
 	dc.w	$0000	;1b962
@@ -49795,6 +49613,7 @@ lb_19720:
 	dc.w	$0300	;1b97e
 	dc.w	$00a0	;1b980
 	dc.w	$02e0	;1b982
+lb_1b984:
 	dc.w	$0108	;1b984
 	dc.w	$0000	;1b986
 	dc.w	$21eb	;1b988
@@ -49814,6 +49633,7 @@ lb_19720:
 	dc.w	$0300	;1b9a4
 	dc.w	$0060	;1b9a6
 	dc.w	$02e0	;1b9a8
+lb_1b9aa:
 	dc.w	$0201	;1b9aa
 	dc.w	$0000	;1b9ac
 	dc.w	$0000	;1b9ae
@@ -49831,6 +49651,7 @@ lb_19720:
 	dc.w	$02e0	;1b9c6
 	dc.w	$0000	;1b9c8
 	dc.w	$0300	;1b9ca
+lb_1b9cc:
 	dc.w	$0108	;1b9cc
 	dc.w	$0000	;1b9ce
 	dc.w	$0000	;1b9d0
@@ -49850,6 +49671,7 @@ lb_19720:
 	dc.w	$02f0	;1b9ec
 	dc.w	$0030	;1b9ee
 	dc.w	$02d0	;1b9f0
+lb_1b9f2:
 	dc.w	$010c	;1b9f2
 	dc.w	$0000	;1b9f4
 	dc.w	$0000	;1b9f6
@@ -49867,6 +49689,7 @@ lb_19720:
 	dc.w	$02d0	;1ba0e
 	dc.w	$0040	;1ba10
 	dc.w	$02e0	;1ba12
+lb_1ba14:
 	dc.w	$010c	;1ba14
 	dc.w	$124b	;1ba16
 	dc.w	$124b	;1ba18
@@ -49886,6 +49709,7 @@ lb_19720:
 	dc.w	$02d0	;1ba34
 	dc.w	$0020	;1ba36
 	dc.w	$02e0	;1ba38
+lb_1ba3a:
 	dc.w	$0108	;1ba3a
 	dc.w	$124b	;1ba3c
 	dc.w	$124b	;1ba3e
@@ -49905,6 +49729,7 @@ lb_19720:
 	dc.w	$02c0	;1ba5a
 	dc.w	$0120	;1ba5c
 	dc.w	$02a0	;1ba5e
+lb_1ba60:
 	dc.w	$0108	;1ba60
 	dc.w	$edb5	;1ba62
 	dc.w	$124b	;1ba64
@@ -49924,6 +49749,7 @@ lb_19720:
 	dc.w	$02e0	;1ba80
 	dc.w	$00c0	;1ba82
 	dc.w	$02c0	;1ba84
+lb_1ba86:
 	dc.w	$0108	;1ba86
 	dc.w	$124b	;1ba88
 	dc.w	$124b	;1ba8a
@@ -49943,6 +49769,7 @@ lb_19720:
 	dc.w	$02e0	;1baa6
 	dc.w	$0080	;1baa8
 	dc.w	$02c0	;1baaa
+lb_1baac:
 	dc.w	$0108	;1baac
 	dc.w	$edb5	;1baae
 	dc.w	$124b	;1bab0
@@ -49962,6 +49789,7 @@ lb_19720:
 	dc.w	$02e0	;1bacc
 	dc.w	$0040	;1bace
 	dc.w	$02c0	;1bad0
+lb_1bad2:
 	dc.w	$0100	;1bad2
 	dc.w	$124b	;1bad4
 	dc.w	$124b	;1bad6
@@ -49981,6 +49809,7 @@ lb_19720:
 	dc.w	$02d0	;1baf2
 	dc.w	$0010	;1baf4
 	dc.w	$02b0	;1baf6
+lb_1baf8:
 	dc.w	$0108	;1baf8
 	dc.w	$0000	;1bafa
 	dc.w	$0000	;1bafc
@@ -49998,6 +49827,7 @@ lb_19720:
 	dc.w	$02a0	;1bb14
 	dc.w	$0100	;1bb16
 	dc.w	$02c0	;1bb18
+lb_1bb1a:
 	dc.w	$0108	;1bb1a
 	dc.w	$0000	;1bb1c
 	dc.w	$0000	;1bb1e
@@ -50015,6 +49845,7 @@ lb_19720:
 	dc.w	$02a0	;1bb36
 	dc.w	$0080	;1bb38
 	dc.w	$02c0	;1bb3a
+lb_1bb3c:
 	dc.w	$0108	;1bb3c
 	dc.w	$0000	;1bb3e
 	dc.w	$0000	;1bb40
@@ -50032,6 +49863,7 @@ lb_19720:
 	dc.w	$02a0	;1bb58
 	dc.w	$0000	;1bb5a
 	dc.w	$02c0	;1bb5c
+lb_1bb5e:
 	dc.w	$0201	;1bb5e
 	dc.w	$0000	;1bb60
 	dc.w	$0000	;1bb62
@@ -50053,6 +49885,7 @@ lb_19720:
 	dc.w	$02b0	;1bb82
 	dc.w	$0140	;1bb84
 	dc.w	$02c0	;1bb86
+lb_1bb88:
 	dc.w	$0201	;1bb88
 	dc.w	$0000	;1bb8a
 	dc.w	$0000	;1bb8c
@@ -50072,6 +49905,7 @@ lb_19720:
 	dc.w	$02a0	;1bba8
 	dc.w	$00c0	;1bbaa
 	dc.w	$0280	;1bbac
+lb_1bbae:
 	dc.w	$0201	;1bbae
 	dc.w	$0000	;1bbb0
 	dc.w	$0000	;1bbb2
@@ -50091,6 +49925,7 @@ lb_19720:
 	dc.w	$02c0	;1bbce
 	dc.w	$0020	;1bbd0
 	dc.w	$02a0	;1bbd2
+lb_1bbd4:
 	dc.w	$010c	;1bbd4
 	dc.w	$0000	;1bbd6
 	dc.w	$0000	;1bbd8
@@ -50108,6 +49943,7 @@ lb_19720:
 	dc.w	$0290	;1bbf0
 	dc.w	$0120	;1bbf2
 	dc.w	$02a0	;1bbf4
+lb_1bbf6:
 	dc.w	$010c	;1bbf6
 	dc.w	$0000	;1bbf8
 	dc.w	$0000	;1bbfa
@@ -50125,6 +49961,7 @@ lb_19720:
 	dc.w	$0290	;1bc12
 	dc.w	$0100	;1bc14
 	dc.w	$02a0	;1bc16
+lb_1bc18:
 	dc.w	$010c	;1bc18
 	dc.w	$0000	;1bc1a
 	dc.w	$0000	;1bc1c
@@ -50142,6 +49979,7 @@ lb_19720:
 	dc.w	$0290	;1bc34
 	dc.w	$00a0	;1bc36
 	dc.w	$02a0	;1bc38
+lb_1bc3a:
 	dc.w	$010c	;1bc3a
 	dc.w	$0000	;1bc3c
 	dc.w	$0000	;1bc3e
@@ -50159,6 +49997,7 @@ lb_19720:
 	dc.w	$0290	;1bc56
 	dc.w	$0080	;1bc58
 	dc.w	$02a0	;1bc5a
+lb_1bc5c:
 	dc.w	$0108	;1bc5c
 	dc.w	$0000	;1bc5e
 	dc.w	$0000	;1bc60
@@ -50178,6 +50017,7 @@ lb_19720:
 	dc.w	$0290	;1bc7c
 	dc.w	$0100	;1bc7e
 	dc.w	$02a0	;1bc80
+lb_1bc82:
 	dc.w	$0108	;1bc82
 	dc.w	$0000	;1bc84
 	dc.w	$0000	;1bc86
@@ -50197,6 +50037,7 @@ lb_19720:
 	dc.w	$0290	;1bca2
 	dc.w	$0080	;1bca4
 	dc.w	$02a0	;1bca6
+lb_1bca8:
 	dc.w	$010c	;1bca8
 	dc.w	$0000	;1bcaa
 	dc.w	$0000	;1bcac
@@ -50214,6 +50055,7 @@ lb_19720:
 	dc.w	$02a0	;1bcc4
 	dc.w	$0000	;1bcc6
 	dc.w	$02a0	;1bcc8
+lb_1bcca:
 	dc.w	$010c	;1bcca
 	dc.w	$edb5	;1bccc
 	dc.w	$124b	;1bcce
@@ -50233,6 +50075,7 @@ lb_19720:
 	dc.w	$02a0	;1bcea
 	dc.w	$0110	;1bcec
 	dc.w	$0290	;1bcee
+lb_1bcf0:
 	dc.w	$010c	;1bcf0
 	dc.w	$124b	;1bcf2
 	dc.w	$124b	;1bcf4
@@ -50252,6 +50095,7 @@ lb_19720:
 	dc.w	$0290	;1bd10
 	dc.w	$00e0	;1bd12
 	dc.w	$02a0	;1bd14
+lb_1bd16:
 	dc.w	$010c	;1bd16
 	dc.w	$edb5	;1bd18
 	dc.w	$124b	;1bd1a
@@ -50271,6 +50115,7 @@ lb_19720:
 	dc.w	$0280	;1bd36
 	dc.w	$00a0	;1bd38
 	dc.w	$02a0	;1bd3a
+lb_1bd3c:
 	dc.w	$010c	;1bd3c
 	dc.w	$124b	;1bd3e
 	dc.w	$124b	;1bd40
@@ -50290,6 +50135,7 @@ lb_19720:
 	dc.w	$02a0	;1bd5c
 	dc.w	$0040	;1bd5e
 	dc.w	$0280	;1bd60
+lb_1bd62:
 	dc.w	$010c	;1bd62
 	dc.w	$edb5	;1bd64
 	dc.w	$124b	;1bd66
@@ -50309,6 +50155,7 @@ lb_19720:
 	dc.w	$02a0	;1bd82
 	dc.w	$0010	;1bd84
 	dc.w	$0290	;1bd86
+lb_1bd88:
 	dc.w	$0100	;1bd88
 	dc.w	$0000	;1bd8a
 	dc.w	$0000	;1bd8c
@@ -50326,6 +50173,7 @@ lb_19720:
 	dc.w	$0260	;1bda4
 	dc.w	$0150	;1bda6
 	dc.w	$0290	;1bda8
+lb_1bdaa:
 	dc.w	$0100	;1bdaa
 	dc.w	$edb5	;1bdac
 	dc.w	$124b	;1bdae
@@ -50345,6 +50193,7 @@ lb_19720:
 	dc.w	$0290	;1bdca
 	dc.w	$0100	;1bdcc
 	dc.w	$0280	;1bdce
+lb_1bdd0:
 	dc.w	$0108	;1bdd0
 	dc.w	$124b	;1bdd2
 	dc.w	$124b	;1bdd4
@@ -50364,6 +50213,7 @@ lb_19720:
 	dc.w	$0280	;1bdf0
 	dc.w	$00f0	;1bdf2
 	dc.w	$0290	;1bdf4
+lb_1bdf6:
 	dc.w	$0108	;1bdf6
 	dc.w	$edb5	;1bdf8
 	dc.w	$124b	;1bdfa
@@ -50383,6 +50233,7 @@ lb_19720:
 	dc.w	$0270	;1be16
 	dc.w	$0090	;1be18
 	dc.w	$0290	;1be1a
+lb_1be1c:
 	dc.w	$0108	;1be1c
 	dc.w	$124b	;1be1e
 	dc.w	$124b	;1be20
@@ -50402,6 +50253,7 @@ lb_19720:
 	dc.w	$0280	;1be3c
 	dc.w	$0070	;1be3e
 	dc.w	$0290	;1be40
+lb_1be42:
 	dc.w	$0108	;1be42
 	dc.w	$edb5	;1be44
 	dc.w	$124b	;1be46
@@ -50421,6 +50273,7 @@ lb_19720:
 	dc.w	$0290	;1be62
 	dc.w	$0000	;1be64
 	dc.w	$0280	;1be66
+lb_1be68:
 	dc.w	$0200	;1be68
 	dc.w	$0000	;1be6a
 	dc.w	$0000	;1be6c
@@ -50438,6 +50291,7 @@ lb_19720:
 	dc.w	$0270	;1be84
 	dc.w	$0000	;1be86
 	dc.w	$0280	;1be88
+lb_1be8a:
 	dc.w	$0108	;1be8a
 	dc.w	$0000	;1be8c
 	dc.w	$0000	;1be8e
@@ -50455,6 +50309,7 @@ lb_19720:
 	dc.w	$0260	;1bea6
 	dc.w	$00c0	;1bea8
 	dc.w	$0280	;1beaa
+lb_1beac:
 	dc.w	$0108	;1beac
 	dc.w	$0000	;1beae
 	dc.w	$0000	;1beb0
@@ -50472,6 +50327,7 @@ lb_19720:
 	dc.w	$0260	;1bec8
 	dc.w	$0040	;1beca
 	dc.w	$0280	;1becc
+lb_1bece:
 	dc.w	$0201	;1bece
 	dc.w	$0000	;1bed0
 	dc.w	$0000	;1bed2
@@ -50491,6 +50347,7 @@ lb_19720:
 	dc.w	$0280	;1beee
 	dc.w	$00e0	;1bef0
 	dc.w	$0260	;1bef2
+lb_1bef4:
 	dc.w	$0201	;1bef4
 	dc.w	$0000	;1bef6
 	dc.w	$0000	;1bef8
@@ -50510,6 +50367,7 @@ lb_19720:
 	dc.w	$0280	;1bf14
 	dc.w	$0060	;1bf16
 	dc.w	$0260	;1bf18
+lb_1bf1a:
 	dc.w	$010c	;1bf1a
 	dc.w	$0000	;1bf1c
 	dc.w	$0000	;1bf1e
@@ -50527,6 +50385,7 @@ lb_19720:
 	dc.w	$0250	;1bf36
 	dc.w	$0140	;1bf38
 	dc.w	$0260	;1bf3a
+lb_1bf3c:
 	dc.w	$010c	;1bf3c
 	dc.w	$0000	;1bf3e
 	dc.w	$0000	;1bf40
@@ -50544,6 +50403,7 @@ lb_19720:
 	dc.w	$0250	;1bf58
 	dc.w	$00e0	;1bf5a
 	dc.w	$0260	;1bf5c
+lb_1bf5e:
 	dc.w	$010c	;1bf5e
 	dc.w	$0000	;1bf60
 	dc.w	$0000	;1bf62
@@ -50561,6 +50421,7 @@ lb_19720:
 	dc.w	$0250	;1bf7a
 	dc.w	$00c0	;1bf7c
 	dc.w	$0260	;1bf7e
+lb_1bf80:
 	dc.w	$010c	;1bf80
 	dc.w	$0000	;1bf82
 	dc.w	$0000	;1bf84
@@ -50578,6 +50439,7 @@ lb_19720:
 	dc.w	$0250	;1bf9c
 	dc.w	$0060	;1bf9e
 	dc.w	$0260	;1bfa0
+lb_1bfa2:
 	dc.w	$010c	;1bfa2
 	dc.w	$0000	;1bfa4
 	dc.w	$0000	;1bfa6
@@ -50595,6 +50457,7 @@ lb_19720:
 	dc.w	$0250	;1bfbe
 	dc.w	$0040	;1bfc0
 	dc.w	$0260	;1bfc2
+lb_1bfc4:
 	dc.w	$0201	;1bfc4
 	dc.w	$0000	;1bfc6
 	dc.w	$0000	;1bfc8
@@ -50614,6 +50477,7 @@ lb_19720:
 	dc.w	$0270	;1bfe4
 	dc.w	$0000	;1bfe6
 	dc.w	$0270	;1bfe8
+lb_1bfea:
 	dc.w	$0108	;1bfea
 	dc.w	$0000	;1bfec
 	dc.w	$0000	;1bfee
@@ -50633,6 +50497,7 @@ lb_19720:
 	dc.w	$0260	;1c00a
 	dc.w	$00b0	;1c00c
 	dc.w	$0250	;1c00e
+lb_1c010:
 	dc.w	$0108	;1c010
 	dc.w	$0000	;1c012
 	dc.w	$0000	;1c014
@@ -50652,6 +50517,7 @@ lb_19720:
 	dc.w	$0260	;1c030
 	dc.w	$0030	;1c032
 	dc.w	$0250	;1c034
+lb_1c036:
 	dc.w	$0108	;1c036
 	dc.w	$0000	;1c038
 	dc.w	$0000	;1c03a
@@ -50671,6 +50537,7 @@ lb_19720:
 	dc.w	$0260	;1c056
 	dc.w	$0140	;1c058
 	dc.w	$0260	;1c05a
+lb_1c05c:
 	dc.w	$010c	;1c05c
 	dc.w	$124b	;1c05e
 	dc.w	$124b	;1c060
@@ -50690,6 +50557,7 @@ lb_19720:
 	dc.w	$0250	;1c07c
 	dc.w	$0120	;1c07e
 	dc.w	$0260	;1c080
+lb_1c082:
 	dc.w	$010c	;1c082
 	dc.w	$edb5	;1c084
 	dc.w	$124b	;1c086
@@ -50709,6 +50577,7 @@ lb_19720:
 	dc.w	$0260	;1c0a2
 	dc.w	$00d0	;1c0a4
 	dc.w	$0250	;1c0a6
+lb_1c0a8:
 	dc.w	$010c	;1c0a8
 	dc.w	$124b	;1c0aa
 	dc.w	$124b	;1c0ac
@@ -50728,6 +50597,7 @@ lb_19720:
 	dc.w	$0260	;1c0c8
 	dc.w	$0080	;1c0ca
 	dc.w	$0240	;1c0cc
+lb_1c0ce:
 	dc.w	$010c	;1c0ce
 	dc.w	$edb5	;1c0d0
 	dc.w	$124b	;1c0d2
@@ -50747,6 +50617,7 @@ lb_19720:
 	dc.w	$0260	;1c0ee
 	dc.w	$0050	;1c0f0
 	dc.w	$0250	;1c0f2
+lb_1c0f4:
 	dc.w	$010c	;1c0f4
 	dc.w	$124b	;1c0f6
 	dc.w	$124b	;1c0f8
@@ -50766,6 +50637,7 @@ lb_19720:
 	dc.w	$0250	;1c114
 	dc.w	$0020	;1c116
 	dc.w	$0260	;1c118
+lb_1c11a:
 	dc.w	$0108	;1c11a
 	dc.w	$124b	;1c11c
 	dc.w	$124b	;1c11e
@@ -50785,6 +50657,7 @@ lb_19720:
 	dc.w	$0240	;1c13a
 	dc.w	$0130	;1c13c
 	dc.w	$0250	;1c13e
+lb_1c140:
 	dc.w	$0108	;1c140
 	dc.w	$edb5	;1c142
 	dc.w	$124b	;1c144
@@ -50804,6 +50677,7 @@ lb_19720:
 	dc.w	$0250	;1c160
 	dc.w	$00c0	;1c162
 	dc.w	$0240	;1c164
+lb_1c166:
 	dc.w	$0108	;1c166
 	dc.w	$124b	;1c168
 	dc.w	$124b	;1c16a
@@ -50823,6 +50697,7 @@ lb_19720:
 	dc.w	$0240	;1c186
 	dc.w	$00b0	;1c188
 	dc.w	$0250	;1c18a
+lb_1c18c:
 	dc.w	$0108	;1c18c
 	dc.w	$edb5	;1c18e
 	dc.w	$124b	;1c190
@@ -50842,6 +50717,7 @@ lb_19720:
 	dc.w	$0230	;1c1ac
 	dc.w	$0050	;1c1ae
 	dc.w	$0250	;1c1b0
+lb_1c1b2:
 	dc.w	$0100	;1c1b2
 	dc.w	$124b	;1c1b4
 	dc.w	$124b	;1c1b6
@@ -50861,6 +50737,7 @@ lb_19720:
 	dc.w	$0250	;1c1d2
 	dc.w	$0010	;1c1d4
 	dc.w	$0230	;1c1d6
+lb_1c1d8:
 	dc.w	$0108	;1c1d8
 	dc.w	$0000	;1c1da
 	dc.w	$0000	;1c1dc
@@ -50878,6 +50755,7 @@ lb_19720:
 	dc.w	$0220	;1c1f4
 	dc.w	$0100	;1c1f6
 	dc.w	$0240	;1c1f8
+lb_1c1fa:
 	dc.w	$0108	;1c1fa
 	dc.w	$0000	;1c1fc
 	dc.w	$0000	;1c1fe
@@ -50895,6 +50773,7 @@ lb_19720:
 	dc.w	$0220	;1c216
 	dc.w	$0080	;1c218
 	dc.w	$0240	;1c21a
+lb_1c21c:
 	dc.w	$0108	;1c21c
 	dc.w	$0000	;1c21e
 	dc.w	$0000	;1c220
@@ -50912,6 +50791,7 @@ lb_19720:
 	dc.w	$0220	;1c238
 	dc.w	$0000	;1c23a
 	dc.w	$0240	;1c23c
+lb_1c23e:
 	dc.w	$0201	;1c23e
 	dc.w	$0000	;1c240
 	dc.w	$0000	;1c242
@@ -50931,6 +50811,7 @@ lb_19720:
 	dc.w	$0240	;1c25e
 	dc.w	$00a0	;1c260
 	dc.w	$0220	;1c262
+lb_1c264:
 	dc.w	$0201	;1c264
 	dc.w	$0000	;1c266
 	dc.w	$0000	;1c268
@@ -50950,6 +50831,7 @@ lb_19720:
 	dc.w	$0240	;1c284
 	dc.w	$0020	;1c286
 	dc.w	$0220	;1c288
+lb_1c28a:
 	dc.w	$0201	;1c28a
 	dc.w	$0000	;1c28c
 	dc.w	$0000	;1c28e
@@ -50969,6 +50851,7 @@ lb_19720:
 	dc.w	$0240	;1c2aa
 	dc.w	$0120	;1c2ac
 	dc.w	$0220	;1c2ae
+lb_1c2b0:
 	dc.w	$010c	;1c2b0
 	dc.w	$0000	;1c2b2
 	dc.w	$0000	;1c2b4
@@ -50986,6 +50869,7 @@ lb_19720:
 	dc.w	$0200	;1c2cc
 	dc.w	$0120	;1c2ce
 	dc.w	$0220	;1c2d0
+lb_1c2d2:
 	dc.w	$010c	;1c2d2
 	dc.w	$0000	;1c2d4
 	dc.w	$0000	;1c2d6
@@ -51003,6 +50887,7 @@ lb_19720:
 	dc.w	$0200	;1c2ee
 	dc.w	$00a0	;1c2f0
 	dc.w	$0220	;1c2f2
+lb_1c2f4:
 	dc.w	$010c	;1c2f4
 	dc.w	$0000	;1c2f6
 	dc.w	$0000	;1c2f8
@@ -51020,6 +50905,7 @@ lb_19720:
 	dc.w	$0220	;1c310
 	dc.w	$0000	;1c312
 	dc.w	$0220	;1c314
+lb_1c316:
 	dc.w	$010c	;1c316
 	dc.w	$edb5	;1c318
 	dc.w	$124b	;1c31a
@@ -51039,6 +50925,7 @@ lb_19720:
 	dc.w	$0220	;1c336
 	dc.w	$0110	;1c338
 	dc.w	$0210	;1c33a
+lb_1c33c:
 	dc.w	$010c	;1c33c
 	dc.w	$124b	;1c33e
 	dc.w	$124b	;1c340
@@ -51058,6 +50945,7 @@ lb_19720:
 	dc.w	$0220	;1c35c
 	dc.w	$00c0	;1c35e
 	dc.w	$0200	;1c360
+lb_1c362:
 	dc.w	$010c	;1c362
 	dc.w	$124b	;1c364
 	dc.w	$124b	;1c366
@@ -51077,6 +50965,7 @@ lb_19720:
 	dc.w	$0220	;1c382
 	dc.w	$0040	;1c384
 	dc.w	$0200	;1c386
+lb_1c388:
 	dc.w	$010c	;1c388
 	dc.w	$edb5	;1c38a
 	dc.w	$124b	;1c38c
@@ -51096,6 +50985,7 @@ lb_19720:
 	dc.w	$0210	;1c3a8
 	dc.w	$0030	;1c3aa
 	dc.w	$01f0	;1c3ac
+lb_1c3ae:
 	dc.w	$010c	;1c3ae
 	dc.w	$edb5	;1c3b0
 	dc.w	$124b	;1c3b2
@@ -51115,6 +51005,7 @@ lb_19720:
 	dc.w	$0220	;1c3ce
 	dc.w	$0080	;1c3d0
 	dc.w	$0200	;1c3d2
+lb_1c3d4:
 	dc.w	$0108	;1c3d4
 	dc.w	$edb5	;1c3d6
 	dc.w	$124b	;1c3d8
@@ -51134,6 +51025,7 @@ lb_19720:
 	dc.w	$0210	;1c3f4
 	dc.w	$0100	;1c3f6
 	dc.w	$0200	;1c3f8
+lb_1c3fa:
 	dc.w	$0108	;1c3fa
 	dc.w	$124b	;1c3fc
 	dc.w	$124b	;1c3fe
@@ -51153,6 +51045,7 @@ lb_19720:
 	dc.w	$01f0	;1c41a
 	dc.w	$00e0	;1c41c
 	dc.w	$01e0	;1c41e
+lb_1c420:
 	dc.w	$0108	;1c420
 	dc.w	$124b	;1c422
 	dc.w	$124b	;1c424
@@ -51172,6 +51065,7 @@ lb_19720:
 	dc.w	$0210	;1c440
 	dc.w	$0050	;1c442
 	dc.w	$01f0	;1c444
+lb_1c446:
 	dc.w	$0108	;1c446
 	dc.w	$edb5	;1c448
 	dc.w	$124b	;1c44a
@@ -51191,6 +51085,7 @@ lb_19720:
 	dc.w	$0210	;1c466
 	dc.w	$0000	;1c468
 	dc.w	$0200	;1c46a
+lb_1c46c:
 	dc.w	$0200	;1c46c
 	dc.w	$0000	;1c46e
 	dc.w	$0000	;1c470
@@ -51208,6 +51103,7 @@ lb_19720:
 	dc.w	$01f0	;1c488
 	dc.w	$0000	;1c48a
 	dc.w	$0200	;1c48c
+lb_1c48e:
 	dc.w	$010c	;1c48e
 	dc.w	$0000	;1c490
 	dc.w	$0000	;1c492
@@ -51227,6 +51123,7 @@ lb_19720:
 	dc.w	$01f0	;1c4ae
 	dc.w	$0140	;1c4b0
 	dc.w	$0200	;1c4b2
+lb_1c4b4:
 	dc.w	$0108	;1c4b4
 	dc.w	$0000	;1c4b6
 	dc.w	$21eb	;1c4b8
@@ -51244,6 +51141,7 @@ lb_19720:
 	dc.w	$01e0	;1c4d0
 	dc.w	$0100	;1c4d2
 	dc.w	$0200	;1c4d4
+lb_1c4d6:
 	dc.w	$0108	;1c4d6
 	dc.w	$0000	;1c4d8
 	dc.w	$0000	;1c4da
@@ -51261,6 +51159,7 @@ lb_19720:
 	dc.w	$01e0	;1c4f2
 	dc.w	$00c0	;1c4f4
 	dc.w	$0200	;1c4f6
+lb_1c4f8:
 	dc.w	$0108	;1c4f8
 	dc.w	$0000	;1c4fa
 	dc.w	$21eb	;1c4fc
@@ -51278,6 +51177,7 @@ lb_19720:
 	dc.w	$0200	;1c514
 	dc.w	$0060	;1c516
 	dc.w	$01e0	;1c518
+lb_1c51a:
 	dc.w	$0108	;1c51a
 	dc.w	$0000	;1c51c
 	dc.w	$0000	;1c51e
@@ -51295,6 +51195,7 @@ lb_19720:
 	dc.w	$01e0	;1c536
 	dc.w	$0060	;1c538
 	dc.w	$01e0	;1c53a
+lb_1c53c:
 	dc.w	$0108	;1c53c
 	dc.w	$0000	;1c53e
 	dc.w	$0000	;1c540
@@ -51312,6 +51213,7 @@ lb_19720:
 	dc.w	$01e0	;1c558
 	dc.w	$0138	;1c55a
 	dc.w	$01f8	;1c55c
+lb_1c55e:
 	dc.w	$0201	;1c55e
 	dc.w	$0000	;1c560
 	dc.w	$0000	;1c562
@@ -51331,6 +51233,7 @@ lb_19720:
 	dc.w	$01f0	;1c57e
 	dc.w	$0000	;1c580
 	dc.w	$01f0	;1c582
+lb_1c584:
 	dc.w	$0108	;1c584
 	dc.w	$0000	;1c586
 	dc.w	$0000	;1c588
@@ -51352,6 +51255,7 @@ lb_19720:
 	dc.w	$01e0	;1c5a8
 	dc.w	$00f0	;1c5aa
 	dc.w	$01e0	;1c5ac
+lb_1c5ae:
 	dc.w	$0108	;1c5ae
 	dc.w	$0000	;1c5b0
 	dc.w	$0000	;1c5b2
@@ -51371,6 +51275,7 @@ lb_19720:
 	dc.w	$01e0	;1c5ce
 	dc.w	$0060	;1c5d0
 	dc.w	$01e0	;1c5d2
+lb_1c5d4:
 	dc.w	$0108	;1c5d4
 	dc.w	$0000	;1c5d6
 	dc.w	$0000	;1c5d8
@@ -51392,6 +51297,7 @@ lb_19720:
 	dc.w	$01e0	;1c5f8
 	dc.w	$0010	;1c5fa
 	dc.w	$01c0	;1c5fc
+lb_1c5fe:
 	dc.w	$010c	;1c5fe
 	dc.w	$0000	;1c600
 	dc.w	$0000	;1c602
@@ -51411,6 +51317,7 @@ lb_19720:
 	dc.w	$01e0	;1c61e
 	dc.w	$0000	;1c620
 	dc.w	$01c0	;1c622
+lb_1c624:
 	dc.w	$0201	;1c624
 	dc.w	$0000	;1c626
 	dc.w	$0000	;1c628
@@ -51430,6 +51337,7 @@ lb_19720:
 	dc.w	$01b8	;1c644
 	dc.w	$00f0	;1c646
 	dc.w	$01e0	;1c648
+lb_1c64a:
 	dc.w	$0201	;1c64a
 	dc.w	$0000	;1c64c
 	dc.w	$0000	;1c64e
@@ -51449,6 +51357,7 @@ lb_19720:
 	dc.w	$01e0	;1c66a
 	dc.w	$0038	;1c66c
 	dc.w	$01b8	;1c66e
+lb_1c670:
 	dc.w	$0108	;1c670
 	dc.w	$0000	;1c672
 	dc.w	$0000	;1c674
@@ -51470,6 +51379,7 @@ lb_19720:
 	dc.w	$01d0	;1c694
 	dc.w	$0110	;1c696
 	dc.w	$0190	;1c698
+lb_1c69a:
 	dc.w	$010c	;1c69a
 	dc.w	$0000	;1c69c
 	dc.w	$0000	;1c69e
@@ -51489,6 +51399,7 @@ lb_19720:
 	dc.w	$01b8	;1c6ba
 	dc.w	$00f0	;1c6bc
 	dc.w	$0190	;1c6be
+lb_1c6c0:
 	dc.w	$010c	;1c6c0
 	dc.w	$0000	;1c6c2
 	dc.w	$0000	;1c6c4
@@ -51508,6 +51419,7 @@ lb_19720:
 	dc.w	$01b8	;1c6e0
 	dc.w	$00f0	;1c6e2
 	dc.w	$0170	;1c6e4
+lb_1c6e6:
 	dc.w	$0108	;1c6e6
 	dc.w	$0000	;1c6e8
 	dc.w	$0000	;1c6ea
@@ -51527,6 +51439,7 @@ lb_19720:
 	dc.w	$01b8	;1c706
 	dc.w	$00a8	;1c708
 	dc.w	$0198	;1c70a
+lb_1c70c:
 	dc.w	$010c	;1c70c
 	dc.w	$0000	;1c70e
 	dc.w	$0000	;1c710
@@ -51546,6 +51459,7 @@ lb_19720:
 	dc.w	$0190	;1c72c
 	dc.w	$0060	;1c72e
 	dc.w	$0170	;1c730
+lb_1c732:
 	dc.w	$0108	;1c732
 	dc.w	$0000	;1c734
 	dc.w	$0000	;1c736
@@ -51565,6 +51479,7 @@ lb_19720:
 	dc.w	$0170	;1c752
 	dc.w	$0080	;1c754
 	dc.w	$0170	;1c756
+lb_1c758:
 	dc.w	$010c	;1c758
 	dc.w	$0000	;1c75a
 	dc.w	$0000	;1c75c
@@ -51584,6 +51499,7 @@ lb_19720:
 	dc.w	$0170	;1c778
 	dc.w	$0060	;1c77a
 	dc.w	$0190	;1c77c
+lb_1c77e:
 	dc.w	$0108	;1c77e
 	dc.w	$0000	;1c780
 	dc.w	$0000	;1c782
@@ -51607,6 +51523,7 @@ lb_19720:
 	dc.w	$01b0	;1c7a6
 	dc.w	$0000	;1c7a8
 	dc.w	$0190	;1c7aa
+lb_1c7ac:
 	dc.w	$0201	;1c7ac
 	dc.w	$0000	;1c7ae
 	dc.w	$0000	;1c7b0
@@ -51626,6 +51543,7 @@ lb_19720:
 	dc.w	$0198	;1c7cc
 	dc.w	$0080	;1c7ce
 	dc.w	$0170	;1c7d0
+lb_1c7d2:
 	dc.w	$0201	;1c7d2
 	dc.w	$0000	;1c7d4
 	dc.w	$0000	;1c7d6
@@ -51643,6 +51561,7 @@ lb_19720:
 	dc.w	$0190	;1c7ee
 	dc.w	$0120	;1c7f0
 	dc.w	$0160	;1c7f2
+lb_1c7f4:
 	dc.w	$0201	;1c7f4
 	dc.w	$0000	;1c7f6
 	dc.w	$0000	;1c7f8
@@ -51660,6 +51579,7 @@ lb_19720:
 	dc.w	$0130	;1c810
 	dc.w	$0030	;1c812
 	dc.w	$0160	;1c814
+lb_1c816:
 	dc.w	$010c	;1c816
 	dc.w	$0000	;1c818
 	dc.w	$0000	;1c81a
@@ -51681,6 +51601,7 @@ lb_19720:
 	dc.w	$0148	;1c83a
 	dc.w	$00b0	;1c83c
 	dc.w	$0140	;1c83e
+lb_1c840:
 	dc.w	$010c	;1c840
 	dc.w	$0000	;1c842
 	dc.w	$0000	;1c844
@@ -51700,6 +51621,7 @@ lb_19720:
 	dc.w	$0170	;1c860
 	dc.w	$0060	;1c862
 	dc.w	$0170	;1c864
+lb_1c866:
 	dc.w	$0108	;1c866
 	dc.w	$0000	;1c868
 	dc.w	$0000	;1c86a
@@ -51721,6 +51643,7 @@ lb_19720:
 	dc.w	$0190	;1c88a
 	dc.w	$00c0	;1c88c
 	dc.w	$0140	;1c88e
+lb_1c890:
 	dc.w	$0108	;1c890
 	dc.w	$0000	;1c892
 	dc.w	$0000	;1c894
@@ -51742,6 +51665,7 @@ lb_19720:
 	dc.w	$00f0	;1c8b4
 	dc.w	$0090	;1c8b6
 	dc.w	$0140	;1c8b8
+lb_1c8ba:
 	dc.w	$010c	;1c8ba
 	dc.w	$0000	;1c8bc
 	dc.w	$0000	;1c8be
@@ -51765,6 +51689,7 @@ lb_19720:
 	dc.w	$0140	;1c8e2
 	dc.w	$0140	;1c8e4
 	dc.w	$0110	;1c8e6
+lb_1c8e8:
 	dc.w	$010c	;1c8e8
 	dc.w	$0000	;1c8ea
 	dc.w	$0000	;1c8ec
@@ -51784,6 +51709,7 @@ lb_19720:
 	dc.w	$0130	;1c908
 	dc.w	$00c0	;1c90a
 	dc.w	$0140	;1c90c
+lb_1c90e:
 	dc.w	$010c	;1c90e
 	dc.w	$0000	;1c910
 	dc.w	$0000	;1c912
@@ -51807,6 +51733,7 @@ lb_19720:
 	dc.w	$0140	;1c936
 	dc.w	$0040	;1c938
 	dc.w	$0160	;1c93a
+lb_1c93c:
 	dc.w	$0108	;1c93c
 	dc.w	$0000	;1c93e
 	dc.w	$0000	;1c940
@@ -51824,6 +51751,7 @@ lb_19720:
 	dc.w	$0110	;1c958
 	dc.w	$0140	;1c95a
 	dc.w	$0110	;1c95c
+lb_1c95e:
 	dc.w	$0108	;1c95e
 	dc.w	$0000	;1c960
 	dc.w	$0000	;1c962
@@ -51841,6 +51769,7 @@ lb_19720:
 	dc.w	$0110	;1c97a
 	dc.w	$0040	;1c97c
 	dc.w	$0140	;1c97e
+lb_1c980:
 	dc.w	$0108	;1c980
 	dc.w	$0000	;1c982
 	dc.w	$0000	;1c984
@@ -51862,6 +51791,7 @@ lb_19720:
 	dc.w	$0130	;1c9a4
 	dc.w	$0090	;1c9a6
 	dc.w	$0110	;1c9a8
+lb_1c9aa:
 	dc.w	$0108	;1c9aa
 	dc.w	$0000	;1c9ac
 	dc.w	$0000	;1c9ae
@@ -51881,6 +51811,7 @@ lb_19720:
 	dc.w	$00f0	;1c9ca
 	dc.w	$0150	;1c9cc
 	dc.w	$0110	;1c9ce
+lb_1c9d0:
 	dc.w	$0108	;1c9d0
 	dc.w	$0000	;1c9d2
 	dc.w	$0000	;1c9d4
@@ -51900,6 +51831,7 @@ lb_19720:
 	dc.w	$00f8	;1c9f0
 	dc.w	$0090	;1c9f2
 	dc.w	$0110	;1c9f4
+lb_1c9f6:
 	dc.w	$0108	;1c9f6
 	dc.w	$0000	;1c9f8
 	dc.w	$0000	;1c9fa
@@ -51919,6 +51851,7 @@ lb_19720:
 	dc.w	$00f0	;1ca16
 	dc.w	$0040	;1ca18
 	dc.w	$0110	;1ca1a
+lb_1ca1c:
 	dc.w	$0201	;1ca1c
 	dc.w	$0000	;1ca1e
 	dc.w	$0000	;1ca20
@@ -51938,6 +51871,7 @@ lb_19720:
 	dc.w	$0110	;1ca3c
 	dc.w	$00f0	;1ca3e
 	dc.w	$00f0	;1ca40
+lb_1ca42:
 	dc.w	$0201	;1ca42
 	dc.w	$0000	;1ca44
 	dc.w	$0000	;1ca46
@@ -51957,6 +51891,7 @@ lb_19720:
 	dc.w	$0110	;1ca62
 	dc.w	$0020	;1ca64
 	dc.w	$00f0	;1ca66
+lb_1ca68:
 	dc.w	$0108	;1ca68
 	dc.w	$0000	;1ca6a
 	dc.w	$0000	;1ca6c
@@ -51976,6 +51911,7 @@ lb_19720:
 	dc.w	$00d0	;1ca88
 	dc.w	$00e0	;1ca8a
 	dc.w	$00f0	;1ca8c
+lb_1ca8e:
 	dc.w	$0108	;1ca8e
 	dc.w	$0000	;1ca90
 	dc.w	$0000	;1ca92
@@ -51995,6 +51931,7 @@ lb_19720:
 	dc.w	$00d0	;1caae
 	dc.w	$00a0	;1cab0
 	dc.w	$00f0	;1cab2
+lb_1cab4:
 	dc.w	$0108	;1cab4
 	dc.w	$0000	;1cab6
 	dc.w	$0000	;1cab8
@@ -52012,6 +51949,7 @@ lb_19720:
 	dc.w	$00c0	;1cad0
 	dc.w	$0150	;1cad2
 	dc.w	$00f0	;1cad4
+lb_1cad6:
 	dc.w	$010c	;1cad6
 	dc.w	$0000	;1cad8
 	dc.w	$0000	;1cada
@@ -52033,6 +51971,7 @@ lb_19720:
 	dc.w	$00f0	;1cafa
 	dc.w	$0130	;1cafc
 	dc.w	$00f0	;1cafe
+lb_1cb00:
 	dc.w	$010c	;1cb00
 	dc.w	$0000	;1cb02
 	dc.w	$0000	;1cb04
@@ -52054,6 +51993,7 @@ lb_19720:
 	dc.w	$00f0	;1cb24
 	dc.w	$00e0	;1cb26
 	dc.w	$00c0	;1cb28
+lb_1cb2a:
 	dc.w	$010c	;1cb2a
 	dc.w	$0000	;1cb2c
 	dc.w	$0000	;1cb2e
@@ -52075,6 +52015,7 @@ lb_19720:
 	dc.w	$00f0	;1cb4e
 	dc.w	$0040	;1cb50
 	dc.w	$00d0	;1cb52
+lb_1cb54:
 	dc.w	$010c	;1cb54
 	dc.w	$0000	;1cb56
 	dc.w	$0000	;1cb58
@@ -52096,6 +52037,7 @@ lb_19720:
 	dc.w	$00c0	;1cb78
 	dc.w	$0040	;1cb7a
 	dc.w	$00d0	;1cb7c
+lb_1cb7e:
 	dc.w	$0108	;1cb7e
 	dc.w	$0000	;1cb80
 	dc.w	$0000	;1cb82
@@ -52113,6 +52055,7 @@ lb_19720:
 	dc.w	$00c0	;1cb9a
 	dc.w	$0000	;1cb9c
 	dc.w	$00f0	;1cb9e
+lb_1cba0:
 	dc.w	$0201	;1cba0
 	dc.w	$0000	;1cba2
 	dc.w	$0000	;1cba4
@@ -52132,6 +52075,7 @@ lb_19720:
 	dc.w	$00f8	;1cbc0
 	dc.w	$0080	;1cbc2
 	dc.w	$00d0	;1cbc4
+lb_1cbc6:
 	dc.w	$010c	;1cbc6
 	dc.w	$0000	;1cbc8
 	dc.w	$0000	;1cbca
@@ -52155,6 +52099,7 @@ lb_19720:
 	dc.w	$00d0	;1cbee
 	dc.w	$00a8	;1cbf0
 	dc.w	$00a8	;1cbf2
+lb_1cbf4:
 	dc.w	$010c	;1cbf4
 	dc.w	$0000	;1cbf6
 	dc.w	$0000	;1cbf8
@@ -52176,6 +52121,7 @@ lb_19720:
 	dc.w	$00a0	;1cc18
 	dc.w	$0080	;1cc1a
 	dc.w	$00d0	;1cc1c
+lb_1cc1e:
 	dc.w	$0108	;1cc1e
 	dc.w	$0000	;1cc20
 	dc.w	$0000	;1cc22
@@ -52195,6 +52141,7 @@ lb_19720:
 	dc.w	$00c0	;1cc3e
 	dc.w	$00e0	;1cc40
 	dc.w	$00c0	;1cc42
+lb_1cc44:
 	dc.w	$0108	;1cc44
 	dc.w	$0000	;1cc46
 	dc.w	$0000	;1cc48
@@ -52212,6 +52159,7 @@ lb_19720:
 	dc.w	$00a0	;1cc60
 	dc.w	$00e0	;1cc62
 	dc.w	$00b0	;1cc64
+lb_1cc66:
 	dc.w	$0108	;1cc66
 	dc.w	$0000	;1cc68
 	dc.w	$0000	;1cc6a
@@ -52229,6 +52177,7 @@ lb_19720:
 	dc.w	$00a0	;1cc82
 	dc.w	$0070	;1cc84
 	dc.w	$00b0	;1cc86
+lb_1cc88:
 	dc.w	$0108	;1cc88
 	dc.w	$0000	;1cc8a
 	dc.w	$0000	;1cc8c
@@ -52248,6 +52197,7 @@ lb_19720:
 	dc.w	$00c0	;1cca8
 	dc.w	$0000	;1ccaa
 	dc.w	$00c0	;1ccac
+lb_1ccae:
 	dc.w	$0201	;1ccae
 	dc.w	$0000	;1ccb0
 	dc.w	$0000	;1ccb2
@@ -52265,6 +52215,7 @@ lb_19720:
 	dc.w	$00c0	;1ccca
 	dc.w	$0120	;1cccc
 	dc.w	$0090	;1ccce
+lb_1ccd0:
 	dc.w	$0201	;1ccd0
 	dc.w	$0000	;1ccd2
 	dc.w	$0000	;1ccd4
@@ -52282,6 +52233,7 @@ lb_19720:
 	dc.w	$0090	;1ccec
 	dc.w	$0000	;1ccee
 	dc.w	$00c0	;1ccf0
+lb_1ccf2:
 	dc.w	$0108	;1ccf2
 	dc.w	$0000	;1ccf4
 	dc.w	$0000	;1ccf6
@@ -52305,6 +52257,7 @@ lb_19720:
 	dc.w	$0090	;1cd1a
 	dc.w	$00e0	;1cd1c
 	dc.w	$00a0	;1cd1e
+lb_1cd20:
 	dc.w	$0108	;1cd20
 	dc.w	$0000	;1cd22
 	dc.w	$0000	;1cd24
@@ -52324,6 +52277,7 @@ lb_19720:
 	dc.w	$0090	;1cd40
 	dc.w	$00e0	;1cd42
 	dc.w	$0090	;1cd44
+lb_1cd46:
 	dc.w	$0108	;1cd46
 	dc.w	$0000	;1cd48
 	dc.w	$0000	;1cd4a
@@ -52343,6 +52297,7 @@ lb_19720:
 	dc.w	$0090	;1cd66
 	dc.w	$0040	;1cd68
 	dc.w	$0090	;1cd6a
+lb_1cd6c:
 	dc.w	$010c	;1cd6c
 	dc.w	$0000	;1cd6e
 	dc.w	$0000	;1cd70
@@ -52364,6 +52319,7 @@ lb_19720:
 	dc.w	$0090	;1cd90
 	dc.w	$0110	;1cd92
 	dc.w	$0050	;1cd94
+lb_1cd96:
 	dc.w	$0201	;1cd96
 	dc.w	$0000	;1cd98
 	dc.w	$0000	;1cd9a
@@ -52383,6 +52339,7 @@ lb_19720:
 	dc.w	$0090	;1cdb6
 	dc.w	$00c0	;1cdb8
 	dc.w	$0070	;1cdba
+lb_1cdbc:
 	dc.w	$0201	;1cdbc
 	dc.w	$0000	;1cdbe
 	dc.w	$0000	;1cdc0
@@ -52402,6 +52359,7 @@ lb_19720:
 	dc.w	$0070	;1cddc
 	dc.w	$0070	;1cdde
 	dc.w	$0090	;1cde0
+lb_1cde2:
 	dc.w	$010c	;1cde2
 	dc.w	$0000	;1cde4
 	dc.w	$0000	;1cde6
@@ -52423,6 +52381,7 @@ lb_19720:
 	dc.w	$0090	;1ce06
 	dc.w	$0000	;1ce08
 	dc.w	$0060	;1ce0a
+lb_1ce0c:
 	dc.w	$010c	;1ce0c
 	dc.w	$0000	;1ce0e
 	dc.w	$0000	;1ce10
@@ -52444,6 +52403,7 @@ lb_19720:
 	dc.w	$0070	;1ce30
 	dc.w	$0100	;1ce32
 	dc.w	$0070	;1ce34
+lb_1ce36:
 	dc.w	$010c	;1ce36
 	dc.w	$0000	;1ce38
 	dc.w	$0000	;1ce3a
@@ -52467,6 +52427,7 @@ lb_19720:
 	dc.w	$0070	;1ce5e
 	dc.w	$0070	;1ce60
 	dc.w	$0050	;1ce62
+lb_1ce64:
 	dc.w	$010c	;1ce64
 	dc.w	$0000	;1ce66
 	dc.w	$0000	;1ce68
@@ -52488,6 +52449,7 @@ lb_19720:
 	dc.w	$0040	;1ce88
 	dc.w	$0070	;1ce8a
 	dc.w	$0050	;1ce8c
+lb_1ce8e:
 	dc.w	$0108	;1ce8e
 	dc.w	$0000	;1ce90
 	dc.w	$0000	;1ce92
@@ -52507,6 +52469,7 @@ lb_19720:
 	dc.w	$0050	;1ceae
 	dc.w	$0110	;1ceb0
 	dc.w	$0050	;1ceb2
+lb_1ceb4:
 	dc.w	$0108	;1ceb4
 	dc.w	$0000	;1ceb6
 	dc.w	$0000	;1ceb8
@@ -52526,6 +52489,7 @@ lb_19720:
 	dc.w	$0050	;1ced4
 	dc.w	$0000	;1ced6
 	dc.w	$0050	;1ced8
+lb_1ceda:
 	dc.w	$0108	;1ceda
 	dc.w	$0000	;1cedc
 	dc.w	$0000	;1cede
@@ -52545,6 +52509,7 @@ lb_19720:
 	dc.w	$0040	;1cefa
 	dc.w	$0040	;1cefc
 	dc.w	$0040	;1cefe
+lb_1cf00:
 	dc.w	$0108	;1cf00
 	dc.w	$0000	;1cf02
 	dc.w	$0000	;1cf04
@@ -52564,6 +52529,7 @@ lb_19720:
 	dc.w	$0030	;1cf20
 	dc.w	$0130	;1cf22
 	dc.w	$0030	;1cf24
+lb_1cf26:
 	dc.w	$0108	;1cf26
 	dc.w	$edb5	;1cf28
 	dc.w	$edb5	;1cf2a
@@ -52581,6 +52547,7 @@ lb_19720:
 	dc.w	$0020	;1cf42
 	dc.w	$0130	;1cf44
 	dc.w	$0030	;1cf46
+lb_1cf48:
 	dc.w	$0108	;1cf48
 	dc.w	$0000	;1cf4a
 	dc.w	$ecea	;1cf4c
@@ -52600,6 +52567,7 @@ lb_19720:
 	dc.w	$0030	;1cf68
 	dc.w	$0120	;1cf6a
 	dc.w	$0030	;1cf6c
+lb_1cf6e:
 	dc.w	$0108	;1cf6e
 	dc.w	$0000	;1cf70
 	dc.w	$0000	;1cf72
@@ -52619,6 +52587,7 @@ lb_19720:
 	dc.w	$0030	;1cf8e
 	dc.w	$00f0	;1cf90
 	dc.w	$0030	;1cf92
+lb_1cf94:
 	dc.w	$0108	;1cf94
 	dc.w	$124b	;1cf96
 	dc.w	$edb5	;1cf98
@@ -52636,6 +52605,7 @@ lb_19720:
 	dc.w	$0020	;1cfb0
 	dc.w	$0120	;1cfb2
 	dc.w	$0030	;1cfb4
+lb_1cfb6:
 	dc.w	$0108	;1cfb6
 	dc.w	$0000	;1cfb8
 	dc.w	$0000	;1cfba
@@ -52655,6 +52625,7 @@ lb_19720:
 	dc.w	$0030	;1cfd6
 	dc.w	$00b0	;1cfd8
 	dc.w	$0030	;1cfda
+lb_1cfdc:
 	dc.w	$0108	;1cfdc
 	dc.w	$edb5	;1cfde
 	dc.w	$edb5	;1cfe0
@@ -52672,6 +52643,7 @@ lb_19720:
 	dc.w	$0020	;1cff8
 	dc.w	$00b0	;1cffa
 	dc.w	$0030	;1cffc
+lb_1cffe:
 	dc.w	$0108	;1cffe
 	dc.w	$0000	;1d000
 	dc.w	$ecea	;1d002
@@ -52691,6 +52663,7 @@ lb_19720:
 	dc.w	$0030	;1d01e
 	dc.w	$00a0	;1d020
 	dc.w	$0030	;1d022
+lb_1d024:
 	dc.w	$0108	;1d024
 	dc.w	$0000	;1d026
 	dc.w	$0000	;1d028
@@ -52710,6 +52683,7 @@ lb_19720:
 	dc.w	$0030	;1d044
 	dc.w	$0070	;1d046
 	dc.w	$0030	;1d048
+lb_1d04a:
 	dc.w	$0108	;1d04a
 	dc.w	$124b	;1d04c
 	dc.w	$edb5	;1d04e
@@ -52727,6 +52701,7 @@ lb_19720:
 	dc.w	$0020	;1d066
 	dc.w	$00a0	;1d068
 	dc.w	$0030	;1d06a
+lb_1d06c:
 	dc.w	$0108	;1d06c
 	dc.w	$0000	;1d06e
 	dc.w	$0000	;1d070
@@ -52746,6 +52721,7 @@ lb_19720:
 	dc.w	$0030	;1d08c
 	dc.w	$0030	;1d08e
 	dc.w	$0030	;1d090
+lb_1d092:
 	dc.w	$0108	;1d092
 	dc.w	$edb5	;1d094
 	dc.w	$edb5	;1d096
@@ -52763,6 +52739,7 @@ lb_19720:
 	dc.w	$0020	;1d0ae
 	dc.w	$0030	;1d0b0
 	dc.w	$0030	;1d0b2
+lb_1d0b4:
 	dc.w	$0108	;1d0b4
 	dc.w	$0000	;1d0b6
 	dc.w	$ecea	;1d0b8
@@ -52782,6 +52759,7 @@ lb_19720:
 	dc.w	$0030	;1d0d4
 	dc.w	$0020	;1d0d6
 	dc.w	$0030	;1d0d8
+lb_1d0da:
 	dc.w	$0108	;1d0da
 	dc.w	$124b	;1d0dc
 	dc.w	$edb5	;1d0de
@@ -52799,6 +52777,7 @@ lb_19720:
 	dc.w	$0020	;1d0f6
 	dc.w	$0020	;1d0f8
 	dc.w	$0030	;1d0fa
+lb_1d0fc:
 	dc.w	$0108	;1d0fc
 	dc.w	$0000	;1d0fe
 	dc.w	$0000	;1d100
@@ -52818,6 +52797,7 @@ lb_19720:
 	dc.w	$0030	;1d11c
 	dc.w	$0000	;1d11e
 	dc.w	$0030	;1d120
+lb_1d122:
 	dc.w	$0108	;1d122
 	dc.w	$0000	;1d124
 	dc.w	$0000	;1d126
@@ -52835,6 +52815,7 @@ lb_19720:
 	dc.w	$0020	;1d13e
 	dc.w	$0140	;1d140
 	dc.w	$0020	;1d142
+lb_1d144:
 	dc.w	$0108	;1d144
 	dc.w	$ecea	;1d146
 	dc.w	$0000	;1d148
@@ -52854,6 +52835,7 @@ lb_19720:
 	dc.w	$0020	;1d164
 	dc.w	$0130	;1d166
 	dc.w	$0020	;1d168
+lb_1d16a:
 	dc.w	$0108	;1d16a
 	dc.w	$0000	;1d16c
 	dc.w	$0000	;1d16e
@@ -52873,6 +52855,7 @@ lb_19720:
 	dc.w	$0020	;1d18a
 	dc.w	$0120	;1d18c
 	dc.w	$0020	;1d18e
+lb_1d190:
 	dc.w	$0108	;1d190
 	dc.w	$1316	;1d192
 	dc.w	$0000	;1d194
@@ -52892,6 +52875,7 @@ lb_19720:
 	dc.w	$0020	;1d1b0
 	dc.w	$0110	;1d1b2
 	dc.w	$0020	;1d1b4
+lb_1d1b6:
 	dc.w	$0108	;1d1b6
 	dc.w	$0000	;1d1b8
 	dc.w	$0000	;1d1ba
@@ -52909,6 +52893,7 @@ lb_19720:
 	dc.w	$0010	;1d1d2
 	dc.w	$0110	;1d1d4
 	dc.w	$0020	;1d1d6
+lb_1d1d8:
 	dc.w	$0200	;1d1d8
 	dc.w	$0000	;1d1da
 	dc.w	$0000	;1d1dc
@@ -52928,6 +52913,7 @@ lb_19720:
 	dc.w	$0010	;1d1f8
 	dc.w	$00f0	;1d1fa
 	dc.w	$0030	;1d1fc
+lb_1d1fe:
 	dc.w	$0200	;1d1fe
 	dc.w	$0000	;1d200
 	dc.w	$0000	;1d202
@@ -52947,6 +52933,7 @@ lb_19720:
 	dc.w	$0030	;1d21e
 	dc.w	$00c0	;1d220
 	dc.w	$0010	;1d222
+lb_1d224:
 	dc.w	$0108	;1d224
 	dc.w	$0000	;1d226
 	dc.w	$0000	;1d228
@@ -52964,6 +52951,7 @@ lb_19720:
 	dc.w	$0020	;1d240
 	dc.w	$00c0	;1d242
 	dc.w	$0020	;1d244
+lb_1d246:
 	dc.w	$0108	;1d246
 	dc.w	$ecea	;1d248
 	dc.w	$0000	;1d24a
@@ -52983,6 +52971,7 @@ lb_19720:
 	dc.w	$0020	;1d266
 	dc.w	$00b0	;1d268
 	dc.w	$0020	;1d26a
+lb_1d26c:
 	dc.w	$0108	;1d26c
 	dc.w	$0000	;1d26e
 	dc.w	$0000	;1d270
@@ -53002,6 +52991,7 @@ lb_19720:
 	dc.w	$0020	;1d28c
 	dc.w	$00a0	;1d28e
 	dc.w	$0020	;1d290
+lb_1d292:
 	dc.w	$0108	;1d292
 	dc.w	$1316	;1d294
 	dc.w	$0000	;1d296
@@ -53021,6 +53011,7 @@ lb_19720:
 	dc.w	$0020	;1d2b2
 	dc.w	$0090	;1d2b4
 	dc.w	$0020	;1d2b6
+lb_1d2b8:
 	dc.w	$0200	;1d2b8
 	dc.w	$0000	;1d2ba
 	dc.w	$0000	;1d2bc
@@ -53040,6 +53031,7 @@ lb_19720:
 	dc.w	$0010	;1d2d8
 	dc.w	$0070	;1d2da
 	dc.w	$0030	;1d2dc
+lb_1d2de:
 	dc.w	$0108	;1d2de
 	dc.w	$0000	;1d2e0
 	dc.w	$0000	;1d2e2
@@ -53057,6 +53049,7 @@ lb_19720:
 	dc.w	$0020	;1d2fa
 	dc.w	$0080	;1d2fc
 	dc.w	$0020	;1d2fe
+lb_1d300:
 	dc.w	$0200	;1d300
 	dc.w	$0000	;1d302
 	dc.w	$0000	;1d304
@@ -53076,6 +53069,7 @@ lb_19720:
 	dc.w	$0030	;1d320
 	dc.w	$0040	;1d322
 	dc.w	$0010	;1d324
+lb_1d326:
 	dc.w	$0108	;1d326
 	dc.w	$0000	;1d328
 	dc.w	$0000	;1d32a
@@ -53093,6 +53087,7 @@ lb_19720:
 	dc.w	$0010	;1d342
 	dc.w	$0050	;1d344
 	dc.w	$0020	;1d346
+lb_1d348:
 	dc.w	$0108	;1d348
 	dc.w	$ecea	;1d34a
 	dc.w	$0000	;1d34c
@@ -53112,6 +53107,7 @@ lb_19720:
 	dc.w	$0020	;1d368
 	dc.w	$0030	;1d36a
 	dc.w	$0020	;1d36c
+lb_1d36e:
 	dc.w	$0108	;1d36e
 	dc.w	$0000	;1d370
 	dc.w	$0000	;1d372
@@ -53131,6 +53127,7 @@ lb_19720:
 	dc.w	$0020	;1d38e
 	dc.w	$0020	;1d390
 	dc.w	$0020	;1d392
+lb_1d394:
 	dc.w	$0108	;1d394
 	dc.w	$1316	;1d396
 	dc.w	$0000	;1d398
@@ -53150,6 +53147,7 @@ lb_19720:
 	dc.w	$0020	;1d3b4
 	dc.w	$0010	;1d3b6
 	dc.w	$0020	;1d3b8
+lb_1d3ba:
 	dc.w	$0108	;1d3ba
 	dc.w	$0000	;1d3bc
 	dc.w	$0000	;1d3be
@@ -53167,6 +53165,7 @@ lb_19720:
 	dc.w	$0010	;1d3d6
 	dc.w	$0010	;1d3d8
 	dc.w	$0020	;1d3da
+lb_1d3dc:
 	dc.w	$030c	;1d3dc
 	dc.w	$0000	;1d3de
 	dc.w	$d2f8	;1d3e0
@@ -53184,6 +53183,7 @@ lb_19720:
 	dc.w	$0000	;1d3f8
 	dc.w	$00e8	;1d3fa
 	dc.w	$0028	;1d3fc
+lb_1d3fe:
 	dc.w	$030c	;1d3fe
 	dc.w	$0000	;1d400
 	dc.w	$d2f8	;1d402
@@ -53201,6 +53201,7 @@ lb_19720:
 	dc.w	$0000	;1d41a
 	dc.w	$0068	;1d41c
 	dc.w	$0028	;1d41e
+lb_1d420:
 	dc.w	$0200	;1d420
 	dc.w	$0000	;1d422
 	dc.w	$0000	;1d424
@@ -53220,6 +53221,7 @@ lb_19720:
 	dc.w	$0020	;1d440
 	dc.w	$0140	;1d442
 	dc.w	$0010	;1d444
+lb_1d446:
 	dc.w	$0200	;1d446
 	dc.w	$0000	;1d448
 	dc.w	$0000	;1d44a
@@ -53239,6 +53241,7 @@ lb_19720:
 	dc.w	$0010	;1d466
 	dc.w	$0000	;1d468
 	dc.w	$0020	;1d46a
+lb_1d46c:
 	dc.w	$030c	;1d46c
 	dc.w	$0000	;1d46e
 	dc.w	$0000	;1d470
@@ -53256,6 +53259,7 @@ lb_19720:
 	dc.w	$0000	;1d488
 	dc.w	$0150	;1d48a
 	dc.w	$0010	;1d48c
+lb_1d48e:
 	dc.w	$0200	;1d48e
 	dc.w	$0000	;1d490
 	dc.w	$0000	;1d492
@@ -53275,6 +53279,7 @@ lb_19720:
 	dc.w	$0010	;1d4ae
 	dc.w	$0110	;1d4b0
 	dc.w	$0010	;1d4b2
+lb_1d4b4:
 	dc.w	$0200	;1d4b4
 	dc.w	$0000	;1d4b6
 	dc.w	$0000	;1d4b8
@@ -53294,6 +53299,7 @@ lb_19720:
 	dc.w	$0010	;1d4d4
 	dc.w	$0090	;1d4d6
 	dc.w	$0010	;1d4d8
+lb_1d4da:
 	dc.w	$0200	;1d4da
 	dc.w	$0000	;1d4dc
 	dc.w	$0000	;1d4de
@@ -53313,6 +53319,7 @@ lb_19720:
 	dc.w	$0010	;1d4fa
 	dc.w	$0010	;1d4fc
 	dc.w	$0010	;1d4fe
+lb_1d500:
 	dc.w	$030c	;1d500
 	dc.w	$0000	;1d502
 	dc.w	$0000	;1d504
@@ -53330,217 +53337,114 @@ lb_19720:
 	dc.w	$0000	;1d51c
 	dc.w	$0010	;1d51e
 	dc.w	$0000	;1d520
+lb_1d522:
 	dc.w	$0069	;1d522
-	dc.w	$0001	;1d524
-	dc.w	$d6c8	;1d526
-	dc.w	$0001	;1d528
-	dc.w	$d6f2	;1d52a
-	dc.w	$0001	;1d52c
-	dc.w	$d718	;1d52e
-	dc.w	$0001	;1d530
-	dc.w	$d73e	;1d532
-	dc.w	$0001	;1d534
-	dc.w	$d764	;1d536
-	dc.w	$0001	;1d538
-	dc.w	$d78a	;1d53a
-	dc.w	$0001	;1d53c
-	dc.w	$d7ac	;1d53e
-	dc.w	$0001	;1d540
-	dc.w	$d7d6	;1d542
-	dc.w	$0001	;1d544
-	dc.w	$d800	;1d546
-	dc.w	$0001	;1d548
-	dc.w	$d822	;1d54a
-	dc.w	$0001	;1d54c
-	dc.w	$d848	;1d54e
-	dc.w	$0001	;1d550
-	dc.w	$d86a	;1d552
-	dc.w	$0001	;1d554
-	dc.w	$d890	;1d556
-	dc.w	$0001	;1d558
-	dc.w	$d8b6	;1d55a
-	dc.w	$0001	;1d55c
-	dc.w	$d8dc	;1d55e
-	dc.w	$0001	;1d560
-	dc.w	$d8fe	;1d562
-	dc.w	$0001	;1d564
-	dc.w	$d920	;1d566
-	dc.w	$0001	;1d568
-	dc.w	$d94e	;1d56a
-	dc.w	$0001	;1d56c
-	dc.w	$d97c	;1d56e
-	dc.w	$0001	;1d570
-	dc.w	$d99e	;1d572
-	dc.w	$0001	;1d574
-	dc.w	$d9c8	;1d576
-	dc.w	$0001	;1d578
-	dc.w	$d9ee	;1d57a
-	dc.w	$0001	;1d57c
-	dc.w	$da14	;1d57e
-	dc.w	$0001	;1d580
-	dc.w	$da3a	;1d582
-	dc.w	$0001	;1d584
-	dc.w	$da64	;1d586
-	dc.w	$0001	;1d588
-	dc.w	$da8e	;1d58a
-	dc.w	$0001	;1d58c
-	dc.w	$dab4	;1d58e
-	dc.w	$0001	;1d590
-	dc.w	$dada	;1d592
-	dc.w	$0001	;1d594
-	dc.w	$db00	;1d596
-	dc.w	$0001	;1d598
-	dc.w	$db26	;1d59a
-	dc.w	$0001	;1d59c
-	dc.w	$db4c	;1d59e
-	dc.w	$0001	;1d5a0
-	dc.w	$db72	;1d5a2
-	dc.w	$0001	;1d5a4
-	dc.w	$db94	;1d5a6
-	dc.w	$0001	;1d5a8
-	dc.w	$dbba	;1d5aa
-	dc.w	$0001	;1d5ac
-	dc.w	$dbe0	;1d5ae
-	dc.w	$0001	;1d5b0
-	dc.w	$dc06	;1d5b2
-	dc.w	$0001	;1d5b4
-	dc.w	$dc28	;1d5b6
-	dc.w	$0001	;1d5b8
-	dc.w	$dc4e	;1d5ba
-	dc.w	$0001	;1d5bc
-	dc.w	$dc74	;1d5be
-	dc.w	$0001	;1d5c0
-	dc.w	$dc9a	;1d5c2
-	dc.w	$0001	;1d5c4
-	dc.w	$dcc0	;1d5c6
-	dc.w	$0001	;1d5c8
-	dc.w	$dce6	;1d5ca
-	dc.w	$0001	;1d5cc
-	dc.w	$dd14	;1d5ce
-	dc.w	$0001	;1d5d0
-	dc.w	$dd3a	;1d5d2
-	dc.w	$0001	;1d5d4
-	dc.w	$dd60	;1d5d6
-	dc.w	$0001	;1d5d8
-	dc.w	$dd86	;1d5da
-	dc.w	$0001	;1d5dc
-	dc.w	$ddac	;1d5de
-	dc.w	$0001	;1d5e0
-	dc.w	$ddd2	;1d5e2
-	dc.w	$0001	;1d5e4
-	dc.w	$ddf8	;1d5e6
-	dc.w	$0001	;1d5e8
-	dc.w	$de1e	;1d5ea
-	dc.w	$0001	;1d5ec
-	dc.w	$de44	;1d5ee
-	dc.w	$0001	;1d5f0
-	dc.w	$de72	;1d5f2
-	dc.w	$0001	;1d5f4
-	dc.w	$de98	;1d5f6
-	dc.w	$0001	;1d5f8
-	dc.w	$debe	;1d5fa
-	dc.w	$0001	;1d5fc
-	dc.w	$dee0	;1d5fe
-	dc.w	$0001	;1d600
-	dc.w	$df06	;1d602
-	dc.w	$0001	;1d604
-	dc.w	$df2c	;1d606
-	dc.w	$0001	;1d608
-	dc.w	$df52	;1d60a
-	dc.w	$0001	;1d60c
-	dc.w	$df78	;1d60e
-	dc.w	$0001	;1d610
-	dc.w	$dfa2	;1d612
-	dc.w	$0001	;1d614
-	dc.w	$dfc8	;1d616
-	dc.w	$0001	;1d618
-	dc.w	$dfee	;1d61a
-	dc.w	$0001	;1d61c
-	dc.w	$e014	;1d61e
-	dc.w	$0001	;1d620
-	dc.w	$e03a	;1d622
-	dc.w	$0001	;1d624
-	dc.w	$e060	;1d626
-	dc.w	$0001	;1d628
-	dc.w	$e086	;1d62a
-	dc.w	$0001	;1d62c
-	dc.w	$e0a8	;1d62e
-	dc.w	$0001	;1d630
-	dc.w	$e0d2	;1d632
-	dc.w	$0001	;1d634
-	dc.w	$e0f8	;1d636
-	dc.w	$0001	;1d638
-	dc.w	$e11e	;1d63a
-	dc.w	$0001	;1d63c
-	dc.w	$e144	;1d63e
-	dc.w	$0001	;1d640
-	dc.w	$e16a	;1d642
-	dc.w	$0001	;1d644
-	dc.w	$e18c	;1d646
-	dc.w	$0001	;1d648
-	dc.w	$e1b2	;1d64a
-	dc.w	$0001	;1d64c
-	dc.w	$e1d8	;1d64e
-	dc.w	$0001	;1d650
-	dc.w	$e1fe	;1d652
-	dc.w	$0001	;1d654
-	dc.w	$e224	;1d656
-	dc.w	$0001	;1d658
-	dc.w	$e24a	;1d65a
-	dc.w	$0001	;1d65c
-	dc.w	$e270	;1d65e
-	dc.w	$0001	;1d660
-	dc.w	$e296	;1d662
-	dc.w	$0001	;1d664
-	dc.w	$e2bc	;1d666
-	dc.w	$0001	;1d668
-	dc.w	$e2e2	;1d66a
-	dc.w	$0001	;1d66c
-	dc.w	$e308	;1d66e
-	dc.w	$0001	;1d670
-	dc.w	$e32e	;1d672
-	dc.w	$0001	;1d674
-	dc.w	$e354	;1d676
-	dc.w	$0001	;1d678
-	dc.w	$e37a	;1d67a
-	dc.w	$0001	;1d67c
-	dc.w	$e3a0	;1d67e
-	dc.w	$0001	;1d680
-	dc.w	$e3c2	;1d682
-	dc.w	$0001	;1d684
-	dc.w	$e3e8	;1d686
-	dc.w	$0001	;1d688
-	dc.w	$e40e	;1d68a
-	dc.w	$0001	;1d68c
-	dc.w	$e434	;1d68e
-	dc.w	$0001	;1d690
-	dc.w	$e45a	;1d692
-	dc.w	$0001	;1d694
-	dc.w	$e47c	;1d696
-	dc.w	$0001	;1d698
-	dc.w	$e4a2	;1d69a
-	dc.w	$0001	;1d69c
-	dc.w	$e4c8	;1d69e
-	dc.w	$0001	;1d6a0
-	dc.w	$e4ee	;1d6a2
-	dc.w	$0001	;1d6a4
-	dc.w	$e514	;1d6a6
-	dc.w	$0001	;1d6a8
-	dc.w	$e53a	;1d6aa
-	dc.w	$0001	;1d6ac
-	dc.w	$e560	;1d6ae
-	dc.w	$0001	;1d6b0
-	dc.w	$e58a	;1d6b2
-	dc.w	$0001	;1d6b4
-	dc.w	$e5ac	;1d6b6
-	dc.w	$0001	;1d6b8
-	dc.w	$e5ce	;1d6ba
-	dc.w	$0001	;1d6bc
-	dc.w	$e5f0	;1d6be
-	dc.w	$0001	;1d6c0
-	dc.w	$e612	;1d6c2
-	dc.w	$0001	;1d6c4
-	dc.w	$e63c	;1d6c6
+	dc.l	lb_1d6c8	;1d524
+	dc.l	lb_1d6f2	;1d528
+	dc.l	lb_1d718	;1d52c
+	dc.l	lb_1d73e	;1d530
+	dc.l	lb_1d764	;1d534
+	dc.l	lb_1d78a	;1d538
+	dc.l	lb_1d7ac	;1d53c
+	dc.l	lb_1d7d6	;1d540
+	dc.l	lb_1d800	;1d544
+	dc.l	lb_1d822	;1d548
+	dc.l	lb_1d848	;1d54c
+	dc.l	lb_1d86a	;1d550
+	dc.l	lb_1d890	;1d554
+	dc.l	lb_1d8b6	;1d558
+	dc.l	lb_1d8dc	;1d55c
+	dc.l	lb_1d8fe	;1d560
+	dc.l	lb_1d920	;1d564
+	dc.l	lb_1d94e	;1d568
+	dc.l	lb_1d97c	;1d56c
+	dc.l	lb_1d99e	;1d570
+	dc.l	lb_1d9c8	;1d574
+	dc.l	lb_1d9ee	;1d578
+	dc.l	lb_1da14	;1d57c
+	dc.l	lb_1da3a	;1d580
+	dc.l	lb_1da64	;1d584
+	dc.l	lb_1da8e	;1d588
+	dc.l	lb_1dab4	;1d58c
+	dc.l	lb_1dada	;1d590
+	dc.l	lb_1db00	;1d594
+	dc.l	lb_1db26	;1d598
+	dc.l	lb_1db4c	;1d59c
+	dc.l	lb_1db72	;1d5a0
+	dc.l	lb_1db94	;1d5a4
+	dc.l	lb_1dbba	;1d5a8
+	dc.l	lb_1dbe0	;1d5ac
+	dc.l	lb_1dc06	;1d5b0
+	dc.l	lb_1dc28	;1d5b4
+	dc.l	lb_1dc4e	;1d5b8
+	dc.l	lb_1dc74	;1d5bc
+	dc.l	lb_1dc9a	;1d5c0
+	dc.l	lb_1dcc0	;1d5c4
+	dc.l	lb_1dce6	;1d5c8
+	dc.l	lb_1dd14	;1d5cc
+	dc.l	lb_1dd3a	;1d5d0
+	dc.l	lb_1dd60	;1d5d4
+	dc.l	lb_1dd86	;1d5d8
+	dc.l	lb_1ddac	;1d5dc
+	dc.l	lb_1ddd2	;1d5e0
+	dc.l	lb_1ddf8	;1d5e4
+	dc.l	lb_1de1e	;1d5e8
+	dc.l	lb_1de44	;1d5ec
+	dc.l	lb_1de72	;1d5f0
+	dc.l	lb_1de98	;1d5f4
+	dc.l	lb_1debe	;1d5f8
+	dc.l	lb_1dee0	;1d5fc
+	dc.l	lb_1df06	;1d600
+	dc.l	lb_1df2c	;1d604
+	dc.l	lb_1df52	;1d608
+	dc.l	lb_1df78	;1d60c
+	dc.l	lb_1dfa2	;1d610
+	dc.l	lb_1dfc8	;1d614
+	dc.l	lb_1dfee	;1d618
+	dc.l	lb_1e014	;1d61c
+	dc.l	lb_1e03a	;1d620
+	dc.l	lb_1e060	;1d624
+	dc.l	lb_1e086	;1d628
+	dc.l	lb_1e0a8	;1d62c
+	dc.l	lb_1e0d2	;1d630
+	dc.l	lb_1e0f8	;1d634
+	dc.l	lb_1e11e	;1d638
+	dc.l	lb_1e144	;1d63c
+	dc.l	lb_1e16a	;1d640
+	dc.l	lb_1e18c	;1d644
+	dc.l	lb_1e1b2	;1d648
+	dc.l	lb_1e1d8	;1d64c
+	dc.l	lb_1e1fe	;1d650
+	dc.l	lb_1e224	;1d654
+	dc.l	lb_1e24a	;1d658
+	dc.l	lb_1e270	;1d65c
+	dc.l	lb_1e296	;1d660
+	dc.l	lb_1e2bc	;1d664
+	dc.l	lb_1e2e2	;1d668
+	dc.l	lb_1e308	;1d66c
+	dc.l	lb_1e32e	;1d670
+	dc.l	lb_1e354	;1d674
+	dc.l	lb_1e37a	;1d678
+	dc.l	lb_1e3a0	;1d67c
+	dc.l	lb_1e3c2	;1d680
+	dc.l	lb_1e3e8	;1d684
+	dc.l	lb_1e40e	;1d688
+	dc.l	lb_1e434	;1d68c
+	dc.l	lb_1e45a	;1d690
+	dc.l	lb_1e47c	;1d694
+	dc.l	lb_1e4a2	;1d698
+	dc.l	lb_1e4c8	;1d69c
+	dc.l	lb_1e4ee	;1d6a0
+	dc.l	lb_1e514	;1d6a4
+	dc.l	lb_1e53a	;1d6a8
+	dc.l	lb_1e560	;1d6ac
+	dc.l	lb_1e58a	;1d6b0
+	dc.l	lb_1e5ac	;1d6b4
+	dc.l	lb_1e5ce	;1d6b8
+	dc.l	lb_1e5f0	;1d6bc
+	dc.l	lb_1e612	;1d6c0
+	dc.l	lb_1e63c	;1d6c4
+lb_1d6c8:
 	dc.w	$0308	;1d6c8
 	dc.w	$0000	;1d6ca
 	dc.w	$0000	;1d6cc
@@ -53562,6 +53466,7 @@ lb_19720:
 	dc.w	$0430	;1d6ec
 	dc.w	$00c0	;1d6ee
 	dc.w	$03f0	;1d6f0
+lb_1d6f2:
 	dc.w	$0308	;1d6f2
 	dc.w	$0000	;1d6f4
 	dc.w	$0000	;1d6f6
@@ -53581,6 +53486,7 @@ lb_19720:
 	dc.w	$0430	;1d712
 	dc.w	$0000	;1d714
 	dc.w	$0430	;1d716
+lb_1d718:
 	dc.w	$0901	;1d718
 	dc.w	$0000	;1d71a
 	dc.w	$0000	;1d71c
@@ -53600,6 +53506,7 @@ lb_19720:
 	dc.w	$03d0	;1d738
 	dc.w	$00c0	;1d73a
 	dc.w	$03f0	;1d73c
+lb_1d73e:
 	dc.w	$0101	;1d73e
 	dc.w	$1901	;1d740
 	dc.w	$1901	;1d742
@@ -53619,6 +53526,7 @@ lb_19720:
 	dc.w	$03b0	;1d75e
 	dc.w	$0040	;1d760
 	dc.w	$0370	;1d762
+lb_1d764:
 	dc.w	$0101	;1d764
 	dc.w	$0000	;1d766
 	dc.w	$0000	;1d768
@@ -53638,6 +53546,7 @@ lb_19720:
 	dc.w	$0350	;1d784
 	dc.w	$0000	;1d786
 	dc.w	$03b0	;1d788
+lb_1d78a:
 	dc.w	$030c	;1d78a
 	dc.w	$0000	;1d78c
 	dc.w	$0000	;1d78e
@@ -53655,6 +53564,7 @@ lb_19720:
 	dc.w	$03d0	;1d7a6
 	dc.w	$0060	;1d7a8
 	dc.w	$0350	;1d7aa
+lb_1d7ac:
 	dc.w	$0308	;1d7ac
 	dc.w	$0000	;1d7ae
 	dc.w	$0000	;1d7b0
@@ -53676,6 +53586,7 @@ lb_19720:
 	dc.w	$03d0	;1d7d0
 	dc.w	$00e0	;1d7d2
 	dc.w	$03d0	;1d7d4
+lb_1d7d6:
 	dc.w	$0100	;1d7d6
 	dc.w	$0000	;1d7d8
 	dc.w	$0000	;1d7da
@@ -53697,6 +53608,7 @@ lb_19720:
 	dc.w	$0328	;1d7fa
 	dc.w	$0078	;1d7fc
 	dc.w	$0338	;1d7fe
+lb_1d800:
 	dc.w	$0201	;1d800
 	dc.w	$0000	;1d802
 	dc.w	$0000	;1d804
@@ -53714,6 +53626,7 @@ lb_19720:
 	dc.w	$02f0	;1d81c
 	dc.w	$0020	;1d81e
 	dc.w	$0310	;1d820
+lb_1d822:
 	dc.w	$0104	;1d822
 	dc.w	$0000	;1d824
 	dc.w	$0000	;1d826
@@ -53733,6 +53646,7 @@ lb_19720:
 	dc.w	$0350	;1d842
 	dc.w	$0000	;1d844
 	dc.w	$02f0	;1d846
+lb_1d848:
 	dc.w	$0100	;1d848
 	dc.w	$0000	;1d84a
 	dc.w	$0000	;1d84c
@@ -53750,6 +53664,7 @@ lb_19720:
 	dc.w	$02e0	;1d864
 	dc.w	$0150	;1d866
 	dc.w	$0320	;1d868
+lb_1d86a:
 	dc.w	$0101	;1d86a
 	dc.w	$0cca	;1d86c
 	dc.w	$f336	;1d86e
@@ -53769,6 +53684,7 @@ lb_19720:
 	dc.w	$0308	;1d88a
 	dc.w	$0048	;1d88c
 	dc.w	$02e8	;1d88e
+lb_1d890:
 	dc.w	$0100	;1d890
 	dc.w	$1118	;1d892
 	dc.w	$eee8	;1d894
@@ -53788,6 +53704,7 @@ lb_19720:
 	dc.w	$02c0	;1d8b0
 	dc.w	$0088	;1d8b2
 	dc.w	$0328	;1d8b4
+lb_1d8b6:
 	dc.w	$0900	;1d8b6
 	dc.w	$0000	;1d8b8
 	dc.w	$0000	;1d8ba
@@ -53807,6 +53724,7 @@ lb_19720:
 	dc.w	$02e0	;1d8d6
 	dc.w	$0130	;1d8d8
 	dc.w	$0300	;1d8da
+lb_1d8dc:
 	dc.w	$0109	;1d8dc
 	dc.w	$0000	;1d8de
 	dc.w	$0000	;1d8e0
@@ -53824,6 +53742,7 @@ lb_19720:
 	dc.w	$02c0	;1d8f8
 	dc.w	$0070	;1d8fa
 	dc.w	$02e0	;1d8fc
+lb_1d8fe:
 	dc.w	$0100	;1d8fe
 	dc.w	$0000	;1d900
 	dc.w	$0000	;1d902
@@ -53841,6 +53760,7 @@ lb_19720:
 	dc.w	$02a0	;1d91a
 	dc.w	$0150	;1d91c
 	dc.w	$02e0	;1d91e
+lb_1d920:
 	dc.w	$0100	;1d920
 	dc.w	$0000	;1d922
 	dc.w	$0000	;1d924
@@ -53864,6 +53784,7 @@ lb_19720:
 	dc.w	$02e0	;1d948
 	dc.w	$0070	;1d94a
 	dc.w	$02c0	;1d94c
+lb_1d94e:
 	dc.w	$010c	;1d94e
 	dc.w	$0000	;1d950
 	dc.w	$0000	;1d952
@@ -53887,6 +53808,7 @@ lb_19720:
 	dc.w	$02e8	;1d976
 	dc.w	$0038	;1d978
 	dc.w	$02a8	;1d97a
+lb_1d97c:
 	dc.w	$0100	;1d97c
 	dc.w	$0000	;1d97e
 	dc.w	$0000	;1d980
@@ -53904,6 +53826,7 @@ lb_19720:
 	dc.w	$02a0	;1d998
 	dc.w	$00f0	;1d99a
 	dc.w	$02c0	;1d99c
+lb_1d99e:
 	dc.w	$0108	;1d99e
 	dc.w	$0000	;1d9a0
 	dc.w	$0000	;1d9a2
@@ -53925,6 +53848,7 @@ lb_19720:
 	dc.w	$02f0	;1d9c2
 	dc.w	$0000	;1d9c4
 	dc.w	$02c0	;1d9c6
+lb_1d9c8:
 	dc.w	$0201	;1d9c8
 	dc.w	$0000	;1d9ca
 	dc.w	$0000	;1d9cc
@@ -53944,6 +53868,7 @@ lb_19720:
 	dc.w	$0290	;1d9e8
 	dc.w	$0060	;1d9ea
 	dc.w	$02d0	;1d9ec
+lb_1d9ee:
 	dc.w	$0104	;1d9ee
 	dc.w	$0000	;1d9f0
 	dc.w	$0000	;1d9f2
@@ -53963,6 +53888,7 @@ lb_19720:
 	dc.w	$0278	;1da0e
 	dc.w	$0060	;1da10
 	dc.w	$02a0	;1da12
+lb_1da14:
 	dc.w	$010c	;1da14
 	dc.w	$0000	;1da16
 	dc.w	$0000	;1da18
@@ -53982,6 +53908,7 @@ lb_19720:
 	dc.w	$0290	;1da34
 	dc.w	$0088	;1da36
 	dc.w	$0278	;1da38
+lb_1da3a:
 	dc.w	$0100	;1da3a
 	dc.w	$0000	;1da3c
 	dc.w	$0000	;1da3e
@@ -54003,6 +53930,7 @@ lb_19720:
 	dc.w	$0290	;1da5e
 	dc.w	$0038	;1da60
 	dc.w	$02a8	;1da62
+lb_1da64:
 	dc.w	$0108	;1da64
 	dc.w	$0000	;1da66
 	dc.w	$0000	;1da68
@@ -54024,6 +53952,7 @@ lb_19720:
 	dc.w	$0290	;1da88
 	dc.w	$00b0	;1da8a
 	dc.w	$0290	;1da8c
+lb_1da8e:
 	dc.w	$0100	;1da8e
 	dc.w	$0000	;1da90
 	dc.w	$0000	;1da92
@@ -54043,6 +53972,7 @@ lb_19720:
 	dc.w	$0248	;1daae
 	dc.w	$0058	;1dab0
 	dc.w	$0298	;1dab2
+lb_1dab4:
 	dc.w	$0501	;1dab4
 	dc.w	$1467	;1dab6
 	dc.w	$1467	;1dab8
@@ -54062,6 +53992,7 @@ lb_19720:
 	dc.w	$0278	;1dad4
 	dc.w	$0048	;1dad6
 	dc.w	$0288	;1dad8
+lb_1dada:
 	dc.w	$0100	;1dada
 	dc.w	$0000	;1dadc
 	dc.w	$0000	;1dade
@@ -54081,6 +54012,7 @@ lb_19720:
 	dc.w	$02a0	;1dafa
 	dc.w	$00d0	;1dafc
 	dc.w	$02a0	;1dafe
+lb_1db00:
 	dc.w	$010c	;1db00
 	dc.w	$0000	;1db02
 	dc.w	$0000	;1db04
@@ -54100,6 +54032,7 @@ lb_19720:
 	dc.w	$0268	;1db20
 	dc.w	$0058	;1db22
 	dc.w	$0278	;1db24
+lb_1db26:
 	dc.w	$0201	;1db26
 	dc.w	$0000	;1db28
 	dc.w	$0000	;1db2a
@@ -54119,6 +54052,7 @@ lb_19720:
 	dc.w	$0278	;1db46
 	dc.w	$00e0	;1db48
 	dc.w	$0280	;1db4a
+lb_1db4c:
 	dc.w	$0201	;1db4c
 	dc.w	$0000	;1db4e
 	dc.w	$0000	;1db50
@@ -54138,6 +54072,7 @@ lb_19720:
 	dc.w	$0210	;1db6c
 	dc.w	$00e8	;1db6e
 	dc.w	$0278	;1db70
+lb_1db72:
 	dc.w	$0108	;1db72
 	dc.w	$0000	;1db74
 	dc.w	$0000	;1db76
@@ -54155,6 +54090,7 @@ lb_19720:
 	dc.w	$0220	;1db8e
 	dc.w	$00e0	;1db90
 	dc.w	$0250	;1db92
+lb_1db94:
 	dc.w	$010c	;1db94
 	dc.w	$0000	;1db96
 	dc.w	$0000	;1db98
@@ -54174,6 +54110,7 @@ lb_19720:
 	dc.w	$0270	;1dbb4
 	dc.w	$0078	;1dbb6
 	dc.w	$0208	;1dbb8
+lb_1dbba:
 	dc.w	$0108	;1dbba
 	dc.w	$0000	;1dbbc
 	dc.w	$0000	;1dbbe
@@ -54193,6 +54130,7 @@ lb_19720:
 	dc.w	$0238	;1dbda
 	dc.w	$0068	;1dbdc
 	dc.w	$0268	;1dbde
+lb_1dbe0:
 	dc.w	$010c	;1dbe0
 	dc.w	$0000	;1dbe2
 	dc.w	$0000	;1dbe4
@@ -54212,6 +54150,7 @@ lb_19720:
 	dc.w	$0200	;1dc00
 	dc.w	$00f0	;1dc02
 	dc.w	$0260	;1dc04
+lb_1dc06:
 	dc.w	$0100	;1dc06
 	dc.w	$0000	;1dc08
 	dc.w	$0000	;1dc0a
@@ -54229,6 +54168,7 @@ lb_19720:
 	dc.w	$0220	;1dc22
 	dc.w	$0000	;1dc24
 	dc.w	$0260	;1dc26
+lb_1dc28:
 	dc.w	$0108	;1dc28
 	dc.w	$0000	;1dc2a
 	dc.w	$d2bf	;1dc2c
@@ -54248,6 +54188,7 @@ lb_19720:
 	dc.w	$0220	;1dc48
 	dc.w	$00b0	;1dc4a
 	dc.w	$0220	;1dc4c
+lb_1dc4e:
 	dc.w	$0400	;1dc4e
 	dc.w	$e208	;1dc50
 	dc.w	$1df8	;1dc52
@@ -54267,6 +54208,7 @@ lb_19720:
 	dc.w	$0210	;1dc6e
 	dc.w	$0040	;1dc70
 	dc.w	$0220	;1dc72
+lb_1dc74:
 	dc.w	$0108	;1dc74
 	dc.w	$e5e0	;1dc76
 	dc.w	$e5e0	;1dc78
@@ -54286,6 +54228,7 @@ lb_19720:
 	dc.w	$0220	;1dc94
 	dc.w	$00e8	;1dc96
 	dc.w	$01f8	;1dc98
+lb_1dc9a:
 	dc.w	$0108	;1dc9a
 	dc.w	$1a20	;1dc9c
 	dc.w	$e5e0	;1dc9e
@@ -54305,6 +54248,7 @@ lb_19720:
 	dc.w	$01f8	;1dcba
 	dc.w	$00b0	;1dcbc
 	dc.w	$01d0	;1dcbe
+lb_1dcc0:
 	dc.w	$0100	;1dcc0
 	dc.w	$0000	;1dcc2
 	dc.w	$0000	;1dcc4
@@ -54324,6 +54268,7 @@ lb_19720:
 	dc.w	$0200	;1dce0
 	dc.w	$0050	;1dce2
 	dc.w	$0210	;1dce4
+lb_1dce6:
 	dc.w	$0108	;1dce6
 	dc.w	$0000	;1dce8
 	dc.w	$0000	;1dcea
@@ -54347,6 +54292,7 @@ lb_19720:
 	dc.w	$01f8	;1dd0e
 	dc.w	$00b0	;1dd10
 	dc.w	$01d0	;1dd12
+lb_1dd14:
 	dc.w	$0500	;1dd14
 	dc.w	$2421	;1dd16
 	dc.w	$2421	;1dd18
@@ -54366,6 +54312,7 @@ lb_19720:
 	dc.w	$01d0	;1dd34
 	dc.w	$0010	;1dd36
 	dc.w	$01f0	;1dd38
+lb_1dd3a:
 	dc.w	$0200	;1dd3a
 	dc.w	$0000	;1dd3c
 	dc.w	$0000	;1dd3e
@@ -54385,6 +54332,7 @@ lb_19720:
 	dc.w	$01e0	;1dd5a
 	dc.w	$0070	;1dd5c
 	dc.w	$0210	;1dd5e
+lb_1dd60:
 	dc.w	$0108	;1dd60
 	dc.w	$d2bf	;1dd62
 	dc.w	$0000	;1dd64
@@ -54404,6 +54352,7 @@ lb_19720:
 	dc.w	$01f8	;1dd80
 	dc.w	$0110	;1dd82
 	dc.w	$01d0	;1dd84
+lb_1dd86:
 	dc.w	$0108	;1dd86
 	dc.w	$0000	;1dd88
 	dc.w	$0000	;1dd8a
@@ -54423,6 +54372,7 @@ lb_19720:
 	dc.w	$01e0	;1dda6
 	dc.w	$0138	;1dda8
 	dc.w	$01f8	;1ddaa
+lb_1ddac:
 	dc.w	$010c	;1ddac
 	dc.w	$0000	;1ddae
 	dc.w	$0000	;1ddb0
@@ -54442,6 +54392,7 @@ lb_19720:
 	dc.w	$01c0	;1ddcc
 	dc.w	$00c0	;1ddce
 	dc.w	$01c0	;1ddd0
+lb_1ddd2:
 	dc.w	$0201	;1ddd2
 	dc.w	$0000	;1ddd4
 	dc.w	$0000	;1ddd6
@@ -54461,6 +54412,7 @@ lb_19720:
 	dc.w	$0198	;1ddf2
 	dc.w	$0028	;1ddf4
 	dc.w	$01c8	;1ddf6
+lb_1ddf8:
 	dc.w	$0201	;1ddf8
 	dc.w	$0000	;1ddfa
 	dc.w	$0000	;1ddfc
@@ -54480,6 +54432,7 @@ lb_19720:
 	dc.w	$01e0	;1de18
 	dc.w	$0050	;1de1a
 	dc.w	$0190	;1de1c
+lb_1de1e:
 	dc.w	$0104	;1de1e
 	dc.w	$0000	;1de20
 	dc.w	$0000	;1de22
@@ -54499,6 +54452,7 @@ lb_19720:
 	dc.w	$0180	;1de3e
 	dc.w	$0000	;1de40
 	dc.w	$01e0	;1de42
+lb_1de44:
 	dc.w	$0108	;1de44
 	dc.w	$0000	;1de46
 	dc.w	$0000	;1de48
@@ -54522,6 +54476,7 @@ lb_19720:
 	dc.w	$01c0	;1de6c
 	dc.w	$00e0	;1de6e
 	dc.w	$01c0	;1de70
+lb_1de72:
 	dc.w	$0108	;1de72
 	dc.w	$e5e0	;1de74
 	dc.w	$1a20	;1de76
@@ -54541,6 +54496,7 @@ lb_19720:
 	dc.w	$01b0	;1de92
 	dc.w	$00e8	;1de94
 	dc.w	$0188	;1de96
+lb_1de98:
 	dc.w	$010c	;1de98
 	dc.w	$1a20	;1de9a
 	dc.w	$1a20	;1de9c
@@ -54560,6 +54516,7 @@ lb_19720:
 	dc.w	$0188	;1deb8
 	dc.w	$00b0	;1deba
 	dc.w	$01b0	;1debc
+lb_1debe:
 	dc.w	$0108	;1debe
 	dc.w	$0000	;1dec0
 	dc.w	$0000	;1dec2
@@ -54577,6 +54534,7 @@ lb_19720:
 	dc.w	$0180	;1deda
 	dc.w	$0000	;1dedc
 	dc.w	$01c0	;1dede
+lb_1dee0:
 	dc.w	$0108	;1dee0
 	dc.w	$0000	;1dee2
 	dc.w	$2d41	;1dee4
@@ -54596,6 +54554,7 @@ lb_19720:
 	dc.w	$0188	;1df00
 	dc.w	$00d8	;1df02
 	dc.w	$0188	;1df04
+lb_1df06:
 	dc.w	$0100	;1df06
 	dc.w	$0000	;1df08
 	dc.w	$0000	;1df0a
@@ -54615,6 +54574,7 @@ lb_19720:
 	dc.w	$0180	;1df26
 	dc.w	$0030	;1df28
 	dc.w	$0170	;1df2a
+lb_1df2c:
 	dc.w	$030c	;1df2c
 	dc.w	$0000	;1df2e
 	dc.w	$0000	;1df30
@@ -54634,6 +54594,7 @@ lb_19720:
 	dc.w	$0180	;1df4c
 	dc.w	$0050	;1df4e
 	dc.w	$0170	;1df50
+lb_1df52:
 	dc.w	$010c	;1df52
 	dc.w	$0000	;1df54
 	dc.w	$0000	;1df56
@@ -54653,6 +54614,7 @@ lb_19720:
 	dc.w	$0160	;1df72
 	dc.w	$0088	;1df74
 	dc.w	$0188	;1df76
+lb_1df78:
 	dc.w	$0108	;1df78
 	dc.w	$0000	;1df7a
 	dc.w	$0000	;1df7c
@@ -54674,6 +54636,7 @@ lb_19720:
 	dc.w	$0188	;1df9c
 	dc.w	$0110	;1df9e
 	dc.w	$0160	;1dfa0
+lb_1dfa2:
 	dc.w	$0100	;1dfa2
 	dc.w	$1901	;1dfa4
 	dc.w	$e6ff	;1dfa6
@@ -54693,6 +54656,7 @@ lb_19720:
 	dc.w	$0158	;1dfc2
 	dc.w	$0078	;1dfc4
 	dc.w	$0168	;1dfc6
+lb_1dfc8:
 	dc.w	$0100	;1dfc8
 	dc.w	$0cca	;1dfca
 	dc.w	$0cca	;1dfcc
@@ -54712,6 +54676,7 @@ lb_19720:
 	dc.w	$0170	;1dfe8
 	dc.w	$0000	;1dfea
 	dc.w	$0140	;1dfec
+lb_1dfee:
 	dc.w	$0201	;1dfee
 	dc.w	$0cca	;1dff0
 	dc.w	$0cca	;1dff2
@@ -54731,6 +54696,7 @@ lb_19720:
 	dc.w	$0160	;1e00e
 	dc.w	$0038	;1e010
 	dc.w	$0168	;1e012
+lb_1e014:
 	dc.w	$0100	;1e014
 	dc.w	$0000	;1e016
 	dc.w	$0000	;1e018
@@ -54750,6 +54716,7 @@ lb_19720:
 	dc.w	$0178	;1e034
 	dc.w	$0040	;1e036
 	dc.w	$0170	;1e038
+lb_1e03a:
 	dc.w	$0201	;1e03a
 	dc.w	$0000	;1e03c
 	dc.w	$0000	;1e03e
@@ -54769,6 +54736,7 @@ lb_19720:
 	dc.w	$0118	;1e05a
 	dc.w	$0040	;1e05c
 	dc.w	$0170	;1e05e
+lb_1e060:
 	dc.w	$0408	;1e060
 	dc.w	$0000	;1e062
 	dc.w	$0000	;1e064
@@ -54788,6 +54756,7 @@ lb_19720:
 	dc.w	$0158	;1e080
 	dc.w	$0078	;1e082
 	dc.w	$0148	;1e084
+lb_1e086:
 	dc.w	$0108	;1e086
 	dc.w	$0000	;1e088
 	dc.w	$0000	;1e08a
@@ -54805,6 +54774,7 @@ lb_19720:
 	dc.w	$0138	;1e0a2
 	dc.w	$0000	;1e0a4
 	dc.w	$0140	;1e0a6
+lb_1e0a8:
 	dc.w	$0108	;1e0a8
 	dc.w	$0000	;1e0aa
 	dc.w	$0000	;1e0ac
@@ -54826,6 +54796,7 @@ lb_19720:
 	dc.w	$0160	;1e0cc
 	dc.w	$00b0	;1e0ce
 	dc.w	$0160	;1e0d0
+lb_1e0d2:
 	dc.w	$0201	;1e0d2
 	dc.w	$0000	;1e0d4
 	dc.w	$0000	;1e0d6
@@ -54845,6 +54816,7 @@ lb_19720:
 	dc.w	$0130	;1e0f2
 	dc.w	$0008	;1e0f4
 	dc.w	$0138	;1e0f6
+lb_1e0f8:
 	dc.w	$0500	;1e0f8
 	dc.w	$1467	;1e0fa
 	dc.w	$1467	;1e0fc
@@ -54864,6 +54836,7 @@ lb_19720:
 	dc.w	$0148	;1e118
 	dc.w	$00f0	;1e11a
 	dc.w	$0110	;1e11c
+lb_1e11e:
 	dc.w	$010c	;1e11e
 	dc.w	$0cca	;1e120
 	dc.w	$0cca	;1e122
@@ -54883,6 +54856,7 @@ lb_19720:
 	dc.w	$0110	;1e13e
 	dc.w	$0040	;1e140
 	dc.w	$0160	;1e142
+lb_1e144:
 	dc.w	$0400	;1e144
 	dc.w	$e907	;1e146
 	dc.w	$16f9	;1e148
@@ -54902,6 +54876,7 @@ lb_19720:
 	dc.w	$0130	;1e164
 	dc.w	$00a0	;1e166
 	dc.w	$0120	;1e168
+lb_1e16a:
 	dc.w	$010c	;1e16a
 	dc.w	$0000	;1e16c
 	dc.w	$0000	;1e16e
@@ -54919,6 +54894,7 @@ lb_19720:
 	dc.w	$0110	;1e186
 	dc.w	$0000	;1e188
 	dc.w	$0120	;1e18a
+lb_1e18c:
 	dc.w	$0101	;1e18c
 	dc.w	$0000	;1e18e
 	dc.w	$0000	;1e190
@@ -54938,6 +54914,7 @@ lb_19720:
 	dc.w	$00d0	;1e1ac
 	dc.w	$0150	;1e1ae
 	dc.w	$0150	;1e1b0
+lb_1e1b2:
 	dc.w	$010c	;1e1b2
 	dc.w	$0000	;1e1b4
 	dc.w	$0000	;1e1b6
@@ -54957,6 +54934,7 @@ lb_19720:
 	dc.w	$00f0	;1e1d2
 	dc.w	$0010	;1e1d4
 	dc.w	$0130	;1e1d6
+lb_1e1d8:
 	dc.w	$0100	;1e1d8
 	dc.w	$0000	;1e1da
 	dc.w	$0000	;1e1dc
@@ -54976,6 +54954,7 @@ lb_19720:
 	dc.w	$0110	;1e1f8
 	dc.w	$00d0	;1e1fa
 	dc.w	$00f0	;1e1fc
+lb_1e1fe:
 	dc.w	$0100	;1e1fe
 	dc.w	$0000	;1e200
 	dc.w	$0000	;1e202
@@ -54995,6 +54974,7 @@ lb_19720:
 	dc.w	$0120	;1e21e
 	dc.w	$00a0	;1e220
 	dc.w	$0100	;1e222
+lb_1e224:
 	dc.w	$0100	;1e224
 	dc.w	$0000	;1e226
 	dc.w	$0000	;1e228
@@ -55014,6 +54994,7 @@ lb_19720:
 	dc.w	$0120	;1e244
 	dc.w	$0060	;1e246
 	dc.w	$00e0	;1e248
+lb_1e24a:
 	dc.w	$0100	;1e24a
 	dc.w	$124b	;1e24c
 	dc.w	$124b	;1e24e
@@ -55033,6 +55014,7 @@ lb_19720:
 	dc.w	$00e0	;1e26a
 	dc.w	$0010	;1e26c
 	dc.w	$0110	;1e26e
+lb_1e270:
 	dc.w	$0108	;1e270
 	dc.w	$124b	;1e272
 	dc.w	$124b	;1e274
@@ -55052,6 +55034,7 @@ lb_19720:
 	dc.w	$00d0	;1e290
 	dc.w	$00d0	;1e292
 	dc.w	$00d0	;1e294
+lb_1e296:
 	dc.w	$0108	;1e296
 	dc.w	$edb5	;1e298
 	dc.w	$124b	;1e29a
@@ -55071,6 +55054,7 @@ lb_19720:
 	dc.w	$00d0	;1e2b6
 	dc.w	$00a0	;1e2b8
 	dc.w	$00f0	;1e2ba
+lb_1e2bc:
 	dc.w	$0400	;1e2bc
 	dc.w	$edb5	;1e2be
 	dc.w	$124b	;1e2c0
@@ -55090,6 +55074,7 @@ lb_19720:
 	dc.w	$00e0	;1e2dc
 	dc.w	$0050	;1e2de
 	dc.w	$00f0	;1e2e0
+lb_1e2e2:
 	dc.w	$0100	;1e2e2
 	dc.w	$0000	;1e2e4
 	dc.w	$0000	;1e2e6
@@ -55109,6 +55094,7 @@ lb_19720:
 	dc.w	$00d0	;1e302
 	dc.w	$0000	;1e304
 	dc.w	$0100	;1e306
+lb_1e308:
 	dc.w	$040c	;1e308
 	dc.w	$f1c4	;1e30a
 	dc.w	$0e3c	;1e30c
@@ -55128,6 +55114,7 @@ lb_19720:
 	dc.w	$00c0	;1e328
 	dc.w	$0100	;1e32a
 	dc.w	$0100	;1e32c
+lb_1e32e:
 	dc.w	$0108	;1e32e
 	dc.w	$0000	;1e330
 	dc.w	$0000	;1e332
@@ -55147,6 +55134,7 @@ lb_19720:
 	dc.w	$00d0	;1e34e
 	dc.w	$00a0	;1e350
 	dc.w	$00f0	;1e352
+lb_1e354:
 	dc.w	$0100	;1e354
 	dc.w	$1df8	;1e356
 	dc.w	$e208	;1e358
@@ -55166,6 +55154,7 @@ lb_19720:
 	dc.w	$00b0	;1e374
 	dc.w	$0100	;1e376
 	dc.w	$00e0	;1e378
+lb_1e37a:
 	dc.w	$0100	;1e37a
 	dc.w	$0000	;1e37c
 	dc.w	$0000	;1e37e
@@ -55185,6 +55174,7 @@ lb_19720:
 	dc.w	$00e0	;1e39a
 	dc.w	$00f0	;1e39c
 	dc.w	$00f0	;1e39e
+lb_1e3a0:
 	dc.w	$0100	;1e3a0
 	dc.w	$0000	;1e3a2
 	dc.w	$0000	;1e3a4
@@ -55202,6 +55192,7 @@ lb_19720:
 	dc.w	$00c0	;1e3bc
 	dc.w	$0000	;1e3be
 	dc.w	$00e0	;1e3c0
+lb_1e3c2:
 	dc.w	$0108	;1e3c2
 	dc.w	$124b	;1e3c4
 	dc.w	$edb5	;1e3c6
@@ -55221,6 +55212,7 @@ lb_19720:
 	dc.w	$00d0	;1e3e2
 	dc.w	$00a0	;1e3e4
 	dc.w	$00b0	;1e3e6
+lb_1e3e8:
 	dc.w	$0108	;1e3e8
 	dc.w	$edb5	;1e3ea
 	dc.w	$edb5	;1e3ec
@@ -55240,6 +55232,7 @@ lb_19720:
 	dc.w	$00b0	;1e408
 	dc.w	$0080	;1e40a
 	dc.w	$00d0	;1e40c
+lb_1e40e:
 	dc.w	$0108	;1e40e
 	dc.w	$0000	;1e410
 	dc.w	$0000	;1e412
@@ -55259,6 +55252,7 @@ lb_19720:
 	dc.w	$0090	;1e42e
 	dc.w	$0060	;1e430
 	dc.w	$00e0	;1e432
+lb_1e434:
 	dc.w	$0100	;1e434
 	dc.w	$0000	;1e436
 	dc.w	$0000	;1e438
@@ -55278,6 +55272,7 @@ lb_19720:
 	dc.w	$00a0	;1e454
 	dc.w	$00f0	;1e456
 	dc.w	$00d0	;1e458
+lb_1e45a:
 	dc.w	$0108	;1e45a
 	dc.w	$0000	;1e45c
 	dc.w	$0000	;1e45e
@@ -55295,6 +55290,7 @@ lb_19720:
 	dc.w	$0070	;1e476
 	dc.w	$0150	;1e478
 	dc.w	$00d0	;1e47a
+lb_1e47c:
 	dc.w	$0100	;1e47c
 	dc.w	$124b	;1e47e
 	dc.w	$124b	;1e480
@@ -55314,6 +55310,7 @@ lb_19720:
 	dc.w	$00e0	;1e49c
 	dc.w	$0000	;1e49e
 	dc.w	$00a0	;1e4a0
+lb_1e4a2:
 	dc.w	$0100	;1e4a2
 	dc.w	$e907	;1e4a4
 	dc.w	$16f9	;1e4a6
@@ -55333,6 +55330,7 @@ lb_19720:
 	dc.w	$0078	;1e4c2
 	dc.w	$00c8	;1e4c4
 	dc.w	$00a8	;1e4c6
+lb_1e4c8:
 	dc.w	$0101	;1e4c8
 	dc.w	$0f15	;1e4ca
 	dc.w	$0f15	;1e4cc
@@ -55352,6 +55350,7 @@ lb_19720:
 	dc.w	$0070	;1e4e8
 	dc.w	$0120	;1e4ea
 	dc.w	$00a0	;1e4ec
+lb_1e4ee:
 	dc.w	$0409	;1e4ee
 	dc.w	$0000	;1e4f0
 	dc.w	$0000	;1e4f2
@@ -55371,6 +55370,7 @@ lb_19720:
 	dc.w	$0040	;1e50e
 	dc.w	$0000	;1e510
 	dc.w	$00a0	;1e512
+lb_1e514:
 	dc.w	$0401	;1e514
 	dc.w	$0000	;1e516
 	dc.w	$0000	;1e518
@@ -55390,6 +55390,7 @@ lb_19720:
 	dc.w	$0050	;1e534
 	dc.w	$00a0	;1e536
 	dc.w	$0080	;1e538
+lb_1e53a:
 	dc.w	$0501	;1e53a
 	dc.w	$0000	;1e53c
 	dc.w	$0000	;1e53e
@@ -55409,6 +55410,7 @@ lb_19720:
 	dc.w	$0080	;1e55a
 	dc.w	$0060	;1e55c
 	dc.w	$0040	;1e55e
+lb_1e560:
 	dc.w	$0501	;1e560
 	dc.w	$0000	;1e562
 	dc.w	$0000	;1e564
@@ -55430,6 +55432,7 @@ lb_19720:
 	dc.w	$0048	;1e584
 	dc.w	$00f8	;1e586
 	dc.w	$0078	;1e588
+lb_1e58a:
 	dc.w	$030c	;1e58a
 	dc.w	$0000	;1e58c
 	dc.w	$0000	;1e58e
@@ -55447,6 +55450,7 @@ lb_19720:
 	dc.w	$0020	;1e5a6
 	dc.w	$0150	;1e5a8
 	dc.w	$0070	;1e5aa
+lb_1e5ac:
 	dc.w	$0101	;1e5ac
 	dc.w	$1df8	;1e5ae
 	dc.w	$1df8	;1e5b0
@@ -55465,6 +55469,7 @@ lb_1e5c0:
 	dc.w	$0020	;1e5c8
 	dc.w	$0000	;1e5ca
 	dc.w	$0070	;1e5cc
+lb_1e5ce:
 	dc.w	$0109	;1e5ce
 	dc.w	$2571	;1e5d0
 	dc.w	$2571	;1e5d2
@@ -55482,6 +55487,7 @@ lb_1e5c0:
 	dc.w	$0020	;1e5ea
 	dc.w	$00a0	;1e5ec
 	dc.w	$0050	;1e5ee
+lb_1e5f0:
 	dc.w	$0101	;1e5f0
 	dc.w	$da8f	;1e5f2
 	dc.w	$2571	;1e5f4
@@ -55499,6 +55505,7 @@ lb_1e5c0:
 	dc.w	$0050	;1e60c
 	dc.w	$0070	;1e60e
 	dc.w	$0020	;1e610
+lb_1e612:
 	dc.w	$0101	;1e612
 	dc.w	$0000	;1e614
 	dc.w	$0000	;1e616
@@ -55520,6 +55527,7 @@ lb_1e5c0:
 	dc.w	$0028	;1e636
 	dc.w	$0060	;1e638
 	dc.w	$0040	;1e63a
+lb_1e63c:
 	dc.w	$030c	;1e63c
 	dc.w	$0000	;1e63e
 	dc.w	$d2bf	;1e640
@@ -55539,6 +55547,7 @@ lb_1e5c0:
 	dc.w	$0000	;1e65c
 	dc.w	$0150	;1e65e
 	dc.w	$0020	;1e660
+lb_1e662:
 	dc.w	$00ad	;1e662
 	dc.l	lb_1e918	;1e664
 	dc.l	lb_1e942	;1e668
@@ -59126,479 +59135,245 @@ lb_20240:
 	dc.w	$0020	;20260
 	dc.w	$0000	;20262
 	dc.w	$0020	;20264
+lb_20266:
 	dc.w	$00ec	;20266
-	dc.w	$0002	;20268
-	dc.w	$0618	;2026a
-	dc.w	$0002	;2026c
-	dc.w	$0642	;2026e
-	dc.w	$0002	;20270
-	dc.w	$066c	;20272
-	dc.w	$0002	;20274
-	dc.w	$069a	;20276
-	dc.w	$0002	;20278
-	dc.w	$06c0	;2027a
-	dc.w	$0002	;2027c
-	dc.w	$06e6	;2027e
-	dc.w	$0002	;20280
-	dc.w	$0710	;20282
-	dc.w	$0002	;20284
-	dc.w	$0736	;20286
-	dc.w	$0002	;20288
-	dc.w	$075c	;2028a
-	dc.w	$0002	;2028c
-	dc.w	$0786	;2028e
-	dc.w	$0002	;20290
-	dc.w	$07b0	;20292
-	dc.w	$0002	;20294
-	dc.w	$07da	;20296
-	dc.w	$0002	;20298
-	dc.w	$0800	;2029a
-	dc.w	$0002	;2029c
-	dc.w	$0826	;2029e
-	dc.w	$0002	;202a0
-	dc.w	$084c	;202a2
-	dc.w	$0002	;202a4
-	dc.w	$0872	;202a6
-	dc.w	$0002	;202a8
-	dc.w	$08a0	;202aa
-	dc.w	$0002	;202ac
-	dc.w	$08c2	;202ae
-	dc.w	$0002	;202b0
-	dc.w	$08e4	;202b2
-	dc.w	$0002	;202b4
-	dc.w	$0906	;202b6
-	dc.w	$0002	;202b8
-	dc.w	$0928	;202ba
-	dc.w	$0002	;202bc
-	dc.w	$094e	;202be
-	dc.w	$0002	;202c0
-	dc.w	$0974	;202c2
-	dc.w	$0002	;202c4
-	dc.w	$0996	;202c6
-	dc.w	$0002	;202c8
-	dc.w	$09b8	;202ca
-	dc.w	$0002	;202cc
-	dc.w	$09e6	;202ce
-	dc.w	$0002	;202d0
-	dc.w	$0a0c	;202d2
-	dc.w	$0002	;202d4
-	dc.w	$0a32	;202d6
-	dc.w	$0002	;202d8
-	dc.w	$0a58	;202da
-	dc.w	$0002	;202dc
-	dc.w	$0a7a	;202de
-	dc.w	$0002	;202e0
-	dc.w	$0a9c	;202e2
-	dc.w	$0002	;202e4
-	dc.w	$0ac2	;202e6
-	dc.w	$0002	;202e8
-	dc.w	$0aec	;202ea
-	dc.w	$0002	;202ec
-	dc.w	$0b12	;202ee
-	dc.w	$0002	;202f0
-	dc.w	$0b38	;202f2
-	dc.w	$0002	;202f4
-	dc.w	$0b5e	;202f6
-	dc.w	$0002	;202f8
-	dc.w	$0b84	;202fa
-	dc.w	$0002	;202fc
-	dc.w	$0baa	;202fe
-	dc.w	$0002	;20300
-	dc.w	$0bcc	;20302
-	dc.w	$0002	;20304
-	dc.w	$0bee	;20306
-	dc.w	$0002	;20308
-	dc.w	$0c14	;2030a
-	dc.w	$0002	;2030c
-	dc.w	$0c3a	;2030e
-	dc.w	$0002	;20310
-	dc.w	$0c60	;20312
-	dc.w	$0002	;20314
-	dc.w	$0c86	;20316
-	dc.w	$0002	;20318
-	dc.w	$0cac	;2031a
-	dc.w	$0002	;2031c
-	dc.w	$0cd2	;2031e
-	dc.w	$0002	;20320
-	dc.w	$0cf8	;20322
-	dc.w	$0002	;20324
-	dc.w	$0d1e	;20326
-	dc.w	$0002	;20328
-	dc.w	$0d40	;2032a
-	dc.w	$0002	;2032c
-	dc.w	$0d66	;2032e
-	dc.w	$0002	;20330
-	dc.w	$0d8c	;20332
-	dc.w	$0002	;20334
-	dc.w	$0db2	;20336
-	dc.w	$0002	;20338
-	dc.w	$0dd8	;2033a
-	dc.w	$0002	;2033c
-	dc.w	$0dfe	;2033e
-	dc.w	$0002	;20340
-	dc.w	$0e24	;20342
-	dc.w	$0002	;20344
-	dc.w	$0e4a	;20346
-	dc.w	$0002	;20348
-	dc.w	$0e70	;2034a
-	dc.w	$0002	;2034c
-	dc.w	$0e92	;2034e
-	dc.w	$0002	;20350
-	dc.w	$0eb8	;20352
-	dc.w	$0002	;20354
-	dc.w	$0ede	;20356
-	dc.w	$0002	;20358
-	dc.w	$0f00	;2035a
-	dc.w	$0002	;2035c
-	dc.w	$0f2a	;2035e
-	dc.w	$0002	;20360
-	dc.w	$0f54	;20362
-	dc.w	$0002	;20364
-	dc.w	$0f7e	;20366
-	dc.w	$0002	;20368
-	dc.w	$0fa4	;2036a
-	dc.w	$0002	;2036c
-	dc.w	$0fca	;2036e
-	dc.w	$0002	;20370
-	dc.w	$0fec	;20372
-	dc.w	$0002	;20374
-	dc.w	$100e	;20376
-	dc.w	$0002	;20378
-	dc.w	$1038	;2037a
-	dc.w	$0002	;2037c
-	dc.w	$1062	;2037e
-	dc.w	$0002	;20380
-	dc.w	$1088	;20382
-	dc.w	$0002	;20384
-	dc.w	$10ae	;20386
-	dc.w	$0002	;20388
-	dc.w	$10d4	;2038a
-	dc.w	$0002	;2038c
-	dc.w	$10fa	;2038e
-	dc.w	$0002	;20390
-	dc.w	$1120	;20392
-	dc.w	$0002	;20394
-	dc.w	$1146	;20396
-	dc.w	$0002	;20398
-	dc.w	$1168	;2039a
-	dc.w	$0002	;2039c
-	dc.w	$118e	;2039e
-	dc.w	$0002	;203a0
-	dc.w	$11b4	;203a2
-	dc.w	$0002	;203a4
-	dc.w	$11da	;203a6
-	dc.w	$0002	;203a8
-	dc.w	$1200	;203aa
-	dc.w	$0002	;203ac
-	dc.w	$1226	;203ae
-	dc.w	$0002	;203b0
-	dc.w	$124c	;203b2
-	dc.w	$0002	;203b4
-	dc.w	$1272	;203b6
-	dc.w	$0002	;203b8
-	dc.w	$1298	;203ba
-	dc.w	$0002	;203bc
-	dc.w	$12be	;203be
-	dc.w	$0002	;203c0
-	dc.w	$12e4	;203c2
-	dc.w	$0002	;203c4
-	dc.w	$130a	;203c6
-	dc.w	$0002	;203c8
-	dc.w	$1330	;203ca
-	dc.w	$0002	;203cc
-	dc.w	$1356	;203ce
-	dc.w	$0002	;203d0
-	dc.w	$137c	;203d2
-	dc.w	$0002	;203d4
-	dc.w	$13a2	;203d6
-	dc.w	$0002	;203d8
-	dc.w	$13c8	;203da
-	dc.w	$0002	;203dc
-	dc.w	$13ee	;203de
-	dc.w	$0002	;203e0
-	dc.w	$1414	;203e2
-	dc.w	$0002	;203e4
-	dc.w	$1436	;203e6
-	dc.w	$0002	;203e8
-	dc.w	$1458	;203ea
-	dc.w	$0002	;203ec
-	dc.w	$1482	;203ee
-	dc.w	$0002	;203f0
-	dc.w	$14ac	;203f2
-	dc.w	$0002	;203f4
-	dc.w	$14d2	;203f6
-	dc.w	$0002	;203f8
-	dc.w	$14f8	;203fa
-	dc.w	$0002	;203fc
-	dc.w	$151e	;203fe
-	dc.w	$0002	;20400
-	dc.w	$1544	;20402
-	dc.w	$0002	;20404
-	dc.w	$156a	;20406
-	dc.w	$0002	;20408
-	dc.w	$1590	;2040a
-	dc.w	$0002	;2040c
-	dc.w	$15b6	;2040e
-	dc.w	$0002	;20410
-	dc.w	$15dc	;20412
-	dc.w	$0002	;20414
-	dc.w	$1602	;20416
-	dc.w	$0002	;20418
-	dc.w	$1628	;2041a
-	dc.w	$0002	;2041c
-	dc.w	$164e	;2041e
-	dc.w	$0002	;20420
-	dc.w	$1674	;20422
-	dc.w	$0002	;20424
-	dc.w	$169a	;20426
-	dc.w	$0002	;20428
-	dc.w	$16c4	;2042a
-	dc.w	$0002	;2042c
-	dc.w	$16ee	;2042e
-	dc.w	$0002	;20430
-	dc.w	$1714	;20432
-	dc.w	$0002	;20434
-	dc.w	$173a	;20436
-	dc.w	$0002	;20438
-	dc.w	$175c	;2043a
-	dc.w	$0002	;2043c
-	dc.w	$177e	;2043e
-	dc.w	$0002	;20440
-	dc.w	$17a4	;20442
-	dc.w	$0002	;20444
-	dc.w	$17ca	;20446
-	dc.w	$0002	;20448
-	dc.w	$17f0	;2044a
-	dc.w	$0002	;2044c
-	dc.w	$1816	;2044e
-	dc.w	$0002	;20450
-	dc.w	$183c	;20452
-	dc.w	$0002	;20454
-	dc.w	$1862	;20456
-	dc.w	$0002	;20458
-	dc.w	$1888	;2045a
-	dc.w	$0002	;2045c
-	dc.w	$18ae	;2045e
-	dc.w	$0002	;20460
-	dc.w	$18d4	;20462
-	dc.w	$0002	;20464
-	dc.w	$18fa	;20466
-	dc.w	$0002	;20468
-	dc.w	$1920	;2046a
-	dc.w	$0002	;2046c
-	dc.w	$194e	;2046e
-	dc.w	$0002	;20470
-	dc.w	$1978	;20472
-	dc.w	$0002	;20474
-	dc.w	$199e	;20476
-	dc.w	$0002	;20478
-	dc.w	$19c4	;2047a
-	dc.w	$0002	;2047c
-	dc.w	$19ea	;2047e
-	dc.w	$0002	;20480
-	dc.w	$1a10	;20482
-	dc.w	$0002	;20484
-	dc.w	$1a36	;20486
-	dc.w	$0002	;20488
-	dc.w	$1a60	;2048a
-	dc.w	$0002	;2048c
-	dc.w	$1a8a	;2048e
-	dc.w	$0002	;20490
-	dc.w	$1ab0	;20492
-	dc.w	$0002	;20494
-	dc.w	$1ada	;20496
-	dc.w	$0002	;20498
-	dc.w	$1b00	;2049a
-	dc.w	$0002	;2049c
-	dc.w	$1b26	;2049e
-	dc.w	$0002	;204a0
-	dc.w	$1b4c	;204a2
-	dc.w	$0002	;204a4
-	dc.w	$1b72	;204a6
-	dc.w	$0002	;204a8
-	dc.w	$1b98	;204aa
-	dc.w	$0002	;204ac
-	dc.w	$1bbe	;204ae
-	dc.w	$0002	;204b0
-	dc.w	$1be4	;204b2
-	dc.w	$0002	;204b4
-	dc.w	$1c0a	;204b6
-	dc.w	$0002	;204b8
-	dc.w	$1c30	;204ba
-	dc.w	$0002	;204bc
-	dc.w	$1c56	;204be
-	dc.w	$0002	;204c0
-	dc.w	$1c7c	;204c2
-	dc.w	$0002	;204c4
-	dc.w	$1ca2	;204c6
-	dc.w	$0002	;204c8
-	dc.w	$1cc8	;204ca
-	dc.w	$0002	;204cc
-	dc.w	$1cee	;204ce
-	dc.w	$0002	;204d0
-	dc.w	$1d14	;204d2
-	dc.w	$0002	;204d4
-	dc.w	$1d3a	;204d6
-	dc.w	$0002	;204d8
-	dc.w	$1d60	;204da
-	dc.w	$0002	;204dc
-	dc.w	$1d86	;204de
-	dc.w	$0002	;204e0
-	dc.w	$1dac	;204e2
-	dc.w	$0002	;204e4
-	dc.w	$1dd2	;204e6
-	dc.w	$0002	;204e8
-	dc.w	$1df8	;204ea
-	dc.w	$0002	;204ec
-	dc.w	$1e1e	;204ee
-	dc.w	$0002	;204f0
-	dc.w	$1e44	;204f2
-	dc.w	$0002	;204f4
-	dc.w	$1e6a	;204f6
-	dc.w	$0002	;204f8
-	dc.w	$1e90	;204fa
-	dc.w	$0002	;204fc
-	dc.w	$1eb6	;204fe
-	dc.w	$0002	;20500
-	dc.w	$1edc	;20502
-	dc.w	$0002	;20504
-	dc.w	$1efe	;20506
-	dc.w	$0002	;20508
-	dc.w	$1f20	;2050a
-	dc.w	$0002	;2050c
-	dc.w	$1f46	;2050e
-	dc.w	$0002	;20510
-	dc.w	$1f6c	;20512
-	dc.w	$0002	;20514
-	dc.w	$1f96	;20516
-	dc.w	$0002	;20518
-	dc.w	$1fc0	;2051a
-	dc.w	$0002	;2051c
-	dc.w	$1fe6	;2051e
-	dc.w	$0002	;20520
-	dc.w	$200c	;20522
-	dc.w	$0002	;20524
-	dc.w	$2032	;20526
-	dc.w	$0002	;20528
-	dc.w	$2058	;2052a
-	dc.w	$0002	;2052c
-	dc.w	$207e	;2052e
-	dc.w	$0002	;20530
-	dc.w	$20a4	;20532
-	dc.w	$0002	;20534
-	dc.w	$20ca	;20536
-	dc.w	$0002	;20538
-	dc.w	$20f0	;2053a
-	dc.w	$0002	;2053c
-	dc.w	$2116	;2053e
-	dc.w	$0002	;20540
-	dc.w	$213c	;20542
-	dc.w	$0002	;20544
-	dc.w	$2162	;20546
-	dc.w	$0002	;20548
-	dc.w	$2188	;2054a
-	dc.w	$0002	;2054c
-	dc.w	$21ae	;2054e
-	dc.w	$0002	;20550
-	dc.w	$21d4	;20552
-	dc.w	$0002	;20554
-	dc.w	$21fa	;20556
-	dc.w	$0002	;20558
-	dc.w	$221c	;2055a
-	dc.w	$0002	;2055c
-	dc.w	$223e	;2055e
-	dc.w	$0002	;20560
-	dc.w	$2264	;20562
-	dc.w	$0002	;20564
-	dc.w	$228a	;20566
-	dc.w	$0002	;20568
-	dc.w	$22b0	;2056a
-	dc.w	$0002	;2056c
-	dc.w	$22d6	;2056e
-	dc.w	$0002	;20570
-	dc.w	$22f8	;20572
-	dc.w	$0002	;20574
-	dc.w	$231e	;20576
-	dc.w	$0002	;20578
-	dc.w	$2344	;2057a
-	dc.w	$0002	;2057c
-	dc.w	$2366	;2057e
-	dc.w	$0002	;20580
-	dc.w	$238c	;20582
-	dc.w	$0002	;20584
-	dc.w	$23b2	;20586
-	dc.w	$0002	;20588
-	dc.w	$23d8	;2058a
-	dc.w	$0002	;2058c
-	dc.w	$23fa	;2058e
-	dc.w	$0002	;20590
-	dc.w	$2420	;20592
-	dc.w	$0002	;20594
-	dc.w	$2442	;20596
-	dc.w	$0002	;20598
-	dc.w	$2464	;2059a
-	dc.w	$0002	;2059c
-	dc.w	$248a	;2059e
-	dc.w	$0002	;205a0
-	dc.w	$24ac	;205a2
-	dc.w	$0002	;205a4
-	dc.w	$24ce	;205a6
-	dc.w	$0002	;205a8
-	dc.w	$24f4	;205aa
-	dc.w	$0002	;205ac
-	dc.w	$2516	;205ae
-	dc.w	$0002	;205b0
-	dc.w	$2538	;205b2
-	dc.w	$0002	;205b4
-	dc.w	$255a	;205b6
-	dc.w	$0002	;205b8
-	dc.w	$257c	;205ba
-	dc.w	$0002	;205bc
-	dc.w	$25a2	;205be
-	dc.w	$0002	;205c0
-	dc.w	$25c8	;205c2
-	dc.w	$0002	;205c4
-	dc.w	$25ee	;205c6
-	dc.w	$0002	;205c8
-	dc.w	$2614	;205ca
-	dc.w	$0002	;205cc
-	dc.w	$263a	;205ce
-	dc.w	$0002	;205d0
-	dc.w	$2660	;205d2
-	dc.w	$0002	;205d4
-	dc.w	$2686	;205d6
-	dc.w	$0002	;205d8
-	dc.w	$26ac	;205da
-	dc.w	$0002	;205dc
-	dc.w	$26d2	;205de
-	dc.w	$0002	;205e0
-	dc.w	$26f4	;205e2
-	dc.w	$0002	;205e4
-	dc.w	$2716	;205e6
-	dc.w	$0002	;205e8
-	dc.w	$2738	;205ea
-	dc.w	$0002	;205ec
-	dc.w	$275a	;205ee
-	dc.w	$0002	;205f0
-	dc.w	$277c	;205f2
-	dc.w	$0002	;205f4
-	dc.w	$279e	;205f6
-	dc.w	$0002	;205f8
-	dc.w	$27c0	;205fa
-	dc.w	$0002	;205fc
-	dc.w	$27e6	;205fe
-	dc.w	$0002	;20600
-	dc.w	$280c	;20602
-	dc.w	$0002	;20604
-	dc.w	$2832	;20606
-	dc.w	$0002	;20608
-	dc.w	$2858	;2060a
-	dc.w	$0002	;2060c
-	dc.w	$287e	;2060e
-	dc.w	$0002	;20610
-	dc.w	$28a4	;20612
-	dc.w	$0002	;20614
-	dc.w	$28ca	;20616
+	dc.l	lb_20618	;20268
+	dc.l	lb_20642	;2026c
+	dc.l	lb_2066c	;20270
+	dc.l	lb_2069a	;20274
+	dc.l	lb_206c0	;20278
+	dc.l	lb_206e6	;2027c
+	dc.l	lb_20710	;20280
+	dc.l	lb_20736	;20284
+	dc.l	lb_2075c	;20288
+	dc.l	lb_20786	;2028c
+	dc.l	lb_207b0	;20290
+	dc.l	lb_207da	;20294
+	dc.l	lb_20800	;20298
+	dc.l	lb_20826	;2029c
+	dc.l	lb_2084c	;202a0
+	dc.l	lb_20872	;202a4
+	dc.l	lb_208a0	;202a8
+	dc.l	lb_208c2	;202ac
+	dc.l	lb_208e4	;202b0
+	dc.l	lb_20906	;202b4
+	dc.l	lb_20928	;202b8
+	dc.l	lb_2094e	;202bc
+	dc.l	lb_20974	;202c0
+	dc.l	lb_20996	;202c4
+	dc.l	lb_209b8	;202c8
+	dc.l	lb_209e6	;202cc
+	dc.l	lb_20a0c	;202d0
+	dc.l	lb_20a32	;202d4
+	dc.l	lb_20a58	;202d8
+	dc.l	lb_20a7a	;202dc
+	dc.l	lb_20a9c	;202e0
+	dc.l	lb_20ac2	;202e4
+	dc.l	lb_20aec	;202e8
+	dc.l	lb_20b12	;202ec
+	dc.l	lb_20b38	;202f0
+	dc.l	lb_20b5e	;202f4
+	dc.l	lb_20b84	;202f8
+	dc.l	lb_20baa	;202fc
+	dc.l	lb_20bcc	;20300
+	dc.l	lb_20bee	;20304
+	dc.l	lb_20c14	;20308
+	dc.l	lb_20c3a	;2030c
+	dc.l	lb_20c60	;20310
+	dc.l	lb_20c86	;20314
+	dc.l	lb_20cac	;20318
+	dc.l	lb_20cd2	;2031c
+	dc.l	lb_20cf8	;20320
+	dc.l	lb_20d1e	;20324
+	dc.l	lb_20d40	;20328
+	dc.l	lb_20d66	;2032c
+	dc.l	lb_20d8c	;20330
+	dc.l	lb_20db2	;20334
+	dc.l	lb_20dd8	;20338
+	dc.l	lb_20dfe	;2033c
+	dc.l	lb_20e24	;20340
+	dc.l	lb_20e4a	;20344
+	dc.l	lb_20e70	;20348
+	dc.l	lb_20e92	;2034c
+	dc.l	lb_20eb8	;20350
+	dc.l	lb_20ede	;20354
+	dc.l	lb_20f00	;20358
+	dc.l	lb_20f2a	;2035c
+	dc.l	lb_20f54	;20360
+	dc.l	lb_20f7e	;20364
+	dc.l	lb_20fa4	;20368
+	dc.l	lb_20fca	;2036c
+	dc.l	lb_20fec	;20370
+	dc.l	lb_2100e	;20374
+	dc.l	lb_21038	;20378
+	dc.l	lb_21062	;2037c
+	dc.l	lb_21088	;20380
+	dc.l	lb_210ae	;20384
+	dc.l	lb_210d4	;20388
+	dc.l	lb_210fa	;2038c
+	dc.l	lb_21120	;20390
+	dc.l	lb_21146	;20394
+	dc.l	lb_21168	;20398
+	dc.l	lb_2118e	;2039c
+	dc.l	lb_211b4	;203a0
+	dc.l	lb_211da	;203a4
+	dc.l	lb_21200	;203a8
+	dc.l	lb_21226	;203ac
+	dc.l	lb_2124c	;203b0
+	dc.l	lb_21272	;203b4
+	dc.l	lb_21298	;203b8
+	dc.l	lb_212be	;203bc
+	dc.l	lb_212e4	;203c0
+	dc.l	lb_2130a	;203c4
+	dc.l	lb_21330	;203c8
+	dc.l	lb_21356	;203cc
+	dc.l	lb_2137c	;203d0
+	dc.l	lb_213a2	;203d4
+	dc.l	lb_213c8	;203d8
+	dc.l	lb_213ee	;203dc
+	dc.l	lb_21414	;203e0
+	dc.l	lb_21436	;203e4
+	dc.l	lb_21458	;203e8
+	dc.l	lb_21482	;203ec
+	dc.l	lb_214ac	;203f0
+	dc.l	lb_214d2	;203f4
+	dc.l	lb_214f8	;203f8
+	dc.l	lb_2151e	;203fc
+	dc.l	lb_21544	;20400
+	dc.l	lb_2156a	;20404
+	dc.l	lb_21590	;20408
+	dc.l	lb_215b6	;2040c
+	dc.l	lb_215dc	;20410
+	dc.l	lb_21602	;20414
+	dc.l	lb_21628	;20418
+	dc.l	lb_2164e	;2041c
+	dc.l	lb_21674	;20420
+	dc.l	lb_2169a	;20424
+	dc.l	lb_216c4	;20428
+	dc.l	lb_216ee	;2042c
+	dc.l	lb_21714	;20430
+	dc.l	lb_2173a	;20434
+	dc.l	lb_2175c	;20438
+	dc.l	lb_2177e	;2043c
+	dc.l	lb_217a4	;20440
+	dc.l	lb_217ca	;20444
+	dc.l	lb_217f0	;20448
+	dc.l	lb_21816	;2044c
+	dc.l	lb_2183c	;20450
+	dc.l	lb_21862	;20454
+	dc.l	lb_21888	;20458
+	dc.l	lb_218ae	;2045c
+	dc.l	lb_218d4	;20460
+	dc.l	lb_218fa	;20464
+	dc.l	lb_21920	;20468
+	dc.l	lb_2194e	;2046c
+	dc.l	lb_21978	;20470
+	dc.l	lb_2199e	;20474
+	dc.l	lb_219c4	;20478
+	dc.l	lb_219ea	;2047c
+	dc.l	lb_21a10	;20480
+	dc.l	lb_21a36	;20484
+	dc.l	lb_21a60	;20488
+	dc.l	lb_21a8a	;2048c
+	dc.l	lb_21ab0	;20490
+	dc.l	lb_21ada	;20494
+	dc.l	lb_21b00	;20498
+	dc.l	lb_21b26	;2049c
+	dc.l	lb_21b4c	;204a0
+	dc.l	lb_21b72	;204a4
+	dc.l	lb_21b98	;204a8
+	dc.l	lb_21bbe	;204ac
+	dc.l	lb_21be4	;204b0
+	dc.l	lb_21c0a	;204b4
+	dc.l	lb_21c30	;204b8
+	dc.l	lb_21c56	;204bc
+	dc.l	lb_21c7c	;204c0
+	dc.l	lb_21ca2	;204c4
+	dc.l	lb_21cc8	;204c8
+	dc.l	lb_21cee	;204cc
+	dc.l	lb_21d14	;204d0
+	dc.l	lb_21d3a	;204d4
+	dc.l	lb_21d60	;204d8
+	dc.l	lb_21d86	;204dc
+	dc.l	lb_21dac	;204e0
+	dc.l	lb_21dd2	;204e4
+	dc.l	lb_21df8	;204e8
+	dc.l	lb_21e1e	;204ec
+	dc.l	lb_21e44	;204f0
+	dc.l	lb_21e6a	;204f4
+	dc.l	lb_21e90	;204f8
+	dc.l	lb_21eb6	;204fc
+	dc.l	lb_21edc	;20500
+	dc.l	lb_21efe	;20504
+	dc.l	lb_21f20	;20508
+	dc.l	lb_21f46	;2050c
+	dc.l	lb_21f6c	;20510
+	dc.l	lb_21f96	;20514
+	dc.l	lb_21fc0	;20518
+	dc.l	lb_21fe6	;2051c
+	dc.l	lb_2200c	;20520
+	dc.l	lb_22032	;20524
+	dc.l	lb_22058	;20528
+	dc.l	lb_2207e	;2052c
+	dc.l	lb_220a4	;20530
+	dc.l	lb_220ca	;20534
+	dc.l	lb_220f0	;20538
+	dc.l	lb_22116	;2053c
+	dc.l	lb_2213c	;20540
+	dc.l	lb_22162	;20544
+	dc.l	lb_22188	;20548
+	dc.l	lb_221ae	;2054c
+	dc.l	lb_221d4	;20550
+	dc.l	lb_221fa	;20554
+	dc.l	lb_2221c	;20558
+	dc.l	lb_2223e	;2055c
+	dc.l	lb_22264	;20560
+	dc.l	lb_2228a	;20564
+	dc.l	lb_222b0	;20568
+	dc.l	lb_222d6	;2056c
+	dc.l	lb_222f8	;20570
+	dc.l	lb_2231e	;20574
+	dc.l	lb_22344	;20578
+	dc.l	lb_22366	;2057c
+	dc.l	lb_2238c	;20580
+	dc.l	lb_223b2	;20584
+	dc.l	lb_223d8	;20588
+	dc.l	lb_223fa	;2058c
+	dc.l	lb_22420	;20590
+	dc.l	lb_22442	;20594
+	dc.l	lb_22464	;20598
+	dc.l	lb_2248a	;2059c
+	dc.l	lb_224ac	;205a0
+	dc.l	lb_224ce	;205a4
+	dc.l	lb_224f4	;205a8
+	dc.l	lb_22516	;205ac
+	dc.l	lb_22538	;205b0
+	dc.l	lb_2255a	;205b4
+	dc.l	lb_2257c	;205b8
+	dc.l	lb_225a2	;205bc
+	dc.l	lb_225c8	;205c0
+	dc.l	lb_225ee	;205c4
+	dc.l	lb_22614	;205c8
+	dc.l	lb_2263a	;205cc
+	dc.l	lb_22660	;205d0
+	dc.l	lb_22686	;205d4
+	dc.l	lb_226ac	;205d8
+	dc.l	lb_226d2	;205dc
+	dc.l	lb_226f4	;205e0
+	dc.l	lb_22716	;205e4
+	dc.l	lb_22738	;205e8
+	dc.l	lb_2275a	;205ec
+	dc.l	lb_2277c	;205f0
+	dc.l	lb_2279e	;205f4
+	dc.l	lb_227c0	;205f8
+	dc.l	lb_227e6	;205fc
+	dc.l	lb_2280c	;20600
+	dc.l	lb_22832	;20604
+	dc.l	lb_22858	;20608
+	dc.l	lb_2287e	;2060c
+	dc.l	lb_228a4	;20610
+	dc.l	lb_228ca	;20614
+lb_20618:
 	dc.w	$0308	;20618
 	dc.w	$0000	;2061a
 	dc.w	$0000	;2061c
@@ -59620,6 +59395,7 @@ lb_20240:
 	dc.w	$04b0	;2063c
 	dc.w	$0150	;2063e
 	dc.w	$04f0	;20640
+lb_20642:
 	dc.w	$0308	;20642
 	dc.w	$0000	;20644
 	dc.w	$0000	;20646
@@ -59641,6 +59417,7 @@ lb_20240:
 	dc.w	$04f0	;20666
 	dc.w	$0000	;20668
 	dc.w	$04f0	;2066a
+lb_2066c:
 	dc.w	$0308	;2066c
 	dc.w	$0000	;2066e
 	dc.w	$0000	;20670
@@ -59664,6 +59441,7 @@ lb_20240:
 	dc.w	$04f0	;20694
 	dc.w	$0030	;20696
 	dc.w	$04d0	;20698
+lb_2069a:
 	dc.w	$0901	;2069a
 	dc.w	$0000	;2069c
 	dc.w	$0000	;2069e
@@ -59683,6 +59461,7 @@ lb_20240:
 	dc.w	$04d0	;206ba
 	dc.w	$00e0	;206bc
 	dc.w	$0490	;206be
+lb_206c0:
 	dc.w	$0901	;206c0
 	dc.w	$0000	;206c2
 	dc.w	$0000	;206c4
@@ -59702,6 +59481,7 @@ lb_20240:
 	dc.w	$04d0	;206e0
 	dc.w	$0010	;206e2
 	dc.w	$04b0	;206e4
+lb_206e6:
 	dc.w	$0308	;206e6
 	dc.w	$0000	;206e8
 	dc.w	$0000	;206ea
@@ -59723,6 +59503,7 @@ lb_20240:
 	dc.w	$0488	;2070a
 	dc.w	$00e0	;2070c
 	dc.w	$0490	;2070e
+lb_20710:
 	dc.w	$0701	;20710
 	dc.w	$1df8	;20712
 	dc.w	$1df8	;20714
@@ -59742,6 +59523,7 @@ lb_20240:
 	dc.w	$0488	;20730
 	dc.w	$00a8	;20732
 	dc.w	$0448	;20734
+lb_20736:
 	dc.w	$0701	;20736
 	dc.w	$e208	;20738
 	dc.w	$1df8	;2073a
@@ -59761,6 +59543,7 @@ lb_20240:
 	dc.w	$0448	;20756
 	dc.w	$0068	;20758
 	dc.w	$0488	;2075a
+lb_2075c:
 	dc.w	$030c	;2075c
 	dc.w	$0000	;2075e
 	dc.w	$0000	;20760
@@ -59782,6 +59565,7 @@ lb_20240:
 	dc.w	$04b0	;20780
 	dc.w	$0140	;20782
 	dc.w	$04b0	;20784
+lb_20786:
 	dc.w	$030c	;20786
 	dc.w	$0000	;20788
 	dc.w	$0000	;2078a
@@ -59803,6 +59587,7 @@ lb_20240:
 	dc.w	$03e0	;207aa
 	dc.w	$0020	;207ac
 	dc.w	$03e0	;207ae
+lb_207b0:
 	dc.w	$0101	;207b0
 	dc.w	$0000	;207b2
 	dc.w	$0000	;207b4
@@ -59824,6 +59609,7 @@ lb_20240:
 	dc.w	$0430	;207d4
 	dc.w	$00a8	;207d6
 	dc.w	$0448	;207d8
+lb_207da:
 	dc.w	$0100	;207da
 	dc.w	$0000	;207dc
 	dc.w	$0000	;207de
@@ -59843,6 +59629,7 @@ lb_20240:
 	dc.w	$03c8	;207fa
 	dc.w	$00d0	;207fc
 	dc.w	$0440	;207fe
+lb_20800:
 	dc.w	$0100	;20800
 	dc.w	$0000	;20802
 	dc.w	$0000	;20804
@@ -59862,6 +59649,7 @@ lb_20240:
 	dc.w	$0440	;20820
 	dc.w	$0008	;20822
 	dc.w	$03c8	;20824
+lb_20826:
 	dc.w	$0101	;20826
 	dc.w	$0000	;20828
 	dc.w	$0000	;2082a
@@ -59881,6 +59669,7 @@ lb_20240:
 	dc.w	$0438	;20846
 	dc.w	$00b0	;20848
 	dc.w	$0420	;2084a
+lb_2084c:
 	dc.w	$0101	;2084c
 	dc.w	$0000	;2084e
 	dc.w	$0000	;20850
@@ -59900,6 +59689,7 @@ lb_20240:
 	dc.w	$0420	;2086c
 	dc.w	$0088	;2086e
 	dc.w	$0438	;20870
+lb_20872:
 	dc.w	$030c	;20872
 	dc.w	$ee03	;20874
 	dc.w	$d492	;20876
@@ -59923,6 +59713,7 @@ lb_20240:
 	dc.w	$03c8	;2089a
 	dc.w	$00b0	;2089c
 	dc.w	$0420	;2089e
+lb_208a0:
 	dc.w	$0308	;208a0
 	dc.w	$0000	;208a2
 	dc.w	$0000	;208a4
@@ -59940,6 +59731,7 @@ lb_20240:
 	dc.w	$03c0	;208bc
 	dc.w	$0150	;208be
 	dc.w	$03e0	;208c0
+lb_208c2:
 	dc.w	$0308	;208c2
 	dc.w	$0000	;208c4
 	dc.w	$0000	;208c6
@@ -59957,6 +59749,7 @@ lb_20240:
 	dc.w	$03e0	;208de
 	dc.w	$0000	;208e0
 	dc.w	$03e0	;208e2
+lb_208e4:
 	dc.w	$0100	;208e4
 	dc.w	$0000	;208e6
 	dc.w	$0000	;208e8
@@ -59974,6 +59767,7 @@ lb_20240:
 	dc.w	$03c0	;20900
 	dc.w	$0108	;20902
 	dc.w	$03c8	;20904
+lb_20906:
 	dc.w	$0100	;20906
 	dc.w	$0000	;20908
 	dc.w	$0000	;2090a
@@ -59991,6 +59785,7 @@ lb_20240:
 	dc.w	$03b8	;20922
 	dc.w	$0048	;20924
 	dc.w	$03c8	;20926
+lb_20928:
 	dc.w	$0101	;20928
 	dc.w	$0000	;2092a
 	dc.w	$0000	;2092c
@@ -60010,6 +59805,7 @@ lb_20240:
 	dc.w	$03c0	;20948
 	dc.w	$0148	;2094a
 	dc.w	$03c8	;2094c
+lb_2094e:
 	dc.w	$0101	;2094e
 	dc.w	$0000	;20950
 	dc.w	$0000	;20952
@@ -60029,6 +59825,7 @@ lb_20240:
 	dc.w	$03b8	;2096e
 	dc.w	$0008	;20970
 	dc.w	$03c8	;20972
+lb_20974:
 	dc.w	$0100	;20974
 	dc.w	$0000	;20976
 	dc.w	$0000	;20978
@@ -60046,6 +59843,7 @@ lb_20240:
 	dc.w	$03b8	;20990
 	dc.w	$00e8	;20992
 	dc.w	$03b8	;20994
+lb_20996:
 	dc.w	$0100	;20996
 	dc.w	$0000	;20998
 	dc.w	$0000	;2099a
@@ -60063,6 +59861,7 @@ lb_20240:
 	dc.w	$03b8	;209b2
 	dc.w	$0068	;209b4
 	dc.w	$0398	;209b6
+lb_209b8:
 	dc.w	$030c	;209b8
 	dc.w	$0000	;209ba
 	dc.w	$0000	;209bc
@@ -60086,6 +59885,7 @@ lb_20240:
 	dc.w	$0398	;209e0
 	dc.w	$00e8	;209e2
 	dc.w	$03b8	;209e4
+lb_209e6:
 	dc.w	$0100	;209e6
 	dc.w	$0000	;209e8
 	dc.w	$0000	;209ea
@@ -60105,6 +59905,7 @@ lb_20240:
 	dc.w	$03b8	;20a06
 	dc.w	$0110	;20a08
 	dc.w	$03c0	;20a0a
+lb_20a0c:
 	dc.w	$0100	;20a0c
 	dc.w	$0000	;20a0e
 	dc.w	$0000	;20a10
@@ -60124,6 +59925,7 @@ lb_20240:
 	dc.w	$0350	;20a2c
 	dc.w	$0040	;20a2e
 	dc.w	$03c0	;20a30
+lb_20a32:
 	dc.w	$0101	;20a32
 	dc.w	$0000	;20a34
 	dc.w	$0000	;20a36
@@ -60143,6 +59945,7 @@ lb_20240:
 	dc.w	$03b8	;20a52
 	dc.w	$00b0	;20a54
 	dc.w	$0350	;20a56
+lb_20a58:
 	dc.w	$0100	;20a58
 	dc.w	$0000	;20a5a
 	dc.w	$0000	;20a5c
@@ -60160,6 +59963,7 @@ lb_20240:
 	dc.w	$0368	;20a74
 	dc.w	$00d8	;20a76
 	dc.w	$0388	;20a78
+lb_20a7a:
 	dc.w	$0100	;20a7a
 	dc.w	$0000	;20a7c
 	dc.w	$0000	;20a7e
@@ -60177,6 +59981,7 @@ lb_20240:
 	dc.w	$0388	;20a96
 	dc.w	$0098	;20a98
 	dc.w	$0368	;20a9a
+lb_20a9c:
 	dc.w	$0101	;20a9c
 	dc.w	$0000	;20a9e
 	dc.w	$0000	;20aa0
@@ -60196,6 +60001,7 @@ lb_20240:
 	dc.w	$03b8	;20abc
 	dc.w	$0028	;20abe
 	dc.w	$03a8	;20ac0
+lb_20ac2:
 	dc.w	$030c	;20ac2
 	dc.w	$0000	;20ac4
 	dc.w	$0000	;20ac6
@@ -60217,6 +60023,7 @@ lb_20240:
 	dc.w	$0368	;20ae6
 	dc.w	$00b8	;20ae8
 	dc.w	$0388	;20aea
+lb_20aec:
 	dc.w	$030c	;20aec
 	dc.w	$27bf	;20aee
 	dc.w	$d841	;20af0
@@ -60236,6 +60043,7 @@ lb_20240:
 	dc.w	$03a0	;20b0c
 	dc.w	$0138	;20b0e
 	dc.w	$03b8	;20b10
+lb_20b12:
 	dc.w	$030c	;20b12
 	dc.w	$d841	;20b14
 	dc.w	$d841	;20b16
@@ -60255,6 +60063,7 @@ lb_20240:
 	dc.w	$0338	;20b32
 	dc.w	$0018	;20b34
 	dc.w	$03b8	;20b36
+lb_20b38:
 	dc.w	$030c	;20b38
 	dc.w	$0000	;20b3a
 	dc.w	$0000	;20b3c
@@ -60274,6 +60083,7 @@ lb_20240:
 	dc.w	$0360	;20b58
 	dc.w	$0150	;20b5a
 	dc.w	$03a0	;20b5c
+lb_20b5e:
 	dc.w	$030c	;20b5e
 	dc.w	$0000	;20b60
 	dc.w	$0000	;20b62
@@ -60293,6 +60103,7 @@ lb_20240:
 	dc.w	$03a0	;20b7e
 	dc.w	$0000	;20b80
 	dc.w	$0360	;20b82
+lb_20b84:
 	dc.w	$0101	;20b84
 	dc.w	$0000	;20b86
 	dc.w	$0000	;20b88
@@ -60312,6 +60123,7 @@ lb_20240:
 	dc.w	$0340	;20ba4
 	dc.w	$00b0	;20ba6
 	dc.w	$0350	;20ba8
+lb_20baa:
 	dc.w	$0308	;20baa
 	dc.w	$0000	;20bac
 	dc.w	$0000	;20bae
@@ -60329,6 +60141,7 @@ lb_20240:
 	dc.w	$0320	;20bc6
 	dc.w	$0150	;20bc8
 	dc.w	$0360	;20bca
+lb_20bcc:
 	dc.w	$0308	;20bcc
 	dc.w	$0000	;20bce
 	dc.w	$0000	;20bd0
@@ -60346,6 +60159,7 @@ lb_20240:
 	dc.w	$0340	;20be8
 	dc.w	$0000	;20bea
 	dc.w	$0360	;20bec
+lb_20bee:
 	dc.w	$0100	;20bee
 	dc.w	$0000	;20bf0
 	dc.w	$0000	;20bf2
@@ -60365,6 +60179,7 @@ lb_20240:
 	dc.w	$0320	;20c0e
 	dc.w	$0130	;20c10
 	dc.w	$0340	;20c12
+lb_20c14:
 	dc.w	$0100	;20c14
 	dc.w	$0000	;20c16
 	dc.w	$0000	;20c18
@@ -60384,6 +60199,7 @@ lb_20240:
 	dc.w	$0340	;20c34
 	dc.w	$0000	;20c36
 	dc.w	$0320	;20c38
+lb_20c3a:
 	dc.w	$0100	;20c3a
 	dc.w	$0000	;20c3c
 	dc.w	$0000	;20c3e
@@ -60403,6 +60219,7 @@ lb_20240:
 	dc.w	$0338	;20c5a
 	dc.w	$0110	;20c5c
 	dc.w	$0320	;20c5e
+lb_20c60:
 	dc.w	$0100	;20c60
 	dc.w	$0000	;20c62
 	dc.w	$0000	;20c64
@@ -60422,6 +60239,7 @@ lb_20240:
 	dc.w	$0338	;20c80
 	dc.w	$0020	;20c82
 	dc.w	$0330	;20c84
+lb_20c86:
 	dc.w	$0708	;20c86
 	dc.w	$124b	;20c88
 	dc.w	$124b	;20c8a
@@ -60441,6 +60259,7 @@ lb_20240:
 	dc.w	$0320	;20ca6
 	dc.w	$0138	;20ca8
 	dc.w	$0318	;20caa
+lb_20cac:
 	dc.w	$0708	;20cac
 	dc.w	$edb5	;20cae
 	dc.w	$124b	;20cb0
@@ -60460,6 +60279,7 @@ lb_20240:
 	dc.w	$0318	;20ccc
 	dc.w	$0130	;20cce
 	dc.w	$0320	;20cd0
+lb_20cd2:
 	dc.w	$0708	;20cd2
 	dc.w	$124b	;20cd4
 	dc.w	$124b	;20cd6
@@ -60479,6 +60299,7 @@ lb_20240:
 	dc.w	$0320	;20cf2
 	dc.w	$0028	;20cf4
 	dc.w	$0318	;20cf6
+lb_20cf8:
 	dc.w	$0708	;20cf8
 	dc.w	$edb5	;20cfa
 	dc.w	$124b	;20cfc
@@ -60498,6 +60319,7 @@ lb_20240:
 	dc.w	$0318	;20d18
 	dc.w	$0020	;20d1a
 	dc.w	$0320	;20d1c
+lb_20d1e:
 	dc.w	$0200	;20d1e
 	dc.w	$0000	;20d20
 	dc.w	$0000	;20d22
@@ -60515,6 +60337,7 @@ lb_20240:
 	dc.w	$0318	;20d3a
 	dc.w	$00a8	;20d3c
 	dc.w	$0328	;20d3e
+lb_20d40:
 	dc.w	$0708	;20d40
 	dc.w	$0000	;20d42
 	dc.w	$0000	;20d44
@@ -60534,6 +60357,7 @@ lb_20240:
 	dc.w	$0320	;20d60
 	dc.w	$0128	;20d62
 	dc.w	$0318	;20d64
+lb_20d66:
 	dc.w	$0708	;20d66
 	dc.w	$0000	;20d68
 	dc.w	$0000	;20d6a
@@ -60553,6 +60377,7 @@ lb_20240:
 	dc.w	$0318	;20d86
 	dc.w	$0020	;20d88
 	dc.w	$0320	;20d8a
+lb_20d8c:
 	dc.w	$0700	;20d8c
 	dc.w	$e7d8	;20d8e
 	dc.w	$1828	;20d90
@@ -60572,6 +60397,7 @@ lb_20240:
 	dc.w	$0300	;20dac
 	dc.w	$00b8	;20dae
 	dc.w	$0338	;20db0
+lb_20db2:
 	dc.w	$0700	;20db2
 	dc.w	$1828	;20db4
 	dc.w	$1828	;20db6
@@ -60591,6 +60417,7 @@ lb_20240:
 	dc.w	$0328	;20dd2
 	dc.w	$0098	;20dd4
 	dc.w	$0338	;20dd6
+lb_20dd8:
 	dc.w	$0708	;20dd8
 	dc.w	$124b	;20dda
 	dc.w	$edb5	;20ddc
@@ -60610,6 +60437,7 @@ lb_20240:
 	dc.w	$0318	;20df8
 	dc.w	$0130	;20dfa
 	dc.w	$0310	;20dfc
+lb_20dfe:
 	dc.w	$0708	;20dfe
 	dc.w	$edb5	;20e00
 	dc.w	$edb5	;20e02
@@ -60629,6 +60457,7 @@ lb_20240:
 	dc.w	$0310	;20e1e
 	dc.w	$0128	;20e20
 	dc.w	$0318	;20e22
+lb_20e24:
 	dc.w	$0708	;20e24
 	dc.w	$124b	;20e26
 	dc.w	$edb5	;20e28
@@ -60648,6 +60477,7 @@ lb_20240:
 	dc.w	$0318	;20e44
 	dc.w	$0020	;20e46
 	dc.w	$0310	;20e48
+lb_20e4a:
 	dc.w	$0708	;20e4a
 	dc.w	$edb5	;20e4c
 	dc.w	$edb5	;20e4e
@@ -60667,6 +60497,7 @@ lb_20240:
 	dc.w	$0318	;20e6a
 	dc.w	$0008	;20e6c
 	dc.w	$0318	;20e6e
+lb_20e70:
 	dc.w	$0108	;20e70
 	dc.w	$0000	;20e72
 	dc.w	$0000	;20e74
@@ -60684,6 +60515,7 @@ lb_20240:
 	dc.w	$02f0	;20e8c
 	dc.w	$0150	;20e8e
 	dc.w	$0320	;20e90
+lb_20e92:
 	dc.w	$0100	;20e92
 	dc.w	$0000	;20e94
 	dc.w	$0000	;20e96
@@ -60703,6 +60535,7 @@ lb_20240:
 	dc.w	$0300	;20eb2
 	dc.w	$0110	;20eb4
 	dc.w	$0320	;20eb6
+lb_20eb8:
 	dc.w	$0100	;20eb8
 	dc.w	$0000	;20eba
 	dc.w	$0000	;20ebc
@@ -60722,6 +60555,7 @@ lb_20240:
 	dc.w	$02f0	;20ed8
 	dc.w	$0040	;20eda
 	dc.w	$0320	;20edc
+lb_20ede:
 	dc.w	$0108	;20ede
 	dc.w	$0000	;20ee0
 	dc.w	$0000	;20ee2
@@ -60739,6 +60573,7 @@ lb_20240:
 	dc.w	$02f0	;20efa
 	dc.w	$0030	;20efc
 	dc.w	$02f0	;20efe
+lb_20f00:
 	dc.w	$0201	;20f00
 	dc.w	$0000	;20f02
 	dc.w	$0000	;20f04
@@ -60760,6 +60595,7 @@ lb_20240:
 	dc.w	$0318	;20f24
 	dc.w	$00a8	;20f26
 	dc.w	$0318	;20f28
+lb_20f2a:
 	dc.w	$0201	;20f2a
 	dc.w	$0000	;20f2c
 	dc.w	$0000	;20f2e
@@ -60781,6 +60617,7 @@ lb_20240:
 	dc.w	$0318	;20f4e
 	dc.w	$0070	;20f50
 	dc.w	$02f0	;20f52
+lb_20f54:
 	dc.w	$010c	;20f54
 	dc.w	$0000	;20f56
 	dc.w	$0000	;20f58
@@ -60802,6 +60639,7 @@ lb_20240:
 	dc.w	$0308	;20f78
 	dc.w	$0080	;20f7a
 	dc.w	$02e0	;20f7c
+lb_20f7e:
 	dc.w	$010c	;20f7e
 	dc.w	$0000	;20f80
 	dc.w	$0000	;20f82
@@ -60821,6 +60659,7 @@ lb_20240:
 	dc.w	$02f0	;20f9e
 	dc.w	$00d0	;20fa0
 	dc.w	$02e0	;20fa2
+lb_20fa4:
 	dc.w	$010c	;20fa4
 	dc.w	$0000	;20fa6
 	dc.w	$0000	;20fa8
@@ -60840,6 +60679,7 @@ lb_20240:
 	dc.w	$02e0	;20fc4
 	dc.w	$0070	;20fc6
 	dc.w	$02f0	;20fc8
+lb_20fca:
 	dc.w	$0108	;20fca
 	dc.w	$0000	;20fcc
 	dc.w	$0000	;20fce
@@ -60857,6 +60697,7 @@ lb_20240:
 	dc.w	$02b0	;20fe6
 	dc.w	$0150	;20fe8
 	dc.w	$02f0	;20fea
+lb_20fec:
 	dc.w	$0108	;20fec
 	dc.w	$0000	;20fee
 	dc.w	$0000	;20ff0
@@ -60874,6 +60715,7 @@ lb_20240:
 	dc.w	$02f0	;21008
 	dc.w	$0000	;2100a
 	dc.w	$02f0	;2100c
+lb_2100e:
 	dc.w	$0108	;2100e
 	dc.w	$0000	;21010
 	dc.w	$0000	;21012
@@ -60895,6 +60737,7 @@ lb_20240:
 	dc.w	$02f0	;21032
 	dc.w	$00f0	;21034
 	dc.w	$02f0	;21036
+lb_21038:
 	dc.w	$0108	;21038
 	dc.w	$0000	;2103a
 	dc.w	$0000	;2103c
@@ -60916,6 +60759,7 @@ lb_20240:
 	dc.w	$02f0	;2105c
 	dc.w	$0020	;2105e
 	dc.w	$02d0	;21060
+lb_21062:
 	dc.w	$0708	;21062
 	dc.w	$e208	;21064
 	dc.w	$e208	;21066
@@ -60935,6 +60779,7 @@ lb_20240:
 	dc.w	$02c0	;21082
 	dc.w	$0140	;21084
 	dc.w	$02b0	;21086
+lb_21088:
 	dc.w	$0708	;21088
 	dc.w	$1df8	;2108a
 	dc.w	$e208	;2108c
@@ -60954,6 +60799,7 @@ lb_20240:
 	dc.w	$02d0	;210a8
 	dc.w	$0110	;210aa
 	dc.w	$02b0	;210ac
+lb_210ae:
 	dc.w	$0108	;210ae
 	dc.w	$0000	;210b0
 	dc.w	$0000	;210b2
@@ -60973,6 +60819,7 @@ lb_20240:
 	dc.w	$02c8	;210ce
 	dc.w	$00d8	;210d0
 	dc.w	$02d8	;210d2
+lb_210d4:
 	dc.w	$0108	;210d4
 	dc.w	$0000	;210d6
 	dc.w	$0000	;210d8
@@ -60992,6 +60839,7 @@ lb_20240:
 	dc.w	$02a8	;210f4
 	dc.w	$0078	;210f6
 	dc.w	$02d8	;210f8
+lb_210fa:
 	dc.w	$0708	;210fa
 	dc.w	$e208	;210fc
 	dc.w	$e208	;210fe
@@ -61011,6 +60859,7 @@ lb_20240:
 	dc.w	$02d0	;2111a
 	dc.w	$0020	;2111c
 	dc.w	$02c0	;2111e
+lb_21120:
 	dc.w	$0708	;21120
 	dc.w	$1df8	;21122
 	dc.w	$e208	;21124
@@ -61030,6 +60879,7 @@ lb_20240:
 	dc.w	$02b0	;21140
 	dc.w	$0020	;21142
 	dc.w	$02c0	;21144
+lb_21146:
 	dc.w	$0108	;21146
 	dc.w	$0000	;21148
 	dc.w	$0000	;2114a
@@ -61047,6 +60897,7 @@ lb_20240:
 	dc.w	$02a8	;21162
 	dc.w	$00d0	;21164
 	dc.w	$02d0	;21166
+lb_21168:
 	dc.w	$0708	;21168
 	dc.w	$e208	;2116a
 	dc.w	$e208	;2116c
@@ -61066,6 +60917,7 @@ lb_20240:
 	dc.w	$02b8	;21188
 	dc.w	$00f8	;2118a
 	dc.w	$02a8	;2118c
+lb_2118e:
 	dc.w	$0708	;2118e
 	dc.w	$1df8	;21190
 	dc.w	$e208	;21192
@@ -61085,6 +60937,7 @@ lb_20240:
 	dc.w	$02a8	;211ae
 	dc.w	$00d8	;211b0
 	dc.w	$02a8	;211b2
+lb_211b4:
 	dc.w	$0708	;211b4
 	dc.w	$e208	;211b6
 	dc.w	$e208	;211b8
@@ -61104,6 +60957,7 @@ lb_20240:
 	dc.w	$02c8	;211d4
 	dc.w	$0068	;211d6
 	dc.w	$02b8	;211d8
+lb_211da:
 	dc.w	$0708	;211da
 	dc.w	$1df8	;211dc
 	dc.w	$e208	;211de
@@ -61123,6 +60977,7 @@ lb_20240:
 	dc.w	$02a8	;211fa
 	dc.w	$0058	;211fc
 	dc.w	$02a8	;211fe
+lb_21200:
 	dc.w	$0708	;21200
 	dc.w	$0000	;21202
 	dc.w	$0000	;21204
@@ -61142,6 +60997,7 @@ lb_20240:
 	dc.w	$02c0	;21220
 	dc.w	$0120	;21222
 	dc.w	$02b0	;21224
+lb_21226:
 	dc.w	$0708	;21226
 	dc.w	$0000	;21228
 	dc.w	$0000	;2122a
@@ -61161,6 +61017,7 @@ lb_20240:
 	dc.w	$02c0	;21246
 	dc.w	$0010	;21248
 	dc.w	$02b0	;2124a
+lb_2124c:
 	dc.w	$0708	;2124c
 	dc.w	$0000	;2124e
 	dc.w	$0000	;21250
@@ -61180,6 +61037,7 @@ lb_20240:
 	dc.w	$02a8	;2126c
 	dc.w	$00e8	;2126e
 	dc.w	$02b8	;21270
+lb_21272:
 	dc.w	$0708	;21272
 	dc.w	$0000	;21274
 	dc.w	$0000	;21276
@@ -61199,6 +61057,7 @@ lb_20240:
 	dc.w	$02b8	;21292
 	dc.w	$0058	;21294
 	dc.w	$02a8	;21296
+lb_21298:
 	dc.w	$0708	;21298
 	dc.w	$e208	;2129a
 	dc.w	$1df8	;2129c
@@ -61218,6 +61077,7 @@ lb_20240:
 	dc.w	$02b0	;212b8
 	dc.w	$0140	;212ba
 	dc.w	$02b0	;212bc
+lb_212be:
 	dc.w	$0708	;212be
 	dc.w	$1df8	;212c0
 	dc.w	$1df8	;212c2
@@ -61237,6 +61097,7 @@ lb_20240:
 	dc.w	$02a0	;212de
 	dc.w	$0120	;212e0
 	dc.w	$02b0	;212e2
+lb_212e4:
 	dc.w	$0708	;212e4
 	dc.w	$e208	;212e6
 	dc.w	$1df8	;212e8
@@ -61256,6 +61117,7 @@ lb_20240:
 	dc.w	$02b0	;21304
 	dc.w	$0030	;21306
 	dc.w	$02b0	;21308
+lb_2130a:
 	dc.w	$0708	;2130a
 	dc.w	$1df8	;2130c
 	dc.w	$1df8	;2130e
@@ -61275,6 +61137,7 @@ lb_20240:
 	dc.w	$02a0	;2132a
 	dc.w	$0010	;2132c
 	dc.w	$02b0	;2132e
+lb_21330:
 	dc.w	$0708	;21330
 	dc.w	$e208	;21332
 	dc.w	$1df8	;21334
@@ -61294,6 +61157,7 @@ lb_20240:
 	dc.w	$02a8	;21350
 	dc.w	$00f8	;21352
 	dc.w	$02a8	;21354
+lb_21356:
 	dc.w	$0708	;21356
 	dc.w	$1df8	;21358
 	dc.w	$1df8	;2135a
@@ -61313,6 +61177,7 @@ lb_20240:
 	dc.w	$0298	;21376
 	dc.w	$00d8	;21378
 	dc.w	$02a8	;2137a
+lb_2137c:
 	dc.w	$0708	;2137c
 	dc.w	$e208	;2137e
 	dc.w	$1df8	;21380
@@ -61332,6 +61197,7 @@ lb_20240:
 	dc.w	$02a8	;2139c
 	dc.w	$0068	;2139e
 	dc.w	$0298	;213a0
+lb_213a2:
 	dc.w	$0708	;213a2
 	dc.w	$1df8	;213a4
 	dc.w	$1df8	;213a6
@@ -61351,6 +61217,7 @@ lb_20240:
 	dc.w	$0298	;213c2
 	dc.w	$0058	;213c4
 	dc.w	$02a8	;213c6
+lb_213c8:
 	dc.w	$0108	;213c8
 	dc.w	$0000	;213ca
 	dc.w	$0000	;213cc
@@ -61370,6 +61237,7 @@ lb_20240:
 	dc.w	$0290	;213e8
 	dc.w	$0110	;213ea
 	dc.w	$02b0	;213ec
+lb_213ee:
 	dc.w	$0108	;213ee
 	dc.w	$0000	;213f0
 	dc.w	$0000	;213f2
@@ -61389,6 +61257,7 @@ lb_20240:
 	dc.w	$02b0	;2140e
 	dc.w	$0020	;21410
 	dc.w	$0290	;21412
+lb_21414:
 	dc.w	$0108	;21414
 	dc.w	$0000	;21416
 	dc.w	$0000	;21418
@@ -61406,6 +61275,7 @@ lb_20240:
 	dc.w	$0260	;21430
 	dc.w	$0150	;21432
 	dc.w	$02b0	;21434
+lb_21436:
 	dc.w	$0108	;21436
 	dc.w	$0000	;21438
 	dc.w	$0000	;2143a
@@ -61423,6 +61293,7 @@ lb_20240:
 	dc.w	$0288	;21452
 	dc.w	$0000	;21454
 	dc.w	$02b0	;21456
+lb_21458:
 	dc.w	$0109	;21458
 	dc.w	$0000	;2145a
 	dc.w	$0000	;2145c
@@ -61444,6 +61315,7 @@ lb_20240:
 	dc.w	$02a8	;2147c
 	dc.w	$00a8	;2147e
 	dc.w	$0298	;21480
+lb_21482:
 	dc.w	$0109	;21482
 	dc.w	$0000	;21484
 	dc.w	$0000	;21486
@@ -61465,6 +61337,7 @@ lb_20240:
 	dc.w	$02a8	;214a6
 	dc.w	$0058	;214a8
 	dc.w	$0278	;214aa
+lb_214ac:
 	dc.w	$0701	;214ac
 	dc.w	$fc04	;214ae
 	dc.w	$fc04	;214b0
@@ -61484,6 +61357,7 @@ lb_20240:
 	dc.w	$0298	;214cc
 	dc.w	$00a8	;214ce
 	dc.w	$0278	;214d0
+lb_214d2:
 	dc.w	$0701	;214d2
 	dc.w	$03fc	;214d4
 	dc.w	$fc04	;214d6
@@ -61503,6 +61377,7 @@ lb_20240:
 	dc.w	$0278	;214f2
 	dc.w	$00a8	;214f4
 	dc.w	$0298	;214f6
+lb_214f8:
 	dc.w	$0708	;214f8
 	dc.w	$e208	;214fa
 	dc.w	$e208	;214fc
@@ -61522,6 +61397,7 @@ lb_20240:
 	dc.w	$0288	;21518
 	dc.w	$0128	;2151a
 	dc.w	$0278	;2151c
+lb_2151e:
 	dc.w	$0708	;2151e
 	dc.w	$1df8	;21520
 	dc.w	$e208	;21522
@@ -61541,6 +61417,7 @@ lb_20240:
 	dc.w	$0288	;2153e
 	dc.w	$0108	;21540
 	dc.w	$0268	;21542
+lb_21544:
 	dc.w	$0708	;21544
 	dc.w	$e208	;21546
 	dc.w	$e208	;21548
@@ -61560,6 +61437,7 @@ lb_20240:
 	dc.w	$0288	;21564
 	dc.w	$0028	;21566
 	dc.w	$0278	;21568
+lb_2156a:
 	dc.w	$0708	;2156a
 	dc.w	$1df8	;2156c
 	dc.w	$e208	;2156e
@@ -61579,6 +61457,7 @@ lb_20240:
 	dc.w	$0288	;2158a
 	dc.w	$0008	;2158c
 	dc.w	$0268	;2158e
+lb_21590:
 	dc.w	$0708	;21590
 	dc.w	$0000	;21592
 	dc.w	$0000	;21594
@@ -61598,6 +61477,7 @@ lb_20240:
 	dc.w	$0278	;215b0
 	dc.w	$0118	;215b2
 	dc.w	$0268	;215b4
+lb_215b6:
 	dc.w	$0708	;215b6
 	dc.w	$0000	;215b8
 	dc.w	$0000	;215ba
@@ -61617,6 +61497,7 @@ lb_20240:
 	dc.w	$0278	;215d6
 	dc.w	$0018	;215d8
 	dc.w	$0268	;215da
+lb_215dc:
 	dc.w	$030c	;215dc
 	dc.w	$0000	;215de
 	dc.w	$cbbf	;215e0
@@ -61636,6 +61517,7 @@ lb_20240:
 	dc.w	$0260	;215fc
 	dc.w	$00a8	;215fe
 	dc.w	$0278	;21600
+lb_21602:
 	dc.w	$0708	;21602
 	dc.w	$e208	;21604
 	dc.w	$1df8	;21606
@@ -61655,6 +61537,7 @@ lb_20240:
 	dc.w	$0268	;21622
 	dc.w	$0128	;21624
 	dc.w	$0258	;21626
+lb_21628:
 	dc.w	$0708	;21628
 	dc.w	$1df8	;2162a
 	dc.w	$1df8	;2162c
@@ -61674,6 +61557,7 @@ lb_20240:
 	dc.w	$0258	;21648
 	dc.w	$0118	;2164a
 	dc.w	$0268	;2164c
+lb_2164e:
 	dc.w	$0708	;2164e
 	dc.w	$e208	;21650
 	dc.w	$1df8	;21652
@@ -61693,6 +61577,7 @@ lb_20240:
 	dc.w	$0268	;2166e
 	dc.w	$0028	;21670
 	dc.w	$0258	;21672
+lb_21674:
 	dc.w	$0708	;21674
 	dc.w	$1df8	;21676
 	dc.w	$1df8	;21678
@@ -61712,6 +61597,7 @@ lb_20240:
 	dc.w	$0268	;21694
 	dc.w	$0008	;21696
 	dc.w	$0268	;21698
+lb_2169a:
 	dc.w	$0108	;2169a
 	dc.w	$0000	;2169c
 	dc.w	$0000	;2169e
@@ -61733,6 +61619,7 @@ lb_20240:
 	dc.w	$0260	;216be
 	dc.w	$0148	;216c0
 	dc.w	$0268	;216c2
+lb_216c4:
 	dc.w	$0108	;216c4
 	dc.w	$0000	;216c6
 	dc.w	$0000	;216c8
@@ -61754,6 +61641,7 @@ lb_20240:
 	dc.w	$0230	;216e8
 	dc.w	$0008	;216ea
 	dc.w	$0268	;216ec
+lb_216ee:
 	dc.w	$0700	;216ee
 	dc.w	$fc04	;216f0
 	dc.w	$03fc	;216f2
@@ -61773,6 +61661,7 @@ lb_20240:
 	dc.w	$0260	;2170e
 	dc.w	$00c0	;21710
 	dc.w	$0260	;21712
+lb_21714:
 	dc.w	$0700	;21714
 	dc.w	$03fc	;21716
 	dc.w	$03fc	;21718
@@ -61792,6 +61681,7 @@ lb_20240:
 	dc.w	$0248	;21734
 	dc.w	$0090	;21736
 	dc.w	$0260	;21738
+lb_2173a:
 	dc.w	$0101	;2173a
 	dc.w	$0000	;2173c
 	dc.w	$0000	;2173e
@@ -61809,6 +61699,7 @@ lb_20240:
 	dc.w	$0230	;21756
 	dc.w	$0150	;21758
 	dc.w	$0250	;2175a
+lb_2175c:
 	dc.w	$0101	;2175c
 	dc.w	$0000	;2175e
 	dc.w	$0000	;21760
@@ -61826,6 +61717,7 @@ lb_20240:
 	dc.w	$0230	;21778
 	dc.w	$0000	;2177a
 	dc.w	$0250	;2177c
+lb_2177e:
 	dc.w	$0108	;2177e
 	dc.w	$0000	;21780
 	dc.w	$0000	;21782
@@ -61845,6 +61737,7 @@ lb_20240:
 	dc.w	$0248	;2179e
 	dc.w	$00f8	;217a0
 	dc.w	$0278	;217a2
+lb_217a4:
 	dc.w	$0108	;217a4
 	dc.w	$0000	;217a6
 	dc.w	$0000	;217a8
@@ -61864,6 +61757,7 @@ lb_20240:
 	dc.w	$0278	;217c4
 	dc.w	$0028	;217c6
 	dc.w	$0248	;217c8
+lb_217ca:
 	dc.w	$0101	;217ca
 	dc.w	$0000	;217cc
 	dc.w	$0000	;217ce
@@ -61883,6 +61777,7 @@ lb_20240:
 	dc.w	$0200	;217ea
 	dc.w	$0150	;217ec
 	dc.w	$0230	;217ee
+lb_217f0:
 	dc.w	$0101	;217f0
 	dc.w	$0000	;217f2
 	dc.w	$0000	;217f4
@@ -61902,6 +61797,7 @@ lb_20240:
 	dc.w	$0230	;21810
 	dc.w	$0000	;21812
 	dc.w	$0230	;21814
+lb_21816:
 	dc.w	$0701	;21816
 	dc.w	$0000	;21818
 	dc.w	$0000	;2181a
@@ -61921,6 +61817,7 @@ lb_20240:
 	dc.w	$01f8	;21836
 	dc.w	$00d8	;21838
 	dc.w	$01f8	;2183a
+lb_2183c:
 	dc.w	$0701	;2183c
 	dc.w	$0000	;2183e
 	dc.w	$0000	;21840
@@ -61940,6 +61837,7 @@ lb_20240:
 	dc.w	$0208	;2185c
 	dc.w	$00a8	;2185e
 	dc.w	$0228	;21860
+lb_21862:
 	dc.w	$0701	;21862
 	dc.w	$e208	;21864
 	dc.w	$e208	;21866
@@ -61959,6 +61857,7 @@ lb_20240:
 	dc.w	$0220	;21882
 	dc.w	$0110	;21884
 	dc.w	$0230	;21886
+lb_21888:
 	dc.w	$0701	;21888
 	dc.w	$1df8	;2188a
 	dc.w	$e208	;2188c
@@ -61978,6 +61877,7 @@ lb_20240:
 	dc.w	$01f8	;218a8
 	dc.w	$0040	;218aa
 	dc.w	$0230	;218ac
+lb_218ae:
 	dc.w	$0b0c	;218ae
 	dc.w	$0002	;218b0
 	dc.w	$cbbf	;218b2
@@ -61997,6 +61897,7 @@ lb_20240:
 	dc.w	$0208	;218ce
 	dc.w	$0098	;218d0
 	dc.w	$01f8	;218d2
+lb_218d4:
 	dc.w	$0701	;218d4
 	dc.w	$16f9	;218d6
 	dc.w	$16f9	;218d8
@@ -62016,6 +61917,7 @@ lb_20240:
 	dc.w	$0210	;218f4
 	dc.w	$0100	;218f6
 	dc.w	$01e0	;218f8
+lb_218fa:
 	dc.w	$0701	;218fa
 	dc.w	$e907	;218fc
 	dc.w	$16f9	;218fe
@@ -62035,6 +61937,7 @@ lb_20240:
 	dc.w	$0210	;2191a
 	dc.w	$0010	;2191c
 	dc.w	$0200	;2191e
+lb_21920:
 	dc.w	$0700	;21920
 	dc.w	$0000	;21922
 	dc.w	$0000	;21924
@@ -62058,6 +61961,7 @@ lb_20240:
 	dc.w	$01f8	;21948
 	dc.w	$00a8	;2194a
 	dc.w	$01e8	;2194c
+lb_2194e:
 	dc.w	$0700	;2194e
 	dc.w	$0000	;21950
 	dc.w	$0000	;21952
@@ -62079,6 +61983,7 @@ lb_20240:
 	dc.w	$01f8	;21972
 	dc.w	$0078	;21974
 	dc.w	$01f8	;21976
+lb_21978:
 	dc.w	$0701	;21978
 	dc.w	$edb5	;2197a
 	dc.w	$edb5	;2197c
@@ -62098,6 +62003,7 @@ lb_20240:
 	dc.w	$01b0	;21998
 	dc.w	$0130	;2199a
 	dc.w	$0210	;2199c
+lb_2199e:
 	dc.w	$0701	;2199e
 	dc.w	$124b	;219a0
 	dc.w	$edb5	;219a2
@@ -62117,6 +62023,7 @@ lb_20240:
 	dc.w	$01c0	;219be
 	dc.w	$0030	;219c0
 	dc.w	$0220	;219c2
+lb_219c4:
 	dc.w	$0700	;219c4
 	dc.w	$0000	;219c6
 	dc.w	$1316	;219c8
@@ -62136,6 +62043,7 @@ lb_20240:
 	dc.w	$01e0	;219e4
 	dc.w	$0070	;219e6
 	dc.w	$01e0	;219e8
+lb_219ea:
 	dc.w	$030c	;219ea
 	dc.w	$0000	;219ec
 	dc.w	$0000	;219ee
@@ -62155,6 +62063,7 @@ lb_20240:
 	dc.w	$0200	;21a0a
 	dc.w	$0140	;21a0c
 	dc.w	$0200	;21a0e
+lb_21a10:
 	dc.w	$030c	;21a10
 	dc.w	$0000	;21a12
 	dc.w	$0000	;21a14
@@ -62174,6 +62083,7 @@ lb_20240:
 	dc.w	$0200	;21a30
 	dc.w	$0000	;21a32
 	dc.w	$0200	;21a34
+lb_21a36:
 	dc.w	$0100	;21a36
 	dc.w	$0000	;21a38
 	dc.w	$0000	;21a3a
@@ -62195,6 +62105,7 @@ lb_20240:
 	dc.w	$0180	;21a5a
 	dc.w	$0150	;21a5c
 	dc.w	$0190	;21a5e
+lb_21a60:
 	dc.w	$0100	;21a60
 	dc.w	$0000	;21a62
 	dc.w	$0000	;21a64
@@ -62216,6 +62127,7 @@ lb_20240:
 	dc.w	$0180	;21a84
 	dc.w	$0008	;21a86
 	dc.w	$0178	;21a88
+lb_21a8a:
 	dc.w	$0100	;21a8a
 	dc.w	$0000	;21a8c
 	dc.w	$0000	;21a8e
@@ -62235,6 +62147,7 @@ lb_20240:
 	dc.w	$01c0	;21aaa
 	dc.w	$00f0	;21aac
 	dc.w	$01d0	;21aae
+lb_21ab0:
 	dc.w	$0108	;21ab0
 	dc.w	$0000	;21ab2
 	dc.w	$0000	;21ab4
@@ -62256,6 +62169,7 @@ lb_20240:
 	dc.w	$01c0	;21ad4
 	dc.w	$0090	;21ad6
 	dc.w	$01c0	;21ad8
+lb_21ada:
 	dc.w	$0708	;21ada
 	dc.w	$f336	;21adc
 	dc.w	$f336	;21ade
@@ -62275,6 +62189,7 @@ lb_20240:
 	dc.w	$01c0	;21afa
 	dc.w	$0100	;21afc
 	dc.w	$0190	;21afe
+lb_21b00:
 	dc.w	$0708	;21b00
 	dc.w	$0cca	;21b02
 	dc.w	$f336	;21b04
@@ -62294,6 +62209,7 @@ lb_20240:
 	dc.w	$0190	;21b20
 	dc.w	$0100	;21b22
 	dc.w	$01c0	;21b24
+lb_21b26:
 	dc.w	$0708	;21b26
 	dc.w	$f336	;21b28
 	dc.w	$f336	;21b2a
@@ -62313,6 +62229,7 @@ lb_20240:
 	dc.w	$01c0	;21b46
 	dc.w	$0050	;21b48
 	dc.w	$0190	;21b4a
+lb_21b4c:
 	dc.w	$0708	;21b4c
 	dc.w	$0cca	;21b4e
 	dc.w	$f336	;21b50
@@ -62332,6 +62249,7 @@ lb_20240:
 	dc.w	$0190	;21b6c
 	dc.w	$0050	;21b6e
 	dc.w	$01c0	;21b70
+lb_21b72:
 	dc.w	$0108	;21b72
 	dc.w	$0000	;21b74
 	dc.w	$0000	;21b76
@@ -62351,6 +62269,7 @@ lb_20240:
 	dc.w	$0178	;21b92
 	dc.w	$0100	;21b94
 	dc.w	$0190	;21b96
+lb_21b98:
 	dc.w	$0100	;21b98
 	dc.w	$0000	;21b9a
 	dc.w	$0000	;21b9c
@@ -62370,6 +62289,7 @@ lb_20240:
 	dc.w	$01d0	;21bb8
 	dc.w	$0050	;21bba
 	dc.w	$01c0	;21bbc
+lb_21bbe:
 	dc.w	$0108	;21bbe
 	dc.w	$0000	;21bc0
 	dc.w	$0000	;21bc2
@@ -62389,6 +62309,7 @@ lb_20240:
 	dc.w	$0190	;21bde
 	dc.w	$0038	;21be0
 	dc.w	$0178	;21be2
+lb_21be4:
 	dc.w	$0708	;21be4
 	dc.w	$f336	;21be6
 	dc.w	$0cca	;21be8
@@ -62408,6 +62329,7 @@ lb_20240:
 	dc.w	$0178	;21c04
 	dc.w	$0100	;21c06
 	dc.w	$0160	;21c08
+lb_21c0a:
 	dc.w	$0708	;21c0a
 	dc.w	$0cca	;21c0c
 	dc.w	$0cca	;21c0e
@@ -62427,6 +62349,7 @@ lb_20240:
 	dc.w	$0160	;21c2a
 	dc.w	$00e8	;21c2c
 	dc.w	$0178	;21c2e
+lb_21c30:
 	dc.w	$0708	;21c30
 	dc.w	$f336	;21c32
 	dc.w	$0cca	;21c34
@@ -62446,6 +62369,7 @@ lb_20240:
 	dc.w	$0178	;21c50
 	dc.w	$0050	;21c52
 	dc.w	$0160	;21c54
+lb_21c56:
 	dc.w	$0708	;21c56
 	dc.w	$0cca	;21c58
 	dc.w	$0cca	;21c5a
@@ -62465,6 +62389,7 @@ lb_20240:
 	dc.w	$0178	;21c76
 	dc.w	$0008	;21c78
 	dc.w	$0178	;21c7a
+lb_21c7c:
 	dc.w	$0108	;21c7c
 	dc.w	$0000	;21c7e
 	dc.w	$0000	;21c80
@@ -62484,6 +62409,7 @@ lb_20240:
 	dc.w	$0178	;21c9c
 	dc.w	$0050	;21c9e
 	dc.w	$0130	;21ca0
+lb_21ca2:
 	dc.w	$070c	;21ca2
 	dc.w	$f336	;21ca4
 	dc.w	$f336	;21ca6
@@ -62503,6 +62429,7 @@ lb_20240:
 	dc.w	$0120	;21cc2
 	dc.w	$00a8	;21cc4
 	dc.w	$0168	;21cc6
+lb_21cc8:
 	dc.w	$070c	;21cc8
 	dc.w	$0cca	;21cca
 	dc.w	$f336	;21ccc
@@ -62522,6 +62449,7 @@ lb_20240:
 	dc.w	$0138	;21ce8
 	dc.w	$00a8	;21cea
 	dc.w	$0168	;21cec
+lb_21cee:
 	dc.w	$0108	;21cee
 	dc.w	$0000	;21cf0
 	dc.w	$0000	;21cf2
@@ -62541,6 +62469,7 @@ lb_20240:
 	dc.w	$0180	;21d0e
 	dc.w	$00a8	;21d10
 	dc.w	$00d8	;21d12
+lb_21d14:
 	dc.w	$0108	;21d14
 	dc.w	$0000	;21d16
 	dc.w	$0000	;21d18
@@ -62560,6 +62489,7 @@ lb_20240:
 	dc.w	$00f0	;21d34
 	dc.w	$0150	;21d36
 	dc.w	$0160	;21d38
+lb_21d3a:
 	dc.w	$0108	;21d3a
 	dc.w	$0000	;21d3c
 	dc.w	$0000	;21d3e
@@ -62579,6 +62509,7 @@ lb_20240:
 	dc.w	$0120	;21d5a
 	dc.w	$0000	;21d5c
 	dc.w	$0160	;21d5e
+lb_21d60:
 	dc.w	$0108	;21d60
 	dc.w	$0000	;21d62
 	dc.w	$0000	;21d64
@@ -62598,6 +62529,7 @@ lb_20240:
 	dc.w	$0120	;21d80
 	dc.w	$00a8	;21d82
 	dc.w	$0138	;21d84
+lb_21d86:
 	dc.w	$0108	;21d86
 	dc.w	$0000	;21d88
 	dc.w	$0000	;21d8a
@@ -62617,6 +62549,7 @@ lb_20240:
 	dc.w	$0180	;21da6
 	dc.w	$0000	;21da8
 	dc.w	$0160	;21daa
+lb_21dac:
 	dc.w	$0108	;21dac
 	dc.w	$0000	;21dae
 	dc.w	$0000	;21db0
@@ -62636,6 +62569,7 @@ lb_20240:
 	dc.w	$0120	;21dcc
 	dc.w	$0100	;21dce
 	dc.w	$0110	;21dd0
+lb_21dd2:
 	dc.w	$0108	;21dd2
 	dc.w	$0000	;21dd4
 	dc.w	$0000	;21dd6
@@ -62655,6 +62589,7 @@ lb_20240:
 	dc.w	$0110	;21df2
 	dc.w	$0040	;21df4
 	dc.w	$0120	;21df6
+lb_21df8:
 	dc.w	$0700	;21df8
 	dc.w	$f336	;21dfa
 	dc.w	$0cca	;21dfc
@@ -62674,6 +62609,7 @@ lb_20240:
 	dc.w	$0120	;21e18
 	dc.w	$00a8	;21e1a
 	dc.w	$0108	;21e1c
+lb_21e1e:
 	dc.w	$0704	;21e1e
 	dc.w	$0cca	;21e20
 	dc.w	$0cca	;21e22
@@ -62693,6 +62629,7 @@ lb_20240:
 	dc.w	$0108	;21e3e
 	dc.w	$0090	;21e40
 	dc.w	$0120	;21e42
+lb_21e44:
 	dc.w	$0700	;21e44
 	dc.w	$db0d	;21e46
 	dc.w	$24f3	;21e48
@@ -62712,6 +62649,7 @@ lb_20240:
 	dc.w	$0110	;21e64
 	dc.w	$0110	;21e66
 	dc.w	$0100	;21e68
+lb_21e6a:
 	dc.w	$0700	;21e6a
 	dc.w	$24f3	;21e6c
 	dc.w	$24f3	;21e6e
@@ -62731,6 +62669,7 @@ lb_20240:
 	dc.w	$0110	;21e8a
 	dc.w	$0008	;21e8c
 	dc.w	$00e8	;21e8e
+lb_21e90:
 	dc.w	$0700	;21e90
 	dc.w	$1bf5	;21e92
 	dc.w	$1bf5	;21e94
@@ -62750,6 +62689,7 @@ lb_20240:
 	dc.w	$0100	;21eb0
 	dc.w	$0100	;21eb2
 	dc.w	$0110	;21eb4
+lb_21eb6:
 	dc.w	$0700	;21eb6
 	dc.w	$e40b	;21eb8
 	dc.w	$1bf5	;21eba
@@ -62769,6 +62709,7 @@ lb_20240:
 	dc.w	$0110	;21ed6
 	dc.w	$0040	;21ed8
 	dc.w	$0100	;21eda
+lb_21edc:
 	dc.w	$0100	;21edc
 	dc.w	$0000	;21ede
 	dc.w	$0000	;21ee0
@@ -62786,6 +62727,7 @@ lb_20240:
 	dc.w	$00c0	;21ef8
 	dc.w	$0150	;21efa
 	dc.w	$00f0	;21efc
+lb_21efe:
 	dc.w	$0100	;21efe
 	dc.w	$0000	;21f00
 	dc.w	$0000	;21f02
@@ -62803,6 +62745,7 @@ lb_20240:
 	dc.w	$00d8	;21f1a
 	dc.w	$0000	;21f1c
 	dc.w	$00f0	;21f1e
+lb_21f20:
 	dc.w	$0100	;21f20
 	dc.w	$0000	;21f22
 	dc.w	$0000	;21f24
@@ -62822,6 +62765,7 @@ lb_20240:
 	dc.w	$0100	;21f40
 	dc.w	$00d8	;21f42
 	dc.w	$00c8	;21f44
+lb_21f46:
 	dc.w	$0100	;21f46
 	dc.w	$0000	;21f48
 	dc.w	$0000	;21f4a
@@ -62841,6 +62785,7 @@ lb_20240:
 	dc.w	$0100	;21f66
 	dc.w	$0008	;21f68
 	dc.w	$00c8	;21f6a
+lb_21f6c:
 	dc.w	$0100	;21f6c
 	dc.w	$0000	;21f6e
 	dc.w	$0000	;21f70
@@ -62862,6 +62807,7 @@ lb_20240:
 	dc.w	$00c8	;21f90
 	dc.w	$00a8	;21f92
 	dc.w	$00b8	;21f94
+lb_21f96:
 	dc.w	$0100	;21f96
 	dc.w	$0000	;21f98
 	dc.w	$0000	;21f9a
@@ -62883,6 +62829,7 @@ lb_20240:
 	dc.w	$00c8	;21fba
 	dc.w	$0088	;21fbc
 	dc.w	$00b8	;21fbe
+lb_21fc0:
 	dc.w	$0100	;21fc0
 	dc.w	$0000	;21fc2
 	dc.w	$0000	;21fc4
@@ -62902,6 +62849,7 @@ lb_20240:
 	dc.w	$00c8	;21fe0
 	dc.w	$00b8	;21fe2
 	dc.w	$00a8	;21fe4
+lb_21fe6:
 	dc.w	$0100	;21fe6
 	dc.w	$0000	;21fe8
 	dc.w	$0000	;21fea
@@ -62921,6 +62869,7 @@ lb_20240:
 	dc.w	$00c8	;22006
 	dc.w	$0060	;22008
 	dc.w	$00b0	;2200a
+lb_2200c:
 	dc.w	$0708	;2200c
 	dc.w	$edb5	;2200e
 	dc.w	$edb5	;22010
@@ -62940,6 +62889,7 @@ lb_20240:
 	dc.w	$0090	;2202c
 	dc.w	$0110	;2202e
 	dc.w	$0090	;22030
+lb_22032:
 	dc.w	$0708	;22032
 	dc.w	$124b	;22034
 	dc.w	$edb5	;22036
@@ -62959,6 +62909,7 @@ lb_20240:
 	dc.w	$00a0	;22052
 	dc.w	$00f0	;22054
 	dc.w	$00b0	;22056
+lb_22058:
 	dc.w	$0708	;22058
 	dc.w	$edb5	;2205a
 	dc.w	$edb5	;2205c
@@ -62978,6 +62929,7 @@ lb_20240:
 	dc.w	$0090	;22078
 	dc.w	$0060	;2207a
 	dc.w	$00b0	;2207c
+lb_2207e:
 	dc.w	$0708	;2207e
 	dc.w	$124b	;22080
 	dc.w	$edb5	;22082
@@ -62997,6 +62949,7 @@ lb_20240:
 	dc.w	$00a0	;2209e
 	dc.w	$0060	;220a0
 	dc.w	$00b0	;220a2
+lb_220a4:
 	dc.w	$0708	;220a4
 	dc.w	$0000	;220a6
 	dc.w	$0000	;220a8
@@ -63016,6 +62969,7 @@ lb_20240:
 	dc.w	$00a0	;220c4
 	dc.w	$00e0	;220c6
 	dc.w	$0090	;220c8
+lb_220ca:
 	dc.w	$0708	;220ca
 	dc.w	$0000	;220cc
 	dc.w	$0000	;220ce
@@ -63035,6 +62989,7 @@ lb_20240:
 	dc.w	$0090	;220ea
 	dc.w	$0060	;220ec
 	dc.w	$00a0	;220ee
+lb_220f0:
 	dc.w	$0108	;220f0
 	dc.w	$0000	;220f2
 	dc.w	$0000	;220f4
@@ -63054,6 +63009,7 @@ lb_20240:
 	dc.w	$00a8	;22110
 	dc.w	$0098	;22112
 	dc.w	$00a8	;22114
+lb_22116:
 	dc.w	$0108	;22116
 	dc.w	$0000	;22118
 	dc.w	$0000	;2211a
@@ -63073,6 +63029,7 @@ lb_20240:
 	dc.w	$00c0	;22136
 	dc.w	$0148	;22138
 	dc.w	$00c8	;2213a
+lb_2213c:
 	dc.w	$0108	;2213c
 	dc.w	$0000	;2213e
 	dc.w	$0000	;22140
@@ -63092,6 +63049,7 @@ lb_20240:
 	dc.w	$00c8	;2215c
 	dc.w	$0000	;2215e
 	dc.w	$00c0	;22160
+lb_22162:
 	dc.w	$0708	;22162
 	dc.w	$edb5	;22164
 	dc.w	$124b	;22166
@@ -63111,6 +63069,7 @@ lb_20240:
 	dc.w	$0090	;22182
 	dc.w	$00f0	;22184
 	dc.w	$0080	;22186
+lb_22188:
 	dc.w	$0708	;22188
 	dc.w	$124b	;2218a
 	dc.w	$124b	;2218c
@@ -63130,6 +63089,7 @@ lb_20240:
 	dc.w	$0080	;221a8
 	dc.w	$00e0	;221aa
 	dc.w	$0090	;221ac
+lb_221ae:
 	dc.w	$0708	;221ae
 	dc.w	$edb5	;221b0
 	dc.w	$124b	;221b2
@@ -63149,6 +63109,7 @@ lb_20240:
 	dc.w	$0090	;221ce
 	dc.w	$0060	;221d0
 	dc.w	$0080	;221d2
+lb_221d4:
 	dc.w	$0708	;221d4
 	dc.w	$124b	;221d6
 	dc.w	$124b	;221d8
@@ -63168,6 +63129,7 @@ lb_20240:
 	dc.w	$0080	;221f4
 	dc.w	$0050	;221f6
 	dc.w	$0090	;221f8
+lb_221fa:
 	dc.w	$0108	;221fa
 	dc.w	$0000	;221fc
 	dc.w	$0000	;221fe
@@ -63185,6 +63147,7 @@ lb_20240:
 	dc.w	$0070	;22216
 	dc.w	$0108	;22218
 	dc.w	$0088	;2221a
+lb_2221c:
 	dc.w	$0108	;2221c
 	dc.w	$0000	;2221e
 	dc.w	$0000	;22220
@@ -63202,6 +63165,7 @@ lb_20240:
 	dc.w	$0070	;22238
 	dc.w	$0060	;2223a
 	dc.w	$0070	;2223c
+lb_2223e:
 	dc.w	$0708	;2223e
 	dc.w	$0000	;22240
 	dc.w	$2bc5	;22242
@@ -63221,6 +63185,7 @@ lb_20240:
 	dc.w	$0070	;2225e
 	dc.w	$0110	;22260
 	dc.w	$0070	;22262
+lb_22264:
 	dc.w	$0708	;22264
 	dc.w	$0000	;22266
 	dc.w	$2bc5	;22268
@@ -63240,6 +63205,7 @@ lb_20240:
 	dc.w	$0070	;22284
 	dc.w	$00a0	;22286
 	dc.w	$0070	;22288
+lb_2228a:
 	dc.w	$0708	;2228a
 	dc.w	$0000	;2228c
 	dc.w	$2bc5	;2228e
@@ -63259,6 +63225,7 @@ lb_20240:
 	dc.w	$0070	;222aa
 	dc.w	$0030	;222ac
 	dc.w	$0070	;222ae
+lb_222b0:
 	dc.w	$0708	;222b0
 	dc.w	$2421	;222b2
 	dc.w	$2421	;222b4
@@ -63278,6 +63245,7 @@ lb_20240:
 	dc.w	$0040	;222d0
 	dc.w	$0150	;222d2
 	dc.w	$0040	;222d4
+lb_222d6:
 	dc.w	$0108	;222d6
 	dc.w	$0000	;222d8
 	dc.w	$0000	;222da
@@ -63295,6 +63263,7 @@ lb_20240:
 	dc.w	$0040	;222f2
 	dc.w	$0110	;222f4
 	dc.w	$0070	;222f6
+lb_222f8:
 	dc.w	$0708	;222f8
 	dc.w	$dbdf	;222fa
 	dc.w	$2421	;222fc
@@ -63314,6 +63283,7 @@ lb_20240:
 	dc.w	$0050	;22318
 	dc.w	$0110	;2231a
 	dc.w	$0070	;2231c
+lb_2231e:
 	dc.w	$0708	;2231e
 	dc.w	$2421	;22320
 	dc.w	$2421	;22322
@@ -63333,6 +63303,7 @@ lb_20240:
 	dc.w	$0040	;2233e
 	dc.w	$00e0	;22340
 	dc.w	$0040	;22342
+lb_22344:
 	dc.w	$0108	;22344
 	dc.w	$0000	;22346
 	dc.w	$0000	;22348
@@ -63350,6 +63321,7 @@ lb_20240:
 	dc.w	$0040	;22360
 	dc.w	$00a0	;22362
 	dc.w	$0070	;22364
+lb_22366:
 	dc.w	$0708	;22366
 	dc.w	$dbdf	;22368
 	dc.w	$2421	;2236a
@@ -63369,6 +63341,7 @@ lb_20240:
 	dc.w	$0050	;22386
 	dc.w	$00a0	;22388
 	dc.w	$0070	;2238a
+lb_2238c:
 	dc.w	$0708	;2238c
 	dc.w	$2421	;2238e
 	dc.w	$2421	;22390
@@ -63388,6 +63361,7 @@ lb_20240:
 	dc.w	$0040	;223ac
 	dc.w	$0070	;223ae
 	dc.w	$0040	;223b0
+lb_223b2:
 	dc.w	$0708	;223b2
 	dc.w	$dbdf	;223b4
 	dc.w	$2421	;223b6
@@ -63407,6 +63381,7 @@ lb_20240:
 	dc.w	$0050	;223d2
 	dc.w	$0030	;223d4
 	dc.w	$0070	;223d6
+lb_223d8:
 	dc.w	$0108	;223d8
 	dc.w	$edb5	;223da
 	dc.w	$edb5	;223dc
@@ -63424,6 +63399,7 @@ lb_20240:
 	dc.w	$0040	;223f4
 	dc.w	$0120	;223f6
 	dc.w	$0050	;223f8
+lb_223fa:
 	dc.w	$0108	;223fa
 	dc.w	$0000	;223fc
 	dc.w	$ecea	;223fe
@@ -63443,6 +63419,7 @@ lb_20240:
 	dc.w	$0050	;2241a
 	dc.w	$0110	;2241c
 	dc.w	$0050	;2241e
+lb_22420:
 	dc.w	$0108	;22420
 	dc.w	$124b	;22422
 	dc.w	$edb5	;22424
@@ -63460,6 +63437,7 @@ lb_20240:
 	dc.w	$0040	;2243c
 	dc.w	$0110	;2243e
 	dc.w	$0050	;22440
+lb_22442:
 	dc.w	$0108	;22442
 	dc.w	$edb5	;22444
 	dc.w	$edb5	;22446
@@ -63477,6 +63455,7 @@ lb_20240:
 	dc.w	$0040	;2245e
 	dc.w	$00c0	;22460
 	dc.w	$0040	;22462
+lb_22464:
 	dc.w	$0108	;22464
 	dc.w	$0000	;22466
 	dc.w	$ecea	;22468
@@ -63496,6 +63475,7 @@ lb_20240:
 	dc.w	$0050	;22484
 	dc.w	$00a0	;22486
 	dc.w	$0050	;22488
+lb_2248a:
 	dc.w	$0108	;2248a
 	dc.w	$124b	;2248c
 	dc.w	$edb5	;2248e
@@ -63513,6 +63493,7 @@ lb_20240:
 	dc.w	$0040	;224a6
 	dc.w	$00a0	;224a8
 	dc.w	$0050	;224aa
+lb_224ac:
 	dc.w	$0108	;224ac
 	dc.w	$edb5	;224ae
 	dc.w	$edb5	;224b0
@@ -63530,6 +63511,7 @@ lb_20240:
 	dc.w	$0040	;224c8
 	dc.w	$0040	;224ca
 	dc.w	$0050	;224cc
+lb_224ce:
 	dc.w	$0108	;224ce
 	dc.w	$0000	;224d0
 	dc.w	$ecea	;224d2
@@ -63549,6 +63531,7 @@ lb_20240:
 	dc.w	$0050	;224ee
 	dc.w	$0030	;224f0
 	dc.w	$0050	;224f2
+lb_224f4:
 	dc.w	$0108	;224f4
 	dc.w	$124b	;224f6
 	dc.w	$edb5	;224f8
@@ -63566,6 +63549,7 @@ lb_20240:
 	dc.w	$0040	;22510
 	dc.w	$0030	;22512
 	dc.w	$0050	;22514
+lb_22516:
 	dc.w	$0200	;22516
 	dc.w	$0000	;22518
 	dc.w	$0000	;2251a
@@ -63583,6 +63567,7 @@ lb_20240:
 	dc.w	$0038	;22532
 	dc.w	$00e0	;22534
 	dc.w	$0040	;22536
+lb_22538:
 	dc.w	$0200	;22538
 	dc.w	$0000	;2253a
 	dc.w	$0000	;2253c
@@ -63600,6 +63585,7 @@ lb_20240:
 	dc.w	$0038	;22554
 	dc.w	$0070	;22556
 	dc.w	$0040	;22558
+lb_2255a:
 	dc.w	$0200	;2255a
 	dc.w	$0000	;2255c
 	dc.w	$0000	;2255e
@@ -63617,6 +63603,7 @@ lb_20240:
 	dc.w	$0030	;22576
 	dc.w	$0150	;22578
 	dc.w	$0040	;2257a
+lb_2257c:
 	dc.w	$0108	;2257c
 	dc.w	$ecea	;2257e
 	dc.w	$0000	;22580
@@ -63636,6 +63623,7 @@ lb_20240:
 	dc.w	$0040	;2259c
 	dc.w	$0120	;2259e
 	dc.w	$0040	;225a0
+lb_225a2:
 	dc.w	$0108	;225a2
 	dc.w	$0000	;225a4
 	dc.w	$0000	;225a6
@@ -63655,6 +63643,7 @@ lb_20240:
 	dc.w	$0040	;225c2
 	dc.w	$0110	;225c4
 	dc.w	$0040	;225c6
+lb_225c8:
 	dc.w	$0108	;225c8
 	dc.w	$1316	;225ca
 	dc.w	$0000	;225cc
@@ -63674,6 +63663,7 @@ lb_20240:
 	dc.w	$0040	;225e8
 	dc.w	$0100	;225ea
 	dc.w	$0040	;225ec
+lb_225ee:
 	dc.w	$0108	;225ee
 	dc.w	$ecea	;225f0
 	dc.w	$0000	;225f2
@@ -63693,6 +63683,7 @@ lb_20240:
 	dc.w	$0040	;2260e
 	dc.w	$00b0	;22610
 	dc.w	$0040	;22612
+lb_22614:
 	dc.w	$0108	;22614
 	dc.w	$0000	;22616
 	dc.w	$0000	;22618
@@ -63712,6 +63703,7 @@ lb_20240:
 	dc.w	$0040	;22634
 	dc.w	$00a0	;22636
 	dc.w	$0040	;22638
+lb_2263a:
 	dc.w	$0108	;2263a
 	dc.w	$1316	;2263c
 	dc.w	$0000	;2263e
@@ -63731,6 +63723,7 @@ lb_20240:
 	dc.w	$0040	;2265a
 	dc.w	$0090	;2265c
 	dc.w	$0040	;2265e
+lb_22660:
 	dc.w	$0108	;22660
 	dc.w	$ecea	;22662
 	dc.w	$0000	;22664
@@ -63750,6 +63743,7 @@ lb_20240:
 	dc.w	$0040	;22680
 	dc.w	$0040	;22682
 	dc.w	$0040	;22684
+lb_22686:
 	dc.w	$0108	;22686
 	dc.w	$0000	;22688
 	dc.w	$0000	;2268a
@@ -63769,6 +63763,7 @@ lb_20240:
 	dc.w	$0040	;226a6
 	dc.w	$0030	;226a8
 	dc.w	$0040	;226aa
+lb_226ac:
 	dc.w	$0108	;226ac
 	dc.w	$1316	;226ae
 	dc.w	$0000	;226b0
@@ -63788,6 +63783,7 @@ lb_20240:
 	dc.w	$0040	;226cc
 	dc.w	$0020	;226ce
 	dc.w	$0040	;226d0
+lb_226d2:
 	dc.w	$0200	;226d2
 	dc.w	$0000	;226d4
 	dc.w	$0000	;226d6
@@ -63805,6 +63801,7 @@ lb_20240:
 	dc.w	$0030	;226ee
 	dc.w	$0000	;226f0
 	dc.w	$0040	;226f2
+lb_226f4:
 	dc.w	$0200	;226f4
 	dc.w	$0000	;226f6
 	dc.w	$0000	;226f8
@@ -63822,6 +63819,7 @@ lb_20240:
 	dc.w	$0040	;22710
 	dc.w	$0130	;22712
 	dc.w	$0040	;22714
+lb_22716:
 	dc.w	$0200	;22716
 	dc.w	$0000	;22718
 	dc.w	$0000	;2271a
@@ -63839,6 +63837,7 @@ lb_20240:
 	dc.w	$0020	;22732
 	dc.w	$0100	;22734
 	dc.w	$0040	;22736
+lb_22738:
 	dc.w	$0200	;22738
 	dc.w	$0000	;2273a
 	dc.w	$0000	;2273c
@@ -63856,6 +63855,7 @@ lb_20240:
 	dc.w	$0040	;22754
 	dc.w	$00c0	;22756
 	dc.w	$0040	;22758
+lb_2275a:
 	dc.w	$0200	;2275a
 	dc.w	$0000	;2275c
 	dc.w	$0000	;2275e
@@ -63873,6 +63873,7 @@ lb_20240:
 	dc.w	$0020	;22776
 	dc.w	$0090	;22778
 	dc.w	$0040	;2277a
+lb_2277c:
 	dc.w	$0200	;2277c
 	dc.w	$0000	;2277e
 	dc.w	$0000	;22780
@@ -63890,6 +63891,7 @@ lb_20240:
 	dc.w	$0040	;22798
 	dc.w	$0050	;2279a
 	dc.w	$0040	;2279c
+lb_2279e:
 	dc.w	$0200	;2279e
 	dc.w	$0000	;227a0
 	dc.w	$0000	;227a2
@@ -63907,6 +63909,7 @@ lb_20240:
 	dc.w	$0020	;227ba
 	dc.w	$0020	;227bc
 	dc.w	$0040	;227be
+lb_227c0:
 	dc.w	$030c	;227c0
 	dc.w	$0000	;227c2
 	dc.w	$c776	;227c4
@@ -63926,6 +63929,7 @@ lb_20240:
 	dc.w	$0038	;227e0
 	dc.w	$00d8	;227e2
 	dc.w	$0038	;227e4
+lb_227e6:
 	dc.w	$030c	;227e6
 	dc.w	$0000	;227e8
 	dc.w	$c776	;227ea
@@ -63945,6 +63949,7 @@ lb_20240:
 	dc.w	$0038	;22806
 	dc.w	$0068	;22808
 	dc.w	$0038	;2280a
+lb_2280c:
 	dc.w	$0308	;2280c
 	dc.w	$0000	;2280e
 	dc.w	$0000	;22810
@@ -63964,6 +63969,7 @@ lb_20240:
 	dc.w	$0030	;2282c
 	dc.w	$0140	;2282e
 	dc.w	$0030	;22830
+lb_22832:
 	dc.w	$0200	;22832
 	dc.w	$0000	;22834
 	dc.w	$0000	;22836
@@ -63983,6 +63989,7 @@ lb_20240:
 	dc.w	$0030	;22852
 	dc.w	$0100	;22854
 	dc.w	$0030	;22856
+lb_22858:
 	dc.w	$0200	;22858
 	dc.w	$0000	;2285a
 	dc.w	$0000	;2285c
@@ -64002,6 +64009,7 @@ lb_20240:
 	dc.w	$0030	;22878
 	dc.w	$0090	;2287a
 	dc.w	$0030	;2287c
+lb_2287e:
 	dc.w	$0200	;2287e
 	dc.w	$0000	;22880
 	dc.w	$0000	;22882
@@ -64021,6 +64029,7 @@ lb_20240:
 	dc.w	$0030	;2289e
 	dc.w	$0020	;228a0
 	dc.w	$0030	;228a2
+lb_228a4:
 	dc.w	$0308	;228a4
 	dc.w	$0000	;228a6
 	dc.w	$0000	;228a8
@@ -64040,6 +64049,7 @@ lb_20240:
 	dc.w	$0030	;228c4
 	dc.w	$0000	;228c6
 	dc.w	$0030	;228c8
+lb_228ca:
 	dc.w	$030c	;228ca
 	dc.w	$0000	;228cc
 	dc.w	$d2bf	;228ce
@@ -64059,681 +64069,346 @@ lb_20240:
 	dc.w	$0000	;228ea
 	dc.w	$0150	;228ec
 	dc.w	$0020	;228ee
+lb_228f0:
 	dc.w	$0151	;228f0
-	dc.w	$0002	;228f2
-	dc.w	$2e36	;228f4
-	dc.w	$0002	;228f6
-	dc.w	$2e5c	;228f8
-	dc.w	$0002	;228fa
-	dc.w	$2e82	;228fc
-	dc.w	$0002	;228fe
-	dc.w	$2ea8	;22900
-	dc.w	$0002	;22902
-	dc.w	$2ed6	;22904
-	dc.w	$0002	;22906
-	dc.w	$2efc	;22908
-	dc.w	$0002	;2290a
-	dc.w	$2f22	;2290c
-	dc.w	$0002	;2290e
-	dc.w	$2f48	;22910
-	dc.w	$0002	;22912
-	dc.w	$2f6e	;22914
-	dc.w	$0002	;22916
-	dc.w	$2f94	;22918
-	dc.w	$0002	;2291a
-	dc.w	$2fba	;2291c
-	dc.w	$0002	;2291e
-	dc.w	$2fe0	;22920
-	dc.w	$0002	;22922
-	dc.w	$3006	;22924
-	dc.w	$0002	;22926
-	dc.w	$302c	;22928
-	dc.w	$0002	;2292a
-	dc.w	$3052	;2292c
-	dc.w	$0002	;2292e
-	dc.w	$3078	;22930
-	dc.w	$0002	;22932
-	dc.w	$30a2	;22934
-	dc.w	$0002	;22936
-	dc.w	$30c8	;22938
-	dc.w	$0002	;2293a
-	dc.w	$30ee	;2293c
-	dc.w	$0002	;2293e
-	dc.w	$3114	;22940
-	dc.w	$0002	;22942
-	dc.w	$313a	;22944
-	dc.w	$0002	;22946
-	dc.w	$3160	;22948
-	dc.w	$0002	;2294a
-	dc.w	$3186	;2294c
-	dc.w	$0002	;2294e
-	dc.w	$31b0	;22950
-	dc.w	$0002	;22952
-	dc.w	$31d2	;22954
-	dc.w	$0002	;22956
-	dc.w	$31f4	;22958
-	dc.w	$0002	;2295a
-	dc.w	$321e	;2295c
-	dc.w	$0002	;2295e
-	dc.w	$3248	;22960
-	dc.w	$0002	;22962
-	dc.w	$326e	;22964
-	dc.w	$0002	;22966
-	dc.w	$3298	;22968
-	dc.w	$0002	;2296a
-	dc.w	$32be	;2296c
-	dc.w	$0002	;2296e
-	dc.w	$32e8	;22970
-	dc.w	$0002	;22972
-	dc.w	$330e	;22974
-	dc.w	$0002	;22976
-	dc.w	$3334	;22978
-	dc.w	$0002	;2297a
-	dc.w	$335a	;2297c
-	dc.w	$0002	;2297e
-	dc.w	$3380	;22980
-	dc.w	$0002	;22982
-	dc.w	$33a6	;22984
-	dc.w	$0002	;22986
-	dc.w	$33cc	;22988
-	dc.w	$0002	;2298a
-	dc.w	$33f2	;2298c
-	dc.w	$0002	;2298e
-	dc.w	$3418	;22990
-	dc.w	$0002	;22992
-	dc.w	$343e	;22994
-	dc.w	$0002	;22996
-	dc.w	$3464	;22998
-	dc.w	$0002	;2299a
-	dc.w	$348a	;2299c
-	dc.w	$0002	;2299e
-	dc.w	$34b0	;229a0
-	dc.w	$0002	;229a2
-	dc.w	$34d6	;229a4
-	dc.w	$0002	;229a6
-	dc.w	$34fc	;229a8
-	dc.w	$0002	;229aa
-	dc.w	$3522	;229ac
-	dc.w	$0002	;229ae
-	dc.w	$3548	;229b0
-	dc.w	$0002	;229b2
-	dc.w	$356e	;229b4
-	dc.w	$0002	;229b6
-	dc.w	$3594	;229b8
-	dc.w	$0002	;229ba
-	dc.w	$35ba	;229bc
-	dc.w	$0002	;229be
-	dc.w	$35dc	;229c0
-	dc.w	$0002	;229c2
-	dc.w	$3602	;229c4
-	dc.w	$0002	;229c6
-	dc.w	$362c	;229c8
-	dc.w	$0002	;229ca
-	dc.w	$3656	;229cc
-	dc.w	$0002	;229ce
-	dc.w	$367c	;229d0
-	dc.w	$0002	;229d2
-	dc.w	$36aa	;229d4
-	dc.w	$0002	;229d6
-	dc.w	$36d0	;229d8
-	dc.w	$0002	;229da
-	dc.w	$36f6	;229dc
-	dc.w	$0002	;229de
-	dc.w	$371c	;229e0
-	dc.w	$0002	;229e2
-	dc.w	$3742	;229e4
-	dc.w	$0002	;229e6
-	dc.w	$3768	;229e8
-	dc.w	$0002	;229ea
-	dc.w	$378e	;229ec
-	dc.w	$0002	;229ee
-	dc.w	$37b4	;229f0
-	dc.w	$0002	;229f2
-	dc.w	$37da	;229f4
-	dc.w	$0002	;229f6
-	dc.w	$3800	;229f8
-	dc.w	$0002	;229fa
-	dc.w	$3826	;229fc
-	dc.w	$0002	;229fe
-	dc.w	$384c	;22a00
-	dc.w	$0002	;22a02
-	dc.w	$3872	;22a04
-	dc.w	$0002	;22a06
-	dc.w	$38a0	;22a08
-	dc.w	$0002	;22a0a
-	dc.w	$38ce	;22a0c
-	dc.w	$0002	;22a0e
-	dc.w	$38f4	;22a10
-	dc.w	$0002	;22a12
-	dc.w	$391a	;22a14
-	dc.w	$0002	;22a16
-	dc.w	$3940	;22a18
-	dc.w	$0002	;22a1a
-	dc.w	$3966	;22a1c
-	dc.w	$0002	;22a1e
-	dc.w	$398c	;22a20
-	dc.w	$0002	;22a22
-	dc.w	$39b2	;22a24
-	dc.w	$0002	;22a26
-	dc.w	$39d8	;22a28
-	dc.w	$0002	;22a2a
-	dc.w	$39fe	;22a2c
-	dc.w	$0002	;22a2e
-	dc.w	$3a24	;22a30
-	dc.w	$0002	;22a32
-	dc.w	$3a4a	;22a34
-	dc.w	$0002	;22a36
-	dc.w	$3a70	;22a38
-	dc.w	$0002	;22a3a
-	dc.w	$3a96	;22a3c
-	dc.w	$0002	;22a3e
-	dc.w	$3abc	;22a40
-	dc.w	$0002	;22a42
-	dc.w	$3ae2	;22a44
-	dc.w	$0002	;22a46
-	dc.w	$3b08	;22a48
-	dc.w	$0002	;22a4a
-	dc.w	$3b2e	;22a4c
-	dc.w	$0002	;22a4e
-	dc.w	$3b54	;22a50
-	dc.w	$0002	;22a52
-	dc.w	$3b7a	;22a54
-	dc.w	$0002	;22a56
-	dc.w	$3ba0	;22a58
-	dc.w	$0002	;22a5a
-	dc.w	$3bc6	;22a5c
-	dc.w	$0002	;22a5e
-	dc.w	$3bec	;22a60
-	dc.w	$0002	;22a62
-	dc.w	$3c12	;22a64
-	dc.w	$0002	;22a66
-	dc.w	$3c38	;22a68
-	dc.w	$0002	;22a6a
-	dc.w	$3c5e	;22a6c
-	dc.w	$0002	;22a6e
-	dc.w	$3c84	;22a70
-	dc.w	$0002	;22a72
-	dc.w	$3caa	;22a74
-	dc.w	$0002	;22a76
-	dc.w	$3cd0	;22a78
-	dc.w	$0002	;22a7a
-	dc.w	$3cf6	;22a7c
-	dc.w	$0002	;22a7e
-	dc.w	$3d1c	;22a80
-	dc.w	$0002	;22a82
-	dc.w	$3d42	;22a84
-	dc.w	$0002	;22a86
-	dc.w	$3d68	;22a88
-	dc.w	$0002	;22a8a
-	dc.w	$3d8e	;22a8c
-	dc.w	$0002	;22a8e
-	dc.w	$3db4	;22a90
-	dc.w	$0002	;22a92
-	dc.w	$3dda	;22a94
-	dc.w	$0002	;22a96
-	dc.w	$3e00	;22a98
-	dc.w	$0002	;22a9a
-	dc.w	$3e2a	;22a9c
-	dc.w	$0002	;22a9e
-	dc.w	$3e54	;22aa0
-	dc.w	$0002	;22aa2
-	dc.w	$3e7a	;22aa4
-	dc.w	$0002	;22aa6
-	dc.w	$3ea0	;22aa8
-	dc.w	$0002	;22aaa
-	dc.w	$3ec6	;22aac
-	dc.w	$0002	;22aae
-	dc.w	$3eec	;22ab0
-	dc.w	$0002	;22ab2
-	dc.w	$3f12	;22ab4
-	dc.w	$0002	;22ab6
-	dc.w	$3f38	;22ab8
-	dc.w	$0002	;22aba
-	dc.w	$3f5e	;22abc
-	dc.w	$0002	;22abe
-	dc.w	$3f84	;22ac0
-	dc.w	$0002	;22ac2
-	dc.w	$3fae	;22ac4
-	dc.w	$0002	;22ac6
-	dc.w	$3fd4	;22ac8
-	dc.w	$0002	;22aca
-	dc.w	$3ffa	;22acc
-	dc.w	$0002	;22ace
-	dc.w	$4024	;22ad0
-	dc.w	$0002	;22ad2
-	dc.w	$404a	;22ad4
-	dc.w	$0002	;22ad6
-	dc.w	$4070	;22ad8
-	dc.w	$0002	;22ada
-	dc.w	$4096	;22adc
-	dc.w	$0002	;22ade
-	dc.w	$40bc	;22ae0
-	dc.w	$0002	;22ae2
-	dc.w	$40e2	;22ae4
-	dc.w	$0002	;22ae6
-	dc.w	$4108	;22ae8
-	dc.w	$0002	;22aea
-	dc.w	$412e	;22aec
-	dc.w	$0002	;22aee
-	dc.w	$4154	;22af0
-	dc.w	$0002	;22af2
-	dc.w	$417a	;22af4
-	dc.w	$0002	;22af6
-	dc.w	$41a0	;22af8
-	dc.w	$0002	;22afa
-	dc.w	$41c6	;22afc
-	dc.w	$0002	;22afe
-	dc.w	$41ec	;22b00
-	dc.w	$0002	;22b02
-	dc.w	$4212	;22b04
-	dc.w	$0002	;22b06
-	dc.w	$4238	;22b08
-	dc.w	$0002	;22b0a
-	dc.w	$425e	;22b0c
-	dc.w	$0002	;22b0e
-	dc.w	$4284	;22b10
-	dc.w	$0002	;22b12
-	dc.w	$42aa	;22b14
-	dc.w	$0002	;22b16
-	dc.w	$42d0	;22b18
-	dc.w	$0002	;22b1a
-	dc.w	$42f6	;22b1c
-	dc.w	$0002	;22b1e
-	dc.w	$431c	;22b20
-	dc.w	$0002	;22b22
-	dc.w	$4342	;22b24
-	dc.w	$0002	;22b26
-	dc.w	$4368	;22b28
-	dc.w	$0002	;22b2a
-	dc.w	$4392	;22b2c
-	dc.w	$0002	;22b2e
-	dc.w	$43bc	;22b30
-	dc.w	$0002	;22b32
-	dc.w	$43e2	;22b34
-	dc.w	$0002	;22b36
-	dc.w	$4408	;22b38
-	dc.w	$0002	;22b3a
-	dc.w	$442e	;22b3c
-	dc.w	$0002	;22b3e
-	dc.w	$4454	;22b40
-	dc.w	$0002	;22b42
-	dc.w	$4476	;22b44
-	dc.w	$0002	;22b46
-	dc.w	$449c	;22b48
-	dc.w	$0002	;22b4a
-	dc.w	$44c2	;22b4c
-	dc.w	$0002	;22b4e
-	dc.w	$44e4	;22b50
-	dc.w	$0002	;22b52
-	dc.w	$450e	;22b54
-	dc.w	$0002	;22b56
-	dc.w	$4538	;22b58
-	dc.w	$0002	;22b5a
-	dc.w	$455a	;22b5c
-	dc.w	$0002	;22b5e
-	dc.w	$457c	;22b60
-	dc.w	$0002	;22b62
-	dc.w	$45a2	;22b64
-	dc.w	$0002	;22b66
-	dc.w	$45c8	;22b68
-	dc.w	$0002	;22b6a
-	dc.w	$45ee	;22b6c
-	dc.w	$0002	;22b6e
-	dc.w	$4610	;22b70
-	dc.w	$0002	;22b72
-	dc.w	$4632	;22b74
-	dc.w	$0002	;22b76
-	dc.w	$4658	;22b78
-	dc.w	$0002	;22b7a
-	dc.w	$467e	;22b7c
-	dc.w	$0002	;22b7e
-	dc.w	$46a0	;22b80
-	dc.w	$0002	;22b82
-	dc.w	$46c2	;22b84
-	dc.w	$0002	;22b86
-	dc.w	$46e4	;22b88
-	dc.w	$0002	;22b8a
-	dc.w	$4706	;22b8c
-	dc.w	$0002	;22b8e
-	dc.w	$4730	;22b90
-	dc.w	$0002	;22b92
-	dc.w	$475a	;22b94
-	dc.w	$0002	;22b96
-	dc.w	$477c	;22b98
-	dc.w	$0002	;22b9a
-	dc.w	$479e	;22b9c
-	dc.w	$0002	;22b9e
-	dc.w	$47c8	;22ba0
-	dc.w	$0002	;22ba2
-	dc.w	$47f2	;22ba4
-	dc.w	$0002	;22ba6
-	dc.w	$4814	;22ba8
-	dc.w	$0002	;22baa
-	dc.w	$4836	;22bac
-	dc.w	$0002	;22bae
-	dc.w	$485c	;22bb0
-	dc.w	$0002	;22bb2
-	dc.w	$4886	;22bb4
-	dc.w	$0002	;22bb6
-	dc.w	$48ac	;22bb8
-	dc.w	$0002	;22bba
-	dc.w	$48d2	;22bbc
-	dc.w	$0002	;22bbe
-	dc.w	$48f8	;22bc0
-	dc.w	$0002	;22bc2
-	dc.w	$491e	;22bc4
-	dc.w	$0002	;22bc6
-	dc.w	$4944	;22bc8
-	dc.w	$0002	;22bca
-	dc.w	$496a	;22bcc
-	dc.w	$0002	;22bce
-	dc.w	$4990	;22bd0
-	dc.w	$0002	;22bd2
-	dc.w	$49b6	;22bd4
-	dc.w	$0002	;22bd6
-	dc.w	$49dc	;22bd8
-	dc.w	$0002	;22bda
-	dc.w	$4a02	;22bdc
-	dc.w	$0002	;22bde
-	dc.w	$4a28	;22be0
-	dc.w	$0002	;22be2
-	dc.w	$4a4e	;22be4
-	dc.w	$0002	;22be6
-	dc.w	$4a74	;22be8
-	dc.w	$0002	;22bea
-	dc.w	$4a9a	;22bec
-	dc.w	$0002	;22bee
-	dc.w	$4ac0	;22bf0
-	dc.w	$0002	;22bf2
-	dc.w	$4ae2	;22bf4
-	dc.w	$0002	;22bf6
-	dc.w	$4b04	;22bf8
-	dc.w	$0002	;22bfa
-	dc.w	$4b2a	;22bfc
-	dc.w	$0002	;22bfe
-	dc.w	$4b50	;22c00
-	dc.w	$0002	;22c02
-	dc.w	$4b76	;22c04
-	dc.w	$0002	;22c06
-	dc.w	$4b9c	;22c08
-	dc.w	$0002	;22c0a
-	dc.w	$4bc2	;22c0c
-	dc.w	$0002	;22c0e
-	dc.w	$4be8	;22c10
-	dc.w	$0002	;22c12
-	dc.w	$4c0e	;22c14
-	dc.w	$0002	;22c16
-	dc.w	$4c34	;22c18
-	dc.w	$0002	;22c1a
-	dc.w	$4c5a	;22c1c
-	dc.w	$0002	;22c1e
-	dc.w	$4c80	;22c20
-	dc.w	$0002	;22c22
-	dc.w	$4ca6	;22c24
-	dc.w	$0002	;22c26
-	dc.w	$4cd0	;22c28
-	dc.w	$0002	;22c2a
-	dc.w	$4cfa	;22c2c
-	dc.w	$0002	;22c2e
-	dc.w	$4d1c	;22c30
-	dc.w	$0002	;22c32
-	dc.w	$4d3e	;22c34
-	dc.w	$0002	;22c36
-	dc.w	$4d64	;22c38
-	dc.w	$0002	;22c3a
-	dc.w	$4d8a	;22c3c
-	dc.w	$0002	;22c3e
-	dc.w	$4db0	;22c40
-	dc.w	$0002	;22c42
-	dc.w	$4dda	;22c44
-	dc.w	$0002	;22c46
-	dc.w	$4e04	;22c48
-	dc.w	$0002	;22c4a
-	dc.w	$4e2a	;22c4c
-	dc.w	$0002	;22c4e
-	dc.w	$4e50	;22c50
-	dc.w	$0002	;22c52
-	dc.w	$4e76	;22c54
-	dc.w	$0002	;22c56
-	dc.w	$4e9c	;22c58
-	dc.w	$0002	;22c5a
-	dc.w	$4ec2	;22c5c
-	dc.w	$0002	;22c5e
-	dc.w	$4ee8	;22c60
-	dc.w	$0002	;22c62
-	dc.w	$4f0e	;22c64
-	dc.w	$0002	;22c66
-	dc.w	$4f34	;22c68
-	dc.w	$0002	;22c6a
-	dc.w	$4f56	;22c6c
-	dc.w	$0002	;22c6e
-	dc.w	$4f78	;22c70
-	dc.w	$0002	;22c72
-	dc.w	$4f9e	;22c74
-	dc.w	$0002	;22c76
-	dc.w	$4fc4	;22c78
-	dc.w	$0002	;22c7a
-	dc.w	$4fea	;22c7c
-	dc.w	$0002	;22c7e
-	dc.w	$5010	;22c80
-	dc.w	$0002	;22c82
-	dc.w	$5036	;22c84
-	dc.w	$0002	;22c86
-	dc.w	$505c	;22c88
-	dc.w	$0002	;22c8a
-	dc.w	$507e	;22c8c
-	dc.w	$0002	;22c8e
-	dc.w	$50a4	;22c90
-	dc.w	$0002	;22c92
-	dc.w	$50ca	;22c94
-	dc.w	$0002	;22c96
-	dc.w	$50f4	;22c98
-	dc.w	$0002	;22c9a
-	dc.w	$511e	;22c9c
-	dc.w	$0002	;22c9e
-	dc.w	$5140	;22ca0
-	dc.w	$0002	;22ca2
-	dc.w	$5162	;22ca4
-	dc.w	$0002	;22ca6
-	dc.w	$5188	;22ca8
-	dc.w	$0002	;22caa
-	dc.w	$51ae	;22cac
-	dc.w	$0002	;22cae
-	dc.w	$51d4	;22cb0
-	dc.w	$0002	;22cb2
-	dc.w	$51fa	;22cb4
-	dc.w	$0002	;22cb6
-	dc.w	$5220	;22cb8
-	dc.w	$0002	;22cba
-	dc.w	$5246	;22cbc
-	dc.w	$0002	;22cbe
-	dc.w	$526c	;22cc0
-	dc.w	$0002	;22cc2
-	dc.w	$5292	;22cc4
-	dc.w	$0002	;22cc6
-	dc.w	$52b8	;22cc8
-	dc.w	$0002	;22cca
-	dc.w	$52de	;22ccc
-	dc.w	$0002	;22cce
-	dc.w	$5304	;22cd0
-	dc.w	$0002	;22cd2
-	dc.w	$532a	;22cd4
-	dc.w	$0002	;22cd6
-	dc.w	$5350	;22cd8
-	dc.w	$0002	;22cda
-	dc.w	$5376	;22cdc
-	dc.w	$0002	;22cde
-	dc.w	$539c	;22ce0
-	dc.w	$0002	;22ce2
-	dc.w	$53c2	;22ce4
-	dc.w	$0002	;22ce6
-	dc.w	$53e8	;22ce8
-	dc.w	$0002	;22cea
-	dc.w	$540e	;22cec
-	dc.w	$0002	;22cee
-	dc.w	$5434	;22cf0
-	dc.w	$0002	;22cf2
-	dc.w	$545a	;22cf4
-	dc.w	$0002	;22cf6
-	dc.w	$5480	;22cf8
-	dc.w	$0002	;22cfa
-	dc.w	$54a6	;22cfc
-	dc.w	$0002	;22cfe
-	dc.w	$54cc	;22d00
-	dc.w	$0002	;22d02
-	dc.w	$54f2	;22d04
-	dc.w	$0002	;22d06
-	dc.w	$5518	;22d08
-	dc.w	$0002	;22d0a
-	dc.w	$553e	;22d0c
-	dc.w	$0002	;22d0e
-	dc.w	$5564	;22d10
-	dc.w	$0002	;22d12
-	dc.w	$5592	;22d14
-	dc.w	$0002	;22d16
-	dc.w	$55c0	;22d18
-	dc.w	$0002	;22d1a
-	dc.w	$55e6	;22d1c
-	dc.w	$0002	;22d1e
-	dc.w	$560c	;22d20
-	dc.w	$0002	;22d22
-	dc.w	$5632	;22d24
-	dc.w	$0002	;22d26
-	dc.w	$5658	;22d28
-	dc.w	$0002	;22d2a
-	dc.w	$567e	;22d2c
-	dc.w	$0002	;22d2e
-	dc.w	$56a4	;22d30
-	dc.w	$0002	;22d32
-	dc.w	$56ce	;22d34
-	dc.w	$0002	;22d36
-	dc.w	$56f8	;22d38
-	dc.w	$0002	;22d3a
-	dc.w	$571e	;22d3c
-	dc.w	$0002	;22d3e
-	dc.w	$5744	;22d40
-	dc.w	$0002	;22d42
-	dc.w	$576a	;22d44
-	dc.w	$0002	;22d46
-	dc.w	$578c	;22d48
-	dc.w	$0002	;22d4a
-	dc.w	$57ae	;22d4c
-	dc.w	$0002	;22d4e
-	dc.w	$57d4	;22d50
-	dc.w	$0002	;22d52
-	dc.w	$57f6	;22d54
-	dc.w	$0002	;22d56
-	dc.w	$5818	;22d58
-	dc.w	$0002	;22d5a
-	dc.w	$583a	;22d5c
-	dc.w	$0002	;22d5e
-	dc.w	$585c	;22d60
-	dc.w	$0002	;22d62
-	dc.w	$5882	;22d64
-	dc.w	$0002	;22d66
-	dc.w	$58a4	;22d68
-	dc.w	$0002	;22d6a
-	dc.w	$58c6	;22d6c
-	dc.w	$0002	;22d6e
-	dc.w	$58f0	;22d70
-	dc.w	$0002	;22d72
-	dc.w	$591a	;22d74
-	dc.w	$0002	;22d76
-	dc.w	$593c	;22d78
-	dc.w	$0002	;22d7a
-	dc.w	$595e	;22d7c
-	dc.w	$0002	;22d7e
-	dc.w	$5980	;22d80
-	dc.w	$0002	;22d82
-	dc.w	$59a2	;22d84
-	dc.w	$0002	;22d86
-	dc.w	$59c8	;22d88
-	dc.w	$0002	;22d8a
-	dc.w	$59ee	;22d8c
-	dc.w	$0002	;22d8e
-	dc.w	$5a14	;22d90
-	dc.w	$0002	;22d92
-	dc.w	$5a3a	;22d94
-	dc.w	$0002	;22d96
-	dc.w	$5a60	;22d98
-	dc.w	$0002	;22d9a
-	dc.w	$5a86	;22d9c
-	dc.w	$0002	;22d9e
-	dc.w	$5aa8	;22da0
-	dc.w	$0002	;22da2
-	dc.w	$5aca	;22da4
-	dc.w	$0002	;22da6
-	dc.w	$5aec	;22da8
-	dc.w	$0002	;22daa
-	dc.w	$5b12	;22dac
-	dc.w	$0002	;22dae
-	dc.w	$5b34	;22db0
-	dc.w	$0002	;22db2
-	dc.w	$5b56	;22db4
-	dc.w	$0002	;22db6
-	dc.w	$5b7c	;22db8
-	dc.w	$0002	;22dba
-	dc.w	$5b9e	;22dbc
-	dc.w	$0002	;22dbe
-	dc.w	$5bc8	;22dc0
-	dc.w	$0002	;22dc2
-	dc.w	$5bee	;22dc4
-	dc.w	$0002	;22dc6
-	dc.w	$5c10	;22dc8
-	dc.w	$0002	;22dca
-	dc.w	$5c36	;22dcc
-	dc.w	$0002	;22dce
-	dc.w	$5c5c	;22dd0
-	dc.w	$0002	;22dd2
-	dc.w	$5c7e	;22dd4
-	dc.w	$0002	;22dd6
-	dc.w	$5ca4	;22dd8
-	dc.w	$0002	;22dda
-	dc.w	$5cca	;22ddc
-	dc.w	$0002	;22dde
-	dc.w	$5cf0	;22de0
-	dc.w	$0002	;22de2
-	dc.w	$5d16	;22de4
-	dc.w	$0002	;22de6
-	dc.w	$5d3c	;22de8
-	dc.w	$0002	;22dea
-	dc.w	$5d5e	;22dec
-	dc.w	$0002	;22dee
-	dc.w	$5d80	;22df0
-	dc.w	$0002	;22df2
-	dc.w	$5da2	;22df4
-	dc.w	$0002	;22df6
-	dc.w	$5dc8	;22df8
-	dc.w	$0002	;22dfa
-	dc.w	$5dea	;22dfc
-	dc.w	$0002	;22dfe
-	dc.w	$5e0c	;22e00
-	dc.w	$0002	;22e02
-	dc.w	$5e2e	;22e04
-	dc.w	$0002	;22e06
-	dc.w	$5e50	;22e08
-	dc.w	$0002	;22e0a
-	dc.w	$5e72	;22e0c
-	dc.w	$0002	;22e0e
-	dc.w	$5e98	;22e10
-	dc.w	$0002	;22e12
-	dc.w	$5ebe	;22e14
-	dc.w	$0002	;22e16
-	dc.w	$5ee4	;22e18
-	dc.w	$0002	;22e1a
-	dc.w	$5f0a	;22e1c
-	dc.w	$0002	;22e1e
-	dc.w	$5f34	;22e20
-	dc.w	$0002	;22e22
-	dc.w	$5f56	;22e24
-	dc.w	$0002	;22e26
-	dc.w	$5f7c	;22e28
-	dc.w	$0002	;22e2a
-	dc.w	$5f9e	;22e2c
-	dc.w	$0002	;22e2e
-	dc.w	$5fc4	;22e30
-	dc.w	$0002	;22e32
-	dc.w	$5fe6	;22e34
+	dc.l	lb_22e36	;228f2
+	dc.l	lb_22e5c	;228f6
+	dc.l	lb_22e82	;228fa
+	dc.l	lb_22ea8	;228fe
+	dc.l	lb_22ed6	;22902
+	dc.l	lb_22efc	;22906
+	dc.l	lb_22f22	;2290a
+	dc.l	lb_22f48	;2290e
+	dc.l	lb_22f6e	;22912
+	dc.l	lb_22f94	;22916
+	dc.l	lb_22fba	;2291a
+	dc.l	lb_22fe0	;2291e
+	dc.l	lb_23006	;22922
+	dc.l	lb_2302c	;22926
+	dc.l	lb_23052	;2292a
+	dc.l	lb_23078	;2292e
+	dc.l	lb_230a2	;22932
+	dc.l	lb_230c8	;22936
+	dc.l	lb_230ee	;2293a
+	dc.l	lb_23114	;2293e
+	dc.l	lb_2313a	;22942
+	dc.l	lb_23160	;22946
+	dc.l	lb_23186	;2294a
+	dc.l	lb_231b0	;2294e
+	dc.l	lb_231d2	;22952
+	dc.l	lb_231f4	;22956
+	dc.l	lb_2321e	;2295a
+	dc.l	lb_23248	;2295e
+	dc.l	lb_2326e	;22962
+	dc.l	lb_23298	;22966
+	dc.l	lb_232be	;2296a
+	dc.l	lb_232e8	;2296e
+	dc.l	lb_2330e	;22972
+	dc.l	lb_23334	;22976
+	dc.l	lb_2335a	;2297a
+	dc.l	lb_23380	;2297e
+	dc.l	lb_233a6	;22982
+	dc.l	lb_233cc	;22986
+	dc.l	lb_233f2	;2298a
+	dc.l	lb_23418	;2298e
+	dc.l	lb_2343e	;22992
+	dc.l	lb_23464	;22996
+	dc.l	lb_2348a	;2299a
+	dc.l	lb_234b0	;2299e
+	dc.l	lb_234d6	;229a2
+	dc.l	lb_234fc	;229a6
+	dc.l	lb_23522	;229aa
+	dc.l	lb_23548	;229ae
+	dc.l	lb_2356e	;229b2
+	dc.l	lb_23594	;229b6
+	dc.l	lb_235ba	;229ba
+	dc.l	lb_235dc	;229be
+	dc.l	lb_23602	;229c2
+	dc.l	lb_2362c	;229c6
+	dc.l	lb_23656	;229ca
+	dc.l	lb_2367c	;229ce
+	dc.l	lb_236aa	;229d2
+	dc.l	lb_236d0	;229d6
+	dc.l	lb_236f6	;229da
+	dc.l	lb_2371c	;229de
+	dc.l	lb_23742	;229e2
+	dc.l	lb_23768	;229e6
+	dc.l	lb_2378e	;229ea
+	dc.l	lb_237b4	;229ee
+	dc.l	lb_237da	;229f2
+	dc.l	lb_23800	;229f6
+	dc.l	lb_23826	;229fa
+	dc.l	lb_2384c	;229fe
+	dc.l	lb_23872	;22a02
+	dc.l	lb_238a0	;22a06
+	dc.l	lb_238ce	;22a0a
+	dc.l	lb_238f4	;22a0e
+	dc.l	lb_2391a	;22a12
+	dc.l	lb_23940	;22a16
+	dc.l	lb_23966	;22a1a
+	dc.l	lb_2398c	;22a1e
+	dc.l	lb_239b2	;22a22
+	dc.l	lb_239d8	;22a26
+	dc.l	lb_239fe	;22a2a
+	dc.l	lb_23a24	;22a2e
+	dc.l	lb_23a4a	;22a32
+	dc.l	lb_23a70	;22a36
+	dc.l	lb_23a96	;22a3a
+	dc.l	lb_23abc	;22a3e
+	dc.l	lb_23ae2	;22a42
+	dc.l	lb_23b08	;22a46
+	dc.l	lb_23b2e	;22a4a
+	dc.l	lb_23b54	;22a4e
+	dc.l	lb_23b7a	;22a52
+	dc.l	lb_23ba0	;22a56
+	dc.l	lb_23bc6	;22a5a
+	dc.l	lb_23bec	;22a5e
+	dc.l	lb_23c12	;22a62
+	dc.l	lb_23c38	;22a66
+	dc.l	lb_23c5e	;22a6a
+	dc.l	lb_23c84	;22a6e
+	dc.l	lb_23caa	;22a72
+	dc.l	lb_23cd0	;22a76
+	dc.l	lb_23cf6	;22a7a
+	dc.l	lb_23d1c	;22a7e
+	dc.l	lb_23d42	;22a82
+	dc.l	lb_23d68	;22a86
+	dc.l	lb_23d8e	;22a8a
+	dc.l	lb_23db4	;22a8e
+	dc.l	lb_23dda	;22a92
+	dc.l	lb_23e00	;22a96
+	dc.l	lb_23e2a	;22a9a
+	dc.l	lb_23e54	;22a9e
+	dc.l	lb_23e7a	;22aa2
+	dc.l	lb_23ea0	;22aa6
+	dc.l	lb_23ec6	;22aaa
+	dc.l	lb_23eec	;22aae
+	dc.l	lb_23f12	;22ab2
+	dc.l	lb_23f38	;22ab6
+	dc.l	lb_23f5e	;22aba
+	dc.l	lb_23f84	;22abe
+	dc.l	lb_23fae	;22ac2
+	dc.l	lb_23fd4	;22ac6
+	dc.l	lb_23ffa	;22aca
+	dc.l	lb_24024	;22ace
+	dc.l	lb_2404a	;22ad2
+	dc.l	lb_24070	;22ad6
+	dc.l	lb_24096	;22ada
+	dc.l	lb_240bc	;22ade
+	dc.l	lb_240e2	;22ae2
+	dc.l	lb_24108	;22ae6
+	dc.l	lb_2412e	;22aea
+	dc.l	lb_24154	;22aee
+	dc.l	lb_2417a	;22af2
+	dc.l	lb_241a0	;22af6
+	dc.l	lb_241c6	;22afa
+	dc.l	lb_241ec	;22afe
+	dc.l	lb_24212	;22b02
+	dc.l	lb_24238	;22b06
+	dc.l	lb_2425e	;22b0a
+	dc.l	lb_24284	;22b0e
+	dc.l	lb_242aa	;22b12
+	dc.l	lb_242d0	;22b16
+	dc.l	lb_242f6	;22b1a
+	dc.l	lb_2431c	;22b1e
+	dc.l	lb_24342	;22b22
+	dc.l	lb_24368	;22b26
+	dc.l	lb_24392	;22b2a
+	dc.l	lb_243bc	;22b2e
+	dc.l	lb_243e2	;22b32
+	dc.l	lb_24408	;22b36
+	dc.l	lb_2442e	;22b3a
+	dc.l	lb_24454	;22b3e
+	dc.l	lb_24476	;22b42
+	dc.l	lb_2449c	;22b46
+	dc.l	lb_244c2	;22b4a
+	dc.l	lb_244e4	;22b4e
+	dc.l	lb_2450e	;22b52
+	dc.l	lb_24538	;22b56
+	dc.l	lb_2455a	;22b5a
+	dc.l	lb_2457c	;22b5e
+	dc.l	lb_245a2	;22b62
+	dc.l	lb_245c8	;22b66
+	dc.l	lb_245ee	;22b6a
+	dc.l	lb_24610	;22b6e
+	dc.l	lb_24632	;22b72
+	dc.l	lb_24658	;22b76
+	dc.l	lb_2467e	;22b7a
+	dc.l	lb_246a0	;22b7e
+	dc.l	lb_246c2	;22b82
+	dc.l	lb_246e4	;22b86
+	dc.l	lb_24706	;22b8a
+	dc.l	lb_24730	;22b8e
+	dc.l	lb_2475a	;22b92
+	dc.l	lb_2477c	;22b96
+	dc.l	lb_2479e	;22b9a
+	dc.l	lb_247c8	;22b9e
+	dc.l	lb_247f2	;22ba2
+	dc.l	lb_24814	;22ba6
+	dc.l	lb_24836	;22baa
+	dc.l	lb_2485c	;22bae
+	dc.l	lb_24886	;22bb2
+	dc.l	lb_248ac	;22bb6
+	dc.l	lb_248d2	;22bba
+	dc.l	lb_248f8	;22bbe
+	dc.l	lb_2491e	;22bc2
+	dc.l	lb_24944	;22bc6
+	dc.l	lb_2496a	;22bca
+	dc.l	lb_24990	;22bce
+	dc.l	lb_249b6	;22bd2
+	dc.l	lb_249dc	;22bd6
+	dc.l	lb_24a02	;22bda
+	dc.l	lb_24a28	;22bde
+	dc.l	lb_24a4e	;22be2
+	dc.l	lb_24a74	;22be6
+	dc.l	lb_24a9a	;22bea
+	dc.l	lb_24ac0	;22bee
+	dc.l	lb_24ae2	;22bf2
+	dc.l	lb_24b04	;22bf6
+	dc.l	lb_24b2a	;22bfa
+	dc.l	lb_24b50	;22bfe
+	dc.l	lb_24b76	;22c02
+	dc.l	lb_24b9c	;22c06
+	dc.l	lb_24bc2	;22c0a
+	dc.l	lb_24be8	;22c0e
+	dc.l	lb_24c0e	;22c12
+	dc.l	lb_24c34	;22c16
+	dc.l	lb_24c5a	;22c1a
+	dc.l	lb_24c80	;22c1e
+	dc.l	lb_24ca6	;22c22
+	dc.l	lb_24cd0	;22c26
+	dc.l	lb_24cfa	;22c2a
+	dc.l	lb_24d1c	;22c2e
+	dc.l	lb_24d3e	;22c32
+	dc.l	lb_24d64	;22c36
+	dc.l	lb_24d8a	;22c3a
+	dc.l	lb_24db0	;22c3e
+	dc.l	lb_24dda	;22c42
+	dc.l	lb_24e04	;22c46
+	dc.l	lb_24e2a	;22c4a
+	dc.l	lb_24e50	;22c4e
+	dc.l	lb_24e76	;22c52
+	dc.l	lb_24e9c	;22c56
+	dc.l	lb_24ec2	;22c5a
+	dc.l	lb_24ee8	;22c5e
+	dc.l	lb_24f0e	;22c62
+	dc.l	lb_24f34	;22c66
+	dc.l	lb_24f56	;22c6a
+	dc.l	lb_24f78	;22c6e
+	dc.l	lb_24f9e	;22c72
+	dc.l	lb_24fc4	;22c76
+	dc.l	lb_24fea	;22c7a
+	dc.l	lb_25010	;22c7e
+	dc.l	lb_25036	;22c82
+	dc.l	lb_2505c	;22c86
+	dc.l	lb_2507e	;22c8a
+	dc.l	lb_250a4	;22c8e
+	dc.l	lb_250ca	;22c92
+	dc.l	lb_250f4	;22c96
+	dc.l	lb_2511e	;22c9a
+	dc.l	lb_25140	;22c9e
+	dc.l	lb_25162	;22ca2
+	dc.l	lb_25188	;22ca6
+	dc.l	lb_251ae	;22caa
+	dc.l	lb_251d4	;22cae
+	dc.l	lb_251fa	;22cb2
+	dc.l	lb_25220	;22cb6
+	dc.l	lb_25246	;22cba
+	dc.l	lb_2526c	;22cbe
+	dc.l	lb_25292	;22cc2
+	dc.l	lb_252b8	;22cc6
+	dc.l	lb_252de	;22cca
+	dc.l	lb_25304	;22cce
+	dc.l	lb_2532a	;22cd2
+	dc.l	lb_25350	;22cd6
+	dc.l	lb_25376	;22cda
+	dc.l	lb_2539c	;22cde
+	dc.l	lb_253c2	;22ce2
+	dc.l	lb_253e8	;22ce6
+	dc.l	lb_2540e	;22cea
+	dc.l	lb_25434	;22cee
+	dc.l	lb_2545a	;22cf2
+	dc.l	lb_25480	;22cf6
+	dc.l	lb_254a6	;22cfa
+	dc.l	lb_254cc	;22cfe
+	dc.l	lb_254f2	;22d02
+	dc.l	lb_25518	;22d06
+	dc.l	lb_2553e	;22d0a
+	dc.l	lb_25564	;22d0e
+	dc.l	lb_25592	;22d12
+	dc.l	lb_255c0	;22d16
+	dc.l	lb_255e6	;22d1a
+	dc.l	lb_2560c	;22d1e
+	dc.l	lb_25632	;22d22
+	dc.l	lb_25658	;22d26
+	dc.l	lb_2567e	;22d2a
+	dc.l	lb_256a4	;22d2e
+	dc.l	lb_256ce	;22d32
+	dc.l	lb_256f8	;22d36
+	dc.l	lb_2571e	;22d3a
+	dc.l	lb_25744	;22d3e
+	dc.l	lb_2576a	;22d42
+	dc.l	lb_2578c	;22d46
+	dc.l	lb_257ae	;22d4a
+	dc.l	lb_257d4	;22d4e
+	dc.l	lb_257f6	;22d52
+	dc.l	lb_25818	;22d56
+	dc.l	lb_2583a	;22d5a
+	dc.l	lb_2585c	;22d5e
+	dc.l	lb_25882	;22d62
+	dc.l	lb_258a4	;22d66
+	dc.l	lb_258c6	;22d6a
+	dc.l	lb_258f0	;22d6e
+	dc.l	lb_2591a	;22d72
+	dc.l	lb_2593c	;22d76
+	dc.l	lb_2595e	;22d7a
+	dc.l	lb_25980	;22d7e
+	dc.l	lb_259a2	;22d82
+	dc.l	lb_259c8	;22d86
+	dc.l	lb_259ee	;22d8a
+	dc.l	lb_25a14	;22d8e
+	dc.l	lb_25a3a	;22d92
+	dc.l	lb_25a60	;22d96
+	dc.l	lb_25a86	;22d9a
+	dc.l	lb_25aa8	;22d9e
+	dc.l	lb_25aca	;22da2
+	dc.l	lb_25aec	;22da6
+	dc.l	lb_25b12	;22daa
+	dc.l	lb_25b34	;22dae
+	dc.l	lb_25b56	;22db2
+	dc.l	lb_25b7c	;22db6
+	dc.l	lb_25b9e	;22dba
+	dc.l	lb_25bc8	;22dbe
+	dc.l	lb_25bee	;22dc2
+	dc.l	lb_25c10	;22dc6
+	dc.l	lb_25c36	;22dca
+	dc.l	lb_25c5c	;22dce
+	dc.l	lb_25c7e	;22dd2
+	dc.l	lb_25ca4	;22dd6
+	dc.l	lb_25cca	;22dda
+	dc.l	lb_25cf0	;22dde
+	dc.l	lb_25d16	;22de2
+	dc.l	lb_25d3c	;22de6
+	dc.l	lb_25d5e	;22dea
+	dc.l	lb_25d80	;22dee
+	dc.l	lb_25da2	;22df2
+	dc.l	lb_25dc8	;22df6
+	dc.l	lb_25dea	;22dfa
+	dc.l	lb_25e0c	;22dfe
+	dc.l	lb_25e2e	;22e02
+	dc.l	lb_25e50	;22e06
+	dc.l	lb_25e72	;22e0a
+	dc.l	lb_25e98	;22e0e
+	dc.l	lb_25ebe	;22e12
+	dc.l	lb_25ee4	;22e16
+	dc.l	lb_25f0a	;22e1a
+	dc.l	lb_25f34	;22e1e
+	dc.l	lb_25f56	;22e22
+	dc.l	lb_25f7c	;22e26
+	dc.l	lb_25f9e	;22e2a
+	dc.l	lb_25fc4	;22e2e
+	dc.l	lb_25fe6	;22e32
+lb_22e36:
 	dc.w	$0308	;22e36
 	dc.w	$0000	;22e38
 	dc.w	$0000	;22e3a
@@ -64753,6 +64428,7 @@ lb_20240:
 	dc.w	$05e0	;22e56
 	dc.w	$0120	;22e58
 	dc.w	$05c0	;22e5a
+lb_22e5c:
 	dc.w	$0308	;22e5c
 	dc.w	$0000	;22e5e
 	dc.w	$0000	;22e60
@@ -64772,6 +64448,7 @@ lb_20240:
 	dc.w	$05e0	;22e7c
 	dc.w	$0000	;22e7e
 	dc.w	$05e0	;22e80
+lb_22e82:
 	dc.w	$0109	;22e82
 	dc.w	$f820	;22e84
 	dc.w	$f820	;22e86
@@ -64791,6 +64468,7 @@ lb_20240:
 	dc.w	$05c0	;22ea2
 	dc.w	$0120	;22ea4
 	dc.w	$05b0	;22ea6
+lb_22ea8:
 	dc.w	$0308	;22ea8
 	dc.w	$0000	;22eaa
 	dc.w	$0000	;22eac
@@ -64814,6 +64492,7 @@ lb_20240:
 	dc.w	$05e0	;22ed0
 	dc.w	$0030	;22ed2
 	dc.w	$05e0	;22ed4
+lb_22ed6:
 	dc.w	$0109	;22ed6
 	dc.w	$07e0	;22ed8
 	dc.w	$f820	;22eda
@@ -64833,6 +64512,7 @@ lb_20240:
 	dc.w	$05b0	;22ef6
 	dc.w	$0030	;22ef8
 	dc.w	$05c0	;22efa
+lb_22efc:
 	dc.w	$0109	;22efc
 	dc.w	$07e0	;22efe
 	dc.w	$f820	;22f00
@@ -64852,6 +64532,7 @@ lb_20240:
 	dc.w	$05c0	;22f1c
 	dc.w	$00d0	;22f1e
 	dc.w	$0570	;22f20
+lb_22f22:
 	dc.w	$0109	;22f22
 	dc.w	$f820	;22f24
 	dc.w	$f820	;22f26
@@ -64871,6 +64552,7 @@ lb_20240:
 	dc.w	$0570	;22f42
 	dc.w	$0030	;22f44
 	dc.w	$05c0	;22f46
+lb_22f48:
 	dc.w	$0909	;22f48
 	dc.w	$0000	;22f4a
 	dc.w	$0000	;22f4c
@@ -64890,6 +64572,7 @@ lb_20240:
 	dc.w	$0590	;22f68
 	dc.w	$0120	;22f6a
 	dc.w	$05b0	;22f6c
+lb_22f6e:
 	dc.w	$0909	;22f6e
 	dc.w	$0000	;22f70
 	dc.w	$0000	;22f72
@@ -64909,6 +64592,7 @@ lb_20240:
 	dc.w	$0590	;22f8e
 	dc.w	$0050	;22f90
 	dc.w	$0550	;22f92
+lb_22f94:
 	dc.w	$0109	;22f94
 	dc.w	$f820	;22f96
 	dc.w	$07e0	;22f98
@@ -64928,6 +64612,7 @@ lb_20240:
 	dc.w	$0590	;22fb4
 	dc.w	$0140	;22fb6
 	dc.w	$0590	;22fb8
+lb_22fba:
 	dc.w	$0109	;22fba
 	dc.w	$07e0	;22fbc
 	dc.w	$07e0	;22fbe
@@ -64947,6 +64632,7 @@ lb_20240:
 	dc.w	$0550	;22fda
 	dc.w	$0010	;22fdc
 	dc.w	$0590	;22fde
+lb_22fe0:
 	dc.w	$0109	;22fe0
 	dc.w	$07e0	;22fe2
 	dc.w	$07e0	;22fe4
@@ -64966,6 +64652,7 @@ lb_20240:
 	dc.w	$0570	;23000
 	dc.w	$00d0	;23002
 	dc.w	$0570	;23004
+lb_23006:
 	dc.w	$0109	;23006
 	dc.w	$f820	;23008
 	dc.w	$07e0	;2300a
@@ -64985,6 +64672,7 @@ lb_20240:
 	dc.w	$0570	;23026
 	dc.w	$0050	;23028
 	dc.w	$0550	;2302a
+lb_2302c:
 	dc.w	$030c	;2302c
 	dc.w	$0000	;2302e
 	dc.w	$0000	;23030
@@ -65004,6 +64692,7 @@ lb_20240:
 	dc.w	$0590	;2304c
 	dc.w	$0100	;2304e
 	dc.w	$0540	;23050
+lb_23052:
 	dc.w	$030c	;23052
 	dc.w	$0000	;23054
 	dc.w	$0000	;23056
@@ -65023,6 +64712,7 @@ lb_20240:
 	dc.w	$0540	;23072
 	dc.w	$0000	;23074
 	dc.w	$0590	;23076
+lb_23078:
 	dc.w	$0308	;23078
 	dc.w	$0000	;2307a
 	dc.w	$0000	;2307c
@@ -65044,6 +64734,7 @@ lb_20240:
 	dc.w	$0570	;2309c
 	dc.w	$0070	;2309e
 	dc.w	$0560	;230a0
+lb_230a2:
 	dc.w	$0109	;230a2
 	dc.w	$16f9	;230a4
 	dc.w	$16f9	;230a6
@@ -65063,6 +64754,7 @@ lb_20240:
 	dc.w	$0560	;230c2
 	dc.w	$00c8	;230c4
 	dc.w	$0548	;230c6
+lb_230c8:
 	dc.w	$0109	;230c8
 	dc.w	$e907	;230ca
 	dc.w	$16f9	;230cc
@@ -65082,6 +64774,7 @@ lb_20240:
 	dc.w	$0560	;230e8
 	dc.w	$0058	;230ea
 	dc.w	$0548	;230ec
+lb_230ee:
 	dc.w	$030c	;230ee
 	dc.w	$0000	;230f0
 	dc.w	$0000	;230f2
@@ -65101,6 +64794,7 @@ lb_20240:
 	dc.w	$0540	;2310e
 	dc.w	$00f8	;23110
 	dc.w	$0548	;23112
+lb_23114:
 	dc.w	$0109	;23114
 	dc.w	$edb5	;23116
 	dc.w	$edb5	;23118
@@ -65120,6 +64814,7 @@ lb_20240:
 	dc.w	$0530	;23134
 	dc.w	$00c8	;23136
 	dc.w	$0548	;23138
+lb_2313a:
 	dc.w	$0109	;2313a
 	dc.w	$124b	;2313c
 	dc.w	$edb5	;2313e
@@ -65139,6 +64834,7 @@ lb_20240:
 	dc.w	$0548	;2315a
 	dc.w	$0070	;2315c
 	dc.w	$0530	;2315e
+lb_23160:
 	dc.w	$030c	;23160
 	dc.w	$0000	;23162
 	dc.w	$0000	;23164
@@ -65158,6 +64854,7 @@ lb_20240:
 	dc.w	$0510	;23180
 	dc.w	$0058	;23182
 	dc.w	$0548	;23184
+lb_23186:
 	dc.w	$0100	;23186
 	dc.w	$0000	;23188
 	dc.w	$0000	;2318a
@@ -65179,6 +64876,7 @@ lb_20240:
 	dc.w	$0528	;231aa
 	dc.w	$0090	;231ac
 	dc.w	$0510	;231ae
+lb_231b0:
 	dc.w	$030c	;231b0
 	dc.w	$0000	;231b2
 	dc.w	$0000	;231b4
@@ -65196,6 +64894,7 @@ lb_20240:
 	dc.w	$0510	;231cc
 	dc.w	$00c0	;231ce
 	dc.w	$0510	;231d0
+lb_231d2:
 	dc.w	$030c	;231d2
 	dc.w	$0000	;231d4
 	dc.w	$0000	;231d6
@@ -65213,6 +64912,7 @@ lb_20240:
 	dc.w	$0510	;231ee
 	dc.w	$0050	;231f0
 	dc.w	$0510	;231f2
+lb_231f4:
 	dc.w	$0100	;231f4
 	dc.w	$0000	;231f6
 	dc.w	$0000	;231f8
@@ -65234,6 +64934,7 @@ lb_20240:
 	dc.w	$0510	;23218
 	dc.w	$0050	;2321a
 	dc.w	$04d0	;2321c
+lb_2321e:
 	dc.w	$0308	;2321e
 	dc.w	$0000	;23220
 	dc.w	$0000	;23222
@@ -65255,6 +64956,7 @@ lb_20240:
 	dc.w	$0510	;23242
 	dc.w	$0100	;23244
 	dc.w	$04d0	;23246
+lb_23248:
 	dc.w	$0201	;23248
 	dc.w	$0000	;2324a
 	dc.w	$0000	;2324c
@@ -65274,6 +64976,7 @@ lb_20240:
 	dc.w	$04f8	;23268
 	dc.w	$00a0	;2326a
 	dc.w	$04f0	;2326c
+lb_2326e:
 	dc.w	$0308	;2326e
 	dc.w	$0000	;23270
 	dc.w	$0000	;23272
@@ -65295,6 +64998,7 @@ lb_20240:
 	dc.w	$0510	;23292
 	dc.w	$0000	;23294
 	dc.w	$04c0	;23296
+lb_23298:
 	dc.w	$0201	;23298
 	dc.w	$0000	;2329a
 	dc.w	$0000	;2329c
@@ -65314,6 +65018,7 @@ lb_20240:
 	dc.w	$04f0	;232b8
 	dc.w	$0070	;232ba
 	dc.w	$04c0	;232bc
+lb_232be:
 	dc.w	$080c	;232be
 	dc.w	$0000	;232c0
 	dc.w	$0000	;232c2
@@ -65335,6 +65040,7 @@ lb_20240:
 	dc.w	$04e8	;232e2
 	dc.w	$0078	;232e4
 	dc.w	$04b8	;232e6
+lb_232e8:
 	dc.w	$0100	;232e8
 	dc.w	$0000	;232ea
 	dc.w	$0000	;232ec
@@ -65354,6 +65060,7 @@ lb_20240:
 	dc.w	$04c8	;23308
 	dc.w	$0100	;2330a
 	dc.w	$04d0	;2330c
+lb_2330e:
 	dc.w	$0100	;2330e
 	dc.w	$0000	;23310
 	dc.w	$0000	;23312
@@ -65373,6 +65080,7 @@ lb_20240:
 	dc.w	$04d0	;2332e
 	dc.w	$0048	;23330
 	dc.w	$04c8	;23332
+lb_23334:
 	dc.w	$010c	;23334
 	dc.w	$0000	;23336
 	dc.w	$0000	;23338
@@ -65392,6 +65100,7 @@ lb_20240:
 	dc.w	$04c0	;23354
 	dc.w	$00e0	;23356
 	dc.w	$04c0	;23358
+lb_2335a:
 	dc.w	$010c	;2335a
 	dc.w	$0000	;2335c
 	dc.w	$0000	;2335e
@@ -65411,6 +65120,7 @@ lb_20240:
 	dc.w	$04c0	;2337a
 	dc.w	$0078	;2337c
 	dc.w	$04a8	;2337e
+lb_23380:
 	dc.w	$0201	;23380
 	dc.w	$0000	;23382
 	dc.w	$0000	;23384
@@ -65430,6 +65140,7 @@ lb_20240:
 	dc.w	$04c0	;233a0
 	dc.w	$0108	;233a2
 	dc.w	$04c8	;233a4
+lb_233a6:
 	dc.w	$0201	;233a6
 	dc.w	$0000	;233a8
 	dc.w	$0000	;233aa
@@ -65449,6 +65160,7 @@ lb_20240:
 	dc.w	$04c8	;233c6
 	dc.w	$0040	;233c8
 	dc.w	$04c0	;233ca
+lb_233cc:
 	dc.w	$0100	;233cc
 	dc.w	$0000	;233ce
 	dc.w	$0000	;233d0
@@ -65468,6 +65180,7 @@ lb_20240:
 	dc.w	$04a8	;233ec
 	dc.w	$0118	;233ee
 	dc.w	$04b8	;233f0
+lb_233f2:
 	dc.w	$0808	;233f2
 	dc.w	$0000	;233f4
 	dc.w	$0000	;233f6
@@ -65487,6 +65200,7 @@ lb_20240:
 	dc.w	$0478	;23412
 	dc.w	$00e8	;23414
 	dc.w	$04a8	;23416
+lb_23418:
 	dc.w	$0100	;23418
 	dc.w	$0000	;2341a
 	dc.w	$0000	;2341c
@@ -65506,6 +65220,7 @@ lb_20240:
 	dc.w	$0468	;23438
 	dc.w	$0038	;2343a
 	dc.w	$04b8	;2343c
+lb_2343e:
 	dc.w	$0104	;2343e
 	dc.w	$0000	;23440
 	dc.w	$0000	;23442
@@ -65525,6 +65240,7 @@ lb_20240:
 	dc.w	$04c0	;2345e
 	dc.w	$00b0	;23460
 	dc.w	$0460	;23462
+lb_23464:
 	dc.w	$0104	;23464
 	dc.w	$0000	;23466
 	dc.w	$0000	;23468
@@ -65544,6 +65260,7 @@ lb_20240:
 	dc.w	$0460	;23484
 	dc.w	$0040	;23486
 	dc.w	$04c0	;23488
+lb_2348a:
 	dc.w	$0200	;2348a
 	dc.w	$0000	;2348c
 	dc.w	$0000	;2348e
@@ -65563,6 +65280,7 @@ lb_20240:
 	dc.w	$04a8	;234aa
 	dc.w	$00f0	;234ac
 	dc.w	$0470	;234ae
+lb_234b0:
 	dc.w	$0200	;234b0
 	dc.w	$0000	;234b2
 	dc.w	$0000	;234b4
@@ -65582,6 +65300,7 @@ lb_20240:
 	dc.w	$04a8	;234d0
 	dc.w	$0020	;234d2
 	dc.w	$04a0	;234d4
+lb_234d6:
 	dc.w	$030c	;234d6
 	dc.w	$0000	;234d8
 	dc.w	$0000	;234da
@@ -65601,6 +65320,7 @@ lb_20240:
 	dc.w	$04c0	;234f6
 	dc.w	$00f8	;234f8
 	dc.w	$0468	;234fa
+lb_234fc:
 	dc.w	$030c	;234fc
 	dc.w	$0000	;234fe
 	dc.w	$0000	;23500
@@ -65620,6 +65340,7 @@ lb_20240:
 	dc.w	$0468	;2351c
 	dc.w	$0000	;2351e
 	dc.w	$04c0	;23520
+lb_23522:
 	dc.w	$010c	;23522
 	dc.w	$0000	;23524
 	dc.w	$0000	;23526
@@ -65639,6 +65360,7 @@ lb_20240:
 	dc.w	$0470	;23542
 	dc.w	$00b8	;23544
 	dc.w	$0478	;23546
+lb_23548:
 	dc.w	$010c	;23548
 	dc.w	$0000	;2354a
 	dc.w	$0000	;2354c
@@ -65658,6 +65380,7 @@ lb_20240:
 	dc.w	$0478	;23568
 	dc.w	$0090	;2356a
 	dc.w	$0470	;2356c
+lb_2356e:
 	dc.w	$010c	;2356e
 	dc.w	$0000	;23570
 	dc.w	$0000	;23572
@@ -65677,6 +65400,7 @@ lb_20240:
 	dc.w	$0468	;2358e
 	dc.w	$00d8	;23590
 	dc.w	$0468	;23592
+lb_23594:
 	dc.w	$010c	;23594
 	dc.w	$0000	;23596
 	dc.w	$0000	;23598
@@ -65696,6 +65420,7 @@ lb_20240:
 	dc.w	$0458	;235b4
 	dc.w	$0078	;235b6
 	dc.w	$0468	;235b8
+lb_235ba:
 	dc.w	$0200	;235ba
 	dc.w	$0000	;235bc
 	dc.w	$0000	;235be
@@ -65713,6 +65438,7 @@ lb_20240:
 	dc.w	$0448	;235d6
 	dc.w	$00a8	;235d8
 	dc.w	$0468	;235da
+lb_235dc:
 	dc.w	$0201	;235dc
 	dc.w	$0000	;235de
 	dc.w	$0000	;235e0
@@ -65732,6 +65458,7 @@ lb_20240:
 	dc.w	$0470	;235fc
 	dc.w	$00e8	;235fe
 	dc.w	$0468	;23600
+lb_23602:
 	dc.w	$0108	;23602
 	dc.w	$0000	;23604
 	dc.w	$0000	;23606
@@ -65753,6 +65480,7 @@ lb_20240:
 	dc.w	$0468	;23626
 	dc.w	$00c8	;23628
 	dc.w	$0468	;2362a
+lb_2362c:
 	dc.w	$0108	;2362c
 	dc.w	$0000	;2362e
 	dc.w	$0000	;23630
@@ -65774,6 +65502,7 @@ lb_20240:
 	dc.w	$0468	;23650
 	dc.w	$0078	;23652
 	dc.w	$0468	;23654
+lb_23656:
 	dc.w	$0201	;23656
 	dc.w	$0000	;23658
 	dc.w	$0000	;2365a
@@ -65793,6 +65522,7 @@ lb_20240:
 	dc.w	$0470	;23676
 	dc.w	$0030	;23678
 	dc.w	$0440	;2367a
+lb_2367c:
 	dc.w	$0201	;2367c
 	dc.w	$0000	;2367e
 	dc.w	$0000	;23680
@@ -65816,6 +65546,7 @@ lb_20240:
 	dc.w	$0448	;236a4
 	dc.w	$0088	;236a6
 	dc.w	$0448	;236a8
+lb_236aa:
 	dc.w	$010c	;236aa
 	dc.w	$0000	;236ac
 	dc.w	$0000	;236ae
@@ -65835,6 +65566,7 @@ lb_20240:
 	dc.w	$0440	;236ca
 	dc.w	$00f0	;236cc
 	dc.w	$0460	;236ce
+lb_236d0:
 	dc.w	$010c	;236d0
 	dc.w	$0000	;236d2
 	dc.w	$0000	;236d4
@@ -65854,6 +65586,7 @@ lb_20240:
 	dc.w	$0420	;236f0
 	dc.w	$0060	;236f2
 	dc.w	$0460	;236f4
+lb_236f6:
 	dc.w	$010c	;236f6
 	dc.w	$0000	;236f8
 	dc.w	$0000	;236fa
@@ -65873,6 +65606,7 @@ lb_20240:
 	dc.w	$0420	;23716
 	dc.w	$00c0	;23718
 	dc.w	$0430	;2371a
+lb_2371c:
 	dc.w	$030c	;2371c
 	dc.w	$0000	;2371e
 	dc.w	$0000	;23720
@@ -65892,6 +65626,7 @@ lb_20240:
 	dc.w	$0440	;2373c
 	dc.w	$0120	;2373e
 	dc.w	$0440	;23740
+lb_23742:
 	dc.w	$0200	;23742
 	dc.w	$0000	;23744
 	dc.w	$0000	;23746
@@ -65911,6 +65646,7 @@ lb_20240:
 	dc.w	$0438	;23762
 	dc.w	$0110	;23764
 	dc.w	$0440	;23766
+lb_23768:
 	dc.w	$0200	;23768
 	dc.w	$0000	;2376a
 	dc.w	$0000	;2376c
@@ -65930,6 +65666,7 @@ lb_20240:
 	dc.w	$0438	;23788
 	dc.w	$0080	;2378a
 	dc.w	$03f0	;2378c
+lb_2378e:
 	dc.w	$030c	;2378e
 	dc.w	$0000	;23790
 	dc.w	$0000	;23792
@@ -65949,6 +65686,7 @@ lb_20240:
 	dc.w	$0440	;237ae
 	dc.w	$0000	;237b0
 	dc.w	$0440	;237b2
+lb_237b4:
 	dc.w	$0108	;237b4
 	dc.w	$0000	;237b6
 	dc.w	$0000	;237b8
@@ -65968,6 +65706,7 @@ lb_20240:
 	dc.w	$0400	;237d4
 	dc.w	$00b0	;237d6
 	dc.w	$0420	;237d8
+lb_237da:
 	dc.w	$0108	;237da
 	dc.w	$0000	;237dc
 	dc.w	$0000	;237de
@@ -65987,6 +65726,7 @@ lb_20240:
 	dc.w	$0420	;237fa
 	dc.w	$0080	;237fc
 	dc.w	$0400	;237fe
+lb_23800:
 	dc.w	$0101	;23800
 	dc.w	$0000	;23802
 	dc.w	$0000	;23804
@@ -66006,6 +65746,7 @@ lb_20240:
 	dc.w	$0418	;23820
 	dc.w	$00a8	;23822
 	dc.w	$0408	;23824
+lb_23826:
 	dc.w	$0101	;23826
 	dc.w	$0000	;23828
 	dc.w	$0000	;2382a
@@ -66025,6 +65766,7 @@ lb_20240:
 	dc.w	$0408	;23846
 	dc.w	$00a8	;23848
 	dc.w	$0418	;2384a
+lb_2384c:
 	dc.w	$0e0c	;2384c
 	dc.w	$0002	;2384e
 	dc.w	$cbbf	;23850
@@ -66044,6 +65786,7 @@ lb_20240:
 	dc.w	$0408	;2386c
 	dc.w	$0098	;2386e
 	dc.w	$03f8	;23870
+lb_23872:
 	dc.w	$0100	;23872
 	dc.w	$0000	;23874
 	dc.w	$0000	;23876
@@ -66067,6 +65810,7 @@ lb_20240:
 	dc.w	$03f8	;2389a
 	dc.w	$00b8	;2389c
 	dc.w	$03f8	;2389e
+lb_238a0:
 	dc.w	$0100	;238a0
 	dc.w	$0000	;238a2
 	dc.w	$0000	;238a4
@@ -66090,6 +65834,7 @@ lb_20240:
 	dc.w	$03d8	;238c8
 	dc.w	$00a8	;238ca
 	dc.w	$03e8	;238cc
+lb_238ce:
 	dc.w	$0308	;238ce
 	dc.w	$0000	;238d0
 	dc.w	$0000	;238d2
@@ -66109,6 +65854,7 @@ lb_20240:
 	dc.w	$03f0	;238ee
 	dc.w	$00d0	;238f0
 	dc.w	$03f0	;238f2
+lb_238f4:
 	dc.w	$0308	;238f4
 	dc.w	$0000	;238f6
 	dc.w	$0000	;238f8
@@ -66128,6 +65874,7 @@ lb_20240:
 	dc.w	$03f0	;23914
 	dc.w	$0000	;23916
 	dc.w	$03f0	;23918
+lb_2391a:
 	dc.w	$0201	;2391a
 	dc.w	$0000	;2391c
 	dc.w	$0000	;2391e
@@ -66147,6 +65894,7 @@ lb_20240:
 	dc.w	$03d8	;2393a
 	dc.w	$00a8	;2393c
 	dc.w	$03c8	;2393e
+lb_23940:
 	dc.w	$0201	;23940
 	dc.w	$0000	;23942
 	dc.w	$0000	;23944
@@ -66166,6 +65914,7 @@ lb_20240:
 	dc.w	$03d8	;23960
 	dc.w	$0060	;23962
 	dc.w	$0390	;23964
+lb_23966:
 	dc.w	$0100	;23966
 	dc.w	$edb5	;23968
 	dc.w	$edb5	;2396a
@@ -66185,6 +65934,7 @@ lb_20240:
 	dc.w	$0380	;23986
 	dc.w	$00e0	;23988
 	dc.w	$03e0	;2398a
+lb_2398c:
 	dc.w	$0100	;2398c
 	dc.w	$124b	;2398e
 	dc.w	$edb5	;23990
@@ -66204,6 +65954,7 @@ lb_20240:
 	dc.w	$03e0	;239ac
 	dc.w	$0010	;239ae
 	dc.w	$0380	;239b0
+lb_239b2:
 	dc.w	$0100	;239b2
 	dc.w	$124b	;239b4
 	dc.w	$124b	;239b6
@@ -66223,6 +65974,7 @@ lb_20240:
 	dc.w	$0370	;239d2
 	dc.w	$00d0	;239d4
 	dc.w	$03d0	;239d6
+lb_239d8:
 	dc.w	$0100	;239d8
 	dc.w	$edb5	;239da
 	dc.w	$124b	;239dc
@@ -66242,6 +65994,7 @@ lb_20240:
 	dc.w	$03d0	;239f8
 	dc.w	$0020	;239fa
 	dc.w	$0370	;239fc
+lb_239fe:
 	dc.w	$010c	;239fe
 	dc.w	$0000	;23a00
 	dc.w	$0000	;23a02
@@ -66261,6 +66014,7 @@ lb_20240:
 	dc.w	$0388	;23a1e
 	dc.w	$00f0	;23a20
 	dc.w	$0390	;23a22
+lb_23a24:
 	dc.w	$010c	;23a24
 	dc.w	$0000	;23a26
 	dc.w	$0000	;23a28
@@ -66280,6 +66034,7 @@ lb_20240:
 	dc.w	$0388	;23a44
 	dc.w	$0060	;23a46
 	dc.w	$0390	;23a48
+lb_23a4a:
 	dc.w	$0804	;23a4a
 	dc.w	$0000	;23a4c
 	dc.w	$0000	;23a4e
@@ -66299,6 +66054,7 @@ lb_20240:
 	dc.w	$03c8	;23a6a
 	dc.w	$00a8	;23a6c
 	dc.w	$03a8	;23a6e
+lb_23a70:
 	dc.w	$0108	;23a70
 	dc.w	$0000	;23a72
 	dc.w	$0000	;23a74
@@ -66318,6 +66074,7 @@ lb_20240:
 	dc.w	$0380	;23a90
 	dc.w	$00f8	;23a92
 	dc.w	$0378	;23a94
+lb_23a96:
 	dc.w	$0804	;23a96
 	dc.w	$0000	;23a98
 	dc.w	$0000	;23a9a
@@ -66337,6 +66094,7 @@ lb_20240:
 	dc.w	$03a8	;23ab6
 	dc.w	$00a8	;23ab8
 	dc.w	$03c8	;23aba
+lb_23abc:
 	dc.w	$0108	;23abc
 	dc.w	$0000	;23abe
 	dc.w	$0000	;23ac0
@@ -66356,6 +66114,7 @@ lb_20240:
 	dc.w	$0388	;23adc
 	dc.w	$0050	;23ade
 	dc.w	$0380	;23ae0
+lb_23ae2:
 	dc.w	$0201	;23ae2
 	dc.w	$0000	;23ae4
 	dc.w	$0000	;23ae6
@@ -66375,6 +66134,7 @@ lb_20240:
 	dc.w	$0380	;23b02
 	dc.w	$00f8	;23b04
 	dc.w	$0378	;23b06
+lb_23b08:
 	dc.w	$0201	;23b08
 	dc.w	$0000	;23b0a
 	dc.w	$0000	;23b0c
@@ -66394,6 +66154,7 @@ lb_20240:
 	dc.w	$0380	;23b28
 	dc.w	$0040	;23b2a
 	dc.w	$0370	;23b2c
+lb_23b2e:
 	dc.w	$0201	;23b2e
 	dc.w	$0000	;23b30
 	dc.w	$0000	;23b32
@@ -66413,6 +66174,7 @@ lb_20240:
 	dc.w	$0380	;23b4e
 	dc.w	$0150	;23b50
 	dc.w	$0390	;23b52
+lb_23b54:
 	dc.w	$0201	;23b54
 	dc.w	$0000	;23b56
 	dc.w	$0000	;23b58
@@ -66432,6 +66194,7 @@ lb_20240:
 	dc.w	$0390	;23b74
 	dc.w	$0000	;23b76
 	dc.w	$0380	;23b78
+lb_23b7a:
 	dc.w	$0108	;23b7a
 	dc.w	$124b	;23b7c
 	dc.w	$124b	;23b7e
@@ -66451,6 +66214,7 @@ lb_20240:
 	dc.w	$03a8	;23b9a
 	dc.w	$00a8	;23b9c
 	dc.w	$0388	;23b9e
+lb_23ba0:
 	dc.w	$010c	;23ba0
 	dc.w	$0000	;23ba2
 	dc.w	$0000	;23ba4
@@ -66470,6 +66234,7 @@ lb_20240:
 	dc.w	$0370	;23bc0
 	dc.w	$0108	;23bc2
 	dc.w	$0368	;23bc4
+lb_23bc6:
 	dc.w	$0108	;23bc6
 	dc.w	$edb5	;23bc8
 	dc.w	$124b	;23bca
@@ -66489,6 +66254,7 @@ lb_20240:
 	dc.w	$0388	;23be6
 	dc.w	$00a8	;23be8
 	dc.w	$03a8	;23bea
+lb_23bec:
 	dc.w	$010c	;23bec
 	dc.w	$0000	;23bee
 	dc.w	$0000	;23bf0
@@ -66508,6 +66274,7 @@ lb_20240:
 	dc.w	$0370	;23c0c
 	dc.w	$0038	;23c0e
 	dc.w	$0368	;23c10
+lb_23c12:
 	dc.w	$0108	;23c12
 	dc.w	$0000	;23c14
 	dc.w	$0000	;23c16
@@ -66527,6 +66294,7 @@ lb_20240:
 	dc.w	$0368	;23c32
 	dc.w	$0110	;23c34
 	dc.w	$0360	;23c36
+lb_23c38:
 	dc.w	$0108	;23c38
 	dc.w	$0000	;23c3a
 	dc.w	$0000	;23c3c
@@ -66546,6 +66314,7 @@ lb_20240:
 	dc.w	$0368	;23c58
 	dc.w	$0030	;23c5a
 	dc.w	$0360	;23c5c
+lb_23c5e:
 	dc.w	$030c	;23c5e
 	dc.w	$0000	;23c60
 	dc.w	$0000	;23c62
@@ -66565,6 +66334,7 @@ lb_20240:
 	dc.w	$0340	;23c7e
 	dc.w	$0150	;23c80
 	dc.w	$0380	;23c82
+lb_23c84:
 	dc.w	$0808	;23c84
 	dc.w	$0000	;23c86
 	dc.w	$0000	;23c88
@@ -66584,6 +66354,7 @@ lb_20240:
 	dc.w	$0328	;23ca4
 	dc.w	$00a8	;23ca6
 	dc.w	$0388	;23ca8
+lb_23caa:
 	dc.w	$0808	;23caa
 	dc.w	$0000	;23cac
 	dc.w	$0000	;23cae
@@ -66603,6 +66374,7 @@ lb_20240:
 	dc.w	$0368	;23cca
 	dc.w	$00a8	;23ccc
 	dc.w	$0388	;23cce
+lb_23cd0:
 	dc.w	$030c	;23cd0
 	dc.w	$0000	;23cd2
 	dc.w	$0000	;23cd4
@@ -66622,6 +66394,7 @@ lb_20240:
 	dc.w	$0340	;23cf0
 	dc.w	$0010	;23cf2
 	dc.w	$0330	;23cf4
+lb_23cf6:
 	dc.w	$0108	;23cf6
 	dc.w	$1df8	;23cf8
 	dc.w	$1df8	;23cfa
@@ -66641,6 +66414,7 @@ lb_20240:
 	dc.w	$0368	;23d16
 	dc.w	$00a8	;23d18
 	dc.w	$0348	;23d1a
+lb_23d1c:
 	dc.w	$0108	;23d1c
 	dc.w	$e208	;23d1e
 	dc.w	$1df8	;23d20
@@ -66660,6 +66434,7 @@ lb_20240:
 	dc.w	$0348	;23d3c
 	dc.w	$00a8	;23d3e
 	dc.w	$0368	;23d40
+lb_23d42:
 	dc.w	$0800	;23d42
 	dc.w	$0000	;23d44
 	dc.w	$0000	;23d46
@@ -66679,6 +66454,7 @@ lb_20240:
 	dc.w	$0348	;23d62
 	dc.w	$0118	;23d64
 	dc.w	$0338	;23d66
+lb_23d68:
 	dc.w	$0800	;23d68
 	dc.w	$0000	;23d6a
 	dc.w	$0000	;23d6c
@@ -66698,6 +66474,7 @@ lb_20240:
 	dc.w	$0348	;23d88
 	dc.w	$0018	;23d8a
 	dc.w	$0338	;23d8c
+lb_23d8e:
 	dc.w	$0800	;23d8e
 	dc.w	$0000	;23d90
 	dc.w	$0000	;23d92
@@ -66717,6 +66494,7 @@ lb_20240:
 	dc.w	$0330	;23dae
 	dc.w	$0150	;23db0
 	dc.w	$0340	;23db2
+lb_23db4:
 	dc.w	$0800	;23db4
 	dc.w	$0000	;23db6
 	dc.w	$0000	;23db8
@@ -66736,6 +66514,7 @@ lb_20240:
 	dc.w	$0328	;23dd4
 	dc.w	$0010	;23dd6
 	dc.w	$0330	;23dd8
+lb_23dda:
 	dc.w	$0808	;23dda
 	dc.w	$0000	;23ddc
 	dc.w	$0000	;23dde
@@ -66755,6 +66534,7 @@ lb_20240:
 	dc.w	$0348	;23dfa
 	dc.w	$0088	;23dfc
 	dc.w	$0328	;23dfe
+lb_23e00:
 	dc.w	$0800	;23e00
 	dc.w	$0000	;23e02
 	dc.w	$0000	;23e04
@@ -66776,6 +66556,7 @@ lb_20240:
 	dc.w	$0338	;23e24
 	dc.w	$0110	;23e26
 	dc.w	$0310	;23e28
+lb_23e2a:
 	dc.w	$0800	;23e2a
 	dc.w	$0000	;23e2c
 	dc.w	$0000	;23e2e
@@ -66797,6 +66578,7 @@ lb_20240:
 	dc.w	$0310	;23e4e
 	dc.w	$0018	;23e50
 	dc.w	$0338	;23e52
+lb_23e54:
 	dc.w	$0201	;23e54
 	dc.w	$0000	;23e56
 	dc.w	$0000	;23e58
@@ -66816,6 +66598,7 @@ lb_20240:
 	dc.w	$0330	;23e74
 	dc.w	$0128	;23e76
 	dc.w	$0308	;23e78
+lb_23e7a:
 	dc.w	$0201	;23e7a
 	dc.w	$0000	;23e7c
 	dc.w	$0000	;23e7e
@@ -66835,6 +66618,7 @@ lb_20240:
 	dc.w	$0330	;23e9a
 	dc.w	$0000	;23e9c
 	dc.w	$0320	;23e9e
+lb_23ea0:
 	dc.w	$0108	;23ea0
 	dc.w	$1df8	;23ea2
 	dc.w	$e208	;23ea4
@@ -66854,6 +66638,7 @@ lb_20240:
 	dc.w	$0328	;23ec0
 	dc.w	$00a8	;23ec2
 	dc.w	$0308	;23ec4
+lb_23ec6:
 	dc.w	$0108	;23ec6
 	dc.w	$e208	;23ec8
 	dc.w	$e208	;23eca
@@ -66873,6 +66658,7 @@ lb_20240:
 	dc.w	$0308	;23ee6
 	dc.w	$0088	;23ee8
 	dc.w	$0328	;23eea
+lb_23eec:
 	dc.w	$080c	;23eec
 	dc.w	$0000	;23eee
 	dc.w	$0000	;23ef0
@@ -66892,6 +66678,7 @@ lb_20240:
 	dc.w	$0308	;23f0c
 	dc.w	$0118	;23f0e
 	dc.w	$0308	;23f10
+lb_23f12:
 	dc.w	$0808	;23f12
 	dc.w	$0000	;23f14
 	dc.w	$0000	;23f16
@@ -66911,6 +66698,7 @@ lb_20240:
 	dc.w	$0310	;23f32
 	dc.w	$0108	;23f34
 	dc.w	$0308	;23f36
+lb_23f38:
 	dc.w	$0808	;23f38
 	dc.w	$0000	;23f3a
 	dc.w	$0000	;23f3c
@@ -66930,6 +66718,7 @@ lb_20240:
 	dc.w	$0308	;23f58
 	dc.w	$0040	;23f5a
 	dc.w	$0310	;23f5c
+lb_23f5e:
 	dc.w	$080c	;23f5e
 	dc.w	$0000	;23f60
 	dc.w	$0000	;23f62
@@ -66949,6 +66738,7 @@ lb_20240:
 	dc.w	$0308	;23f7e
 	dc.w	$0028	;23f80
 	dc.w	$0308	;23f82
+lb_23f84:
 	dc.w	$0808	;23f84
 	dc.w	$0000	;23f86
 	dc.w	$0000	;23f88
@@ -66970,6 +66760,7 @@ lb_20240:
 	dc.w	$0308	;23fa8
 	dc.w	$00f0	;23faa
 	dc.w	$02f0	;23fac
+lb_23fae:
 	dc.w	$0808	;23fae
 	dc.w	$0000	;23fb0
 	dc.w	$0000	;23fb2
@@ -66989,6 +66780,7 @@ lb_20240:
 	dc.w	$0328	;23fce
 	dc.w	$00a8	;23fd0
 	dc.w	$02e8	;23fd2
+lb_23fd4:
 	dc.w	$0808	;23fd4
 	dc.w	$0000	;23fd6
 	dc.w	$0000	;23fd8
@@ -67008,6 +66800,7 @@ lb_20240:
 	dc.w	$0328	;23ff4
 	dc.w	$0048	;23ff6
 	dc.w	$0328	;23ff8
+lb_23ffa:
 	dc.w	$0808	;23ffa
 	dc.w	$0000	;23ffc
 	dc.w	$0000	;23ffe
@@ -67029,6 +66822,7 @@ lb_20240:
 	dc.w	$02f0	;2401e
 	dc.w	$0048	;24020
 	dc.w	$0308	;24022
+lb_24024:
 	dc.w	$0201	;24024
 	dc.w	$0000	;24026
 	dc.w	$0000	;24028
@@ -67048,6 +66842,7 @@ lb_20240:
 	dc.w	$02f8	;24044
 	dc.w	$0108	;24046
 	dc.w	$02e8	;24048
+lb_2404a:
 	dc.w	$0201	;2404a
 	dc.w	$0000	;2404c
 	dc.w	$0000	;2404e
@@ -67067,6 +66862,7 @@ lb_20240:
 	dc.w	$02e8	;2406a
 	dc.w	$0038	;2406c
 	dc.w	$02f8	;2406e
+lb_24070:
 	dc.w	$0108	;24070
 	dc.w	$124b	;24072
 	dc.w	$edb5	;24074
@@ -67086,6 +66882,7 @@ lb_20240:
 	dc.w	$0328	;24090
 	dc.w	$00a8	;24092
 	dc.w	$02c8	;24094
+lb_24096:
 	dc.w	$0108	;24096
 	dc.w	$edb5	;24098
 	dc.w	$edb5	;2409a
@@ -67105,6 +66902,7 @@ lb_20240:
 	dc.w	$02c8	;240b6
 	dc.w	$0048	;240b8
 	dc.w	$0328	;240ba
+lb_240bc:
 	dc.w	$080c	;240bc
 	dc.w	$0000	;240be
 	dc.w	$0000	;240c0
@@ -67124,6 +66922,7 @@ lb_20240:
 	dc.w	$02e8	;240dc
 	dc.w	$00f8	;240de
 	dc.w	$02e8	;240e0
+lb_240e2:
 	dc.w	$0808	;240e2
 	dc.w	$0000	;240e4
 	dc.w	$0000	;240e6
@@ -67143,6 +66942,7 @@ lb_20240:
 	dc.w	$02f0	;24102
 	dc.w	$00e8	;24104
 	dc.w	$02e8	;24106
+lb_24108:
 	dc.w	$0808	;24108
 	dc.w	$0000	;2410a
 	dc.w	$0000	;2410c
@@ -67162,6 +66962,7 @@ lb_20240:
 	dc.w	$02f0	;24128
 	dc.w	$0048	;2412a
 	dc.w	$02d8	;2412c
+lb_2412e:
 	dc.w	$080c	;2412e
 	dc.w	$0000	;24130
 	dc.w	$0000	;24132
@@ -67181,6 +66982,7 @@ lb_20240:
 	dc.w	$02e8	;2414e
 	dc.w	$0048	;24150
 	dc.w	$02e8	;24152
+lb_24154:
 	dc.w	$0104	;24154
 	dc.w	$0000	;24156
 	dc.w	$0000	;24158
@@ -67200,6 +67002,7 @@ lb_20240:
 	dc.w	$0300	;24174
 	dc.w	$0150	;24176
 	dc.w	$0320	;24178
+lb_2417a:
 	dc.w	$0104	;2417a
 	dc.w	$0000	;2417c
 	dc.w	$0000	;2417e
@@ -67219,6 +67022,7 @@ lb_20240:
 	dc.w	$02a0	;2419a
 	dc.w	$0000	;2419c
 	dc.w	$0320	;2419e
+lb_241a0:
 	dc.w	$0201	;241a0
 	dc.w	$0000	;241a2
 	dc.w	$0000	;241a4
@@ -67238,6 +67042,7 @@ lb_20240:
 	dc.w	$02d0	;241c0
 	dc.w	$00f8	;241c2
 	dc.w	$02d8	;241c4
+lb_241c6:
 	dc.w	$0201	;241c6
 	dc.w	$0000	;241c8
 	dc.w	$0000	;241ca
@@ -67257,6 +67062,7 @@ lb_20240:
 	dc.w	$02a8	;241e6
 	dc.w	$0058	;241e8
 	dc.w	$02d8	;241ea
+lb_241ec:
 	dc.w	$0808	;241ec
 	dc.w	$0000	;241ee
 	dc.w	$0000	;241f0
@@ -67276,6 +67082,7 @@ lb_20240:
 	dc.w	$02e8	;2420c
 	dc.w	$00a8	;2420e
 	dc.w	$02a8	;24210
+lb_24212:
 	dc.w	$0808	;24212
 	dc.w	$0000	;24214
 	dc.w	$0000	;24216
@@ -67295,6 +67102,7 @@ lb_20240:
 	dc.w	$02a8	;24232
 	dc.w	$0068	;24234
 	dc.w	$02e8	;24236
+lb_24238:
 	dc.w	$0108	;24238
 	dc.w	$0000	;2423a
 	dc.w	$0000	;2423c
@@ -67314,6 +67122,7 @@ lb_20240:
 	dc.w	$0290	;24258
 	dc.w	$0150	;2425a
 	dc.w	$0300	;2425c
+lb_2425e:
 	dc.w	$0108	;2425e
 	dc.w	$0000	;24260
 	dc.w	$0000	;24262
@@ -67333,6 +67142,7 @@ lb_20240:
 	dc.w	$0300	;2427e
 	dc.w	$0000	;24280
 	dc.w	$0290	;24282
+lb_24284:
 	dc.w	$0200	;24284
 	dc.w	$0000	;24286
 	dc.w	$0000	;24288
@@ -67352,6 +67162,7 @@ lb_20240:
 	dc.w	$0280	;242a4
 	dc.w	$00c8	;242a6
 	dc.w	$02a8	;242a8
+lb_242aa:
 	dc.w	$0200	;242aa
 	dc.w	$0000	;242ac
 	dc.w	$0000	;242ae
@@ -67371,6 +67182,7 @@ lb_20240:
 	dc.w	$02a8	;242ca
 	dc.w	$0060	;242cc
 	dc.w	$0280	;242ce
+lb_242d0:
 	dc.w	$0108	;242d0
 	dc.w	$0000	;242d2
 	dc.w	$0000	;242d4
@@ -67390,6 +67202,7 @@ lb_20240:
 	dc.w	$0280	;242f0
 	dc.w	$00e8	;242f2
 	dc.w	$0298	;242f4
+lb_242f6:
 	dc.w	$0200	;242f6
 	dc.w	$0000	;242f8
 	dc.w	$0000	;242fa
@@ -67409,6 +67222,7 @@ lb_20240:
 	dc.w	$02a0	;24316
 	dc.w	$00a8	;24318
 	dc.w	$0288	;2431a
+lb_2431c:
 	dc.w	$0200	;2431c
 	dc.w	$0000	;2431e
 	dc.w	$0000	;24320
@@ -67428,6 +67242,7 @@ lb_20240:
 	dc.w	$0288	;2433c
 	dc.w	$0090	;2433e
 	dc.w	$02a0	;24340
+lb_24342:
 	dc.w	$0108	;24342
 	dc.w	$0000	;24344
 	dc.w	$0000	;24346
@@ -67447,6 +67262,7 @@ lb_20240:
 	dc.w	$0290	;24362
 	dc.w	$0068	;24364
 	dc.w	$0298	;24366
+lb_24368:
 	dc.w	$0308	;24368
 	dc.w	$ce5c	;2436a
 	dc.w	$eb6e	;2436c
@@ -67468,6 +67284,7 @@ lb_20240:
 	dc.w	$0298	;2438c
 	dc.w	$00a8	;2438e
 	dc.w	$0278	;24390
+lb_24392:
 	dc.w	$0308	;24392
 	dc.w	$29ea	;24394
 	dc.w	$e03d	;24396
@@ -67489,6 +67306,7 @@ lb_20240:
 	dc.w	$0278	;243b6
 	dc.w	$0088	;243b8
 	dc.w	$0298	;243ba
+lb_243bc:
 	dc.w	$0200	;243bc
 	dc.w	$0000	;243be
 	dc.w	$0000	;243c0
@@ -67508,6 +67326,7 @@ lb_20240:
 	dc.w	$0278	;243dc
 	dc.w	$00f0	;243de
 	dc.w	$0280	;243e0
+lb_243e2:
 	dc.w	$0200	;243e2
 	dc.w	$0000	;243e4
 	dc.w	$0000	;243e6
@@ -67527,6 +67346,7 @@ lb_20240:
 	dc.w	$0268	;24402
 	dc.w	$0060	;24404
 	dc.w	$0280	;24406
+lb_24408:
 	dc.w	$0201	;24408
 	dc.w	$0000	;2440a
 	dc.w	$0000	;2440c
@@ -67546,6 +67366,7 @@ lb_20240:
 	dc.w	$0270	;24428
 	dc.w	$0100	;2442a
 	dc.w	$0280	;2442c
+lb_2442e:
 	dc.w	$0201	;2442e
 	dc.w	$0000	;24430
 	dc.w	$0000	;24432
@@ -67565,6 +67386,7 @@ lb_20240:
 	dc.w	$0280	;2444e
 	dc.w	$0040	;24450
 	dc.w	$0270	;24452
+lb_24454:
 	dc.w	$0108	;24454
 	dc.w	$0000	;24456
 	dc.w	$0000	;24458
@@ -67582,6 +67404,7 @@ lb_20240:
 	dc.w	$0260	;24470
 	dc.w	$0110	;24472
 	dc.w	$0270	;24474
+lb_24476:
 	dc.w	$0201	;24476
 	dc.w	$0000	;24478
 	dc.w	$0000	;2447a
@@ -67601,6 +67424,7 @@ lb_20240:
 	dc.w	$0268	;24496
 	dc.w	$00f8	;24498
 	dc.w	$0278	;2449a
+lb_2449c:
 	dc.w	$0201	;2449c
 	dc.w	$0000	;2449e
 	dc.w	$0000	;244a0
@@ -67620,6 +67444,7 @@ lb_20240:
 	dc.w	$0278	;244bc
 	dc.w	$0048	;244be
 	dc.w	$0268	;244c0
+lb_244c2:
 	dc.w	$0108	;244c2
 	dc.w	$0000	;244c4
 	dc.w	$0000	;244c6
@@ -67637,6 +67462,7 @@ lb_20240:
 	dc.w	$0260	;244de
 	dc.w	$0040	;244e0
 	dc.w	$0270	;244e2
+lb_244e4:
 	dc.w	$0108	;244e4
 	dc.w	$0000	;244e6
 	dc.w	$0000	;244e8
@@ -67658,6 +67484,7 @@ lb_20240:
 	dc.w	$0290	;24508
 	dc.w	$0120	;2450a
 	dc.w	$0260	;2450c
+lb_2450e:
 	dc.w	$0108	;2450e
 	dc.w	$0000	;24510
 	dc.w	$0000	;24512
@@ -67679,6 +67506,7 @@ lb_20240:
 	dc.w	$0290	;24532
 	dc.w	$0000	;24534
 	dc.w	$0260	;24536
+lb_24538:
 	dc.w	$0101	;24538
 	dc.w	$124b	;2453a
 	dc.w	$edb5	;2453c
@@ -67696,6 +67524,7 @@ lb_20240:
 	dc.w	$0268	;24554
 	dc.w	$00d8	;24556
 	dc.w	$0258	;24558
+lb_2455a:
 	dc.w	$0101	;2455a
 	dc.w	$edb5	;2455c
 	dc.w	$edb5	;2455e
@@ -67713,6 +67542,7 @@ lb_20240:
 	dc.w	$0268	;24576
 	dc.w	$0068	;24578
 	dc.w	$0268	;2457a
+lb_2457c:
 	dc.w	$0308	;2457c
 	dc.w	$0000	;2457e
 	dc.w	$0000	;24580
@@ -67732,6 +67562,7 @@ lb_20240:
 	dc.w	$0250	;2459c
 	dc.w	$00d8	;2459e
 	dc.w	$0268	;245a0
+lb_245a2:
 	dc.w	$0201	;245a2
 	dc.w	$0000	;245a4
 	dc.w	$0000	;245a6
@@ -67751,6 +67582,7 @@ lb_20240:
 	dc.w	$0268	;245c2
 	dc.w	$00f8	;245c4
 	dc.w	$0258	;245c6
+lb_245c8:
 	dc.w	$0101	;245c8
 	dc.w	$0000	;245ca
 	dc.w	$0000	;245cc
@@ -67770,6 +67602,7 @@ lb_20240:
 	dc.w	$0258	;245e8
 	dc.w	$00e8	;245ea
 	dc.w	$0268	;245ec
+lb_245ee:
 	dc.w	$0201	;245ee
 	dc.w	$0000	;245f0
 	dc.w	$0000	;245f2
@@ -67787,6 +67620,7 @@ lb_20240:
 	dc.w	$0258	;2460a
 	dc.w	$00d8	;2460c
 	dc.w	$0248	;2460e
+lb_24610:
 	dc.w	$0201	;24610
 	dc.w	$0000	;24612
 	dc.w	$0000	;24614
@@ -67804,6 +67638,7 @@ lb_20240:
 	dc.w	$0258	;2462c
 	dc.w	$0078	;2462e
 	dc.w	$0268	;24630
+lb_24632:
 	dc.w	$0101	;24632
 	dc.w	$0000	;24634
 	dc.w	$0000	;24636
@@ -67823,6 +67658,7 @@ lb_20240:
 	dc.w	$0268	;24652
 	dc.w	$0058	;24654
 	dc.w	$0258	;24656
+lb_24658:
 	dc.w	$0201	;24658
 	dc.w	$0000	;2465a
 	dc.w	$0000	;2465c
@@ -67842,6 +67678,7 @@ lb_20240:
 	dc.w	$0248	;24678
 	dc.w	$0058	;2467a
 	dc.w	$0258	;2467c
+lb_2467e:
 	dc.w	$0109	;2467e
 	dc.w	$edb5	;24680
 	dc.w	$124b	;24682
@@ -67859,6 +67696,7 @@ lb_20240:
 	dc.w	$0248	;2469a
 	dc.w	$00f8	;2469c
 	dc.w	$0258	;2469e
+lb_246a0:
 	dc.w	$0109	;246a0
 	dc.w	$124b	;246a2
 	dc.w	$124b	;246a4
@@ -67876,6 +67714,7 @@ lb_20240:
 	dc.w	$0248	;246bc
 	dc.w	$00e8	;246be
 	dc.w	$0248	;246c0
+lb_246c2:
 	dc.w	$0109	;246c2
 	dc.w	$edb5	;246c4
 	dc.w	$124b	;246c6
@@ -67893,6 +67732,7 @@ lb_20240:
 	dc.w	$0248	;246de
 	dc.w	$0078	;246e0
 	dc.w	$0258	;246e2
+lb_246e4:
 	dc.w	$0109	;246e4
 	dc.w	$124b	;246e6
 	dc.w	$124b	;246e8
@@ -67910,6 +67750,7 @@ lb_20240:
 	dc.w	$0248	;24700
 	dc.w	$0058	;24702
 	dc.w	$0258	;24704
+lb_24706:
 	dc.w	$010c	;24706
 	dc.w	$0000	;24708
 	dc.w	$0000	;2470a
@@ -67931,6 +67772,7 @@ lb_20240:
 	dc.w	$0238	;2472a
 	dc.w	$0120	;2472c
 	dc.w	$0240	;2472e
+lb_24730:
 	dc.w	$010c	;24730
 	dc.w	$0000	;24732
 	dc.w	$0000	;24734
@@ -67952,6 +67794,7 @@ lb_20240:
 	dc.w	$0238	;24754
 	dc.w	$0050	;24756
 	dc.w	$0250	;24758
+lb_2475a:
 	dc.w	$0100	;2475a
 	dc.w	$0000	;2475c
 	dc.w	$0000	;2475e
@@ -67969,6 +67812,7 @@ lb_20240:
 	dc.w	$0230	;24776
 	dc.w	$0150	;24778
 	dc.w	$0260	;2477a
+lb_2477c:
 	dc.w	$0100	;2477c
 	dc.w	$0000	;2477e
 	dc.w	$0000	;24780
@@ -67986,6 +67830,7 @@ lb_20240:
 	dc.w	$0248	;24798
 	dc.w	$0000	;2479a
 	dc.w	$0260	;2479c
+lb_2479e:
 	dc.w	$0308	;2479e
 	dc.w	$0000	;247a0
 	dc.w	$0000	;247a2
@@ -68007,6 +67852,7 @@ lb_20240:
 	dc.w	$0250	;247c2
 	dc.w	$00c0	;247c4
 	dc.w	$0240	;247c6
+lb_247c8:
 	dc.w	$0308	;247c8
 	dc.w	$0000	;247ca
 	dc.w	$0000	;247cc
@@ -68028,6 +67874,7 @@ lb_20240:
 	dc.w	$0258	;247ec
 	dc.w	$0070	;247ee
 	dc.w	$0240	;247f0
+lb_247f2:
 	dc.w	$0201	;247f2
 	dc.w	$0000	;247f4
 	dc.w	$0000	;247f6
@@ -68045,6 +67892,7 @@ lb_20240:
 	dc.w	$0238	;2480e
 	dc.w	$00f8	;24810
 	dc.w	$0248	;24812
+lb_24814:
 	dc.w	$0201	;24814
 	dc.w	$0000	;24816
 	dc.w	$0000	;24818
@@ -68062,6 +67910,7 @@ lb_20240:
 	dc.w	$0238	;24830
 	dc.w	$0078	;24832
 	dc.w	$0248	;24834
+lb_24836:
 	dc.w	$0200	;24836
 	dc.w	$0000	;24838
 	dc.w	$0000	;2483a
@@ -68081,6 +67930,7 @@ lb_20240:
 	dc.w	$0230	;24856
 	dc.w	$0100	;24858
 	dc.w	$0250	;2485a
+lb_2485c:
 	dc.w	$0308	;2485c
 	dc.w	$0000	;2485e
 	dc.w	$0000	;24860
@@ -68102,6 +67952,7 @@ lb_20240:
 	dc.w	$0250	;24880
 	dc.w	$0090	;24882
 	dc.w	$0250	;24884
+lb_24886:
 	dc.w	$0200	;24886
 	dc.w	$0000	;24888
 	dc.w	$0000	;2488a
@@ -68121,6 +67972,7 @@ lb_20240:
 	dc.w	$0250	;248a6
 	dc.w	$0030	;248a8
 	dc.w	$0230	;248aa
+lb_248ac:
 	dc.w	$0201	;248ac
 	dc.w	$0000	;248ae
 	dc.w	$0000	;248b0
@@ -68140,6 +67992,7 @@ lb_20240:
 	dc.w	$0230	;248cc
 	dc.w	$0138	;248ce
 	dc.w	$0248	;248d0
+lb_248d2:
 	dc.w	$0201	;248d2
 	dc.w	$0000	;248d4
 	dc.w	$0000	;248d6
@@ -68159,6 +68012,7 @@ lb_20240:
 	dc.w	$0248	;248f2
 	dc.w	$0118	;248f4
 	dc.w	$0228	;248f6
+lb_248f8:
 	dc.w	$0108	;248f8
 	dc.w	$0000	;248fa
 	dc.w	$0000	;248fc
@@ -68178,6 +68032,7 @@ lb_20240:
 	dc.w	$0238	;24918
 	dc.w	$0120	;2491a
 	dc.w	$0240	;2491c
+lb_2491e:
 	dc.w	$0201	;2491e
 	dc.w	$0000	;24920
 	dc.w	$0000	;24922
@@ -68197,6 +68052,7 @@ lb_20240:
 	dc.w	$0228	;2493e
 	dc.w	$0018	;24940
 	dc.w	$0248	;24942
+lb_24944:
 	dc.w	$0108	;24944
 	dc.w	$0000	;24946
 	dc.w	$0000	;24948
@@ -68216,6 +68072,7 @@ lb_20240:
 	dc.w	$0238	;24964
 	dc.w	$0030	;24966
 	dc.w	$0240	;24968
+lb_2496a:
 	dc.w	$0201	;2496a
 	dc.w	$0000	;2496c
 	dc.w	$0000	;2496e
@@ -68235,6 +68092,7 @@ lb_20240:
 	dc.w	$0248	;2498a
 	dc.w	$0000	;2498c
 	dc.w	$0230	;2498e
+lb_24990:
 	dc.w	$0308	;24990
 	dc.w	$0000	;24992
 	dc.w	$0000	;24994
@@ -68254,6 +68112,7 @@ lb_20240:
 	dc.w	$0210	;249b0
 	dc.w	$00f8	;249b2
 	dc.w	$0248	;249b4
+lb_249b6:
 	dc.w	$0109	;249b6
 	dc.w	$eacd	;249b8
 	dc.w	$eacd	;249ba
@@ -68273,6 +68132,7 @@ lb_20240:
 	dc.w	$0230	;249d6
 	dc.w	$00c0	;249d8
 	dc.w	$0240	;249da
+lb_249dc:
 	dc.w	$0109	;249dc
 	dc.w	$1533	;249de
 	dc.w	$eacd	;249e0
@@ -68292,6 +68152,7 @@ lb_20240:
 	dc.w	$0240	;249fc
 	dc.w	$0080	;249fe
 	dc.w	$0230	;24a00
+lb_24a02:
 	dc.w	$0308	;24a02
 	dc.w	$0000	;24a04
 	dc.w	$0000	;24a06
@@ -68311,6 +68172,7 @@ lb_20240:
 	dc.w	$0238	;24a22
 	dc.w	$0058	;24a24
 	dc.w	$0248	;24a26
+lb_24a28:
 	dc.w	$0d0c	;24a28
 	dc.w	$0002	;24a2a
 	dc.w	$cbbf	;24a2c
@@ -68330,6 +68192,7 @@ lb_20240:
 	dc.w	$0238	;24a48
 	dc.w	$0128	;24a4a
 	dc.w	$0228	;24a4c
+lb_24a4e:
 	dc.w	$0308	;24a4e
 	dc.w	$0000	;24a50
 	dc.w	$0000	;24a52
@@ -68349,6 +68212,7 @@ lb_20240:
 	dc.w	$0210	;24a6e
 	dc.w	$00e0	;24a70
 	dc.w	$0240	;24a72
+lb_24a74:
 	dc.w	$0308	;24a74
 	dc.w	$0000	;24a76
 	dc.w	$0000	;24a78
@@ -68368,6 +68232,7 @@ lb_20240:
 	dc.w	$0218	;24a94
 	dc.w	$0070	;24a96
 	dc.w	$0240	;24a98
+lb_24a9a:
 	dc.w	$0c0c	;24a9a
 	dc.w	$0000	;24a9c
 	dc.w	$cbc0	;24a9e
@@ -68387,6 +68252,7 @@ lb_20240:
 	dc.w	$0228	;24aba
 	dc.w	$0018	;24abc
 	dc.w	$0238	;24abe
+lb_24ac0:
 	dc.w	$0200	;24ac0
 	dc.w	$0000	;24ac2
 	dc.w	$0000	;24ac4
@@ -68404,6 +68270,7 @@ lb_20240:
 	dc.w	$0210	;24adc
 	dc.w	$0150	;24ade
 	dc.w	$0230	;24ae0
+lb_24ae2:
 	dc.w	$0200	;24ae2
 	dc.w	$0000	;24ae4
 	dc.w	$0000	;24ae6
@@ -68421,6 +68288,7 @@ lb_20240:
 	dc.w	$0210	;24afe
 	dc.w	$0000	;24b00
 	dc.w	$0230	;24b02
+lb_24b04:
 	dc.w	$0200	;24b04
 	dc.w	$0000	;24b06
 	dc.w	$0000	;24b08
@@ -68440,6 +68308,7 @@ lb_20240:
 	dc.w	$0228	;24b24
 	dc.w	$0130	;24b26
 	dc.w	$0210	;24b28
+lb_24b2a:
 	dc.w	$0200	;24b2a
 	dc.w	$0000	;24b2c
 	dc.w	$0000	;24b2e
@@ -68459,6 +68328,7 @@ lb_20240:
 	dc.w	$0228	;24b4a
 	dc.w	$0018	;24b4c
 	dc.w	$0218	;24b4e
+lb_24b50:
 	dc.w	$0800	;24b50
 	dc.w	$0000	;24b52
 	dc.w	$0000	;24b54
@@ -68478,6 +68348,7 @@ lb_20240:
 	dc.w	$0218	;24b70
 	dc.w	$00a8	;24b72
 	dc.w	$0228	;24b74
+lb_24b76:
 	dc.w	$0100	;24b76
 	dc.w	$f72d	;24b78
 	dc.w	$08d3	;24b7a
@@ -68497,6 +68368,7 @@ lb_20240:
 	dc.w	$0218	;24b96
 	dc.w	$00a8	;24b98
 	dc.w	$0208	;24b9a
+lb_24b9c:
 	dc.w	$0100	;24b9c
 	dc.w	$08d3	;24b9e
 	dc.w	$08d3	;24ba0
@@ -68516,6 +68388,7 @@ lb_20240:
 	dc.w	$0218	;24bbc
 	dc.w	$0058	;24bbe
 	dc.w	$01d8	;24bc0
+lb_24bc2:
 	dc.w	$0308	;24bc2
 	dc.w	$0000	;24bc4
 	dc.w	$0000	;24bc6
@@ -68535,6 +68408,7 @@ lb_20240:
 	dc.w	$0210	;24be2
 	dc.w	$00c0	;24be4
 	dc.w	$0210	;24be6
+lb_24be8:
 	dc.w	$0100	;24be8
 	dc.w	$0000	;24bea
 	dc.w	$0000	;24bec
@@ -68554,6 +68428,7 @@ lb_20240:
 	dc.w	$0208	;24c08
 	dc.w	$00a8	;24c0a
 	dc.w	$01e8	;24c0c
+lb_24c0e:
 	dc.w	$0100	;24c0e
 	dc.w	$0000	;24c10
 	dc.w	$0000	;24c12
@@ -68573,6 +68448,7 @@ lb_20240:
 	dc.w	$01e8	;24c2e
 	dc.w	$00a8	;24c30
 	dc.w	$0208	;24c32
+lb_24c34:
 	dc.w	$0308	;24c34
 	dc.w	$0000	;24c36
 	dc.w	$0000	;24c38
@@ -68592,6 +68468,7 @@ lb_20240:
 	dc.w	$01a0	;24c54
 	dc.w	$0090	;24c56
 	dc.w	$0210	;24c58
+lb_24c5a:
 	dc.w	$0108	;24c5a
 	dc.w	$edb5	;24c5c
 	dc.w	$edb5	;24c5e
@@ -68611,6 +68488,7 @@ lb_20240:
 	dc.w	$01a8	;24c7a
 	dc.w	$00a8	;24c7c
 	dc.w	$01e8	;24c7e
+lb_24c80:
 	dc.w	$0108	;24c80
 	dc.w	$124b	;24c82
 	dc.w	$edb5	;24c84
@@ -68630,6 +68508,7 @@ lb_20240:
 	dc.w	$01c8	;24ca0
 	dc.w	$00a8	;24ca2
 	dc.w	$01e8	;24ca4
+lb_24ca6:
 	dc.w	$0100	;24ca6
 	dc.w	$0000	;24ca8
 	dc.w	$0000	;24caa
@@ -68651,6 +68530,7 @@ lb_20240:
 	dc.w	$01d8	;24cca
 	dc.w	$00e8	;24ccc
 	dc.w	$01c8	;24cce
+lb_24cd0:
 	dc.w	$0100	;24cd0
 	dc.w	$0000	;24cd2
 	dc.w	$0000	;24cd4
@@ -68672,6 +68552,7 @@ lb_20240:
 	dc.w	$01a0	;24cf4
 	dc.w	$0020	;24cf6
 	dc.w	$0190	;24cf8
+lb_24cfa:
 	dc.w	$030c	;24cfa
 	dc.w	$0000	;24cfc
 	dc.w	$0000	;24cfe
@@ -68689,6 +68570,7 @@ lb_20240:
 	dc.w	$01a0	;24d16
 	dc.w	$0150	;24d18
 	dc.w	$01c0	;24d1a
+lb_24d1c:
 	dc.w	$030c	;24d1c
 	dc.w	$0000	;24d1e
 	dc.w	$0000	;24d20
@@ -68706,6 +68588,7 @@ lb_20240:
 	dc.w	$01b0	;24d38
 	dc.w	$0000	;24d3a
 	dc.w	$01c0	;24d3c
+lb_24d3e:
 	dc.w	$0808	;24d3e
 	dc.w	$0000	;24d40
 	dc.w	$0000	;24d42
@@ -68725,6 +68608,7 @@ lb_20240:
 	dc.w	$01a8	;24d5e
 	dc.w	$00a8	;24d60
 	dc.w	$01c8	;24d62
+lb_24d64:
 	dc.w	$0201	;24d64
 	dc.w	$0000	;24d66
 	dc.w	$0000	;24d68
@@ -68744,6 +68628,7 @@ lb_20240:
 	dc.w	$01b8	;24d84
 	dc.w	$00f8	;24d86
 	dc.w	$01a8	;24d88
+lb_24d8a:
 	dc.w	$0201	;24d8a
 	dc.w	$0000	;24d8c
 	dc.w	$0000	;24d8e
@@ -68763,6 +68648,7 @@ lb_20240:
 	dc.w	$01a8	;24daa
 	dc.w	$0058	;24dac
 	dc.w	$01b8	;24dae
+lb_24db0:
 	dc.w	$0100	;24db0
 	dc.w	$0000	;24db2
 	dc.w	$0000	;24db4
@@ -68784,6 +68670,7 @@ lb_20240:
 	dc.w	$01a0	;24dd4
 	dc.w	$0130	;24dd6
 	dc.w	$0190	;24dd8
+lb_24dda:
 	dc.w	$0100	;24dda
 	dc.w	$0000	;24ddc
 	dc.w	$0000	;24dde
@@ -68805,6 +68692,7 @@ lb_20240:
 	dc.w	$01b0	;24dfe
 	dc.w	$0000	;24e00
 	dc.w	$01a0	;24e02
+lb_24e04:
 	dc.w	$0201	;24e04
 	dc.w	$0000	;24e06
 	dc.w	$0000	;24e08
@@ -68824,6 +68712,7 @@ lb_20240:
 	dc.w	$01a8	;24e24
 	dc.w	$00f8	;24e26
 	dc.w	$01b8	;24e28
+lb_24e2a:
 	dc.w	$0201	;24e2a
 	dc.w	$0000	;24e2c
 	dc.w	$0000	;24e2e
@@ -68843,6 +68732,7 @@ lb_20240:
 	dc.w	$0178	;24e4a
 	dc.w	$0058	;24e4c
 	dc.w	$01b8	;24e4e
+lb_24e50:
 	dc.w	$010c	;24e50
 	dc.w	$0000	;24e52
 	dc.w	$0000	;24e54
@@ -68862,6 +68752,7 @@ lb_20240:
 	dc.w	$0190	;24e70
 	dc.w	$0120	;24e72
 	dc.w	$0190	;24e74
+lb_24e76:
 	dc.w	$0108	;24e76
 	dc.w	$edb5	;24e78
 	dc.w	$124b	;24e7a
@@ -68881,6 +68772,7 @@ lb_20240:
 	dc.w	$01a8	;24e96
 	dc.w	$00a8	;24e98
 	dc.w	$0188	;24e9a
+lb_24e9c:
 	dc.w	$0108	;24e9c
 	dc.w	$124b	;24e9e
 	dc.w	$124b	;24ea0
@@ -68900,6 +68792,7 @@ lb_20240:
 	dc.w	$01a8	;24ebc
 	dc.w	$0068	;24ebe
 	dc.w	$01a8	;24ec0
+lb_24ec2:
 	dc.w	$010c	;24ec2
 	dc.w	$0000	;24ec4
 	dc.w	$0000	;24ec6
@@ -68919,6 +68812,7 @@ lb_20240:
 	dc.w	$0190	;24ee2
 	dc.w	$0020	;24ee4
 	dc.w	$0190	;24ee6
+lb_24ee8:
 	dc.w	$0108	;24ee8
 	dc.w	$0000	;24eea
 	dc.w	$0000	;24eec
@@ -68938,6 +68832,7 @@ lb_20240:
 	dc.w	$0188	;24f08
 	dc.w	$0130	;24f0a
 	dc.w	$0190	;24f0c
+lb_24f0e:
 	dc.w	$0108	;24f0e
 	dc.w	$0000	;24f10
 	dc.w	$0000	;24f12
@@ -68957,6 +68852,7 @@ lb_20240:
 	dc.w	$0190	;24f2e
 	dc.w	$0018	;24f30
 	dc.w	$0188	;24f32
+lb_24f34:
 	dc.w	$0108	;24f34
 	dc.w	$0000	;24f36
 	dc.w	$0000	;24f38
@@ -68974,6 +68870,7 @@ lb_20240:
 	dc.w	$0160	;24f50
 	dc.w	$0150	;24f52
 	dc.w	$01a0	;24f54
+lb_24f56:
 	dc.w	$0108	;24f56
 	dc.w	$0000	;24f58
 	dc.w	$0000	;24f5a
@@ -68991,6 +68888,7 @@ lb_20240:
 	dc.w	$0180	;24f72
 	dc.w	$0000	;24f74
 	dc.w	$01a0	;24f76
+lb_24f78:
 	dc.w	$010e	;24f78
 	dc.w	$0000	;24f7a
 	dc.w	$0000	;24f7c
@@ -69010,6 +68908,7 @@ lb_20240:
 	dc.w	$0170	;24f98
 	dc.w	$00e0	;24f9a
 	dc.w	$0150	;24f9c
+lb_24f9e:
 	dc.w	$010e	;24f9e
 	dc.w	$0000	;24fa0
 	dc.w	$0000	;24fa2
@@ -69029,6 +68928,7 @@ lb_20240:
 	dc.w	$0170	;24fbe
 	dc.w	$0058	;24fc0
 	dc.w	$01a8	;24fc2
+lb_24fc4:
 	dc.w	$0201	;24fc4
 	dc.w	$0000	;24fc6
 	dc.w	$0000	;24fc8
@@ -69048,6 +68948,7 @@ lb_20240:
 	dc.w	$0180	;24fe4
 	dc.w	$0128	;24fe6
 	dc.w	$0178	;24fe8
+lb_24fea:
 	dc.w	$0201	;24fea
 	dc.w	$0000	;24fec
 	dc.w	$0000	;24fee
@@ -69067,6 +68968,7 @@ lb_20240:
 	dc.w	$0180	;2500a
 	dc.w	$0000	;2500c
 	dc.w	$0160	;2500e
+lb_25010:
 	dc.w	$010e	;25010
 	dc.w	$0000	;25012
 	dc.w	$0000	;25014
@@ -69086,6 +68988,7 @@ lb_20240:
 	dc.w	$0150	;25030
 	dc.w	$00b8	;25032
 	dc.w	$0178	;25034
+lb_25036:
 	dc.w	$010e	;25036
 	dc.w	$0000	;25038
 	dc.w	$0000	;2503a
@@ -69105,6 +69008,7 @@ lb_20240:
 	dc.w	$0178	;25056
 	dc.w	$0070	;25058
 	dc.w	$0150	;2505a
+lb_2505c:
 	dc.w	$0200	;2505c
 	dc.w	$0000	;2505e
 	dc.w	$0000	;25060
@@ -69122,6 +69026,7 @@ lb_20240:
 	dc.w	$0148	;25078
 	dc.w	$00a8	;2507a
 	dc.w	$0168	;2507c
+lb_2507e:
 	dc.w	$010a	;2507e
 	dc.w	$0000	;25080
 	dc.w	$0000	;25082
@@ -69141,6 +69046,7 @@ lb_20240:
 	dc.w	$0150	;2509e
 	dc.w	$00c0	;250a0
 	dc.w	$0150	;250a2
+lb_250a4:
 	dc.w	$010a	;250a4
 	dc.w	$0000	;250a6
 	dc.w	$0000	;250a8
@@ -69160,6 +69066,7 @@ lb_20240:
 	dc.w	$0150	;250c4
 	dc.w	$0070	;250c6
 	dc.w	$0150	;250c8
+lb_250ca:
 	dc.w	$0201	;250ca
 	dc.w	$0000	;250cc
 	dc.w	$0000	;250ce
@@ -69181,6 +69088,7 @@ lb_20240:
 	dc.w	$0148	;250ee
 	dc.w	$00a8	;250f0
 	dc.w	$0138	;250f2
+lb_250f4:
 	dc.w	$0201	;250f4
 	dc.w	$0000	;250f6
 	dc.w	$0000	;250f8
@@ -69202,6 +69110,7 @@ lb_20240:
 	dc.w	$0148	;25118
 	dc.w	$0080	;2511a
 	dc.w	$0140	;2511c
+lb_2511e:
 	dc.w	$010a	;2511e
 	dc.w	$0000	;25120
 	dc.w	$0000	;25122
@@ -69219,6 +69128,7 @@ lb_20240:
 	dc.w	$0118	;2513a
 	dc.w	$0150	;2513c
 	dc.w	$0150	;2513e
+lb_25140:
 	dc.w	$010a	;25140
 	dc.w	$0000	;25142
 	dc.w	$0000	;25144
@@ -69236,6 +69146,7 @@ lb_20240:
 	dc.w	$0118	;2515c
 	dc.w	$0070	;2515e
 	dc.w	$0150	;25160
+lb_25162:
 	dc.w	$0200	;25162
 	dc.w	$0000	;25164
 	dc.w	$0000	;25166
@@ -69255,6 +69166,7 @@ lb_20240:
 	dc.w	$0150	;25182
 	dc.w	$0118	;25184
 	dc.w	$0118	;25186
+lb_25188:
 	dc.w	$010e	;25188
 	dc.w	$0000	;2518a
 	dc.w	$0000	;2518c
@@ -69274,6 +69186,7 @@ lb_20240:
 	dc.w	$0140	;251a8
 	dc.w	$00d0	;251aa
 	dc.w	$0140	;251ac
+lb_251ae:
 	dc.w	$010e	;251ae
 	dc.w	$0000	;251b0
 	dc.w	$0000	;251b2
@@ -69293,6 +69206,7 @@ lb_20240:
 	dc.w	$0140	;251ce
 	dc.w	$0060	;251d0
 	dc.w	$0140	;251d2
+lb_251d4:
 	dc.w	$0200	;251d4
 	dc.w	$0000	;251d6
 	dc.w	$0000	;251d8
@@ -69312,6 +69226,7 @@ lb_20240:
 	dc.w	$0150	;251f4
 	dc.w	$0000	;251f6
 	dc.w	$0140	;251f8
+lb_251fa:
 	dc.w	$0200	;251fa
 	dc.w	$0000	;251fc
 	dc.w	$0000	;251fe
@@ -69331,6 +69246,7 @@ lb_20240:
 	dc.w	$0118	;2521a
 	dc.w	$00f0	;2521c
 	dc.w	$0140	;2521e
+lb_25220:
 	dc.w	$0200	;25220
 	dc.w	$0000	;25222
 	dc.w	$0000	;25224
@@ -69350,6 +69266,7 @@ lb_20240:
 	dc.w	$0138	;25240
 	dc.w	$00c8	;25242
 	dc.w	$0118	;25244
+lb_25246:
 	dc.w	$0200	;25246
 	dc.w	$0000	;25248
 	dc.w	$0000	;2524a
@@ -69369,6 +69286,7 @@ lb_20240:
 	dc.w	$0118	;25266
 	dc.w	$0068	;25268
 	dc.w	$0138	;2526a
+lb_2526c:
 	dc.w	$0200	;2526c
 	dc.w	$0000	;2526e
 	dc.w	$0000	;25270
@@ -69388,6 +69306,7 @@ lb_20240:
 	dc.w	$0138	;2528c
 	dc.w	$0060	;2528e
 	dc.w	$0140	;25290
+lb_25292:
 	dc.w	$030c	;25292
 	dc.w	$0000	;25294
 	dc.w	$0000	;25296
@@ -69407,6 +69326,7 @@ lb_20240:
 	dc.w	$0100	;252b2
 	dc.w	$0150	;252b4
 	dc.w	$0140	;252b6
+lb_252b8:
 	dc.w	$0100	;252b8
 	dc.w	$1df8	;252ba
 	dc.w	$1df8	;252bc
@@ -69426,6 +69346,7 @@ lb_20240:
 	dc.w	$0108	;252d8
 	dc.w	$00d8	;252da
 	dc.w	$0108	;252dc
+lb_252de:
 	dc.w	$0100	;252de
 	dc.w	$e208	;252e0
 	dc.w	$1df8	;252e2
@@ -69445,6 +69366,7 @@ lb_20240:
 	dc.w	$0128	;252fe
 	dc.w	$00a8	;25300
 	dc.w	$0138	;25302
+lb_25304:
 	dc.w	$030c	;25304
 	dc.w	$0000	;25306
 	dc.w	$0000	;25308
@@ -69464,6 +69386,7 @@ lb_20240:
 	dc.w	$0108	;25324
 	dc.w	$0000	;25326
 	dc.w	$0140	;25328
+lb_2532a:
 	dc.w	$0101	;2532a
 	dc.w	$1df8	;2532c
 	dc.w	$1df8	;2532e
@@ -69483,6 +69406,7 @@ lb_20240:
 	dc.w	$0108	;2534a
 	dc.w	$00a8	;2534c
 	dc.w	$0128	;2534e
+lb_25350:
 	dc.w	$0101	;25350
 	dc.w	$e208	;25352
 	dc.w	$1df8	;25354
@@ -69502,6 +69426,7 @@ lb_20240:
 	dc.w	$0118	;25370
 	dc.w	$00a8	;25372
 	dc.w	$0128	;25374
+lb_25376:
 	dc.w	$0308	;25376
 	dc.w	$0000	;25378
 	dc.w	$0000	;2537a
@@ -69521,6 +69446,7 @@ lb_20240:
 	dc.w	$0100	;25396
 	dc.w	$00f0	;25398
 	dc.w	$0130	;2539a
+lb_2539c:
 	dc.w	$0b0c	;2539c
 	dc.w	$0002	;2539e
 	dc.w	$cbbf	;253a0
@@ -69540,6 +69466,7 @@ lb_20240:
 	dc.w	$0118	;253bc
 	dc.w	$0098	;253be
 	dc.w	$0108	;253c0
+lb_253c2:
 	dc.w	$0308	;253c2
 	dc.w	$0000	;253c4
 	dc.w	$0000	;253c6
@@ -69559,6 +69486,7 @@ lb_20240:
 	dc.w	$0110	;253e2
 	dc.w	$0060	;253e4
 	dc.w	$0130	;253e6
+lb_253e8:
 	dc.w	$0308	;253e8
 	dc.w	$0000	;253ea
 	dc.w	$0000	;253ec
@@ -69578,6 +69506,7 @@ lb_20240:
 	dc.w	$00f0	;25408
 	dc.w	$00d8	;2540a
 	dc.w	$0108	;2540c
+lb_2540e:
 	dc.w	$0308	;2540e
 	dc.w	$0000	;25410
 	dc.w	$0000	;25412
@@ -69597,6 +69526,7 @@ lb_20240:
 	dc.w	$0100	;2542e
 	dc.w	$0078	;25430
 	dc.w	$0108	;25432
+lb_25434:
 	dc.w	$0100	;25434
 	dc.w	$1df8	;25436
 	dc.w	$e208	;25438
@@ -69616,6 +69546,7 @@ lb_20240:
 	dc.w	$0108	;25454
 	dc.w	$00b8	;25456
 	dc.w	$0108	;25458
+lb_2545a:
 	dc.w	$0100	;2545a
 	dc.w	$e208	;2545c
 	dc.w	$e208	;2545e
@@ -69635,6 +69566,7 @@ lb_20240:
 	dc.w	$0108	;2547a
 	dc.w	$0078	;2547c
 	dc.w	$0108	;2547e
+lb_25480:
 	dc.w	$0109	;25480
 	dc.w	$0000	;25482
 	dc.w	$0000	;25484
@@ -69654,6 +69586,7 @@ lb_20240:
 	dc.w	$0100	;254a0
 	dc.w	$00a8	;254a2
 	dc.w	$00d8	;254a4
+lb_254a6:
 	dc.w	$0109	;254a6
 	dc.w	$0000	;254a8
 	dc.w	$0000	;254aa
@@ -69673,6 +69606,7 @@ lb_20240:
 	dc.w	$00d8	;254c6
 	dc.w	$0080	;254c8
 	dc.w	$0100	;254ca
+lb_254cc:
 	dc.w	$0109	;254cc
 	dc.w	$0000	;254ce
 	dc.w	$0000	;254d0
@@ -69692,6 +69626,7 @@ lb_20240:
 	dc.w	$00f0	;254ec
 	dc.w	$00c0	;254ee
 	dc.w	$00c0	;254f0
+lb_254f2:
 	dc.w	$0109	;254f2
 	dc.w	$0000	;254f4
 	dc.w	$0000	;254f6
@@ -69711,6 +69646,7 @@ lb_20240:
 	dc.w	$00f0	;25512
 	dc.w	$0050	;25514
 	dc.w	$00e0	;25516
+lb_25518:
 	dc.w	$030c	;25518
 	dc.w	$0000	;2551a
 	dc.w	$0000	;2551c
@@ -69730,6 +69666,7 @@ lb_20240:
 	dc.w	$00d8	;25538
 	dc.w	$0108	;2553a
 	dc.w	$00e8	;2553c
+lb_2553e:
 	dc.w	$030c	;2553e
 	dc.w	$0000	;25540
 	dc.w	$0000	;25542
@@ -69749,6 +69686,7 @@ lb_20240:
 	dc.w	$00b0	;2555e
 	dc.w	$0048	;25560
 	dc.w	$00e8	;25562
+lb_25564:
 	dc.w	$0308	;25564
 	dc.w	$0000	;25566
 	dc.w	$0000	;25568
@@ -69772,6 +69710,7 @@ lb_20240:
 	dc.w	$0100	;2558c
 	dc.w	$0120	;2558e
 	dc.w	$0100	;25590
+lb_25592:
 	dc.w	$0308	;25592
 	dc.w	$0000	;25594
 	dc.w	$0000	;25596
@@ -69795,6 +69734,7 @@ lb_20240:
 	dc.w	$0100	;255ba
 	dc.w	$0000	;255bc
 	dc.w	$0100	;255be
+lb_255c0:
 	dc.w	$0308	;255c0
 	dc.w	$0000	;255c2
 	dc.w	$0000	;255c4
@@ -69814,6 +69754,7 @@ lb_20240:
 	dc.w	$00b8	;255e0
 	dc.w	$0108	;255e2
 	dc.w	$00d8	;255e4
+lb_255e6:
 	dc.w	$0308	;255e6
 	dc.w	$0000	;255e8
 	dc.w	$0000	;255ea
@@ -69833,6 +69774,7 @@ lb_20240:
 	dc.w	$00a8	;25606
 	dc.w	$0048	;25608
 	dc.w	$00d8	;2560a
+lb_2560c:
 	dc.w	$0109	;2560c
 	dc.w	$0000	;2560e
 	dc.w	$0000	;25610
@@ -69852,6 +69794,7 @@ lb_20240:
 	dc.w	$00d8	;2562c
 	dc.w	$00a8	;2562e
 	dc.w	$00b8	;25630
+lb_25632:
 	dc.w	$0109	;25632
 	dc.w	$0000	;25634
 	dc.w	$0000	;25636
@@ -69871,6 +69814,7 @@ lb_20240:
 	dc.w	$00b8	;25652
 	dc.w	$00a8	;25654
 	dc.w	$00d8	;25656
+lb_25658:
 	dc.w	$0809	;25658
 	dc.w	$124b	;2565a
 	dc.w	$124b	;2565c
@@ -69890,6 +69834,7 @@ lb_20240:
 	dc.w	$00a0	;25678
 	dc.w	$00a8	;2567a
 	dc.w	$00b8	;2567c
+lb_2567e:
 	dc.w	$0809	;2567e
 	dc.w	$edb5	;25680
 	dc.w	$124b	;25682
@@ -69909,6 +69854,7 @@ lb_20240:
 	dc.w	$00a8	;2569e
 	dc.w	$00a8	;256a0
 	dc.w	$00b8	;256a2
+lb_256a4:
 	dc.w	$0109	;256a4
 	dc.w	$0000	;256a6
 	dc.w	$0000	;256a8
@@ -69930,6 +69876,7 @@ lb_20240:
 	dc.w	$00b8	;256c8
 	dc.w	$00f0	;256ca
 	dc.w	$00a0	;256cc
+lb_256ce:
 	dc.w	$0109	;256ce
 	dc.w	$0000	;256d0
 	dc.w	$0000	;256d2
@@ -69951,6 +69898,7 @@ lb_20240:
 	dc.w	$00b8	;256f2
 	dc.w	$0030	;256f4
 	dc.w	$00a0	;256f6
+lb_256f8:
 	dc.w	$0809	;256f8
 	dc.w	$0000	;256fa
 	dc.w	$0000	;256fc
@@ -69970,6 +69918,7 @@ lb_20240:
 	dc.w	$00a0	;25718
 	dc.w	$00a8	;2571a
 	dc.w	$00a8	;2571c
+lb_2571e:
 	dc.w	$0809	;2571e
 	dc.w	$124b	;25720
 	dc.w	$edb5	;25722
@@ -69989,6 +69938,7 @@ lb_20240:
 	dc.w	$00a0	;2573e
 	dc.w	$00b0	;25740
 	dc.w	$00a0	;25742
+lb_25744:
 	dc.w	$0809	;25744
 	dc.w	$edb5	;25746
 	dc.w	$edb5	;25748
@@ -70008,6 +69958,7 @@ lb_20240:
 	dc.w	$0098	;25764
 	dc.w	$00a0	;25766
 	dc.w	$00a0	;25768
+lb_2576a:
 	dc.w	$0109	;2576a
 	dc.w	$0000	;2576c
 	dc.w	$0000	;2576e
@@ -70025,6 +69976,7 @@ lb_20240:
 	dc.w	$0080	;25786
 	dc.w	$0120	;25788
 	dc.w	$0090	;2578a
+lb_2578c:
 	dc.w	$0109	;2578c
 	dc.w	$edb5	;2578e
 	dc.w	$edb5	;25790
@@ -70042,6 +69994,7 @@ lb_20240:
 	dc.w	$0080	;257a8
 	dc.w	$0120	;257aa
 	dc.w	$0080	;257ac
+lb_257ae:
 	dc.w	$0109	;257ae
 	dc.w	$0000	;257b0
 	dc.w	$ecea	;257b2
@@ -70061,6 +70014,7 @@ lb_20240:
 	dc.w	$0090	;257ce
 	dc.w	$0100	;257d0
 	dc.w	$0090	;257d2
+lb_257d4:
 	dc.w	$0109	;257d4
 	dc.w	$124b	;257d6
 	dc.w	$edb5	;257d8
@@ -70078,6 +70032,7 @@ lb_20240:
 	dc.w	$0080	;257f0
 	dc.w	$0100	;257f2
 	dc.w	$0090	;257f4
+lb_257f6:
 	dc.w	$0109	;257f6
 	dc.w	$0000	;257f8
 	dc.w	$0000	;257fa
@@ -70095,6 +70050,7 @@ lb_20240:
 	dc.w	$0090	;25812
 	dc.w	$00f0	;25814
 	dc.w	$0090	;25816
+lb_25818:
 	dc.w	$0109	;25818
 	dc.w	$0000	;2581a
 	dc.w	$0000	;2581c
@@ -70112,6 +70068,7 @@ lb_20240:
 	dc.w	$0080	;25834
 	dc.w	$0060	;25836
 	dc.w	$0090	;25838
+lb_2583a:
 	dc.w	$0109	;2583a
 	dc.w	$edb5	;2583c
 	dc.w	$edb5	;2583e
@@ -70129,6 +70086,7 @@ lb_20240:
 	dc.w	$0080	;25856
 	dc.w	$0060	;25858
 	dc.w	$0080	;2585a
+lb_2585c:
 	dc.w	$0109	;2585c
 	dc.w	$0000	;2585e
 	dc.w	$ecea	;25860
@@ -70148,6 +70106,7 @@ lb_20240:
 	dc.w	$0090	;2587c
 	dc.w	$0040	;2587e
 	dc.w	$0090	;25880
+lb_25882:
 	dc.w	$0109	;25882
 	dc.w	$124b	;25884
 	dc.w	$edb5	;25886
@@ -70165,6 +70124,7 @@ lb_20240:
 	dc.w	$0080	;2589e
 	dc.w	$0040	;258a0
 	dc.w	$0090	;258a2
+lb_258a4:
 	dc.w	$0109	;258a4
 	dc.w	$0000	;258a6
 	dc.w	$0000	;258a8
@@ -70182,6 +70142,7 @@ lb_20240:
 	dc.w	$0090	;258c0
 	dc.w	$0030	;258c2
 	dc.w	$0090	;258c4
+lb_258c6:
 	dc.w	$0109	;258c6
 	dc.w	$0000	;258c8
 	dc.w	$0000	;258ca
@@ -70203,6 +70164,7 @@ lb_20240:
 	dc.w	$0088	;258ea
 	dc.w	$00c0	;258ec
 	dc.w	$00a0	;258ee
+lb_258f0:
 	dc.w	$0109	;258f0
 	dc.w	$0000	;258f2
 	dc.w	$0000	;258f4
@@ -70224,6 +70186,7 @@ lb_20240:
 	dc.w	$00a0	;25914
 	dc.w	$0078	;25916
 	dc.w	$0088	;25918
+lb_2591a:
 	dc.w	$0109	;2591a
 	dc.w	$0000	;2591c
 	dc.w	$0000	;2591e
@@ -70241,6 +70204,7 @@ lb_20240:
 	dc.w	$0080	;25936
 	dc.w	$0120	;25938
 	dc.w	$00a0	;2593a
+lb_2593c:
 	dc.w	$0109	;2593c
 	dc.w	$0000	;2593e
 	dc.w	$0000	;25940
@@ -70258,6 +70222,7 @@ lb_20240:
 	dc.w	$00a0	;25958
 	dc.w	$00d0	;2595a
 	dc.w	$0080	;2595c
+lb_2595e:
 	dc.w	$0109	;2595e
 	dc.w	$0000	;25960
 	dc.w	$0000	;25962
@@ -70275,6 +70240,7 @@ lb_20240:
 	dc.w	$0080	;2597a
 	dc.w	$0060	;2597c
 	dc.w	$00a0	;2597e
+lb_25980:
 	dc.w	$0109	;25980
 	dc.w	$0000	;25982
 	dc.w	$0000	;25984
@@ -70292,6 +70258,7 @@ lb_20240:
 	dc.w	$00a0	;2599c
 	dc.w	$0010	;2599e
 	dc.w	$0080	;259a0
+lb_259a2:
 	dc.w	$0109	;259a2
 	dc.w	$ecea	;259a4
 	dc.w	$0000	;259a6
@@ -70311,6 +70278,7 @@ lb_20240:
 	dc.w	$0080	;259c2
 	dc.w	$0110	;259c4
 	dc.w	$0080	;259c6
+lb_259c8:
 	dc.w	$0109	;259c8
 	dc.w	$0000	;259ca
 	dc.w	$0000	;259cc
@@ -70330,6 +70298,7 @@ lb_20240:
 	dc.w	$0080	;259e8
 	dc.w	$0100	;259ea
 	dc.w	$0080	;259ec
+lb_259ee:
 	dc.w	$0109	;259ee
 	dc.w	$1316	;259f0
 	dc.w	$0000	;259f2
@@ -70349,6 +70318,7 @@ lb_20240:
 	dc.w	$0080	;25a0e
 	dc.w	$00f0	;25a10
 	dc.w	$0080	;25a12
+lb_25a14:
 	dc.w	$0109	;25a14
 	dc.w	$ecea	;25a16
 	dc.w	$0000	;25a18
@@ -70368,6 +70338,7 @@ lb_20240:
 	dc.w	$0080	;25a34
 	dc.w	$0050	;25a36
 	dc.w	$0080	;25a38
+lb_25a3a:
 	dc.w	$0109	;25a3a
 	dc.w	$0000	;25a3c
 	dc.w	$0000	;25a3e
@@ -70387,6 +70358,7 @@ lb_20240:
 	dc.w	$0070	;25a5a
 	dc.w	$0050	;25a5c
 	dc.w	$0080	;25a5e
+lb_25a60:
 	dc.w	$0109	;25a60
 	dc.w	$1316	;25a62
 	dc.w	$0000	;25a64
@@ -70406,6 +70378,7 @@ lb_20240:
 	dc.w	$0080	;25a80
 	dc.w	$0030	;25a82
 	dc.w	$0080	;25a84
+lb_25a86:
 	dc.w	$030c	;25a86
 	dc.w	$0000	;25a88
 	dc.w	$0000	;25a8a
@@ -70423,6 +70396,7 @@ lb_20240:
 	dc.w	$0068	;25aa2
 	dc.w	$00d0	;25aa4
 	dc.w	$0080	;25aa6
+lb_25aa8:
 	dc.w	$030c	;25aa8
 	dc.w	$0000	;25aaa
 	dc.w	$0000	;25aac
@@ -70440,6 +70414,7 @@ lb_20240:
 	dc.w	$0068	;25ac4
 	dc.w	$0080	;25ac6
 	dc.w	$0080	;25ac8
+lb_25aca:
 	dc.w	$0109	;25aca
 	dc.w	$edb5	;25acc
 	dc.w	$124b	;25ace
@@ -70457,6 +70432,7 @@ lb_20240:
 	dc.w	$0070	;25ae6
 	dc.w	$0110	;25ae8
 	dc.w	$0070	;25aea
+lb_25aec:
 	dc.w	$0109	;25aec
 	dc.w	$0000	;25aee
 	dc.w	$1316	;25af0
@@ -70476,6 +70452,7 @@ lb_20240:
 	dc.w	$0060	;25b0c
 	dc.w	$0110	;25b0e
 	dc.w	$0070	;25b10
+lb_25b12:
 	dc.w	$0109	;25b12
 	dc.w	$124b	;25b14
 	dc.w	$124b	;25b16
@@ -70493,6 +70470,7 @@ lb_20240:
 	dc.w	$0060	;25b2e
 	dc.w	$0100	;25b30
 	dc.w	$0070	;25b32
+lb_25b34:
 	dc.w	$0109	;25b34
 	dc.w	$edb5	;25b36
 	dc.w	$124b	;25b38
@@ -70510,6 +70488,7 @@ lb_20240:
 	dc.w	$0070	;25b50
 	dc.w	$0050	;25b52
 	dc.w	$0070	;25b54
+lb_25b56:
 	dc.w	$0109	;25b56
 	dc.w	$0000	;25b58
 	dc.w	$1316	;25b5a
@@ -70529,6 +70508,7 @@ lb_20240:
 	dc.w	$0060	;25b76
 	dc.w	$0050	;25b78
 	dc.w	$0070	;25b7a
+lb_25b7c:
 	dc.w	$0109	;25b7c
 	dc.w	$124b	;25b7e
 	dc.w	$124b	;25b80
@@ -70546,6 +70526,7 @@ lb_20240:
 	dc.w	$0060	;25b98
 	dc.w	$0040	;25b9a
 	dc.w	$0070	;25b9c
+lb_25b9e:
 	dc.w	$0109	;25b9e
 	dc.w	$0000	;25ba0
 	dc.w	$0000	;25ba2
@@ -70567,6 +70548,7 @@ lb_20240:
 	dc.w	$0050	;25bc2
 	dc.w	$00c0	;25bc4
 	dc.w	$0060	;25bc6
+lb_25bc8:
 	dc.w	$0109	;25bc8
 	dc.w	$0000	;25bca
 	dc.w	$0000	;25bcc
@@ -70586,6 +70568,7 @@ lb_20240:
 	dc.w	$0070	;25be8
 	dc.w	$0108	;25bea
 	dc.w	$0058	;25bec
+lb_25bee:
 	dc.w	$0109	;25bee
 	dc.w	$0000	;25bf0
 	dc.w	$0000	;25bf2
@@ -70603,6 +70586,7 @@ lb_20240:
 	dc.w	$0058	;25c0a
 	dc.w	$0110	;25c0c
 	dc.w	$0060	;25c0e
+lb_25c10:
 	dc.w	$0109	;25c10
 	dc.w	$0000	;25c12
 	dc.w	$0000	;25c14
@@ -70622,6 +70606,7 @@ lb_20240:
 	dc.w	$0058	;25c30
 	dc.w	$00f0	;25c32
 	dc.w	$0070	;25c34
+lb_25c36:
 	dc.w	$0109	;25c36
 	dc.w	$0000	;25c38
 	dc.w	$0000	;25c3a
@@ -70641,6 +70626,7 @@ lb_20240:
 	dc.w	$0070	;25c56
 	dc.w	$0048	;25c58
 	dc.w	$0058	;25c5a
+lb_25c5c:
 	dc.w	$0109	;25c5c
 	dc.w	$0000	;25c5e
 	dc.w	$0000	;25c60
@@ -70658,6 +70644,7 @@ lb_20240:
 	dc.w	$0058	;25c78
 	dc.w	$0050	;25c7a
 	dc.w	$0060	;25c7c
+lb_25c7e:
 	dc.w	$0109	;25c7e
 	dc.w	$0000	;25c80
 	dc.w	$0000	;25c82
@@ -70677,6 +70664,7 @@ lb_20240:
 	dc.w	$0058	;25c9e
 	dc.w	$0030	;25ca0
 	dc.w	$0070	;25ca2
+lb_25ca4:
 	dc.w	$030c	;25ca4
 	dc.w	$0000	;25ca6
 	dc.w	$0000	;25ca8
@@ -70696,6 +70684,7 @@ lb_20240:
 	dc.w	$0058	;25cc4
 	dc.w	$00e8	;25cc6
 	dc.w	$0068	;25cc8
+lb_25cca:
 	dc.w	$030c	;25cca
 	dc.w	$0000	;25ccc
 	dc.w	$0000	;25cce
@@ -70715,6 +70704,7 @@ lb_20240:
 	dc.w	$0068	;25cea
 	dc.w	$0058	;25cec
 	dc.w	$0058	;25cee
+lb_25cf0:
 	dc.w	$0308	;25cf0
 	dc.w	$0000	;25cf2
 	dc.w	$0000	;25cf4
@@ -70734,6 +70724,7 @@ lb_20240:
 	dc.w	$0048	;25d10
 	dc.w	$00c8	;25d12
 	dc.w	$0068	;25d14
+lb_25d16:
 	dc.w	$0308	;25d16
 	dc.w	$0000	;25d18
 	dc.w	$0000	;25d1a
@@ -70753,6 +70744,7 @@ lb_20240:
 	dc.w	$0068	;25d36
 	dc.w	$0068	;25d38
 	dc.w	$0048	;25d3a
+lb_25d3c:
 	dc.w	$030c	;25d3c
 	dc.w	$0000	;25d3e
 	dc.w	$0000	;25d40
@@ -70770,6 +70762,7 @@ lb_20240:
 	dc.w	$0090	;25d58
 	dc.w	$00c0	;25d5a
 	dc.w	$0000	;25d5c
+lb_25d5e:
 	dc.w	$0109	;25d5e
 	dc.w	$0000	;25d60
 	dc.w	$0000	;25d62
@@ -70787,6 +70780,7 @@ lb_20240:
 	dc.w	$0040	;25d7a
 	dc.w	$00c0	;25d7c
 	dc.w	$0050	;25d7e
+lb_25d80:
 	dc.w	$0109	;25d80
 	dc.w	$edb5	;25d82
 	dc.w	$edb5	;25d84
@@ -70804,6 +70798,7 @@ lb_20240:
 	dc.w	$0040	;25d9c
 	dc.w	$00c0	;25d9e
 	dc.w	$0040	;25da0
+lb_25da2:
 	dc.w	$0109	;25da2
 	dc.w	$0000	;25da4
 	dc.w	$ecea	;25da6
@@ -70823,6 +70818,7 @@ lb_20240:
 	dc.w	$0050	;25dc2
 	dc.w	$00a0	;25dc4
 	dc.w	$0050	;25dc6
+lb_25dc8:
 	dc.w	$0109	;25dc8
 	dc.w	$124b	;25dca
 	dc.w	$edb5	;25dcc
@@ -70840,6 +70836,7 @@ lb_20240:
 	dc.w	$0040	;25de4
 	dc.w	$00a0	;25de6
 	dc.w	$0050	;25de8
+lb_25dea:
 	dc.w	$0109	;25dea
 	dc.w	$0000	;25dec
 	dc.w	$0000	;25dee
@@ -70857,6 +70854,7 @@ lb_20240:
 	dc.w	$0050	;25e06
 	dc.w	$0090	;25e08
 	dc.w	$0050	;25e0a
+lb_25e0c:
 	dc.w	$030c	;25e0c
 	dc.w	$0000	;25e0e
 	dc.w	$0000	;25e10
@@ -70874,6 +70872,7 @@ lb_20240:
 	dc.w	$0000	;25e28
 	dc.w	$0000	;25e2a
 	dc.w	$0090	;25e2c
+lb_25e2e:
 	dc.w	$0109	;25e2e
 	dc.w	$0000	;25e30
 	dc.w	$0000	;25e32
@@ -70891,6 +70890,7 @@ lb_20240:
 	dc.w	$0040	;25e4a
 	dc.w	$00c0	;25e4c
 	dc.w	$0060	;25e4e
+lb_25e50:
 	dc.w	$0109	;25e50
 	dc.w	$0000	;25e52
 	dc.w	$0000	;25e54
@@ -70908,6 +70908,7 @@ lb_20240:
 	dc.w	$0020	;25e6c
 	dc.w	$0090	;25e6e
 	dc.w	$0060	;25e70
+lb_25e72:
 	dc.w	$0109	;25e72
 	dc.w	$ecea	;25e74
 	dc.w	$0000	;25e76
@@ -70927,6 +70928,7 @@ lb_20240:
 	dc.w	$0040	;25e92
 	dc.w	$00b0	;25e94
 	dc.w	$0040	;25e96
+lb_25e98:
 	dc.w	$0109	;25e98
 	dc.w	$0000	;25e9a
 	dc.w	$0000	;25e9c
@@ -70946,6 +70948,7 @@ lb_20240:
 	dc.w	$0040	;25eb8
 	dc.w	$00a0	;25eba
 	dc.w	$0040	;25ebc
+lb_25ebe:
 	dc.w	$0109	;25ebe
 	dc.w	$1316	;25ec0
 	dc.w	$0000	;25ec2
@@ -70965,6 +70968,7 @@ lb_20240:
 	dc.w	$0040	;25ede
 	dc.w	$0090	;25ee0
 	dc.w	$0040	;25ee2
+lb_25ee4:
 	dc.w	$030c	;25ee4
 	dc.w	$0000	;25ee6
 	dc.w	$0000	;25ee8
@@ -70984,6 +70988,7 @@ lb_20240:
 	dc.w	$0048	;25f04
 	dc.w	$00f8	;25f06
 	dc.w	$0058	;25f08
+lb_25f0a:
 	dc.w	$030c	;25f0a
 	dc.w	$0000	;25f0c
 	dc.w	$0000	;25f0e
@@ -71005,6 +71010,7 @@ lb_20240:
 	dc.w	$0058	;25f2e
 	dc.w	$0048	;25f30
 	dc.w	$0048	;25f32
+lb_25f34:
 	dc.w	$0109	;25f34
 	dc.w	$edb5	;25f36
 	dc.w	$124b	;25f38
@@ -71022,6 +71028,7 @@ lb_20240:
 	dc.w	$0030	;25f50
 	dc.w	$00b0	;25f52
 	dc.w	$0030	;25f54
+lb_25f56:
 	dc.w	$0109	;25f56
 	dc.w	$0000	;25f58
 	dc.w	$1316	;25f5a
@@ -71041,6 +71048,7 @@ lb_20240:
 	dc.w	$0020	;25f76
 	dc.w	$00b0	;25f78
 	dc.w	$0030	;25f7a
+lb_25f7c:
 	dc.w	$0109	;25f7c
 	dc.w	$124b	;25f7e
 	dc.w	$124b	;25f80
@@ -71058,6 +71066,7 @@ lb_20240:
 	dc.w	$0020	;25f98
 	dc.w	$00a0	;25f9a
 	dc.w	$0030	;25f9c
+lb_25f9e:
 	dc.w	$0109	;25f9e
 	dc.w	$0000	;25fa0
 	dc.w	$0000	;25fa2
@@ -71077,6 +71086,7 @@ lb_20240:
 	dc.w	$0030	;25fbe
 	dc.w	$00a8	;25fc0
 	dc.w	$0018	;25fc2
+lb_25fc4:
 	dc.w	$0109	;25fc4
 	dc.w	$0000	;25fc6
 	dc.w	$0000	;25fc8
@@ -71094,6 +71104,7 @@ lb_20240:
 	dc.w	$0018	;25fe0
 	dc.w	$00b0	;25fe2
 	dc.w	$0020	;25fe4
+lb_25fe6:
 	dc.w	$0109	;25fe6
 	dc.w	$0000	;25fe8
 	dc.w	$0000	;25fea
@@ -71113,137 +71124,74 @@ lb_20240:
 	dc.w	$0018	;26006
 	dc.w	$0090	;26008
 	dc.w	$0030	;2600a
+lb_2600c:
 	dc.w	$0041	;2600c
-	dc.w	$0002	;2600e
-	dc.w	$6112	;26010
-	dc.w	$0002	;26012
-	dc.w	$6134	;26014
-	dc.w	$0002	;26016
-	dc.w	$6156	;26018
-	dc.w	$0002	;2601a
-	dc.w	$617c	;2601c
-	dc.w	$0002	;2601e
-	dc.w	$61a6	;26020
-	dc.w	$0002	;26022
-	dc.w	$61d0	;26024
-	dc.w	$0002	;26026
-	dc.w	$61f6	;26028
-	dc.w	$0002	;2602a
-	dc.w	$621c	;2602c
-	dc.w	$0002	;2602e
-	dc.w	$623e	;26030
-	dc.w	$0002	;26032
-	dc.w	$6260	;26034
-	dc.w	$0002	;26036
-	dc.w	$6286	;26038
-	dc.w	$0002	;2603a
-	dc.w	$62ac	;2603c
-	dc.w	$0002	;2603e
-	dc.w	$62d2	;26040
-	dc.w	$0002	;26042
-	dc.w	$62f8	;26044
-	dc.w	$0002	;26046
-	dc.w	$631e	;26048
-	dc.w	$0002	;2604a
-	dc.w	$6344	;2604c
-	dc.w	$0002	;2604e
-	dc.w	$636a	;26050
-	dc.w	$0002	;26052
-	dc.w	$6390	;26054
-	dc.w	$0002	;26056
-	dc.w	$63ba	;26058
-	dc.w	$0002	;2605a
-	dc.w	$63e4	;2605c
-	dc.w	$0002	;2605e
-	dc.w	$640a	;26060
-	dc.w	$0002	;26062
-	dc.w	$6430	;26064
-	dc.w	$0002	;26066
-	dc.w	$645e	;26068
-	dc.w	$0002	;2606a
-	dc.w	$6488	;2606c
-	dc.w	$0002	;2606e
-	dc.w	$64b2	;26070
-	dc.w	$0002	;26072
-	dc.w	$64d4	;26074
-	dc.w	$0002	;26076
-	dc.w	$64f6	;26078
-	dc.w	$0002	;2607a
-	dc.w	$6524	;2607c
-	dc.w	$0002	;2607e
-	dc.w	$654a	;26080
-	dc.w	$0002	;26082
-	dc.w	$6570	;26084
-	dc.w	$0002	;26086
-	dc.w	$6596	;26088
-	dc.w	$0002	;2608a
-	dc.w	$65bc	;2608c
-	dc.w	$0002	;2608e
-	dc.w	$65e2	;26090
-	dc.w	$0002	;26092
-	dc.w	$6608	;26094
-	dc.w	$0002	;26096
-	dc.w	$6636	;26098
-	dc.w	$0002	;2609a
-	dc.w	$665c	;2609c
-	dc.w	$0002	;2609e
-	dc.w	$6682	;260a0
-	dc.w	$0002	;260a2
-	dc.w	$66a8	;260a4
-	dc.w	$0002	;260a6
-	dc.w	$66ce	;260a8
-	dc.w	$0002	;260aa
-	dc.w	$66f4	;260ac
-	dc.w	$0002	;260ae
-	dc.w	$671a	;260b0
-	dc.w	$0002	;260b2
-	dc.w	$6744	;260b4
-	dc.w	$0002	;260b6
-	dc.w	$676a	;260b8
-	dc.w	$0002	;260ba
-	dc.w	$6790	;260bc
-	dc.w	$0002	;260be
-	dc.w	$67ba	;260c0
-	dc.w	$0002	;260c2
-	dc.w	$67e0	;260c4
-	dc.w	$0002	;260c6
-	dc.w	$6802	;260c8
-	dc.w	$0002	;260ca
-	dc.w	$6824	;260cc
-	dc.w	$0002	;260ce
-	dc.w	$6852	;260d0
-	dc.w	$0002	;260d2
-	dc.w	$6880	;260d4
-	dc.w	$0002	;260d6
-	dc.w	$68a6	;260d8
-	dc.w	$0002	;260da
-	dc.w	$68cc	;260dc
-	dc.w	$0002	;260de
-	dc.w	$68fe	;260e0
-	dc.w	$0002	;260e2
-	dc.w	$692c	;260e4
-	dc.w	$0002	;260e6
-	dc.w	$695e	;260e8
-	dc.w	$0002	;260ea
-	dc.w	$6988	;260ec
-	dc.w	$0002	;260ee
-	dc.w	$69b2	;260f0
-	dc.w	$0002	;260f2
-	dc.w	$69dc	;260f4
-	dc.w	$0002	;260f6
-	dc.w	$6a06	;260f8
-	dc.w	$0002	;260fa
-	dc.w	$6a2c	;260fc
-	dc.w	$0002	;260fe
-	dc.w	$6a52	;26100
-	dc.w	$0002	;26102
-	dc.w	$6a78	;26104
-	dc.w	$0002	;26106
-	dc.w	$6a9e	;26108
-	dc.w	$0002	;2610a
-	dc.w	$6ac4	;2610c
-	dc.w	$0002	;2610e
-	dc.w	$6aea	;26110
+	dc.l	lb_26112	;2600e
+	dc.l	lb_26134	;26012
+	dc.l	lb_26156	;26016
+	dc.l	lb_2617c	;2601a
+	dc.l	lb_261a6	;2601e
+	dc.l	lb_261d0	;26022
+	dc.l	lb_261f6	;26026
+	dc.l	lb_2621c	;2602a
+	dc.l	lb_2623e	;2602e
+	dc.l	lb_26260	;26032
+	dc.l	lb_26286	;26036
+	dc.l	lb_262ac	;2603a
+	dc.l	lb_262d2	;2603e
+	dc.l	lb_262f8	;26042
+	dc.l	lb_2631e	;26046
+	dc.l	lb_26344	;2604a
+	dc.l	lb_2636a	;2604e
+	dc.l	lb_26390	;26052
+	dc.l	lb_263ba	;26056
+	dc.l	lb_263e4	;2605a
+	dc.l	lb_2640a	;2605e
+	dc.l	lb_26430	;26062
+	dc.l	lb_2645e	;26066
+	dc.l	lb_26488	;2606a
+	dc.l	lb_264b2	;2606e
+	dc.l	lb_264d4	;26072
+	dc.l	lb_264f6	;26076
+	dc.l	lb_26524	;2607a
+	dc.l	lb_2654a	;2607e
+	dc.l	lb_26570	;26082
+	dc.l	lb_26596	;26086
+	dc.l	lb_265bc	;2608a
+	dc.l	lb_265e2	;2608e
+	dc.l	lb_26608	;26092
+	dc.l	lb_26636	;26096
+	dc.l	lb_2665c	;2609a
+	dc.l	lb_26682	;2609e
+	dc.l	lb_266a8	;260a2
+	dc.l	lb_266ce	;260a6
+	dc.l	lb_266f4	;260aa
+	dc.l	lb_2671a	;260ae
+	dc.l	lb_26744	;260b2
+	dc.l	lb_2676a	;260b6
+	dc.l	lb_26790	;260ba
+	dc.l	lb_267ba	;260be
+	dc.l	lb_267e0	;260c2
+	dc.l	lb_26802	;260c6
+	dc.l	lb_26824	;260ca
+	dc.l	lb_26852	;260ce
+	dc.l	lb_26880	;260d2
+	dc.l	lb_268a6	;260d6
+	dc.l	lb_268cc	;260da
+	dc.l	lb_268fe	;260de
+	dc.l	lb_2692c	;260e2
+	dc.l	lb_2695e	;260e6
+	dc.l	lb_26988	;260ea
+	dc.l	lb_269b2	;260ee
+	dc.l	lb_269dc	;260f2
+	dc.l	lb_26a06	;260f6
+	dc.l	lb_26a2c	;260fa
+	dc.l	lb_26a52	;260fe
+	dc.l	lb_26a78	;26102
+	dc.l	lb_26a9e	;26106
+	dc.l	lb_26ac4	;2610a
+	dc.l	lb_26aea	;2610e
+lb_26112:
 	dc.w	$0108	;26112
 	dc.w	$0000	;26114
 	dc.w	$0000	;26116
@@ -71261,6 +71209,7 @@ lb_20240:
 	dc.w	$01c8	;2612e
 	dc.w	$0150	;26130
 	dc.w	$01d0	;26132
+lb_26134:
 	dc.w	$0108	;26134
 	dc.w	$0000	;26136
 	dc.w	$0000	;26138
@@ -71278,6 +71227,7 @@ lb_20240:
 	dc.w	$01c8	;26150
 	dc.w	$0010	;26152
 	dc.w	$01d0	;26154
+lb_26156:
 	dc.w	$0908	;26156
 	dc.w	$0000	;26158
 	dc.w	$0000	;2615a
@@ -71297,6 +71247,7 @@ lb_20240:
 	dc.w	$01d0	;26176
 	dc.w	$0090	;26178
 	dc.w	$01d0	;2617a
+lb_2617c:
 	dc.w	$0908	;2617c
 	dc.w	$0000	;2617e
 	dc.w	$0000	;26180
@@ -71318,6 +71269,7 @@ lb_20240:
 	dc.w	$01d0	;261a0
 	dc.w	$00c0	;261a2
 	dc.w	$01d0	;261a4
+lb_261a6:
 	dc.w	$0908	;261a6
 	dc.w	$0000	;261a8
 	dc.w	$0000	;261aa
@@ -71339,6 +71291,7 @@ lb_20240:
 	dc.w	$01d0	;261ca
 	dc.w	$0030	;261cc
 	dc.w	$01d0	;261ce
+lb_261d0:
 	dc.w	$0108	;261d0
 	dc.w	$0000	;261d2
 	dc.w	$0000	;261d4
@@ -71358,6 +71311,7 @@ lb_20240:
 	dc.w	$01c0	;261f0
 	dc.w	$0090	;261f2
 	dc.w	$01c0	;261f4
+lb_261f6:
 	dc.w	$0108	;261f6
 	dc.w	$0000	;261f8
 	dc.w	$0000	;261fa
@@ -71377,6 +71331,7 @@ lb_20240:
 	dc.w	$0170	;26216
 	dc.w	$0120	;26218
 	dc.w	$0170	;2621a
+lb_2621c:
 	dc.w	$0108	;2621c
 	dc.w	$0000	;2621e
 	dc.w	$0000	;26220
@@ -71394,6 +71349,7 @@ lb_20240:
 	dc.w	$0190	;26238
 	dc.w	$0120	;2623a
 	dc.w	$01a0	;2623c
+lb_2623e:
 	dc.w	$0108	;2623e
 	dc.w	$0000	;26240
 	dc.w	$0000	;26242
@@ -71411,6 +71367,7 @@ lb_20240:
 	dc.w	$0190	;2625a
 	dc.w	$0040	;2625c
 	dc.w	$01a0	;2625e
+lb_26260:
 	dc.w	$0108	;26260
 	dc.w	$0000	;26262
 	dc.w	$0000	;26264
@@ -71430,6 +71387,7 @@ lb_20240:
 	dc.w	$0170	;26280
 	dc.w	$0010	;26282
 	dc.w	$0170	;26284
+lb_26286:
 	dc.w	$010c	;26286
 	dc.w	$0000	;26288
 	dc.w	$0000	;2628a
@@ -71449,6 +71407,7 @@ lb_20240:
 	dc.w	$0168	;262a6
 	dc.w	$0140	;262a8
 	dc.w	$0170	;262aa
+lb_262ac:
 	dc.w	$010c	;262ac
 	dc.w	$0000	;262ae
 	dc.w	$0000	;262b0
@@ -71468,6 +71427,7 @@ lb_20240:
 	dc.w	$0170	;262cc
 	dc.w	$0008	;262ce
 	dc.w	$0168	;262d0
+lb_262d2:
 	dc.w	$0801	;262d2
 	dc.w	$0000	;262d4
 	dc.w	$0000	;262d6
@@ -71487,6 +71447,7 @@ lb_20240:
 	dc.w	$01a0	;262f2
 	dc.w	$00e0	;262f4
 	dc.w	$01a0	;262f6
+lb_262f8:
 	dc.w	$0801	;262f8
 	dc.w	$0000	;262fa
 	dc.w	$0000	;262fc
@@ -71506,6 +71467,7 @@ lb_20240:
 	dc.w	$01a0	;26318
 	dc.w	$0030	;2631a
 	dc.w	$0190	;2631c
+lb_2631e:
 	dc.w	$0801	;2631e
 	dc.w	$0000	;26320
 	dc.w	$0000	;26322
@@ -71525,6 +71487,7 @@ lb_20240:
 	dc.w	$01d0	;2633e
 	dc.w	$0148	;26340
 	dc.w	$01c8	;26342
+lb_26344:
 	dc.w	$0801	;26344
 	dc.w	$0000	;26346
 	dc.w	$0000	;26348
@@ -71544,6 +71507,7 @@ lb_20240:
 	dc.w	$01c8	;26364
 	dc.w	$0000	;26366
 	dc.w	$01d0	;26368
+lb_2636a:
 	dc.w	$010c	;2636a
 	dc.w	$0000	;2636c
 	dc.w	$0000	;2636e
@@ -71563,6 +71527,7 @@ lb_20240:
 	dc.w	$01a0	;2638a
 	dc.w	$0018	;2638c
 	dc.w	$0148	;2638e
+lb_26390:
 	dc.w	$0108	;26390
 	dc.w	$0000	;26392
 	dc.w	$0000	;26394
@@ -71584,6 +71549,7 @@ lb_20240:
 	dc.w	$0158	;263b4
 	dc.w	$0140	;263b6
 	dc.w	$0160	;263b8
+lb_263ba:
 	dc.w	$010c	;263ba
 	dc.w	$0000	;263bc
 	dc.w	$0000	;263be
@@ -71605,6 +71571,7 @@ lb_20240:
 	dc.w	$0160	;263de
 	dc.w	$0008	;263e0
 	dc.w	$0158	;263e2
+lb_263e4:
 	dc.w	$010c	;263e4
 	dc.w	$0000	;263e6
 	dc.w	$0000	;263e8
@@ -71624,6 +71591,7 @@ lb_20240:
 	dc.w	$0148	;26404
 	dc.w	$0138	;26406
 	dc.w	$0148	;26408
+lb_2640a:
 	dc.w	$010c	;2640a
 	dc.w	$0000	;2640c
 	dc.w	$0000	;2640e
@@ -71643,6 +71611,7 @@ lb_20240:
 	dc.w	$0148	;2642a
 	dc.w	$0008	;2642c
 	dc.w	$0148	;2642e
+lb_26430:
 	dc.w	$0108	;26430
 	dc.w	$0000	;26432
 	dc.w	$0000	;26434
@@ -71666,6 +71635,7 @@ lb_20240:
 	dc.w	$0118	;26458
 	dc.w	$0138	;2645a
 	dc.w	$0148	;2645c
+lb_2645e:
 	dc.w	$0800	;2645e
 	dc.w	$0000	;26460
 	dc.w	$0000	;26462
@@ -71687,6 +71657,7 @@ lb_20240:
 	dc.w	$0120	;26482
 	dc.w	$0148	;26484
 	dc.w	$0128	;26486
+lb_26488:
 	dc.w	$0800	;26488
 	dc.w	$0000	;2648a
 	dc.w	$0000	;2648c
@@ -71708,6 +71679,7 @@ lb_20240:
 	dc.w	$0128	;264ac
 	dc.w	$0000	;264ae
 	dc.w	$0120	;264b0
+lb_264b2:
 	dc.w	$0801	;264b2
 	dc.w	$0000	;264b4
 	dc.w	$0000	;264b6
@@ -71725,6 +71697,7 @@ lb_20240:
 	dc.w	$00e0	;264ce
 	dc.w	$0110	;264d0
 	dc.w	$00f0	;264d2
+lb_264d4:
 	dc.w	$0801	;264d4
 	dc.w	$0000	;264d6
 	dc.w	$0000	;264d8
@@ -71742,6 +71715,7 @@ lb_20240:
 	dc.w	$00e0	;264f0
 	dc.w	$0040	;264f2
 	dc.w	$00f0	;264f4
+lb_264f6:
 	dc.w	$0108	;264f6
 	dc.w	$0000	;264f8
 	dc.w	$0000	;264fa
@@ -71765,6 +71739,7 @@ lb_20240:
 	dc.w	$00e0	;2651e
 	dc.w	$0060	;26520
 	dc.w	$00d0	;26522
+lb_26524:
 	dc.w	$0801	;26524
 	dc.w	$0000	;26526
 	dc.w	$0000	;26528
@@ -71784,6 +71759,7 @@ lb_20240:
 	dc.w	$00e0	;26544
 	dc.w	$0100	;26546
 	dc.w	$00e0	;26548
+lb_2654a:
 	dc.w	$0801	;2654a
 	dc.w	$0000	;2654c
 	dc.w	$0000	;2654e
@@ -71803,6 +71779,7 @@ lb_20240:
 	dc.w	$00e0	;2656a
 	dc.w	$0000	;2656c
 	dc.w	$00e0	;2656e
+lb_26570:
 	dc.w	$010c	;26570
 	dc.w	$0000	;26572
 	dc.w	$0000	;26574
@@ -71822,6 +71799,7 @@ lb_20240:
 	dc.w	$00e0	;26590
 	dc.w	$00e0	;26592
 	dc.w	$00e0	;26594
+lb_26596:
 	dc.w	$010c	;26596
 	dc.w	$0000	;26598
 	dc.w	$0000	;2659a
@@ -71841,6 +71819,7 @@ lb_20240:
 	dc.w	$00e0	;265b6
 	dc.w	$0008	;265b8
 	dc.w	$0098	;265ba
+lb_265bc:
 	dc.w	$0108	;265bc
 	dc.w	$0000	;265be
 	dc.w	$0000	;265c0
@@ -71860,6 +71839,7 @@ lb_20240:
 	dc.w	$00d0	;265dc
 	dc.w	$00f0	;265de
 	dc.w	$00a0	;265e0
+lb_265e2:
 	dc.w	$0108	;265e2
 	dc.w	$0000	;265e4
 	dc.w	$0000	;265e6
@@ -71879,6 +71859,7 @@ lb_20240:
 	dc.w	$00a0	;26602
 	dc.w	$0060	;26604
 	dc.w	$00d0	;26606
+lb_26608:
 	dc.w	$0108	;26608
 	dc.w	$0000	;2660a
 	dc.w	$0000	;2660c
@@ -71902,6 +71883,7 @@ lb_20240:
 	dc.w	$00b0	;26630
 	dc.w	$0060	;26632
 	dc.w	$00a0	;26634
+lb_26636:
 	dc.w	$0801	;26636
 	dc.w	$0000	;26638
 	dc.w	$0000	;2663a
@@ -71921,6 +71903,7 @@ lb_20240:
 	dc.w	$0078	;26656
 	dc.w	$0110	;26658
 	dc.w	$0080	;2665a
+lb_2665c:
 	dc.w	$0801	;2665c
 	dc.w	$0000	;2665e
 	dc.w	$0000	;26660
@@ -71940,6 +71923,7 @@ lb_20240:
 	dc.w	$0098	;2667c
 	dc.w	$0060	;2667e
 	dc.w	$00a0	;26680
+lb_26682:
 	dc.w	$0801	;26682
 	dc.w	$0000	;26684
 	dc.w	$0000	;26686
@@ -71959,6 +71943,7 @@ lb_20240:
 	dc.w	$0098	;266a2
 	dc.w	$0148	;266a4
 	dc.w	$0078	;266a6
+lb_266a8:
 	dc.w	$0801	;266a8
 	dc.w	$0000	;266aa
 	dc.w	$0000	;266ac
@@ -71978,6 +71963,7 @@ lb_20240:
 	dc.w	$0098	;266c8
 	dc.w	$0000	;266ca
 	dc.w	$00a0	;266cc
+lb_266ce:
 	dc.w	$010c	;266ce
 	dc.w	$0000	;266d0
 	dc.w	$0000	;266d2
@@ -71997,6 +71983,7 @@ lb_20240:
 	dc.w	$0098	;266ee
 	dc.w	$0068	;266f0
 	dc.w	$0098	;266f2
+lb_266f4:
 	dc.w	$0800	;266f4
 	dc.w	$0000	;266f6
 	dc.w	$0000	;266f8
@@ -72016,6 +72003,7 @@ lb_20240:
 	dc.w	$0070	;26714
 	dc.w	$0148	;26716
 	dc.w	$0078	;26718
+lb_2671a:
 	dc.w	$0108	;2671a
 	dc.w	$0000	;2671c
 	dc.w	$0000	;2671e
@@ -72037,6 +72025,7 @@ lb_20240:
 	dc.w	$0080	;2673e
 	dc.w	$0120	;26740
 	dc.w	$0080	;26742
+lb_26744:
 	dc.w	$010c	;26744
 	dc.w	$0000	;26746
 	dc.w	$0000	;26748
@@ -72056,6 +72045,7 @@ lb_20240:
 	dc.w	$0060	;26764
 	dc.w	$0120	;26766
 	dc.w	$0080	;26768
+lb_2676a:
 	dc.w	$010c	;2676a
 	dc.w	$0000	;2676c
 	dc.w	$0000	;2676e
@@ -72075,6 +72065,7 @@ lb_20240:
 	dc.w	$0080	;2678a
 	dc.w	$0030	;2678c
 	dc.w	$0080	;2678e
+lb_26790:
 	dc.w	$0108	;26790
 	dc.w	$0000	;26792
 	dc.w	$0000	;26794
@@ -72096,6 +72087,7 @@ lb_20240:
 	dc.w	$0080	;267b4
 	dc.w	$0010	;267b6
 	dc.w	$0080	;267b8
+lb_267ba:
 	dc.w	$0800	;267ba
 	dc.w	$0000	;267bc
 	dc.w	$0000	;267be
@@ -72115,6 +72107,7 @@ lb_20240:
 	dc.w	$0068	;267da
 	dc.w	$0008	;267dc
 	dc.w	$0078	;267de
+lb_267e0:
 	dc.w	$0808	;267e0
 	dc.w	$0000	;267e2
 	dc.w	$0000	;267e4
@@ -72132,6 +72125,7 @@ lb_20240:
 	dc.w	$0060	;267fc
 	dc.w	$0150	;267fe
 	dc.w	$0070	;26800
+lb_26802:
 	dc.w	$0808	;26802
 	dc.w	$0000	;26804
 	dc.w	$0000	;26806
@@ -72149,6 +72143,7 @@ lb_20240:
 	dc.w	$0068	;2681e
 	dc.w	$0000	;26820
 	dc.w	$0070	;26822
+lb_26824:
 	dc.w	$0801	;26824
 	dc.w	$0000	;26826
 	dc.w	$0000	;26828
@@ -72172,6 +72167,7 @@ lb_20240:
 	dc.w	$0068	;2684c
 	dc.w	$0138	;2684e
 	dc.w	$0068	;26850
+lb_26852:
 	dc.w	$0801	;26852
 	dc.w	$0000	;26854
 	dc.w	$0000	;26856
@@ -72195,6 +72191,7 @@ lb_20240:
 	dc.w	$0068	;2687a
 	dc.w	$0000	;2687c
 	dc.w	$0060	;2687e
+lb_26880:
 	dc.w	$0801	;26880
 	dc.w	$0000	;26882
 	dc.w	$0000	;26884
@@ -72214,6 +72211,7 @@ lb_20240:
 	dc.w	$0050	;268a0
 	dc.w	$0148	;268a2
 	dc.w	$0048	;268a4
+lb_268a6:
 	dc.w	$0801	;268a6
 	dc.w	$0000	;268a8
 	dc.w	$0000	;268aa
@@ -72233,6 +72231,7 @@ lb_20240:
 	dc.w	$0028	;268c6
 	dc.w	$0008	;268c8
 	dc.w	$0048	;268ca
+lb_268cc:
 	dc.w	$010c	;268cc
 	dc.w	$0000	;268ce
 	dc.w	$0000	;268d0
@@ -72258,6 +72257,7 @@ lb_20240:
 	dc.w	$0060	;268f8
 	dc.w	$00f0	;268fa
 	dc.w	$0060	;268fc
+lb_268fe:
 	dc.w	$0108	;268fe
 	dc.w	$0000	;26900
 	dc.w	$0000	;26902
@@ -72281,6 +72281,7 @@ lb_20240:
 	dc.w	$0020	;26926
 	dc.w	$00f0	;26928
 	dc.w	$0060	;2692a
+lb_2692c:
 	dc.w	$010c	;2692c
 	dc.w	$0000	;2692e
 	dc.w	$0000	;26930
@@ -72306,6 +72307,7 @@ lb_20240:
 	dc.w	$0020	;26958
 	dc.w	$0060	;2695a
 	dc.w	$0060	;2695c
+lb_2695e:
 	dc.w	$0800	;2695e
 	dc.w	$0000	;26960
 	dc.w	$0000	;26962
@@ -72327,6 +72329,7 @@ lb_20240:
 	dc.w	$0020	;26982
 	dc.w	$0148	;26984
 	dc.w	$0028	;26986
+lb_26988:
 	dc.w	$0800	;26988
 	dc.w	$0000	;2698a
 	dc.w	$0000	;2698c
@@ -72348,6 +72351,7 @@ lb_20240:
 	dc.w	$0028	;269ac
 	dc.w	$0000	;269ae
 	dc.w	$0020	;269b0
+lb_269b2:
 	dc.w	$0800	;269b2
 	dc.w	$0000	;269b4
 	dc.w	$0000	;269b6
@@ -72369,6 +72373,7 @@ lb_20240:
 	dc.w	$0008	;269d6
 	dc.w	$00f0	;269d8
 	dc.w	$0020	;269da
+lb_269dc:
 	dc.w	$0800	;269dc
 	dc.w	$0000	;269de
 	dc.w	$0000	;269e0
@@ -72390,6 +72395,7 @@ lb_20240:
 	dc.w	$0020	;26a00
 	dc.w	$0048	;26a02
 	dc.w	$0008	;26a04
+lb_26a06:
 	dc.w	$0800	;26a06
 	dc.w	$0000	;26a08
 	dc.w	$0000	;26a0a
@@ -72409,6 +72415,7 @@ lb_20240:
 	dc.w	$0008	;26a26
 	dc.w	$0108	;26a28
 	dc.w	$0008	;26a2a
+lb_26a2c:
 	dc.w	$0800	;26a2c
 	dc.w	$0000	;26a2e
 	dc.w	$0000	;26a30
@@ -72428,6 +72435,7 @@ lb_20240:
 	dc.w	$0008	;26a4c
 	dc.w	$0078	;26a4e
 	dc.w	$0008	;26a50
+lb_26a52:
 	dc.w	$0800	;26a52
 	dc.w	$0000	;26a54
 	dc.w	$0000	;26a56
@@ -72447,6 +72455,7 @@ lb_20240:
 	dc.w	$0008	;26a72
 	dc.w	$0028	;26a74
 	dc.w	$0008	;26a76
+lb_26a78:
 	dc.w	$0908	;26a78
 	dc.w	$0000	;26a7a
 	dc.w	$0000	;26a7c
@@ -72466,6 +72475,7 @@ lb_20240:
 	dc.w	$01d0	;26a98
 	dc.w	$0010	;26a9a
 	dc.w	$01d0	;26a9c
+lb_26a9e:
 	dc.w	$090c	;26a9e
 	dc.w	$0000	;26aa0
 	dc.w	$0000	;26aa2
@@ -72485,6 +72495,7 @@ lb_20240:
 	dc.w	$01d0	;26abe
 	dc.w	$0008	;26ac0
 	dc.w	$01c8	;26ac2
+lb_26ac4:
 	dc.w	$0908	;26ac4
 	dc.w	$0000	;26ac6
 	dc.w	$0000	;26ac8
@@ -72504,6 +72515,7 @@ lb_20240:
 	dc.w	$01d0	;26ae4
 	dc.w	$0120	;26ae6
 	dc.w	$01d0	;26ae8
+lb_26aea:
 	dc.w	$090c	;26aea
 	dc.w	$0000	;26aec
 	dc.w	$0000	;26aee
@@ -72523,427 +72535,219 @@ lb_20240:
 	dc.w	$01c8	;26b0a
 	dc.w	$0140	;26b0c
 	dc.w	$01d0	;26b0e
+lb_26b10:
 	dc.w	$00d2	;26b10
-	dc.w	$0002	;26b12
-	dc.w	$6e5a	;26b14
-	dc.w	$0002	;26b16
-	dc.w	$6e84	;26b18
-	dc.w	$0002	;26b1a
-	dc.w	$6eaa	;26b1c
-	dc.w	$0002	;26b1e
-	dc.w	$6ed0	;26b20
-	dc.w	$0002	;26b22
-	dc.w	$6efa	;26b24
-	dc.w	$0002	;26b26
-	dc.w	$6f20	;26b28
-	dc.w	$0002	;26b2a
-	dc.w	$6f46	;26b2c
-	dc.w	$0002	;26b2e
-	dc.w	$6f6c	;26b30
-	dc.w	$0002	;26b32
-	dc.w	$6f92	;26b34
-	dc.w	$0002	;26b36
-	dc.w	$6fbc	;26b38
-	dc.w	$0002	;26b3a
-	dc.w	$6fe2	;26b3c
-	dc.w	$0002	;26b3e
-	dc.w	$7008	;26b40
-	dc.w	$0002	;26b42
-	dc.w	$702e	;26b44
-	dc.w	$0002	;26b46
-	dc.w	$7054	;26b48
-	dc.w	$0002	;26b4a
-	dc.w	$707e	;26b4c
-	dc.w	$0002	;26b4e
-	dc.w	$70a4	;26b50
-	dc.w	$0002	;26b52
-	dc.w	$70ca	;26b54
-	dc.w	$0002	;26b56
-	dc.w	$70f0	;26b58
-	dc.w	$0002	;26b5a
-	dc.w	$7116	;26b5c
-	dc.w	$0002	;26b5e
-	dc.w	$713c	;26b60
-	dc.w	$0002	;26b62
-	dc.w	$7166	;26b64
-	dc.w	$0002	;26b66
-	dc.w	$7188	;26b68
-	dc.w	$0002	;26b6a
-	dc.w	$71ae	;26b6c
-	dc.w	$0002	;26b6e
-	dc.w	$71d0	;26b70
-	dc.w	$0002	;26b72
-	dc.w	$71f6	;26b74
-	dc.w	$0002	;26b76
-	dc.w	$721c	;26b78
-	dc.w	$0002	;26b7a
-	dc.w	$723e	;26b7c
-	dc.w	$0002	;26b7e
-	dc.w	$7264	;26b80
-	dc.w	$0002	;26b82
-	dc.w	$728a	;26b84
-	dc.w	$0002	;26b86
-	dc.w	$72b0	;26b88
-	dc.w	$0002	;26b8a
-	dc.w	$72d2	;26b8c
-	dc.w	$0002	;26b8e
-	dc.w	$72f8	;26b90
-	dc.w	$0002	;26b92
-	dc.w	$731e	;26b94
-	dc.w	$0002	;26b96
-	dc.w	$7344	;26b98
-	dc.w	$0002	;26b9a
-	dc.w	$736a	;26b9c
-	dc.w	$0002	;26b9e
-	dc.w	$7390	;26ba0
-	dc.w	$0002	;26ba2
-	dc.w	$73b2	;26ba4
-	dc.w	$0002	;26ba6
-	dc.w	$73d8	;26ba8
-	dc.w	$0002	;26baa
-	dc.w	$73fe	;26bac
-	dc.w	$0002	;26bae
-	dc.w	$7424	;26bb0
-	dc.w	$0002	;26bb2
-	dc.w	$744a	;26bb4
-	dc.w	$0002	;26bb6
-	dc.w	$7470	;26bb8
-	dc.w	$0002	;26bba
-	dc.w	$7496	;26bbc
-	dc.w	$0002	;26bbe
-	dc.w	$74bc	;26bc0
-	dc.w	$0002	;26bc2
-	dc.w	$74e2	;26bc4
-	dc.w	$0002	;26bc6
-	dc.w	$7508	;26bc8
-	dc.w	$0002	;26bca
-	dc.w	$752a	;26bcc
-	dc.w	$0002	;26bce
-	dc.w	$7550	;26bd0
-	dc.w	$0002	;26bd2
-	dc.w	$7576	;26bd4
-	dc.w	$0002	;26bd6
-	dc.w	$759c	;26bd8
-	dc.w	$0002	;26bda
-	dc.w	$75c2	;26bdc
-	dc.w	$0002	;26bde
-	dc.w	$75e8	;26be0
-	dc.w	$0002	;26be2
-	dc.w	$760e	;26be4
-	dc.w	$0002	;26be6
-	dc.w	$7630	;26be8
-	dc.w	$0002	;26bea
-	dc.w	$765e	;26bec
-	dc.w	$0002	;26bee
-	dc.w	$7684	;26bf0
-	dc.w	$0002	;26bf2
-	dc.w	$76aa	;26bf4
-	dc.w	$0002	;26bf6
-	dc.w	$76d0	;26bf8
-	dc.w	$0002	;26bfa
-	dc.w	$76f6	;26bfc
-	dc.w	$0002	;26bfe
-	dc.w	$771c	;26c00
-	dc.w	$0002	;26c02
-	dc.w	$7742	;26c04
-	dc.w	$0002	;26c06
-	dc.w	$7768	;26c08
-	dc.w	$0002	;26c0a
-	dc.w	$7792	;26c0c
-	dc.w	$0002	;26c0e
-	dc.w	$77b4	;26c10
-	dc.w	$0002	;26c12
-	dc.w	$77d6	;26c14
-	dc.w	$0002	;26c16
-	dc.w	$77fc	;26c18
-	dc.w	$0002	;26c1a
-	dc.w	$7822	;26c1c
-	dc.w	$0002	;26c1e
-	dc.w	$7848	;26c20
-	dc.w	$0002	;26c22
-	dc.w	$786e	;26c24
-	dc.w	$0002	;26c26
-	dc.w	$7894	;26c28
-	dc.w	$0002	;26c2a
-	dc.w	$78b6	;26c2c
-	dc.w	$0002	;26c2e
-	dc.w	$78dc	;26c30
-	dc.w	$0002	;26c32
-	dc.w	$7902	;26c34
-	dc.w	$0002	;26c36
-	dc.w	$792c	;26c38
-	dc.w	$0002	;26c3a
-	dc.w	$7952	;26c3c
-	dc.w	$0002	;26c3e
-	dc.w	$7978	;26c40
-	dc.w	$0002	;26c42
-	dc.w	$799e	;26c44
-	dc.w	$0002	;26c46
-	dc.w	$79c4	;26c48
-	dc.w	$0002	;26c4a
-	dc.w	$79ea	;26c4c
-	dc.w	$0002	;26c4e
-	dc.w	$7a10	;26c50
-	dc.w	$0002	;26c52
-	dc.w	$7a3a	;26c54
-	dc.w	$0002	;26c56
-	dc.w	$7a60	;26c58
-	dc.w	$0002	;26c5a
-	dc.w	$7a86	;26c5c
-	dc.w	$0002	;26c5e
-	dc.w	$7aac	;26c60
-	dc.w	$0002	;26c62
-	dc.w	$7ad6	;26c64
-	dc.w	$0002	;26c66
-	dc.w	$7b00	;26c68
-	dc.w	$0002	;26c6a
-	dc.w	$7b26	;26c6c
-	dc.w	$0002	;26c6e
-	dc.w	$7b4c	;26c70
-	dc.w	$0002	;26c72
-	dc.w	$7b72	;26c74
-	dc.w	$0002	;26c76
-	dc.w	$7b9c	;26c78
-	dc.w	$0002	;26c7a
-	dc.w	$7bc6	;26c7c
-	dc.w	$0002	;26c7e
-	dc.w	$7bec	;26c80
-	dc.w	$0002	;26c82
-	dc.w	$7c16	;26c84
-	dc.w	$0002	;26c86
-	dc.w	$7c40	;26c88
-	dc.w	$0002	;26c8a
-	dc.w	$7c66	;26c8c
-	dc.w	$0002	;26c8e
-	dc.w	$7c8c	;26c90
-	dc.w	$0002	;26c92
-	dc.w	$7cba	;26c94
-	dc.w	$0002	;26c96
-	dc.w	$7cdc	;26c98
-	dc.w	$0002	;26c9a
-	dc.w	$7d02	;26c9c
-	dc.w	$0002	;26c9e
-	dc.w	$7d28	;26ca0
-	dc.w	$0002	;26ca2
-	dc.w	$7d4a	;26ca4
-	dc.w	$0002	;26ca6
-	dc.w	$7d70	;26ca8
-	dc.w	$0002	;26caa
-	dc.w	$7d96	;26cac
-	dc.w	$0002	;26cae
-	dc.w	$7dbc	;26cb0
-	dc.w	$0002	;26cb2
-	dc.w	$7de2	;26cb4
-	dc.w	$0002	;26cb6
-	dc.w	$7e08	;26cb8
-	dc.w	$0002	;26cba
-	dc.w	$7e2e	;26cbc
-	dc.w	$0002	;26cbe
-	dc.w	$7e54	;26cc0
-	dc.w	$0002	;26cc2
-	dc.w	$7e82	;26cc4
-	dc.w	$0002	;26cc6
-	dc.w	$7ea4	;26cc8
-	dc.w	$0002	;26cca
-	dc.w	$7ed2	;26ccc
-	dc.w	$0002	;26cce
-	dc.w	$7ef8	;26cd0
-	dc.w	$0002	;26cd2
-	dc.w	$7f1e	;26cd4
-	dc.w	$0002	;26cd6
-	dc.w	$7f44	;26cd8
-	dc.w	$0002	;26cda
-	dc.w	$7f6a	;26cdc
-	dc.w	$0002	;26cde
-	dc.w	$7f90	;26ce0
-	dc.w	$0002	;26ce2
-	dc.w	$7fbe	;26ce4
-	dc.w	$0002	;26ce6
-	dc.w	$7fec	;26ce8
-	dc.w	$0002	;26cea
-	dc.w	$8016	;26cec
-	dc.w	$0002	;26cee
-	dc.w	$8040	;26cf0
-	dc.w	$0002	;26cf2
-	dc.w	$8066	;26cf4
-	dc.w	$0002	;26cf6
-	dc.w	$808c	;26cf8
-	dc.w	$0002	;26cfa
-	dc.w	$80b2	;26cfc
-	dc.w	$0002	;26cfe
-	dc.w	$80dc	;26d00
-	dc.w	$0002	;26d02
-	dc.w	$8102	;26d04
-	dc.w	$0002	;26d06
-	dc.w	$8124	;26d08
-	dc.w	$0002	;26d0a
-	dc.w	$8146	;26d0c
-	dc.w	$0002	;26d0e
-	dc.w	$816c	;26d10
-	dc.w	$0002	;26d12
-	dc.w	$8192	;26d14
-	dc.w	$0002	;26d16
-	dc.w	$81b8	;26d18
-	dc.w	$0002	;26d1a
-	dc.w	$81de	;26d1c
-	dc.w	$0002	;26d1e
-	dc.w	$8204	;26d20
-	dc.w	$0002	;26d22
-	dc.w	$822a	;26d24
-	dc.w	$0002	;26d26
-	dc.w	$8258	;26d28
-	dc.w	$0002	;26d2a
-	dc.w	$827e	;26d2c
-	dc.w	$0002	;26d2e
-	dc.w	$82a4	;26d30
-	dc.w	$0002	;26d32
-	dc.w	$82c6	;26d34
-	dc.w	$0002	;26d36
-	dc.w	$82e8	;26d38
-	dc.w	$0002	;26d3a
-	dc.w	$830a	;26d3c
-	dc.w	$0002	;26d3e
-	dc.w	$832c	;26d40
-	dc.w	$0002	;26d42
-	dc.w	$8352	;26d44
-	dc.w	$0002	;26d46
-	dc.w	$8378	;26d48
-	dc.w	$0002	;26d4a
-	dc.w	$839a	;26d4c
-	dc.w	$0002	;26d4e
-	dc.w	$83c8	;26d50
-	dc.w	$0002	;26d52
-	dc.w	$83f2	;26d54
-	dc.w	$0002	;26d56
-	dc.w	$8420	;26d58
-	dc.w	$0002	;26d5a
-	dc.w	$844e	;26d5c
-	dc.w	$0002	;26d5e
-	dc.w	$8474	;26d60
-	dc.w	$0002	;26d62
-	dc.w	$849a	;26d64
-	dc.w	$0002	;26d66
-	dc.w	$84c0	;26d68
-	dc.w	$0002	;26d6a
-	dc.w	$84e6	;26d6c
-	dc.w	$0002	;26d6e
-	dc.w	$850c	;26d70
-	dc.w	$0002	;26d72
-	dc.w	$8532	;26d74
-	dc.w	$0002	;26d76
-	dc.w	$8558	;26d78
-	dc.w	$0002	;26d7a
-	dc.w	$8586	;26d7c
-	dc.w	$0002	;26d7e
-	dc.w	$85ac	;26d80
-	dc.w	$0002	;26d82
-	dc.w	$85ce	;26d84
-	dc.w	$0002	;26d86
-	dc.w	$85fc	;26d88
-	dc.w	$0002	;26d8a
-	dc.w	$862a	;26d8c
-	dc.w	$0002	;26d8e
-	dc.w	$8658	;26d90
-	dc.w	$0002	;26d92
-	dc.w	$867a	;26d94
-	dc.w	$0002	;26d96
-	dc.w	$86a0	;26d98
-	dc.w	$0002	;26d9a
-	dc.w	$86c6	;26d9c
-	dc.w	$0002	;26d9e
-	dc.w	$86ec	;26da0
-	dc.w	$0002	;26da2
-	dc.w	$8712	;26da4
-	dc.w	$0002	;26da6
-	dc.w	$8738	;26da8
-	dc.w	$0002	;26daa
-	dc.w	$875e	;26dac
-	dc.w	$0002	;26dae
-	dc.w	$8784	;26db0
-	dc.w	$0002	;26db2
-	dc.w	$87aa	;26db4
-	dc.w	$0002	;26db6
-	dc.w	$87d8	;26db8
-	dc.w	$0002	;26dba
-	dc.w	$87fe	;26dbc
-	dc.w	$0002	;26dbe
-	dc.w	$8824	;26dc0
-	dc.w	$0002	;26dc2
-	dc.w	$884a	;26dc4
-	dc.w	$0002	;26dc6
-	dc.w	$8870	;26dc8
-	dc.w	$0002	;26dca
-	dc.w	$8896	;26dcc
-	dc.w	$0002	;26dce
-	dc.w	$88bc	;26dd0
-	dc.w	$0002	;26dd2
-	dc.w	$88de	;26dd4
-	dc.w	$0002	;26dd6
-	dc.w	$8900	;26dd8
-	dc.w	$0002	;26dda
-	dc.w	$8926	;26ddc
-	dc.w	$0002	;26dde
-	dc.w	$894c	;26de0
-	dc.w	$0002	;26de2
-	dc.w	$8976	;26de4
-	dc.w	$0002	;26de6
-	dc.w	$89a0	;26de8
-	dc.w	$0002	;26dea
-	dc.w	$89c6	;26dec
-	dc.w	$0002	;26dee
-	dc.w	$89e8	;26df0
-	dc.w	$0002	;26df2
-	dc.w	$8a0a	;26df4
-	dc.w	$0002	;26df6
-	dc.w	$8a30	;26df8
-	dc.w	$0002	;26dfa
-	dc.w	$8a52	;26dfc
-	dc.w	$0002	;26dfe
-	dc.w	$8a74	;26e00
-	dc.w	$0002	;26e02
-	dc.w	$8a9a	;26e04
-	dc.w	$0002	;26e06
-	dc.w	$8abc	;26e08
-	dc.w	$0002	;26e0a
-	dc.w	$8ade	;26e0c
-	dc.w	$0002	;26e0e
-	dc.w	$8b04	;26e10
-	dc.w	$0002	;26e12
-	dc.w	$8b26	;26e14
-	dc.w	$0002	;26e16
-	dc.w	$8b48	;26e18
-	dc.w	$0002	;26e1a
-	dc.w	$8b6e	;26e1c
-	dc.w	$0002	;26e1e
-	dc.w	$8b94	;26e20
-	dc.w	$0002	;26e22
-	dc.w	$8bba	;26e24
-	dc.w	$0002	;26e26
-	dc.w	$8be0	;26e28
-	dc.w	$0002	;26e2a
-	dc.w	$8c06	;26e2c
-	dc.w	$0002	;26e2e
-	dc.w	$8c2c	;26e30
-	dc.w	$0002	;26e32
-	dc.w	$8c52	;26e34
-	dc.w	$0002	;26e36
-	dc.w	$8c78	;26e38
-	dc.w	$0002	;26e3a
-	dc.w	$8c9e	;26e3c
-	dc.w	$0002	;26e3e
-	dc.w	$8cc4	;26e40
-	dc.w	$0002	;26e42
-	dc.w	$8cea	;26e44
-	dc.w	$0002	;26e46
-	dc.w	$8d18	;26e48
-	dc.w	$0002	;26e4a
-	dc.w	$8d46	;26e4c
-	dc.w	$0002	;26e4e
-	dc.w	$8d6c	;26e50
-	dc.w	$0002	;26e52
-	dc.w	$8d92	;26e54
-	dc.w	$0002	;26e56
-	dc.w	$8db8	;26e58
+	dc.l	lb_26e5a	;26b12
+	dc.l	lb_26e84	;26b16
+	dc.l	lb_26eaa	;26b1a
+	dc.l	lb_26ed0	;26b1e
+	dc.l	lb_26efa	;26b22
+	dc.l	lb_26f20	;26b26
+	dc.l	lb_26f46	;26b2a
+	dc.l	lb_26f6c	;26b2e
+	dc.l	lb_26f92	;26b32
+	dc.l	lb_26fbc	;26b36
+	dc.l	lb_26fe2	;26b3a
+	dc.l	lb_27008	;26b3e
+	dc.l	lb_2702e	;26b42
+	dc.l	lb_27054	;26b46
+	dc.l	lb_2707e	;26b4a
+	dc.l	lb_270a4	;26b4e
+	dc.l	lb_270ca	;26b52
+	dc.l	lb_270f0	;26b56
+	dc.l	lb_27116	;26b5a
+	dc.l	lb_2713c	;26b5e
+	dc.l	lb_27166	;26b62
+	dc.l	lb_27188	;26b66
+	dc.l	lb_271ae	;26b6a
+	dc.l	lb_271d0	;26b6e
+	dc.l	lb_271f6	;26b72
+	dc.l	lb_2721c	;26b76
+	dc.l	lb_2723e	;26b7a
+	dc.l	lb_27264	;26b7e
+	dc.l	lb_2728a	;26b82
+	dc.l	lb_272b0	;26b86
+	dc.l	lb_272d2	;26b8a
+	dc.l	lb_272f8	;26b8e
+	dc.l	lb_2731e	;26b92
+	dc.l	lb_27344	;26b96
+	dc.l	lb_2736a	;26b9a
+	dc.l	lb_27390	;26b9e
+	dc.l	lb_273b2	;26ba2
+	dc.l	lb_273d8	;26ba6
+	dc.l	lb_273fe	;26baa
+	dc.l	lb_27424	;26bae
+	dc.l	lb_2744a	;26bb2
+	dc.l	lb_27470	;26bb6
+	dc.l	lb_27496	;26bba
+	dc.l	lb_274bc	;26bbe
+	dc.l	lb_274e2	;26bc2
+	dc.l	lb_27508	;26bc6
+	dc.l	lb_2752a	;26bca
+	dc.l	lb_27550	;26bce
+	dc.l	lb_27576	;26bd2
+	dc.l	lb_2759c	;26bd6
+	dc.l	lb_275c2	;26bda
+	dc.l	lb_275e8	;26bde
+	dc.l	lb_2760e	;26be2
+	dc.l	lb_27630	;26be6
+	dc.l	lb_2765e	;26bea
+	dc.l	lb_27684	;26bee
+	dc.l	lb_276aa	;26bf2
+	dc.l	lb_276d0	;26bf6
+	dc.l	lb_276f6	;26bfa
+	dc.l	lb_2771c	;26bfe
+	dc.l	lb_27742	;26c02
+	dc.l	lb_27768	;26c06
+	dc.l	lb_27792	;26c0a
+	dc.l	lb_277b4	;26c0e
+	dc.l	lb_277d6	;26c12
+	dc.l	lb_277fc	;26c16
+	dc.l	lb_27822	;26c1a
+	dc.l	lb_27848	;26c1e
+	dc.l	lb_2786e	;26c22
+	dc.l	lb_27894	;26c26
+	dc.l	lb_278b6	;26c2a
+	dc.l	lb_278dc	;26c2e
+	dc.l	lb_27902	;26c32
+	dc.l	lb_2792c	;26c36
+	dc.l	lb_27952	;26c3a
+	dc.l	lb_27978	;26c3e
+	dc.l	lb_2799e	;26c42
+	dc.l	lb_279c4	;26c46
+	dc.l	lb_279ea	;26c4a
+	dc.l	lb_27a10	;26c4e
+	dc.l	lb_27a3a	;26c52
+	dc.l	lb_27a60	;26c56
+	dc.l	lb_27a86	;26c5a
+	dc.l	lb_27aac	;26c5e
+	dc.l	lb_27ad6	;26c62
+	dc.l	lb_27b00	;26c66
+	dc.l	lb_27b26	;26c6a
+	dc.l	lb_27b4c	;26c6e
+	dc.l	lb_27b72	;26c72
+	dc.l	lb_27b9c	;26c76
+	dc.l	lb_27bc6	;26c7a
+	dc.l	lb_27bec	;26c7e
+	dc.l	lb_27c16	;26c82
+	dc.l	lb_27c40	;26c86
+	dc.l	lb_27c66	;26c8a
+	dc.l	lb_27c8c	;26c8e
+	dc.l	lb_27cba	;26c92
+	dc.l	lb_27cdc	;26c96
+	dc.l	lb_27d02	;26c9a
+	dc.l	lb_27d28	;26c9e
+	dc.l	lb_27d4a	;26ca2
+	dc.l	lb_27d70	;26ca6
+	dc.l	lb_27d96	;26caa
+	dc.l	lb_27dbc	;26cae
+	dc.l	lb_27de2	;26cb2
+	dc.l	lb_27e08	;26cb6
+	dc.l	lb_27e2e	;26cba
+	dc.l	lb_27e54	;26cbe
+	dc.l	lb_27e82	;26cc2
+	dc.l	lb_27ea4	;26cc6
+	dc.l	lb_27ed2	;26cca
+	dc.l	lb_27ef8	;26cce
+	dc.l	lb_27f1e	;26cd2
+	dc.l	lb_27f44	;26cd6
+	dc.l	lb_27f6a	;26cda
+	dc.l	lb_27f90	;26cde
+	dc.l	lb_27fbe	;26ce2
+	dc.l	lb_27fec	;26ce6
+	dc.l	lb_28016	;26cea
+	dc.l	lb_28040	;26cee
+	dc.l	lb_28066	;26cf2
+	dc.l	lb_2808c	;26cf6
+	dc.l	lb_280b2	;26cfa
+	dc.l	lb_280dc	;26cfe
+	dc.l	lb_28102	;26d02
+	dc.l	lb_28124	;26d06
+	dc.l	lb_28146	;26d0a
+	dc.l	lb_2816c	;26d0e
+	dc.l	lb_28192	;26d12
+	dc.l	lb_281b8	;26d16
+	dc.l	lb_281de	;26d1a
+	dc.l	lb_28204	;26d1e
+	dc.l	lb_2822a	;26d22
+	dc.l	lb_28258	;26d26
+	dc.l	lb_2827e	;26d2a
+	dc.l	lb_282a4	;26d2e
+	dc.l	lb_282c6	;26d32
+	dc.l	lb_282e8	;26d36
+	dc.l	lb_2830a	;26d3a
+	dc.l	lb_2832c	;26d3e
+	dc.l	lb_28352	;26d42
+	dc.l	lb_28378	;26d46
+	dc.l	lb_2839a	;26d4a
+	dc.l	lb_283c8	;26d4e
+	dc.l	lb_283f2	;26d52
+	dc.l	lb_28420	;26d56
+	dc.l	lb_2844e	;26d5a
+	dc.l	lb_28474	;26d5e
+	dc.l	lb_2849a	;26d62
+	dc.l	lb_284c0	;26d66
+	dc.l	lb_284e6	;26d6a
+	dc.l	lb_2850c	;26d6e
+	dc.l	lb_28532	;26d72
+	dc.l	lb_28558	;26d76
+	dc.l	lb_28586	;26d7a
+	dc.l	lb_285ac	;26d7e
+	dc.l	lb_285ce	;26d82
+	dc.l	lb_285fc	;26d86
+	dc.l	lb_2862a	;26d8a
+	dc.l	lb_28658	;26d8e
+	dc.l	lb_2867a	;26d92
+	dc.l	lb_286a0	;26d96
+	dc.l	lb_286c6	;26d9a
+	dc.l	lb_286ec	;26d9e
+	dc.l	lb_28712	;26da2
+	dc.l	lb_28738	;26da6
+	dc.l	lb_2875e	;26daa
+	dc.l	lb_28784	;26dae
+	dc.l	lb_287aa	;26db2
+	dc.l	lb_287d8	;26db6
+	dc.l	lb_287fe	;26dba
+	dc.l	lb_28824	;26dbe
+	dc.l	lb_2884a	;26dc2
+	dc.l	lb_28870	;26dc6
+	dc.l	lb_28896	;26dca
+	dc.l	lb_288bc	;26dce
+	dc.l	lb_288de	;26dd2
+	dc.l	lb_28900	;26dd6
+	dc.l	lb_28926	;26dda
+	dc.l	lb_2894c	;26dde
+	dc.l	lb_28976	;26de2
+	dc.l	lb_289a0	;26de6
+	dc.l	lb_289c6	;26dea
+	dc.l	lb_289e8	;26dee
+	dc.l	lb_28a0a	;26df2
+	dc.l	lb_28a30	;26df6
+	dc.l	lb_28a52	;26dfa
+	dc.l	lb_28a74	;26dfe
+	dc.l	lb_28a9a	;26e02
+	dc.l	lb_28abc	;26e06
+	dc.l	lb_28ade	;26e0a
+	dc.l	lb_28b04	;26e0e
+	dc.l	lb_28b26	;26e12
+	dc.l	lb_28b48	;26e16
+	dc.l	lb_28b6e	;26e1a
+	dc.l	lb_28b94	;26e1e
+	dc.l	lb_28bba	;26e22
+	dc.l	lb_28be0	;26e26
+	dc.l	lb_28c06	;26e2a
+	dc.l	lb_28c2c	;26e2e
+	dc.l	lb_28c52	;26e32
+	dc.l	lb_28c78	;26e36
+	dc.l	lb_28c9e	;26e3a
+	dc.l	lb_28cc4	;26e3e
+	dc.l	lb_28cea	;26e42
+	dc.l	lb_28d18	;26e46
+	dc.l	lb_28d46	;26e4a
+	dc.l	lb_28d6c	;26e4e
+	dc.l	lb_28d92	;26e52
+	dc.l	lb_28db8	;26e56
+lb_26e5a:
 	dc.w	$030c	;26e5a
 	dc.w	$0000	;26e5c
 	dc.w	$0000	;26e5e
@@ -72965,6 +72769,7 @@ lb_20240:
 	dc.w	$0620	;26e7e
 	dc.w	$0110	;26e80
 	dc.w	$0600	;26e82
+lb_26e84:
 	dc.w	$0308	;26e84
 	dc.w	$0000	;26e86
 	dc.w	$0000	;26e88
@@ -72984,6 +72789,7 @@ lb_20240:
 	dc.w	$0620	;26ea4
 	dc.w	$00c0	;26ea6
 	dc.w	$0620	;26ea8
+lb_26eaa:
 	dc.w	$0901	;26eaa
 	dc.w	$0000	;26eac
 	dc.w	$0000	;26eae
@@ -73003,6 +72809,7 @@ lb_20240:
 	dc.w	$0600	;26eca
 	dc.w	$00d0	;26ecc
 	dc.w	$05c0	;26ece
+lb_26ed0:
 	dc.w	$0308	;26ed0
 	dc.w	$0000	;26ed2
 	dc.w	$0000	;26ed4
@@ -73024,6 +72831,7 @@ lb_20240:
 	dc.w	$0620	;26ef4
 	dc.w	$0000	;26ef6
 	dc.w	$0620	;26ef8
+lb_26efa:
 	dc.w	$0100	;26efa
 	dc.w	$0000	;26efc
 	dc.w	$0000	;26efe
@@ -73043,6 +72851,7 @@ lb_20240:
 	dc.w	$05d0	;26f1a
 	dc.w	$00b0	;26f1c
 	dc.w	$05c0	;26f1e
+lb_26f20:
 	dc.w	$0100	;26f20
 	dc.w	$eacd	;26f22
 	dc.w	$eacd	;26f24
@@ -73062,6 +72871,7 @@ lb_20240:
 	dc.w	$05c0	;26f40
 	dc.w	$00a0	;26f42
 	dc.w	$05b0	;26f44
+lb_26f46:
 	dc.w	$0101	;26f46
 	dc.w	$0000	;26f48
 	dc.w	$0000	;26f4a
@@ -73081,6 +72891,7 @@ lb_20240:
 	dc.w	$05c0	;26f66
 	dc.w	$00b0	;26f68
 	dc.w	$05a0	;26f6a
+lb_26f6c:
 	dc.w	$0100	;26f6c
 	dc.w	$1533	;26f6e
 	dc.w	$1533	;26f70
@@ -73100,6 +72911,7 @@ lb_20240:
 	dc.w	$0590	;26f8c
 	dc.w	$0090	;26f8e
 	dc.w	$0580	;26f90
+lb_26f92:
 	dc.w	$030c	;26f92
 	dc.w	$0000	;26f94
 	dc.w	$0000	;26f96
@@ -73121,6 +72933,7 @@ lb_20240:
 	dc.w	$05e0	;26fb6
 	dc.w	$00e0	;26fb8
 	dc.w	$0590	;26fba
+lb_26fbc:
 	dc.w	$0104	;26fbc
 	dc.w	$0000	;26fbe
 	dc.w	$0000	;26fc0
@@ -73140,6 +72953,7 @@ lb_20240:
 	dc.w	$05b0	;26fdc
 	dc.w	$0090	;26fde
 	dc.w	$05a0	;26fe0
+lb_26fe2:
 	dc.w	$0101	;26fe2
 	dc.w	$0000	;26fe4
 	dc.w	$0000	;26fe6
@@ -73159,6 +72973,7 @@ lb_20240:
 	dc.w	$0590	;27002
 	dc.w	$0070	;27004
 	dc.w	$0580	;27006
+lb_27008:
 	dc.w	$030c	;27008
 	dc.w	$0000	;2700a
 	dc.w	$0000	;2700c
@@ -73178,6 +72993,7 @@ lb_20240:
 	dc.w	$0590	;27028
 	dc.w	$00d0	;2702a
 	dc.w	$0580	;2702c
+lb_2702e:
 	dc.w	$0100	;2702e
 	dc.w	$0000	;27030
 	dc.w	$0000	;27032
@@ -73197,6 +73013,7 @@ lb_20240:
 	dc.w	$0570	;2704e
 	dc.w	$00a0	;27050
 	dc.w	$0550	;27052
+lb_27054:
 	dc.w	$030c	;27054
 	dc.w	$0000	;27056
 	dc.w	$0000	;27058
@@ -73218,6 +73035,7 @@ lb_20240:
 	dc.w	$0580	;27078
 	dc.w	$0000	;2707a
 	dc.w	$0530	;2707c
+lb_2707e:
 	dc.w	$0100	;2707e
 	dc.w	$f05d	;27080
 	dc.w	$0fa3	;27082
@@ -73237,6 +73055,7 @@ lb_20240:
 	dc.w	$0560	;2709e
 	dc.w	$0100	;270a0
 	dc.w	$0550	;270a2
+lb_270a4:
 	dc.w	$0400	;270a4
 	dc.w	$edb5	;270a6
 	dc.w	$124b	;270a8
@@ -73256,6 +73075,7 @@ lb_20240:
 	dc.w	$0570	;270c4
 	dc.w	$00d0	;270c6
 	dc.w	$0560	;270c8
+lb_270ca:
 	dc.w	$0900	;270ca
 	dc.w	$0000	;270cc
 	dc.w	$0000	;270ce
@@ -73275,6 +73095,7 @@ lb_20240:
 	dc.w	$0550	;270ea
 	dc.w	$0080	;270ec
 	dc.w	$0570	;270ee
+lb_270f0:
 	dc.w	$0100	;270f0
 	dc.w	$124b	;270f2
 	dc.w	$edb5	;270f4
@@ -73294,6 +73115,7 @@ lb_20240:
 	dc.w	$0510	;27110
 	dc.w	$00d0	;27112
 	dc.w	$0560	;27114
+lb_27116:
 	dc.w	$0100	;27116
 	dc.w	$0000	;27118
 	dc.w	$0000	;2711a
@@ -73313,6 +73135,7 @@ lb_20240:
 	dc.w	$0570	;27136
 	dc.w	$0030	;27138
 	dc.w	$04e0	;2713a
+lb_2713c:
 	dc.w	$030c	;2713c
 	dc.w	$0000	;2713e
 	dc.w	$0000	;27140
@@ -73334,6 +73157,7 @@ lb_20240:
 	dc.w	$0530	;27160
 	dc.w	$0000	;27162
 	dc.w	$0510	;27164
+lb_27166:
 	dc.w	$0100	;27166
 	dc.w	$0000	;27168
 	dc.w	$0000	;2716a
@@ -73351,6 +73175,7 @@ lb_20240:
 	dc.w	$04c0	;27182
 	dc.w	$0150	;27184
 	dc.w	$0540	;27186
+lb_27188:
 	dc.w	$0101	;27188
 	dc.w	$0000	;2718a
 	dc.w	$0000	;2718c
@@ -73370,6 +73195,7 @@ lb_20240:
 	dc.w	$0550	;271a8
 	dc.w	$00a0	;271aa
 	dc.w	$0530	;271ac
+lb_271ae:
 	dc.w	$0308	;271ae
 	dc.w	$0000	;271b0
 	dc.w	$0000	;271b2
@@ -73387,6 +73213,7 @@ lb_20240:
 	dc.w	$04f0	;271ca
 	dc.w	$0000	;271cc
 	dc.w	$0510	;271ce
+lb_271d0:
 	dc.w	$0101	;271d0
 	dc.w	$f3f4	;271d2
 	dc.w	$f3f4	;271d4
@@ -73406,6 +73233,7 @@ lb_20240:
 	dc.w	$04a0	;271f0
 	dc.w	$00b0	;271f2
 	dc.w	$0520	;271f4
+lb_271f6:
 	dc.w	$0201	;271f6
 	dc.w	$0000	;271f8
 	dc.w	$0000	;271fa
@@ -73425,6 +73253,7 @@ lb_20240:
 	dc.w	$04f0	;27216
 	dc.w	$0070	;27218
 	dc.w	$04e0	;2721a
+lb_2721c:
 	dc.w	$0104	;2721c
 	dc.w	$0000	;2721e
 	dc.w	$0000	;27220
@@ -73442,6 +73271,7 @@ lb_20240:
 	dc.w	$04c8	;27238
 	dc.w	$0088	;2723a
 	dc.w	$04e8	;2723c
+lb_2723e:
 	dc.w	$0100	;2723e
 	dc.w	$0000	;27240
 	dc.w	$0000	;27242
@@ -73461,6 +73291,7 @@ lb_20240:
 	dc.w	$04e0	;2725e
 	dc.w	$0060	;27260
 	dc.w	$04d0	;27262
+lb_27264:
 	dc.w	$030c	;27264
 	dc.w	$d60c	;27266
 	dc.w	$d60c	;27268
@@ -73480,6 +73311,7 @@ lb_20240:
 	dc.w	$0520	;27284
 	dc.w	$0080	;27286
 	dc.w	$04f0	;27288
+lb_2728a:
 	dc.w	$0500	;2728a
 	dc.w	$218d	;2728c
 	dc.w	$218d	;2728e
@@ -73499,6 +73331,7 @@ lb_20240:
 	dc.w	$04f0	;272aa
 	dc.w	$0000	;272ac
 	dc.w	$04d0	;272ae
+lb_272b0:
 	dc.w	$0100	;272b0
 	dc.w	$0000	;272b2
 	dc.w	$0000	;272b4
@@ -73516,6 +73349,7 @@ lb_20240:
 	dc.w	$04a0	;272cc
 	dc.w	$0000	;272ce
 	dc.w	$04d0	;272d0
+lb_272d2:
 	dc.w	$0201	;272d2
 	dc.w	$0000	;272d4
 	dc.w	$0000	;272d6
@@ -73535,6 +73369,7 @@ lb_20240:
 	dc.w	$04b8	;272f2
 	dc.w	$0058	;272f4
 	dc.w	$04c8	;272f6
+lb_272f8:
 	dc.w	$0100	;272f8
 	dc.w	$0000	;272fa
 	dc.w	$0000	;272fc
@@ -73554,6 +73389,7 @@ lb_20240:
 	dc.w	$04c8	;27318
 	dc.w	$0068	;2731a
 	dc.w	$04c8	;2731c
+lb_2731e:
 	dc.w	$0100	;2731e
 	dc.w	$0000	;27320
 	dc.w	$0000	;27322
@@ -73573,6 +73409,7 @@ lb_20240:
 	dc.w	$04a0	;2733e
 	dc.w	$0120	;27340
 	dc.w	$04b0	;27342
+lb_27344:
 	dc.w	$030c	;27344
 	dc.w	$2512	;27346
 	dc.w	$daee	;27348
@@ -73592,6 +73429,7 @@ lb_20240:
 	dc.w	$04b8	;27364
 	dc.w	$0030	;27366
 	dc.w	$0480	;27368
+lb_2736a:
 	dc.w	$0100	;2736a
 	dc.w	$0000	;2736c
 	dc.w	$0000	;2736e
@@ -73611,6 +73449,7 @@ lb_20240:
 	dc.w	$0450	;2738a
 	dc.w	$0030	;2738c
 	dc.w	$0480	;2738e
+lb_27390:
 	dc.w	$0201	;27390
 	dc.w	$0000	;27392
 	dc.w	$0000	;27394
@@ -73628,6 +73467,7 @@ lb_20240:
 	dc.w	$04c0	;273ac
 	dc.w	$0100	;273ae
 	dc.w	$0470	;273b0
+lb_273b2:
 	dc.w	$0201	;273b2
 	dc.w	$0000	;273b4
 	dc.w	$0000	;273b6
@@ -73647,6 +73487,7 @@ lb_20240:
 	dc.w	$0408	;273d2
 	dc.w	$0060	;273d4
 	dc.w	$04d0	;273d6
+lb_273d8:
 	dc.w	$0100	;273d8
 	dc.w	$0000	;273da
 	dc.w	$0000	;273dc
@@ -73666,6 +73507,7 @@ lb_20240:
 	dc.w	$0480	;273f8
 	dc.w	$0020	;273fa
 	dc.w	$0470	;273fc
+lb_273fe:
 	dc.w	$0101	;273fe
 	dc.w	$0000	;27400
 	dc.w	$0000	;27402
@@ -73685,6 +73527,7 @@ lb_20240:
 	dc.w	$0450	;2741e
 	dc.w	$0020	;27420
 	dc.w	$0470	;27422
+lb_27424:
 	dc.w	$010c	;27424
 	dc.w	$0000	;27426
 	dc.w	$0000	;27428
@@ -73704,6 +73547,7 @@ lb_20240:
 	dc.w	$0470	;27444
 	dc.w	$00e0	;27446
 	dc.w	$0470	;27448
+lb_2744a:
 	dc.w	$0108	;2744a
 	dc.w	$0000	;2744c
 	dc.w	$0000	;2744e
@@ -73723,6 +73567,7 @@ lb_20240:
 	dc.w	$0470	;2746a
 	dc.w	$00c0	;2746c
 	dc.w	$0470	;2746e
+lb_27470:
 	dc.w	$0401	;27470
 	dc.w	$f336	;27472
 	dc.w	$0cca	;27474
@@ -73742,6 +73587,7 @@ lb_20240:
 	dc.w	$0420	;27490
 	dc.w	$0040	;27492
 	dc.w	$0450	;27494
+lb_27496:
 	dc.w	$0101	;27496
 	dc.w	$0000	;27498
 	dc.w	$0000	;2749a
@@ -73761,6 +73607,7 @@ lb_20240:
 	dc.w	$0450	;274b6
 	dc.w	$0000	;274b8
 	dc.w	$0430	;274ba
+lb_274bc:
 	dc.w	$030c	;274bc
 	dc.w	$daef	;274be
 	dc.w	$daef	;274c0
@@ -73780,6 +73627,7 @@ lb_20240:
 	dc.w	$0408	;274dc
 	dc.w	$00a8	;274de
 	dc.w	$0478	;274e0
+lb_274e2:
 	dc.w	$0100	;274e2
 	dc.w	$1007	;274e4
 	dc.w	$eff9	;274e6
@@ -73799,6 +73647,7 @@ lb_20240:
 	dc.w	$03f0	;27502
 	dc.w	$0050	;27504
 	dc.w	$0460	;27506
+lb_27508:
 	dc.w	$030c	;27508
 	dc.w	$0000	;2750a
 	dc.w	$0000	;2750c
@@ -73816,6 +73665,7 @@ lb_20240:
 	dc.w	$0400	;27524
 	dc.w	$0000	;27526
 	dc.w	$0430	;27528
+lb_2752a:
 	dc.w	$0100	;2752a
 	dc.w	$0000	;2752c
 	dc.w	$0000	;2752e
@@ -73835,6 +73685,7 @@ lb_20240:
 	dc.w	$03e0	;2754a
 	dc.w	$0070	;2754c
 	dc.w	$0420	;2754e
+lb_27550:
 	dc.w	$0200	;27550
 	dc.w	$0000	;27552
 	dc.w	$0000	;27554
@@ -73854,6 +73705,7 @@ lb_20240:
 	dc.w	$0400	;27570
 	dc.w	$0118	;27572
 	dc.w	$0408	;27574
+lb_27576:
 	dc.w	$0201	;27576
 	dc.w	$0000	;27578
 	dc.w	$0000	;2757a
@@ -73873,6 +73725,7 @@ lb_20240:
 	dc.w	$0408	;27596
 	dc.w	$00e8	;27598
 	dc.w	$03c8	;2759a
+lb_2759c:
 	dc.w	$0108	;2759c
 	dc.w	$0000	;2759e
 	dc.w	$0000	;275a0
@@ -73892,6 +73745,7 @@ lb_20240:
 	dc.w	$0400	;275bc
 	dc.w	$0110	;275be
 	dc.w	$03c0	;275c0
+lb_275c2:
 	dc.w	$0100	;275c2
 	dc.w	$0000	;275c4
 	dc.w	$0000	;275c6
@@ -73911,6 +73765,7 @@ lb_20240:
 	dc.w	$03e0	;275e2
 	dc.w	$00c0	;275e4
 	dc.w	$03f0	;275e6
+lb_275e8:
 	dc.w	$0104	;275e8
 	dc.w	$0000	;275ea
 	dc.w	$0000	;275ec
@@ -73930,6 +73785,7 @@ lb_20240:
 	dc.w	$0400	;27608
 	dc.w	$00f0	;2760a
 	dc.w	$03c0	;2760c
+lb_2760e:
 	dc.w	$0201	;2760e
 	dc.w	$0000	;27610
 	dc.w	$0000	;27612
@@ -73947,6 +73803,7 @@ lb_20240:
 	dc.w	$03a0	;2762a
 	dc.w	$0150	;2762c
 	dc.w	$03e0	;2762e
+lb_27630:
 	dc.w	$0100	;27630
 	dc.w	$0000	;27632
 	dc.w	$0000	;27634
@@ -73970,6 +73827,7 @@ lb_20240:
 	dc.w	$0400	;27658
 	dc.w	$0000	;2765a
 	dc.w	$03d0	;2765c
+lb_2765e:
 	dc.w	$010c	;2765e
 	dc.w	$0000	;27660
 	dc.w	$0000	;27662
@@ -73989,6 +73847,7 @@ lb_20240:
 	dc.w	$03c0	;2767e
 	dc.w	$0100	;27680
 	dc.w	$03b0	;27682
+lb_27684:
 	dc.w	$0400	;27684
 	dc.w	$e208	;27686
 	dc.w	$1df8	;27688
@@ -74008,6 +73867,7 @@ lb_20240:
 	dc.w	$03a0	;276a4
 	dc.w	$00b0	;276a6
 	dc.w	$03e0	;276a8
+lb_276aa:
 	dc.w	$0500	;276aa
 	dc.w	$1901	;276ac
 	dc.w	$1901	;276ae
@@ -74027,6 +73887,7 @@ lb_20240:
 	dc.w	$03a0	;276ca
 	dc.w	$0050	;276cc
 	dc.w	$0380	;276ce
+lb_276d0:
 	dc.w	$0100	;276d0
 	dc.w	$e907	;276d2
 	dc.w	$16f9	;276d4
@@ -74046,6 +73907,7 @@ lb_20240:
 	dc.w	$0380	;276f0
 	dc.w	$00d0	;276f2
 	dc.w	$03e0	;276f4
+lb_276f6:
 	dc.w	$040c	;276f6
 	dc.w	$d9ff	;276f8
 	dc.w	$2601	;276fa
@@ -74065,6 +73927,7 @@ lb_20240:
 	dc.w	$03c0	;27716
 	dc.w	$0110	;27718
 	dc.w	$03a0	;2771a
+lb_2771c:
 	dc.w	$0100	;2771c
 	dc.w	$0000	;2771e
 	dc.w	$0000	;27720
@@ -74084,6 +73947,7 @@ lb_20240:
 	dc.w	$03a0	;2773c
 	dc.w	$0010	;2773e
 	dc.w	$0380	;27740
+lb_27742:
 	dc.w	$0101	;27742
 	dc.w	$0000	;27744
 	dc.w	$0000	;27746
@@ -74103,6 +73967,7 @@ lb_20240:
 	dc.w	$03a0	;27762
 	dc.w	$00d0	;27764
 	dc.w	$0380	;27766
+lb_27768:
 	dc.w	$0100	;27768
 	dc.w	$0000	;2776a
 	dc.w	$0000	;2776c
@@ -74124,6 +73989,7 @@ lb_20240:
 	dc.w	$03a0	;2778c
 	dc.w	$0070	;2778e
 	dc.w	$0340	;27790
+lb_27792:
 	dc.w	$0108	;27792
 	dc.w	$0000	;27794
 	dc.w	$0000	;27796
@@ -74141,6 +74007,7 @@ lb_20240:
 	dc.w	$0340	;277ae
 	dc.w	$0150	;277b0
 	dc.w	$03a0	;277b2
+lb_277b4:
 	dc.w	$0101	;277b4
 	dc.w	$0000	;277b6
 	dc.w	$0000	;277b8
@@ -74158,6 +74025,7 @@ lb_20240:
 	dc.w	$03a0	;277d0
 	dc.w	$0040	;277d2
 	dc.w	$0370	;277d4
+lb_277d6:
 	dc.w	$0100	;277d6
 	dc.w	$0000	;277d8
 	dc.w	$0000	;277da
@@ -74177,6 +74045,7 @@ lb_20240:
 	dc.w	$0370	;277f6
 	dc.w	$00d0	;277f8
 	dc.w	$0380	;277fa
+lb_277fc:
 	dc.w	$0401	;277fc
 	dc.w	$e52a	;277fe
 	dc.w	$1ad6	;27800
@@ -74196,6 +74065,7 @@ lb_20240:
 	dc.w	$0340	;2781c
 	dc.w	$0120	;2781e
 	dc.w	$0370	;27820
+lb_27822:
 	dc.w	$0404	;27822
 	dc.w	$edb5	;27824
 	dc.w	$124b	;27826
@@ -74215,6 +74085,7 @@ lb_20240:
 	dc.w	$0330	;27842
 	dc.w	$0040	;27844
 	dc.w	$0370	;27846
+lb_27848:
 	dc.w	$0501	;27848
 	dc.w	$1bf5	;2784a
 	dc.w	$1bf5	;2784c
@@ -74234,6 +74105,7 @@ lb_20240:
 	dc.w	$0370	;27868
 	dc.w	$0098	;2786a
 	dc.w	$0328	;2786c
+lb_2786e:
 	dc.w	$0500	;2786e
 	dc.w	$16f9	;27870
 	dc.w	$16f9	;27872
@@ -74253,6 +74125,7 @@ lb_20240:
 	dc.w	$0338	;2788e
 	dc.w	$0098	;27890
 	dc.w	$0348	;27892
+lb_27894:
 	dc.w	$0108	;27894
 	dc.w	$0000	;27896
 	dc.w	$0000	;27898
@@ -74270,6 +74143,7 @@ lb_20240:
 	dc.w	$0300	;278b0
 	dc.w	$0150	;278b2
 	dc.w	$0340	;278b4
+lb_278b6:
 	dc.w	$030c	;278b6
 	dc.w	$0000	;278b8
 	dc.w	$cbbf	;278ba
@@ -74289,6 +74163,7 @@ lb_20240:
 	dc.w	$0320	;278d6
 	dc.w	$0100	;278d8
 	dc.w	$0350	;278da
+lb_278dc:
 	dc.w	$0100	;278dc
 	dc.w	$0000	;278de
 	dc.w	$0000	;278e0
@@ -74308,6 +74183,7 @@ lb_20240:
 	dc.w	$0320	;278fc
 	dc.w	$0080	;278fe
 	dc.w	$0330	;27900
+lb_27902:
 	dc.w	$0100	;27902
 	dc.w	$0000	;27904
 	dc.w	$0000	;27906
@@ -74329,6 +74205,7 @@ lb_20240:
 	dc.w	$0380	;27926
 	dc.w	$0000	;27928
 	dc.w	$0380	;2792a
+lb_2792c:
 	dc.w	$0100	;2792c
 	dc.w	$0000	;2792e
 	dc.w	$0000	;27930
@@ -74348,6 +74225,7 @@ lb_20240:
 	dc.w	$0328	;2794c
 	dc.w	$0088	;2794e
 	dc.w	$0318	;27950
+lb_27952:
 	dc.w	$0500	;27952
 	dc.w	$16f9	;27954
 	dc.w	$16f9	;27956
@@ -74367,6 +74245,7 @@ lb_20240:
 	dc.w	$0318	;27972
 	dc.w	$0070	;27974
 	dc.w	$0300	;27976
+lb_27978:
 	dc.w	$0500	;27978
 	dc.w	$124b	;2797a
 	dc.w	$124b	;2797c
@@ -74386,6 +74265,7 @@ lb_20240:
 	dc.w	$02d0	;27998
 	dc.w	$0150	;2799a
 	dc.w	$0300	;2799c
+lb_2799e:
 	dc.w	$0100	;2799e
 	dc.w	$0000	;279a0
 	dc.w	$0000	;279a2
@@ -74405,6 +74285,7 @@ lb_20240:
 	dc.w	$02f8	;279be
 	dc.w	$00d0	;279c0
 	dc.w	$02d0	;279c2
+lb_279c4:
 	dc.w	$0100	;279c4
 	dc.w	$0000	;279c6
 	dc.w	$0000	;279c8
@@ -74424,6 +74305,7 @@ lb_20240:
 	dc.w	$02e0	;279e4
 	dc.w	$0070	;279e6
 	dc.w	$0300	;279e8
+lb_279ea:
 	dc.w	$0100	;279ea
 	dc.w	$0000	;279ec
 	dc.w	$0000	;279ee
@@ -74443,6 +74325,7 @@ lb_20240:
 	dc.w	$02d0	;27a0a
 	dc.w	$00f8	;27a0c
 	dc.w	$02f8	;27a0e
+lb_27a10:
 	dc.w	$0100	;27a10
 	dc.w	$0000	;27a12
 	dc.w	$0000	;27a14
@@ -74464,6 +74347,7 @@ lb_20240:
 	dc.w	$02f8	;27a34
 	dc.w	$0080	;27a36
 	dc.w	$02d0	;27a38
+lb_27a3a:
 	dc.w	$0400	;27a3a
 	dc.w	$f820	;27a3c
 	dc.w	$07e0	;27a3e
@@ -74483,6 +74367,7 @@ lb_20240:
 	dc.w	$02e0	;27a5a
 	dc.w	$00d0	;27a5c
 	dc.w	$02d0	;27a5e
+lb_27a60:
 	dc.w	$0100	;27a60
 	dc.w	$0000	;27a62
 	dc.w	$0000	;27a64
@@ -74502,6 +74387,7 @@ lb_20240:
 	dc.w	$0280	;27a80
 	dc.w	$0150	;27a82
 	dc.w	$0300	;27a84
+lb_27a86:
 	dc.w	$0100	;27a86
 	dc.w	$edb5	;27a88
 	dc.w	$edb5	;27a8a
@@ -74521,6 +74407,7 @@ lb_20240:
 	dc.w	$02c0	;27aa6
 	dc.w	$0050	;27aa8
 	dc.w	$02e0	;27aaa
+lb_27aac:
 	dc.w	$0101	;27aac
 	dc.w	$0000	;27aae
 	dc.w	$0000	;27ab0
@@ -74542,6 +74429,7 @@ lb_20240:
 	dc.w	$02c0	;27ad0
 	dc.w	$0020	;27ad2
 	dc.w	$02c0	;27ad4
+lb_27ad6:
 	dc.w	$0101	;27ad6
 	dc.w	$0000	;27ad8
 	dc.w	$0000	;27ada
@@ -74563,6 +74451,7 @@ lb_20240:
 	dc.w	$02c0	;27afa
 	dc.w	$0000	;27afc
 	dc.w	$02c0	;27afe
+lb_27b00:
 	dc.w	$110c	;27b00
 	dc.w	$0002	;27b02
 	dc.w	$cbbf	;27b04
@@ -74582,6 +74471,7 @@ lb_20240:
 	dc.w	$02b0	;27b20
 	dc.w	$0010	;27b22
 	dc.w	$02a0	;27b24
+lb_27b26:
 	dc.w	$0400	;27b26
 	dc.w	$e831	;27b28
 	dc.w	$17cf	;27b2a
@@ -74601,6 +74491,7 @@ lb_20240:
 	dc.w	$0280	;27b46
 	dc.w	$00d0	;27b48
 	dc.w	$02d0	;27b4a
+lb_27b4c:
 	dc.w	$0500	;27b4c
 	dc.w	$17cf	;27b4e
 	dc.w	$17cf	;27b50
@@ -74620,6 +74511,7 @@ lb_20240:
 	dc.w	$02b0	;27b6c
 	dc.w	$0080	;27b6e
 	dc.w	$02d0	;27b70
+lb_27b72:
 	dc.w	$0100	;27b72
 	dc.w	$0000	;27b74
 	dc.w	$0000	;27b76
@@ -74641,6 +74533,7 @@ lb_20240:
 	dc.w	$02a0	;27b96
 	dc.w	$0020	;27b98
 	dc.w	$0290	;27b9a
+lb_27b9c:
 	dc.w	$0100	;27b9c
 	dc.w	$0000	;27b9e
 	dc.w	$0000	;27ba0
@@ -74662,6 +74555,7 @@ lb_20240:
 	dc.w	$0290	;27bc0
 	dc.w	$0010	;27bc2
 	dc.w	$02a0	;27bc4
+lb_27bc6:
 	dc.w	$0100	;27bc6
 	dc.w	$0000	;27bc8
 	dc.w	$0000	;27bca
@@ -74681,6 +74575,7 @@ lb_20240:
 	dc.w	$02b0	;27be6
 	dc.w	$00a0	;27be8
 	dc.w	$02b0	;27bea
+lb_27bec:
 	dc.w	$0100	;27bec
 	dc.w	$0000	;27bee
 	dc.w	$0000	;27bf0
@@ -74702,6 +74597,7 @@ lb_20240:
 	dc.w	$0230	;27c10
 	dc.w	$0150	;27c12
 	dc.w	$0230	;27c14
+lb_27c16:
 	dc.w	$0100	;27c16
 	dc.w	$0000	;27c18
 	dc.w	$0000	;27c1a
@@ -74723,6 +74619,7 @@ lb_20240:
 	dc.w	$0280	;27c3a
 	dc.w	$0000	;27c3c
 	dc.w	$0280	;27c3e
+lb_27c40:
 	dc.w	$0108	;27c40
 	dc.w	$0000	;27c42
 	dc.w	$0000	;27c44
@@ -74742,6 +74639,7 @@ lb_20240:
 	dc.w	$0230	;27c60
 	dc.w	$0110	;27c62
 	dc.w	$0250	;27c64
+lb_27c66:
 	dc.w	$0108	;27c66
 	dc.w	$0000	;27c68
 	dc.w	$0000	;27c6a
@@ -74761,6 +74659,7 @@ lb_20240:
 	dc.w	$0220	;27c86
 	dc.w	$0060	;27c88
 	dc.w	$0250	;27c8a
+lb_27c8c:
 	dc.w	$0101	;27c8c
 	dc.w	$0000	;27c8e
 	dc.w	$0000	;27c90
@@ -74784,6 +74683,7 @@ lb_20240:
 	dc.w	$0250	;27cb4
 	dc.w	$0060	;27cb6
 	dc.w	$0250	;27cb8
+lb_27cba:
 	dc.w	$0501	;27cba
 	dc.w	$0000	;27cbc
 	dc.w	$0000	;27cbe
@@ -74801,6 +74701,7 @@ lb_20240:
 	dc.w	$0230	;27cd6
 	dc.w	$0130	;27cd8
 	dc.w	$0230	;27cda
+lb_27cdc:
 	dc.w	$0501	;27cdc
 	dc.w	$0000	;27cde
 	dc.w	$0000	;27ce0
@@ -74820,6 +74721,7 @@ lb_20240:
 	dc.w	$0220	;27cfc
 	dc.w	$0130	;27cfe
 	dc.w	$0230	;27d00
+lb_27d02:
 	dc.w	$0401	;27d02
 	dc.w	$0000	;27d04
 	dc.w	$0000	;27d06
@@ -74839,6 +74741,7 @@ lb_20240:
 	dc.w	$0210	;27d22
 	dc.w	$0020	;27d24
 	dc.w	$0230	;27d26
+lb_27d28:
 	dc.w	$0401	;27d28
 	dc.w	$0000	;27d2a
 	dc.w	$0000	;27d2c
@@ -74856,6 +74759,7 @@ lb_20240:
 	dc.w	$0230	;27d44
 	dc.w	$0000	;27d46
 	dc.w	$0230	;27d48
+lb_27d4a:
 	dc.w	$100c	;27d4a
 	dc.w	$0002	;27d4c
 	dc.w	$cbbf	;27d4e
@@ -74875,6 +74779,7 @@ lb_20240:
 	dc.w	$0220	;27d6a
 	dc.w	$0130	;27d6c
 	dc.w	$0210	;27d6e
+lb_27d70:
 	dc.w	$050c	;27d70
 	dc.w	$1bf5	;27d72
 	dc.w	$1bf5	;27d74
@@ -74894,6 +74799,7 @@ lb_20240:
 	dc.w	$0228	;27d90
 	dc.w	$0100	;27d92
 	dc.w	$0240	;27d94
+lb_27d96:
 	dc.w	$040c	;27d96
 	dc.w	$e40b	;27d98
 	dc.w	$1bf5	;27d9a
@@ -74913,6 +74819,7 @@ lb_20240:
 	dc.w	$0240	;27db6
 	dc.w	$0038	;27db8
 	dc.w	$0228	;27dba
+lb_27dbc:
 	dc.w	$0f0c	;27dbc
 	dc.w	$0000	;27dbe
 	dc.w	$cbc0	;27dc0
@@ -74932,6 +74839,7 @@ lb_20240:
 	dc.w	$0210	;27ddc
 	dc.w	$0010	;27dde
 	dc.w	$0220	;27de0
+lb_27de2:
 	dc.w	$0508	;27de2
 	dc.w	$1bf5	;27de4
 	dc.w	$1bf5	;27de6
@@ -74951,6 +74859,7 @@ lb_20240:
 	dc.w	$0220	;27e02
 	dc.w	$0118	;27e04
 	dc.w	$0228	;27e06
+lb_27e08:
 	dc.w	$0408	;27e08
 	dc.w	$e40b	;27e0a
 	dc.w	$1bf5	;27e0c
@@ -74970,6 +74879,7 @@ lb_20240:
 	dc.w	$01e0	;27e28
 	dc.w	$0038	;27e2a
 	dc.w	$0228	;27e2c
+lb_27e2e:
 	dc.w	$0500	;27e2e
 	dc.w	$0000	;27e30
 	dc.w	$0000	;27e32
@@ -74989,6 +74899,7 @@ lb_20240:
 	dc.w	$01d0	;27e4e
 	dc.w	$0150	;27e50
 	dc.w	$0210	;27e52
+lb_27e54:
 	dc.w	$0500	;27e54
 	dc.w	$0000	;27e56
 	dc.w	$0000	;27e58
@@ -75012,6 +74923,7 @@ lb_20240:
 	dc.w	$0210	;27e7c
 	dc.w	$00f8	;27e7e
 	dc.w	$01f8	;27e80
+lb_27e82:
 	dc.w	$0108	;27e82
 	dc.w	$0000	;27e84
 	dc.w	$0000	;27e86
@@ -75029,6 +74941,7 @@ lb_20240:
 	dc.w	$01e8	;27e9e
 	dc.w	$00b8	;27ea0
 	dc.w	$01f8	;27ea2
+lb_27ea4:
 	dc.w	$0400	;27ea4
 	dc.w	$0000	;27ea6
 	dc.w	$0000	;27ea8
@@ -75052,6 +74965,7 @@ lb_20240:
 	dc.w	$0210	;27ecc
 	dc.w	$0010	;27ece
 	dc.w	$0200	;27ed0
+lb_27ed2:
 	dc.w	$0400	;27ed2
 	dc.w	$0000	;27ed4
 	dc.w	$0000	;27ed6
@@ -75071,6 +74985,7 @@ lb_20240:
 	dc.w	$0200	;27ef2
 	dc.w	$0000	;27ef4
 	dc.w	$0210	;27ef6
+lb_27ef8:
 	dc.w	$0108	;27ef8
 	dc.w	$0000	;27efa
 	dc.w	$0000	;27efc
@@ -75090,6 +75005,7 @@ lb_20240:
 	dc.w	$01d8	;27f18
 	dc.w	$00b8	;27f1a
 	dc.w	$01f8	;27f1c
+lb_27f1e:
 	dc.w	$0108	;27f1e
 	dc.w	$0000	;27f20
 	dc.w	$0000	;27f22
@@ -75109,6 +75025,7 @@ lb_20240:
 	dc.w	$01f0	;27f3e
 	dc.w	$0098	;27f40
 	dc.w	$01f8	;27f42
+lb_27f44:
 	dc.w	$0500	;27f44
 	dc.w	$0000	;27f46
 	dc.w	$0000	;27f48
@@ -75128,6 +75045,7 @@ lb_20240:
 	dc.w	$01d0	;27f64
 	dc.w	$00f8	;27f66
 	dc.w	$01f8	;27f68
+lb_27f6a:
 	dc.w	$0400	;27f6a
 	dc.w	$0000	;27f6c
 	dc.w	$0000	;27f6e
@@ -75147,6 +75065,7 @@ lb_20240:
 	dc.w	$01d0	;27f8a
 	dc.w	$0058	;27f8c
 	dc.w	$01f8	;27f8e
+lb_27f90:
 	dc.w	$0101	;27f90
 	dc.w	$0000	;27f92
 	dc.w	$0000	;27f94
@@ -75170,6 +75089,7 @@ lb_20240:
 	dc.w	$01f0	;27fb8
 	dc.w	$00a8	;27fba
 	dc.w	$01e8	;27fbc
+lb_27fbe:
 	dc.w	$0101	;27fbe
 	dc.w	$0000	;27fc0
 	dc.w	$0000	;27fc2
@@ -75193,6 +75113,7 @@ lb_20240:
 	dc.w	$01e8	;27fe6
 	dc.w	$00a0	;27fe8
 	dc.w	$01f0	;27fea
+lb_27fec:
 	dc.w	$0101	;27fec
 	dc.w	$0000	;27fee
 	dc.w	$0000	;27ff0
@@ -75214,6 +75135,7 @@ lb_20240:
 	dc.w	$01d0	;28010
 	dc.w	$0100	;28012
 	dc.w	$01b0	;28014
+lb_28016:
 	dc.w	$0101	;28016
 	dc.w	$0000	;28018
 	dc.w	$0000	;2801a
@@ -75235,6 +75157,7 @@ lb_20240:
 	dc.w	$01d0	;2803a
 	dc.w	$0000	;2803c
 	dc.w	$01d0	;2803e
+lb_28040:
 	dc.w	$030c	;28040
 	dc.w	$0000	;28042
 	dc.w	$cbbf	;28044
@@ -75254,6 +75177,7 @@ lb_20240:
 	dc.w	$01c8	;28060
 	dc.w	$0080	;28062
 	dc.w	$01a0	;28064
+lb_28066:
 	dc.w	$0101	;28066
 	dc.w	$e5e0	;28068
 	dc.w	$e5e0	;2806a
@@ -75273,6 +75197,7 @@ lb_20240:
 	dc.w	$0188	;28086
 	dc.w	$00f8	;28088
 	dc.w	$0168	;2808a
+lb_2808c:
 	dc.w	$0101	;2808c
 	dc.w	$1a20	;2808e
 	dc.w	$e5e0	;28090
@@ -75292,6 +75217,7 @@ lb_20240:
 	dc.w	$0188	;280ac
 	dc.w	$0050	;280ae
 	dc.w	$01b0	;280b0
+lb_280b2:
 	dc.w	$0100	;280b2
 	dc.w	$0000	;280b4
 	dc.w	$0000	;280b6
@@ -75313,6 +75239,7 @@ lb_20240:
 	dc.w	$0178	;280d6
 	dc.w	$00b0	;280d8
 	dc.w	$0170	;280da
+lb_280dc:
 	dc.w	$0100	;280dc
 	dc.w	$0000	;280de
 	dc.w	$0000	;280e0
@@ -75332,6 +75259,7 @@ lb_20240:
 	dc.w	$01a0	;280fc
 	dc.w	$0060	;280fe
 	dc.w	$01a0	;28100
+lb_28102:
 	dc.w	$0100	;28102
 	dc.w	$0000	;28104
 	dc.w	$0000	;28106
@@ -75349,6 +75277,7 @@ lb_20240:
 	dc.w	$0190	;2811e
 	dc.w	$0140	;28120
 	dc.w	$0180	;28122
+lb_28124:
 	dc.w	$0100	;28124
 	dc.w	$0000	;28126
 	dc.w	$0000	;28128
@@ -75366,6 +75295,7 @@ lb_20240:
 	dc.w	$0180	;28140
 	dc.w	$0000	;28142
 	dc.w	$0190	;28144
+lb_28146:
 	dc.w	$0108	;28146
 	dc.w	$0000	;28148
 	dc.w	$0000	;2814a
@@ -75385,6 +75315,7 @@ lb_20240:
 	dc.w	$0168	;28166
 	dc.w	$00d8	;28168
 	dc.w	$0188	;2816a
+lb_2816c:
 	dc.w	$0108	;2816c
 	dc.w	$0000	;2816e
 	dc.w	$0000	;28170
@@ -75404,6 +75335,7 @@ lb_20240:
 	dc.w	$0188	;2818c
 	dc.w	$0058	;2818e
 	dc.w	$0168	;28190
+lb_28192:
 	dc.w	$010c	;28192
 	dc.w	$0000	;28194
 	dc.w	$0000	;28196
@@ -75423,6 +75355,7 @@ lb_20240:
 	dc.w	$0190	;281b2
 	dc.w	$0120	;281b4
 	dc.w	$0190	;281b6
+lb_281b8:
 	dc.w	$010c	;281b8
 	dc.w	$e208	;281ba
 	dc.w	$1df8	;281bc
@@ -75442,6 +75375,7 @@ lb_20240:
 	dc.w	$0180	;281d8
 	dc.w	$0118	;281da
 	dc.w	$0158	;281dc
+lb_281de:
 	dc.w	$010c	;281de
 	dc.w	$0000	;281e0
 	dc.w	$0000	;281e2
@@ -75461,6 +75395,7 @@ lb_20240:
 	dc.w	$0150	;281fe
 	dc.w	$0030	;28200
 	dc.w	$0190	;28202
+lb_28204:
 	dc.w	$010c	;28204
 	dc.w	$1df8	;28206
 	dc.w	$1df8	;28208
@@ -75480,6 +75415,7 @@ lb_20240:
 	dc.w	$0158	;28224
 	dc.w	$0010	;28226
 	dc.w	$0180	;28228
+lb_2822a:
 	dc.w	$0108	;2822a
 	dc.w	$0000	;2822c
 	dc.w	$0000	;2822e
@@ -75503,6 +75439,7 @@ lb_20240:
 	dc.w	$0170	;28252
 	dc.w	$0090	;28254
 	dc.w	$0170	;28256
+lb_28258:
 	dc.w	$0108	;28258
 	dc.w	$e208	;2825a
 	dc.w	$1df8	;2825c
@@ -75522,6 +75459,7 @@ lb_20240:
 	dc.w	$0130	;28278
 	dc.w	$0100	;2827a
 	dc.w	$0120	;2827c
+lb_2827e:
 	dc.w	$0108	;2827e
 	dc.w	$1df8	;28280
 	dc.w	$1df8	;28282
@@ -75541,6 +75479,7 @@ lb_20240:
 	dc.w	$0130	;2829e
 	dc.w	$0038	;282a0
 	dc.w	$0158	;282a2
+lb_282a4:
 	dc.w	$0108	;282a4
 	dc.w	$0000	;282a6
 	dc.w	$0000	;282a8
@@ -75558,6 +75497,7 @@ lb_20240:
 	dc.w	$0170	;282c0
 	dc.w	$0110	;282c2
 	dc.w	$0130	;282c4
+lb_282c6:
 	dc.w	$0108	;282c6
 	dc.w	$0000	;282c8
 	dc.w	$0000	;282ca
@@ -75575,6 +75515,7 @@ lb_20240:
 	dc.w	$0130	;282e2
 	dc.w	$0000	;282e4
 	dc.w	$0170	;282e6
+lb_282e8:
 	dc.w	$0100	;282e8
 	dc.w	$0000	;282ea
 	dc.w	$31f9	;282ec
@@ -75592,6 +75533,7 @@ lb_20240:
 	dc.w	$0120	;28304
 	dc.w	$00f0	;28306
 	dc.w	$0130	;28308
+lb_2830a:
 	dc.w	$0100	;2830a
 	dc.w	$0000	;2830c
 	dc.w	$31f9	;2830e
@@ -75609,6 +75551,7 @@ lb_20240:
 	dc.w	$0120	;28326
 	dc.w	$0060	;28328
 	dc.w	$0130	;2832a
+lb_2832c:
 	dc.w	$0108	;2832c
 	dc.w	$0000	;2832e
 	dc.w	$0000	;28330
@@ -75628,6 +75571,7 @@ lb_20240:
 	dc.w	$0130	;2834c
 	dc.w	$0100	;2834e
 	dc.w	$0120	;28350
+lb_28352:
 	dc.w	$0108	;28352
 	dc.w	$0000	;28354
 	dc.w	$0000	;28356
@@ -75647,6 +75591,7 @@ lb_20240:
 	dc.w	$0120	;28372
 	dc.w	$0040	;28374
 	dc.w	$0130	;28376
+lb_28378:
 	dc.w	$0108	;28378
 	dc.w	$0000	;2837a
 	dc.w	$0000	;2837c
@@ -75664,6 +75609,7 @@ lb_20240:
 	dc.w	$0108	;28394
 	dc.w	$00c0	;28396
 	dc.w	$0120	;28398
+lb_2839a:
 	dc.w	$0101	;2839a
 	dc.w	$0000	;2839c
 	dc.w	$0000	;2839e
@@ -75687,6 +75633,7 @@ lb_20240:
 	dc.w	$0120	;283c2
 	dc.w	$00d0	;283c4
 	dc.w	$0110	;283c6
+lb_283c8:
 	dc.w	$0101	;283c8
 	dc.w	$0000	;283ca
 	dc.w	$0000	;283cc
@@ -75708,6 +75655,7 @@ lb_20240:
 	dc.w	$0120	;283ec
 	dc.w	$00c0	;283ee
 	dc.w	$0120	;283f0
+lb_283f2:
 	dc.w	$0101	;283f2
 	dc.w	$0000	;283f4
 	dc.w	$0000	;283f6
@@ -75731,6 +75679,7 @@ lb_20240:
 	dc.w	$0120	;2841a
 	dc.w	$0080	;2841c
 	dc.w	$0120	;2841e
+lb_28420:
 	dc.w	$0101	;28420
 	dc.w	$0000	;28422
 	dc.w	$0000	;28424
@@ -75754,6 +75703,7 @@ lb_20240:
 	dc.w	$0110	;28448
 	dc.w	$0050	;2844a
 	dc.w	$0100	;2844c
+lb_2844e:
 	dc.w	$0e0c	;2844e
 	dc.w	$0002	;28450
 	dc.w	$cbbf	;28452
@@ -75773,6 +75723,7 @@ lb_20240:
 	dc.w	$0110	;2846e
 	dc.w	$00c0	;28470
 	dc.w	$0100	;28472
+lb_28474:
 	dc.w	$0d0c	;28474
 	dc.w	$0002	;28476
 	dc.w	$cbbf	;28478
@@ -75792,6 +75743,7 @@ lb_20240:
 	dc.w	$0110	;28494
 	dc.w	$0070	;28496
 	dc.w	$0100	;28498
+lb_2849a:
 	dc.w	$0400	;2849a
 	dc.w	$e208	;2849c
 	dc.w	$1df8	;2849e
@@ -75811,6 +75763,7 @@ lb_20240:
 	dc.w	$0110	;284ba
 	dc.w	$0120	;284bc
 	dc.w	$0100	;284be
+lb_284c0:
 	dc.w	$0100	;284c0
 	dc.w	$0000	;284c2
 	dc.w	$0000	;284c4
@@ -75830,6 +75783,7 @@ lb_20240:
 	dc.w	$0100	;284e0
 	dc.w	$00e0	;284e2
 	dc.w	$0100	;284e4
+lb_284e6:
 	dc.w	$0100	;284e6
 	dc.w	$0000	;284e8
 	dc.w	$0000	;284ea
@@ -75849,6 +75803,7 @@ lb_20240:
 	dc.w	$0100	;28506
 	dc.w	$0040	;28508
 	dc.w	$00f0	;2850a
+lb_2850c:
 	dc.w	$0500	;2850c
 	dc.w	$1df8	;2850e
 	dc.w	$1df8	;28510
@@ -75868,6 +75823,7 @@ lb_20240:
 	dc.w	$0100	;2852c
 	dc.w	$0020	;2852e
 	dc.w	$0110	;28530
+lb_28532:
 	dc.w	$0100	;28532
 	dc.w	$16f9	;28534
 	dc.w	$e907	;28536
@@ -75887,6 +75843,7 @@ lb_20240:
 	dc.w	$00e0	;28552
 	dc.w	$0110	;28554
 	dc.w	$0110	;28556
+lb_28558:
 	dc.w	$0100	;28558
 	dc.w	$0000	;2855a
 	dc.w	$0000	;2855c
@@ -75910,6 +75867,7 @@ lb_20240:
 	dc.w	$0100	;28580
 	dc.w	$0080	;28582
 	dc.w	$00f0	;28584
+lb_28586:
 	dc.w	$0100	;28586
 	dc.w	$e907	;28588
 	dc.w	$e907	;2858a
@@ -75929,6 +75887,7 @@ lb_20240:
 	dc.w	$00e0	;285a6
 	dc.w	$0020	;285a8
 	dc.w	$00d0	;285aa
+lb_285ac:
 	dc.w	$0108	;285ac
 	dc.w	$0000	;285ae
 	dc.w	$0000	;285b0
@@ -75946,6 +75905,7 @@ lb_20240:
 	dc.w	$00b0	;285c8
 	dc.w	$0150	;285ca
 	dc.w	$00f0	;285cc
+lb_285ce:
 	dc.w	$0108	;285ce
 	dc.w	$0000	;285d0
 	dc.w	$0000	;285d2
@@ -75969,6 +75929,7 @@ lb_20240:
 	dc.w	$00e0	;285f6
 	dc.w	$00c0	;285f8
 	dc.w	$00d0	;285fa
+lb_285fc:
 	dc.w	$0108	;285fc
 	dc.w	$0000	;285fe
 	dc.w	$0000	;28600
@@ -75992,6 +75953,7 @@ lb_20240:
 	dc.w	$00e0	;28624
 	dc.w	$0090	;28626
 	dc.w	$00e0	;28628
+lb_2862a:
 	dc.w	$0108	;2862a
 	dc.w	$0000	;2862c
 	dc.w	$0000	;2862e
@@ -76015,6 +75977,7 @@ lb_20240:
 	dc.w	$00f0	;28652
 	dc.w	$0050	;28654
 	dc.w	$00d0	;28656
+lb_28658:
 	dc.w	$0108	;28658
 	dc.w	$0000	;2865a
 	dc.w	$0000	;2865c
@@ -76032,6 +75995,7 @@ lb_20240:
 	dc.w	$00d0	;28674
 	dc.w	$0000	;28676
 	dc.w	$00f0	;28678
+lb_2867a:
 	dc.w	$0100	;2867a
 	dc.w	$0000	;2867c
 	dc.w	$0000	;2867e
@@ -76051,6 +76015,7 @@ lb_20240:
 	dc.w	$00f0	;2869a
 	dc.w	$00e0	;2869c
 	dc.w	$00f0	;2869e
+lb_286a0:
 	dc.w	$0500	;286a0
 	dc.w	$124b	;286a2
 	dc.w	$124b	;286a4
@@ -76070,6 +76035,7 @@ lb_20240:
 	dc.w	$00b0	;286c0
 	dc.w	$00c0	;286c2
 	dc.w	$00d0	;286c4
+lb_286c6:
 	dc.w	$0400	;286c6
 	dc.w	$edb5	;286c8
 	dc.w	$124b	;286ca
@@ -76089,6 +76055,7 @@ lb_20240:
 	dc.w	$00d0	;286e6
 	dc.w	$0070	;286e8
 	dc.w	$00b0	;286ea
+lb_286ec:
 	dc.w	$0100	;286ec
 	dc.w	$0000	;286ee
 	dc.w	$0000	;286f0
@@ -76108,6 +76075,7 @@ lb_20240:
 	dc.w	$00f0	;2870c
 	dc.w	$0000	;2870e
 	dc.w	$00b0	;28710
+lb_28712:
 	dc.w	$0100	;28712
 	dc.w	$0000	;28714
 	dc.w	$0000	;28716
@@ -76127,6 +76095,7 @@ lb_20240:
 	dc.w	$00b0	;28732
 	dc.w	$00d0	;28734
 	dc.w	$00a0	;28736
+lb_28738:
 	dc.w	$0100	;28738
 	dc.w	$0000	;2873a
 	dc.w	$0000	;2873c
@@ -76146,6 +76115,7 @@ lb_20240:
 	dc.w	$00b0	;28758
 	dc.w	$0060	;2875a
 	dc.w	$00a0	;2875c
+lb_2875e:
 	dc.w	$0400	;2875e
 	dc.w	$e3d4	;28760
 	dc.w	$1c2c	;28762
@@ -76165,6 +76135,7 @@ lb_20240:
 	dc.w	$00d0	;2877e
 	dc.w	$00e0	;28780
 	dc.w	$00b0	;28782
+lb_28784:
 	dc.w	$0500	;28784
 	dc.w	$1c2c	;28786
 	dc.w	$1c2c	;28788
@@ -76184,6 +76155,7 @@ lb_20240:
 	dc.w	$00d0	;287a4
 	dc.w	$0000	;287a6
 	dc.w	$0080	;287a8
+lb_287aa:
 	dc.w	$0100	;287aa
 	dc.w	$0000	;287ac
 	dc.w	$0000	;287ae
@@ -76207,6 +76179,7 @@ lb_20240:
 	dc.w	$00c0	;287d2
 	dc.w	$0070	;287d4
 	dc.w	$0090	;287d6
+lb_287d8:
 	dc.w	$0101	;287d8
 	dc.w	$0000	;287da
 	dc.w	$0000	;287dc
@@ -76226,6 +76199,7 @@ lb_20240:
 	dc.w	$00a0	;287f8
 	dc.w	$00d0	;287fa
 	dc.w	$0080	;287fc
+lb_287fe:
 	dc.w	$0101	;287fe
 	dc.w	$0000	;28800
 	dc.w	$0000	;28802
@@ -76245,6 +76219,7 @@ lb_20240:
 	dc.w	$00a0	;2881e
 	dc.w	$0058	;28820
 	dc.w	$0098	;28822
+lb_28824:
 	dc.w	$0101	;28824
 	dc.w	$0000	;28826
 	dc.w	$0000	;28828
@@ -76264,6 +76239,7 @@ lb_20240:
 	dc.w	$0098	;28844
 	dc.w	$00e8	;28846
 	dc.w	$0088	;28848
+lb_2884a:
 	dc.w	$0101	;2884a
 	dc.w	$0000	;2884c
 	dc.w	$0000	;2884e
@@ -76283,6 +76259,7 @@ lb_20240:
 	dc.w	$0098	;2886a
 	dc.w	$0048	;2886c
 	dc.w	$0088	;2886e
+lb_28870:
 	dc.w	$0c0c	;28870
 	dc.w	$0002	;28872
 	dc.w	$cbbf	;28874
@@ -76302,6 +76279,7 @@ lb_20240:
 	dc.w	$0088	;28890
 	dc.w	$00d8	;28892
 	dc.w	$0078	;28894
+lb_28896:
 	dc.w	$0b0c	;28896
 	dc.w	$0000	;28898
 	dc.w	$cbbf	;2889a
@@ -76321,6 +76299,7 @@ lb_20240:
 	dc.w	$0078	;288b6
 	dc.w	$0068	;288b8
 	dc.w	$0068	;288ba
+lb_288bc:
 	dc.w	$0108	;288bc
 	dc.w	$0000	;288be
 	dc.w	$0000	;288c0
@@ -76338,6 +76317,7 @@ lb_20240:
 	dc.w	$0050	;288d8
 	dc.w	$0150	;288da
 	dc.w	$0080	;288dc
+lb_288de:
 	dc.w	$0108	;288de
 	dc.w	$0000	;288e0
 	dc.w	$0000	;288e2
@@ -76355,6 +76335,7 @@ lb_20240:
 	dc.w	$0050	;288fa
 	dc.w	$0000	;288fc
 	dc.w	$0080	;288fe
+lb_28900:
 	dc.w	$0100	;28900
 	dc.w	$0000	;28902
 	dc.w	$0000	;28904
@@ -76374,6 +76355,7 @@ lb_20240:
 	dc.w	$0060	;28920
 	dc.w	$0108	;28922
 	dc.w	$0088	;28924
+lb_28926:
 	dc.w	$0100	;28926
 	dc.w	$0000	;28928
 	dc.w	$0000	;2892a
@@ -76393,6 +76375,7 @@ lb_20240:
 	dc.w	$0088	;28946
 	dc.w	$0020	;28948
 	dc.w	$0060	;2894a
+lb_2894c:
 	dc.w	$0100	;2894c
 	dc.w	$0000	;2894e
 	dc.w	$0000	;28950
@@ -76414,6 +76397,7 @@ lb_20240:
 	dc.w	$0040	;28970
 	dc.w	$0110	;28972
 	dc.w	$0040	;28974
+lb_28976:
 	dc.w	$0100	;28976
 	dc.w	$0000	;28978
 	dc.w	$0000	;2897a
@@ -76435,6 +76419,7 @@ lb_20240:
 	dc.w	$0080	;2899a
 	dc.w	$0040	;2899c
 	dc.w	$0040	;2899e
+lb_289a0:
 	dc.w	$0100	;289a0
 	dc.w	$0000	;289a2
 	dc.w	$0000	;289a4
@@ -76454,6 +76439,7 @@ lb_20240:
 	dc.w	$0050	;289c0
 	dc.w	$00b0	;289c2
 	dc.w	$0060	;289c4
+lb_289c6:
 	dc.w	$0108	;289c6
 	dc.w	$0000	;289c8
 	dc.w	$0000	;289ca
@@ -76471,6 +76457,7 @@ lb_20240:
 	dc.w	$0040	;289e2
 	dc.w	$0140	;289e4
 	dc.w	$0050	;289e6
+lb_289e8:
 	dc.w	$0108	;289e8
 	dc.w	$edb5	;289ea
 	dc.w	$edb5	;289ec
@@ -76488,6 +76475,7 @@ lb_20240:
 	dc.w	$0040	;28a04
 	dc.w	$0130	;28a06
 	dc.w	$0050	;28a08
+lb_28a0a:
 	dc.w	$0108	;28a0a
 	dc.w	$0000	;28a0c
 	dc.w	$ecea	;28a0e
@@ -76507,6 +76495,7 @@ lb_20240:
 	dc.w	$0050	;28a2a
 	dc.w	$0120	;28a2c
 	dc.w	$0050	;28a2e
+lb_28a30:
 	dc.w	$0108	;28a30
 	dc.w	$124b	;28a32
 	dc.w	$edb5	;28a34
@@ -76524,6 +76513,7 @@ lb_20240:
 	dc.w	$0040	;28a4c
 	dc.w	$0120	;28a4e
 	dc.w	$0050	;28a50
+lb_28a52:
 	dc.w	$0108	;28a52
 	dc.w	$edb5	;28a54
 	dc.w	$edb5	;28a56
@@ -76541,6 +76531,7 @@ lb_20240:
 	dc.w	$0040	;28a6e
 	dc.w	$00c0	;28a70
 	dc.w	$0040	;28a72
+lb_28a74:
 	dc.w	$0108	;28a74
 	dc.w	$0000	;28a76
 	dc.w	$ecea	;28a78
@@ -76560,6 +76551,7 @@ lb_20240:
 	dc.w	$0050	;28a94
 	dc.w	$00a0	;28a96
 	dc.w	$0050	;28a98
+lb_28a9a:
 	dc.w	$0108	;28a9a
 	dc.w	$124b	;28a9c
 	dc.w	$edb5	;28a9e
@@ -76577,6 +76569,7 @@ lb_20240:
 	dc.w	$0040	;28ab6
 	dc.w	$00a0	;28ab8
 	dc.w	$0050	;28aba
+lb_28abc:
 	dc.w	$0108	;28abc
 	dc.w	$edb5	;28abe
 	dc.w	$edb5	;28ac0
@@ -76594,6 +76587,7 @@ lb_20240:
 	dc.w	$0040	;28ad8
 	dc.w	$0030	;28ada
 	dc.w	$0050	;28adc
+lb_28ade:
 	dc.w	$0108	;28ade
 	dc.w	$0000	;28ae0
 	dc.w	$ecea	;28ae2
@@ -76613,6 +76607,7 @@ lb_20240:
 	dc.w	$0050	;28afe
 	dc.w	$0020	;28b00
 	dc.w	$0050	;28b02
+lb_28b04:
 	dc.w	$0108	;28b04
 	dc.w	$124b	;28b06
 	dc.w	$edb5	;28b08
@@ -76630,6 +76625,7 @@ lb_20240:
 	dc.w	$0040	;28b20
 	dc.w	$0020	;28b22
 	dc.w	$0050	;28b24
+lb_28b26:
 	dc.w	$0108	;28b26
 	dc.w	$0000	;28b28
 	dc.w	$0000	;28b2a
@@ -76647,6 +76643,7 @@ lb_20240:
 	dc.w	$0050	;28b42
 	dc.w	$0010	;28b44
 	dc.w	$0050	;28b46
+lb_28b48:
 	dc.w	$0108	;28b48
 	dc.w	$0000	;28b4a
 	dc.w	$0000	;28b4c
@@ -76666,6 +76663,7 @@ lb_20240:
 	dc.w	$0050	;28b68
 	dc.w	$0140	;28b6a
 	dc.w	$0050	;28b6c
+lb_28b6e:
 	dc.w	$0108	;28b6e
 	dc.w	$ecea	;28b70
 	dc.w	$0000	;28b72
@@ -76685,6 +76683,7 @@ lb_20240:
 	dc.w	$0040	;28b8e
 	dc.w	$0130	;28b90
 	dc.w	$0040	;28b92
+lb_28b94:
 	dc.w	$0108	;28b94
 	dc.w	$0000	;28b96
 	dc.w	$0000	;28b98
@@ -76704,6 +76703,7 @@ lb_20240:
 	dc.w	$0040	;28bb4
 	dc.w	$0120	;28bb6
 	dc.w	$0040	;28bb8
+lb_28bba:
 	dc.w	$0108	;28bba
 	dc.w	$1316	;28bbc
 	dc.w	$0000	;28bbe
@@ -76723,6 +76723,7 @@ lb_20240:
 	dc.w	$0040	;28bda
 	dc.w	$0110	;28bdc
 	dc.w	$0040	;28bde
+lb_28be0:
 	dc.w	$0108	;28be0
 	dc.w	$ecea	;28be2
 	dc.w	$0000	;28be4
@@ -76742,6 +76743,7 @@ lb_20240:
 	dc.w	$0040	;28c00
 	dc.w	$00b0	;28c02
 	dc.w	$0040	;28c04
+lb_28c06:
 	dc.w	$0108	;28c06
 	dc.w	$0000	;28c08
 	dc.w	$0000	;28c0a
@@ -76761,6 +76763,7 @@ lb_20240:
 	dc.w	$0040	;28c26
 	dc.w	$00a0	;28c28
 	dc.w	$0040	;28c2a
+lb_28c2c:
 	dc.w	$0108	;28c2c
 	dc.w	$1316	;28c2e
 	dc.w	$0000	;28c30
@@ -76780,6 +76783,7 @@ lb_20240:
 	dc.w	$0040	;28c4c
 	dc.w	$0090	;28c4e
 	dc.w	$0040	;28c50
+lb_28c52:
 	dc.w	$0108	;28c52
 	dc.w	$ecea	;28c54
 	dc.w	$0000	;28c56
@@ -76799,6 +76803,7 @@ lb_20240:
 	dc.w	$0040	;28c72
 	dc.w	$0030	;28c74
 	dc.w	$0040	;28c76
+lb_28c78:
 	dc.w	$0108	;28c78
 	dc.w	$0000	;28c7a
 	dc.w	$0000	;28c7c
@@ -76818,6 +76823,7 @@ lb_20240:
 	dc.w	$0040	;28c98
 	dc.w	$0020	;28c9a
 	dc.w	$0040	;28c9c
+lb_28c9e:
 	dc.w	$0108	;28c9e
 	dc.w	$1316	;28ca0
 	dc.w	$0000	;28ca2
@@ -76837,6 +76843,7 @@ lb_20240:
 	dc.w	$0040	;28cbe
 	dc.w	$0010	;28cc0
 	dc.w	$0040	;28cc2
+lb_28cc4:
 	dc.w	$0108	;28cc4
 	dc.w	$0000	;28cc6
 	dc.w	$0000	;28cc8
@@ -76856,6 +76863,7 @@ lb_20240:
 	dc.w	$0030	;28ce4
 	dc.w	$0010	;28ce6
 	dc.w	$0050	;28ce8
+lb_28cea:
 	dc.w	$0109	;28cea
 	dc.w	$0000	;28cec
 	dc.w	$0000	;28cee
@@ -76879,6 +76887,7 @@ lb_20240:
 	dc.w	$0040	;28d12
 	dc.w	$00c0	;28d14
 	dc.w	$0030	;28d16
+lb_28d18:
 	dc.w	$0109	;28d18
 	dc.w	$0000	;28d1a
 	dc.w	$0000	;28d1c
@@ -76902,6 +76911,7 @@ lb_20240:
 	dc.w	$0030	;28d40
 	dc.w	$0090	;28d42
 	dc.w	$0040	;28d44
+lb_28d46:
 	dc.w	$0201	;28d46
 	dc.w	$0000	;28d48
 	dc.w	$0000	;28d4a
@@ -76921,6 +76931,7 @@ lb_20240:
 	dc.w	$0030	;28d66
 	dc.w	$0110	;28d68
 	dc.w	$0030	;28d6a
+lb_28d6c:
 	dc.w	$0201	;28d6c
 	dc.w	$0000	;28d6e
 	dc.w	$0000	;28d70
@@ -76940,6 +76951,7 @@ lb_20240:
 	dc.w	$0030	;28d8c
 	dc.w	$0090	;28d8e
 	dc.w	$0030	;28d90
+lb_28d92:
 	dc.w	$0201	;28d92
 	dc.w	$0000	;28d94
 	dc.w	$0000	;28d96
@@ -76959,6 +76971,7 @@ lb_20240:
 	dc.w	$0030	;28db2
 	dc.w	$0010	;28db4
 	dc.w	$0030	;28db6
+lb_28db8:
 	dc.w	$030c	;28db8
 	dc.w	$0000	;28dba
 	dc.w	$d2bf	;28dbc
@@ -76978,413 +76991,212 @@ lb_20240:
 	dc.w	$0000	;28dd8
 	dc.w	$0150	;28dda
 	dc.w	$0020	;28ddc
+lb_28dde:
 	dc.w	$00cb	;28dde
-	dc.w	$0002	;28de0
-	dc.w	$910c	;28de2
-	dc.w	$0002	;28de4
-	dc.w	$913a	;28de6
-	dc.w	$0002	;28de8
-	dc.w	$9160	;28dea
-	dc.w	$0002	;28dec
-	dc.w	$9186	;28dee
-	dc.w	$0002	;28df0
-	dc.w	$91ac	;28df2
-	dc.w	$0002	;28df4
-	dc.w	$91d2	;28df6
-	dc.w	$0002	;28df8
-	dc.w	$91f4	;28dfa
-	dc.w	$0002	;28dfc
-	dc.w	$9216	;28dfe
-	dc.w	$0002	;28e00
-	dc.w	$9240	;28e02
-	dc.w	$0002	;28e04
-	dc.w	$9266	;28e06
-	dc.w	$0002	;28e08
-	dc.w	$9288	;28e0a
-	dc.w	$0002	;28e0c
-	dc.w	$92ae	;28e0e
-	dc.w	$0002	;28e10
-	dc.w	$92d4	;28e12
-	dc.w	$0002	;28e14
-	dc.w	$92fa	;28e16
-	dc.w	$0002	;28e18
-	dc.w	$9320	;28e1a
-	dc.w	$0002	;28e1c
-	dc.w	$9346	;28e1e
-	dc.w	$0002	;28e20
-	dc.w	$9368	;28e22
-	dc.w	$0002	;28e24
-	dc.w	$938e	;28e26
-	dc.w	$0002	;28e28
-	dc.w	$93b4	;28e2a
-	dc.w	$0002	;28e2c
-	dc.w	$93da	;28e2e
-	dc.w	$0002	;28e30
-	dc.w	$93fc	;28e32
-	dc.w	$0002	;28e34
-	dc.w	$9422	;28e36
-	dc.w	$0002	;28e38
-	dc.w	$944c	;28e3a
-	dc.w	$0002	;28e3c
-	dc.w	$9472	;28e3e
-	dc.w	$0002	;28e40
-	dc.w	$9498	;28e42
-	dc.w	$0002	;28e44
-	dc.w	$94be	;28e46
-	dc.w	$0002	;28e48
-	dc.w	$94e4	;28e4a
-	dc.w	$0002	;28e4c
-	dc.w	$950a	;28e4e
-	dc.w	$0002	;28e50
-	dc.w	$952c	;28e52
-	dc.w	$0002	;28e54
-	dc.w	$9552	;28e56
-	dc.w	$0002	;28e58
-	dc.w	$957c	;28e5a
-	dc.w	$0002	;28e5c
-	dc.w	$95a2	;28e5e
-	dc.w	$0002	;28e60
-	dc.w	$95c8	;28e62
-	dc.w	$0002	;28e64
-	dc.w	$95ee	;28e66
-	dc.w	$0002	;28e68
-	dc.w	$9614	;28e6a
-	dc.w	$0002	;28e6c
-	dc.w	$9636	;28e6e
-	dc.w	$0002	;28e70
-	dc.w	$9658	;28e72
-	dc.w	$0002	;28e74
-	dc.w	$967e	;28e76
-	dc.w	$0002	;28e78
-	dc.w	$96a4	;28e7a
-	dc.w	$0002	;28e7c
-	dc.w	$96ca	;28e7e
-	dc.w	$0002	;28e80
-	dc.w	$96ec	;28e82
-	dc.w	$0002	;28e84
-	dc.w	$970e	;28e86
-	dc.w	$0002	;28e88
-	dc.w	$9734	;28e8a
-	dc.w	$0002	;28e8c
-	dc.w	$975a	;28e8e
-	dc.w	$0002	;28e90
-	dc.w	$9784	;28e92
-	dc.w	$0002	;28e94
-	dc.w	$97aa	;28e96
-	dc.w	$0002	;28e98
-	dc.w	$97d0	;28e9a
-	dc.w	$0002	;28e9c
-	dc.w	$97f6	;28e9e
-	dc.w	$0002	;28ea0
-	dc.w	$981c	;28ea2
-	dc.w	$0002	;28ea4
-	dc.w	$9842	;28ea6
-	dc.w	$0002	;28ea8
-	dc.w	$9870	;28eaa
-	dc.w	$0002	;28eac
-	dc.w	$989e	;28eae
-	dc.w	$0002	;28eb0
-	dc.w	$98c0	;28eb2
-	dc.w	$0002	;28eb4
-	dc.w	$98e2	;28eb6
-	dc.w	$0002	;28eb8
-	dc.w	$9904	;28eba
-	dc.w	$0002	;28ebc
-	dc.w	$992a	;28ebe
-	dc.w	$0002	;28ec0
-	dc.w	$9950	;28ec2
-	dc.w	$0002	;28ec4
-	dc.w	$9972	;28ec6
-	dc.w	$0002	;28ec8
-	dc.w	$9998	;28eca
-	dc.w	$0002	;28ecc
-	dc.w	$99be	;28ece
-	dc.w	$0002	;28ed0
-	dc.w	$99e4	;28ed2
-	dc.w	$0002	;28ed4
-	dc.w	$9a0a	;28ed6
-	dc.w	$0002	;28ed8
-	dc.w	$9a30	;28eda
-	dc.w	$0002	;28edc
-	dc.w	$9a56	;28ede
-	dc.w	$0002	;28ee0
-	dc.w	$9a7c	;28ee2
-	dc.w	$0002	;28ee4
-	dc.w	$9aa2	;28ee6
-	dc.w	$0002	;28ee8
-	dc.w	$9ac8	;28eea
-	dc.w	$0002	;28eec
-	dc.w	$9aee	;28eee
-	dc.w	$0002	;28ef0
-	dc.w	$9b14	;28ef2
-	dc.w	$0002	;28ef4
-	dc.w	$9b3a	;28ef6
-	dc.w	$0002	;28ef8
-	dc.w	$9b5c	;28efa
-	dc.w	$0002	;28efc
-	dc.w	$9b82	;28efe
-	dc.w	$0002	;28f00
-	dc.w	$9ba8	;28f02
-	dc.w	$0002	;28f04
-	dc.w	$9bce	;28f06
-	dc.w	$0002	;28f08
-	dc.w	$9bf4	;28f0a
-	dc.w	$0002	;28f0c
-	dc.w	$9c1a	;28f0e
-	dc.w	$0002	;28f10
-	dc.w	$9c44	;28f12
-	dc.w	$0002	;28f14
-	dc.w	$9c6a	;28f16
-	dc.w	$0002	;28f18
-	dc.w	$9c90	;28f1a
-	dc.w	$0002	;28f1c
-	dc.w	$9cb6	;28f1e
-	dc.w	$0002	;28f20
-	dc.w	$9cdc	;28f22
-	dc.w	$0002	;28f24
-	dc.w	$9d02	;28f26
-	dc.w	$0002	;28f28
-	dc.w	$9d28	;28f2a
-	dc.w	$0002	;28f2c
-	dc.w	$9d4e	;28f2e
-	dc.w	$0002	;28f30
-	dc.w	$9d74	;28f32
-	dc.w	$0002	;28f34
-	dc.w	$9d9e	;28f36
-	dc.w	$0002	;28f38
-	dc.w	$9dc4	;28f3a
-	dc.w	$0002	;28f3c
-	dc.w	$9dea	;28f3e
-	dc.w	$0002	;28f40
-	dc.w	$9e10	;28f42
-	dc.w	$0002	;28f44
-	dc.w	$9e36	;28f46
-	dc.w	$0002	;28f48
-	dc.w	$9e5c	;28f4a
-	dc.w	$0002	;28f4c
-	dc.w	$9e82	;28f4e
-	dc.w	$0002	;28f50
-	dc.w	$9ea8	;28f52
-	dc.w	$0002	;28f54
-	dc.w	$9ed6	;28f56
-	dc.w	$0002	;28f58
-	dc.w	$9f00	;28f5a
-	dc.w	$0002	;28f5c
-	dc.w	$9f22	;28f5e
-	dc.w	$0002	;28f60
-	dc.w	$9f4c	;28f62
-	dc.w	$0002	;28f64
-	dc.w	$9f6e	;28f66
-	dc.w	$0002	;28f68
-	dc.w	$9f94	;28f6a
-	dc.w	$0002	;28f6c
-	dc.w	$9fb6	;28f6e
-	dc.w	$0002	;28f70
-	dc.w	$9fdc	;28f72
-	dc.w	$0002	;28f74
-	dc.w	$a002	;28f76
-	dc.w	$0002	;28f78
-	dc.w	$a028	;28f7a
-	dc.w	$0002	;28f7c
-	dc.w	$a04e	;28f7e
-	dc.w	$0002	;28f80
-	dc.w	$a074	;28f82
-	dc.w	$0002	;28f84
-	dc.w	$a09a	;28f86
-	dc.w	$0002	;28f88
-	dc.w	$a0bc	;28f8a
-	dc.w	$0002	;28f8c
-	dc.w	$a0e2	;28f8e
-	dc.w	$0002	;28f90
-	dc.w	$a104	;28f92
-	dc.w	$0002	;28f94
-	dc.w	$a12e	;28f96
-	dc.w	$0002	;28f98
-	dc.w	$a154	;28f9a
-	dc.w	$0002	;28f9c
-	dc.w	$a17a	;28f9e
-	dc.w	$0002	;28fa0
-	dc.w	$a1a0	;28fa2
-	dc.w	$0002	;28fa4
-	dc.w	$a1c2	;28fa6
-	dc.w	$0002	;28fa8
-	dc.w	$a1e8	;28faa
-	dc.w	$0002	;28fac
-	dc.w	$a20e	;28fae
-	dc.w	$0002	;28fb0
-	dc.w	$a238	;28fb2
-	dc.w	$0002	;28fb4
-	dc.w	$a25e	;28fb6
-	dc.w	$0002	;28fb8
-	dc.w	$a284	;28fba
-	dc.w	$0002	;28fbc
-	dc.w	$a2ae	;28fbe
-	dc.w	$0002	;28fc0
-	dc.w	$a2d4	;28fc2
-	dc.w	$0002	;28fc4
-	dc.w	$a2fe	;28fc6
-	dc.w	$0002	;28fc8
-	dc.w	$a328	;28fca
-	dc.w	$0002	;28fcc
-	dc.w	$a34e	;28fce
-	dc.w	$0002	;28fd0
-	dc.w	$a37c	;28fd2
-	dc.w	$0002	;28fd4
-	dc.w	$a3a6	;28fd6
-	dc.w	$0002	;28fd8
-	dc.w	$a3d0	;28fda
-	dc.w	$0002	;28fdc
-	dc.w	$a3fa	;28fde
-	dc.w	$0002	;28fe0
-	dc.w	$a420	;28fe2
-	dc.w	$0002	;28fe4
-	dc.w	$a446	;28fe6
-	dc.w	$0002	;28fe8
-	dc.w	$a46c	;28fea
-	dc.w	$0002	;28fec
-	dc.w	$a48e	;28fee
-	dc.w	$0002	;28ff0
-	dc.w	$a4b4	;28ff2
-	dc.w	$0002	;28ff4
-	dc.w	$a4de	;28ff6
-	dc.w	$0002	;28ff8
-	dc.w	$a500	;28ffa
-	dc.w	$0002	;28ffc
-	dc.w	$a526	;28ffe
-	dc.w	$0002	;29000
-	dc.w	$a550	;29002
-	dc.w	$0002	;29004
-	dc.w	$a57a	;29006
-	dc.w	$0002	;29008
-	dc.w	$a5a0	;2900a
-	dc.w	$0002	;2900c
-	dc.w	$a5c6	;2900e
-	dc.w	$0002	;29010
-	dc.w	$a5f0	;29012
-	dc.w	$0002	;29014
-	dc.w	$a61a	;29016
-	dc.w	$0002	;29018
-	dc.w	$a640	;2901a
-	dc.w	$0002	;2901c
-	dc.w	$a666	;2901e
-	dc.w	$0002	;29020
-	dc.w	$a68c	;29022
-	dc.w	$0002	;29024
-	dc.w	$a6b6	;29026
-	dc.w	$0002	;29028
-	dc.w	$a6e0	;2902a
-	dc.w	$0002	;2902c
-	dc.w	$a706	;2902e
-	dc.w	$0002	;29030
-	dc.w	$a734	;29032
-	dc.w	$0002	;29034
-	dc.w	$a75e	;29036
-	dc.w	$0002	;29038
-	dc.w	$a784	;2903a
-	dc.w	$0002	;2903c
-	dc.w	$a7ae	;2903e
-	dc.w	$0002	;29040
-	dc.w	$a7d4	;29042
-	dc.w	$0002	;29044
-	dc.w	$a7fa	;29046
-	dc.w	$0002	;29048
-	dc.w	$a820	;2904a
-	dc.w	$0002	;2904c
-	dc.w	$a84a	;2904e
-	dc.w	$0002	;29050
-	dc.w	$a874	;29052
-	dc.w	$0002	;29054
-	dc.w	$a89a	;29056
-	dc.w	$0002	;29058
-	dc.w	$a8c4	;2905a
-	dc.w	$0002	;2905c
-	dc.w	$a8ee	;2905e
-	dc.w	$0002	;29060
-	dc.w	$a914	;29062
-	dc.w	$0002	;29064
-	dc.w	$a93a	;29066
-	dc.w	$0002	;29068
-	dc.w	$a960	;2906a
-	dc.w	$0002	;2906c
-	dc.w	$a982	;2906e
-	dc.w	$0002	;29070
-	dc.w	$a9a4	;29072
-	dc.w	$0002	;29074
-	dc.w	$a9ca	;29076
-	dc.w	$0002	;29078
-	dc.w	$a9ec	;2907a
-	dc.w	$0002	;2907c
-	dc.w	$aa0e	;2907e
-	dc.w	$0002	;29080
-	dc.w	$aa30	;29082
-	dc.w	$0002	;29084
-	dc.w	$aa52	;29086
-	dc.w	$0002	;29088
-	dc.w	$aa78	;2908a
-	dc.w	$0002	;2908c
-	dc.w	$aa9a	;2908e
-	dc.w	$0002	;29090
-	dc.w	$aabc	;29092
-	dc.w	$0002	;29094
-	dc.w	$aade	;29096
-	dc.w	$0002	;29098
-	dc.w	$ab00	;2909a
-	dc.w	$0002	;2909c
-	dc.w	$ab26	;2909e
-	dc.w	$0002	;290a0
-	dc.w	$ab48	;290a2
-	dc.w	$0002	;290a4
-	dc.w	$ab6a	;290a6
-	dc.w	$0002	;290a8
-	dc.w	$ab90	;290aa
-	dc.w	$0002	;290ac
-	dc.w	$abb2	;290ae
-	dc.w	$0002	;290b0
-	dc.w	$abd4	;290b2
-	dc.w	$0002	;290b4
-	dc.w	$abf6	;290b6
-	dc.w	$0002	;290b8
-	dc.w	$ac18	;290ba
-	dc.w	$0002	;290bc
-	dc.w	$ac3a	;290be
-	dc.w	$0002	;290c0
-	dc.w	$ac5c	;290c2
-	dc.w	$0002	;290c4
-	dc.w	$ac86	;290c6
-	dc.w	$0002	;290c8
-	dc.w	$acac	;290ca
-	dc.w	$0002	;290cc
-	dc.w	$acd2	;290ce
-	dc.w	$0002	;290d0
-	dc.w	$acf8	;290d2
-	dc.w	$0002	;290d4
-	dc.w	$ad1e	;290d6
-	dc.w	$0002	;290d8
-	dc.w	$ad44	;290da
-	dc.w	$0002	;290dc
-	dc.w	$ad6a	;290de
-	dc.w	$0002	;290e0
-	dc.w	$ad90	;290e2
-	dc.w	$0002	;290e4
-	dc.w	$adb6	;290e6
-	dc.w	$0002	;290e8
-	dc.w	$addc	;290ea
-	dc.w	$0002	;290ec
-	dc.w	$ae06	;290ee
-	dc.w	$0002	;290f0
-	dc.w	$ae28	;290f2
-	dc.w	$0002	;290f4
-	dc.w	$ae4e	;290f6
-	dc.w	$0002	;290f8
-	dc.w	$ae70	;290fa
-	dc.w	$0002	;290fc
-	dc.w	$ae96	;290fe
-	dc.w	$0002	;29100
-	dc.w	$aeb8	;29102
-	dc.w	$0002	;29104
-	dc.w	$aede	;29106
-	dc.w	$0002	;29108
-	dc.w	$af00	;2910a
+	dc.l	lb_2910c	;28de0
+	dc.l	lb_2913a	;28de4
+	dc.l	lb_29160	;28de8
+	dc.l	lb_29186	;28dec
+	dc.l	lb_291ac	;28df0
+	dc.l	lb_291d2	;28df4
+	dc.l	lb_291f4	;28df8
+	dc.l	lb_29216	;28dfc
+	dc.l	lb_29240	;28e00
+	dc.l	lb_29266	;28e04
+	dc.l	lb_29288	;28e08
+	dc.l	lb_292ae	;28e0c
+	dc.l	lb_292d4	;28e10
+	dc.l	lb_292fa	;28e14
+	dc.l	lb_29320	;28e18
+	dc.l	lb_29346	;28e1c
+	dc.l	lb_29368	;28e20
+	dc.l	lb_2938e	;28e24
+	dc.l	lb_293b4	;28e28
+	dc.l	lb_293da	;28e2c
+	dc.l	lb_293fc	;28e30
+	dc.l	lb_29422	;28e34
+	dc.l	lb_2944c	;28e38
+	dc.l	lb_29472	;28e3c
+	dc.l	lb_29498	;28e40
+	dc.l	lb_294be	;28e44
+	dc.l	lb_294e4	;28e48
+	dc.l	lb_2950a	;28e4c
+	dc.l	lb_2952c	;28e50
+	dc.l	lb_29552	;28e54
+	dc.l	lb_2957c	;28e58
+	dc.l	lb_295a2	;28e5c
+	dc.l	lb_295c8	;28e60
+	dc.l	lb_295ee	;28e64
+	dc.l	lb_29614	;28e68
+	dc.l	lb_29636	;28e6c
+	dc.l	lb_29658	;28e70
+	dc.l	lb_2967e	;28e74
+	dc.l	lb_296a4	;28e78
+	dc.l	lb_296ca	;28e7c
+	dc.l	lb_296ec	;28e80
+	dc.l	lb_2970e	;28e84
+	dc.l	lb_29734	;28e88
+	dc.l	lb_2975a	;28e8c
+	dc.l	lb_29784	;28e90
+	dc.l	lb_297aa	;28e94
+	dc.l	lb_297d0	;28e98
+	dc.l	lb_297f6	;28e9c
+	dc.l	lb_2981c	;28ea0
+	dc.l	lb_29842	;28ea4
+	dc.l	lb_29870	;28ea8
+	dc.l	lb_2989e	;28eac
+	dc.l	lb_298c0	;28eb0
+	dc.l	lb_298e2	;28eb4
+	dc.l	lb_29904	;28eb8
+	dc.l	lb_2992a	;28ebc
+	dc.l	lb_29950	;28ec0
+	dc.l	lb_29972	;28ec4
+	dc.l	lb_29998	;28ec8
+	dc.l	lb_299be	;28ecc
+	dc.l	lb_299e4	;28ed0
+	dc.l	lb_29a0a	;28ed4
+	dc.l	lb_29a30	;28ed8
+	dc.l	lb_29a56	;28edc
+	dc.l	lb_29a7c	;28ee0
+	dc.l	lb_29aa2	;28ee4
+	dc.l	lb_29ac8	;28ee8
+	dc.l	lb_29aee	;28eec
+	dc.l	lb_29b14	;28ef0
+	dc.l	lb_29b3a	;28ef4
+	dc.l	lb_29b5c	;28ef8
+	dc.l	lb_29b82	;28efc
+	dc.l	lb_29ba8	;28f00
+	dc.l	lb_29bce	;28f04
+	dc.l	lb_29bf4	;28f08
+	dc.l	lb_29c1a	;28f0c
+	dc.l	lb_29c44	;28f10
+	dc.l	lb_29c6a	;28f14
+	dc.l	lb_29c90	;28f18
+	dc.l	lb_29cb6	;28f1c
+	dc.l	lb_29cdc	;28f20
+	dc.l	lb_29d02	;28f24
+	dc.l	lb_29d28	;28f28
+	dc.l	lb_29d4e	;28f2c
+	dc.l	lb_29d74	;28f30
+	dc.l	lb_29d9e	;28f34
+	dc.l	lb_29dc4	;28f38
+	dc.l	lb_29dea	;28f3c
+	dc.l	lb_29e10	;28f40
+	dc.l	lb_29e36	;28f44
+	dc.l	lb_29e5c	;28f48
+	dc.l	lb_29e82	;28f4c
+	dc.l	lb_29ea8	;28f50
+	dc.l	lb_29ed6	;28f54
+	dc.l	lb_29f00	;28f58
+	dc.l	lb_29f22	;28f5c
+	dc.l	lb_29f4c	;28f60
+	dc.l	lb_29f6e	;28f64
+	dc.l	lb_29f94	;28f68
+	dc.l	lb_29fb6	;28f6c
+	dc.l	lb_29fdc	;28f70
+	dc.l	lb_2a002	;28f74
+	dc.l	lb_2a028	;28f78
+	dc.l	lb_2a04e	;28f7c
+	dc.l	lb_2a074	;28f80
+	dc.l	lb_2a09a	;28f84
+	dc.l	lb_2a0bc	;28f88
+	dc.l	lb_2a0e2	;28f8c
+	dc.l	lb_2a104	;28f90
+	dc.l	lb_2a12e	;28f94
+	dc.l	lb_2a154	;28f98
+	dc.l	lb_2a17a	;28f9c
+	dc.l	lb_2a1a0	;28fa0
+	dc.l	lb_2a1c2	;28fa4
+	dc.l	lb_2a1e8	;28fa8
+	dc.l	lb_2a20e	;28fac
+	dc.l	lb_2a238	;28fb0
+	dc.l	lb_2a25e	;28fb4
+	dc.l	lb_2a284	;28fb8
+	dc.l	lb_2a2ae	;28fbc
+	dc.l	lb_2a2d4	;28fc0
+	dc.l	lb_2a2fe	;28fc4
+	dc.l	lb_2a328	;28fc8
+	dc.l	lb_2a34e	;28fcc
+	dc.l	lb_2a37c	;28fd0
+	dc.l	lb_2a3a6	;28fd4
+	dc.l	lb_2a3d0	;28fd8
+	dc.l	lb_2a3fa	;28fdc
+	dc.l	lb_2a420	;28fe0
+	dc.l	lb_2a446	;28fe4
+	dc.l	lb_2a46c	;28fe8
+	dc.l	lb_2a48e	;28fec
+	dc.l	lb_2a4b4	;28ff0
+	dc.l	lb_2a4de	;28ff4
+	dc.l	lb_2a500	;28ff8
+	dc.l	lb_2a526	;28ffc
+	dc.l	lb_2a550	;29000
+	dc.l	lb_2a57a	;29004
+	dc.l	lb_2a5a0	;29008
+	dc.l	lb_2a5c6	;2900c
+	dc.l	lb_2a5f0	;29010
+	dc.l	lb_2a61a	;29014
+	dc.l	lb_2a640	;29018
+	dc.l	lb_2a666	;2901c
+	dc.l	lb_2a68c	;29020
+	dc.l	lb_2a6b6	;29024
+	dc.l	lb_2a6e0	;29028
+	dc.l	lb_2a706	;2902c
+	dc.l	lb_2a734	;29030
+	dc.l	lb_2a75e	;29034
+	dc.l	lb_2a784	;29038
+	dc.l	lb_2a7ae	;2903c
+	dc.l	lb_2a7d4	;29040
+	dc.l	lb_2a7fa	;29044
+	dc.l	lb_2a820	;29048
+	dc.l	lb_2a84a	;2904c
+	dc.l	lb_2a874	;29050
+	dc.l	lb_2a89a	;29054
+	dc.l	lb_2a8c4	;29058
+	dc.l	lb_2a8ee	;2905c
+	dc.l	lb_2a914	;29060
+	dc.l	lb_2a93a	;29064
+	dc.l	lb_2a960	;29068
+	dc.l	lb_2a982	;2906c
+	dc.l	lb_2a9a4	;29070
+	dc.l	lb_2a9ca	;29074
+	dc.l	lb_2a9ec	;29078
+	dc.l	lb_2aa0e	;2907c
+	dc.l	lb_2aa30	;29080
+	dc.l	lb_2aa52	;29084
+	dc.l	lb_2aa78	;29088
+	dc.l	lb_2aa9a	;2908c
+	dc.l	lb_2aabc	;29090
+	dc.l	lb_2aade	;29094
+	dc.l	lb_2ab00	;29098
+	dc.l	lb_2ab26	;2909c
+	dc.l	lb_2ab48	;290a0
+	dc.l	lb_2ab6a	;290a4
+	dc.l	lb_2ab90	;290a8
+	dc.l	lb_2abb2	;290ac
+	dc.l	lb_2abd4	;290b0
+	dc.l	lb_2abf6	;290b4
+	dc.l	lb_2ac18	;290b8
+	dc.l	lb_2ac3a	;290bc
+	dc.l	lb_2ac5c	;290c0
+	dc.l	lb_2ac86	;290c4
+	dc.l	lb_2acac	;290c8
+	dc.l	lb_2acd2	;290cc
+	dc.l	lb_2acf8	;290d0
+	dc.l	lb_2ad1e	;290d4
+	dc.l	lb_2ad44	;290d8
+	dc.l	lb_2ad6a	;290dc
+	dc.l	lb_2ad90	;290e0
+	dc.l	lb_2adb6	;290e4
+	dc.l	lb_2addc	;290e8
+	dc.l	lb_2ae06	;290ec
+	dc.l	lb_2ae28	;290f0
+	dc.l	lb_2ae4e	;290f4
+	dc.l	lb_2ae70	;290f8
+	dc.l	lb_2ae96	;290fc
+	dc.l	lb_2aeb8	;29100
+	dc.l	lb_2aede	;29104
+	dc.l	lb_2af00	;29108
+lb_2910c:
 	dc.w	$0308	;2910c
 	dc.w	$0000	;2910e
 	dc.w	$0000	;29110
@@ -77408,6 +77220,7 @@ lb_20240:
 	dc.w	$0690	;29134
 	dc.w	$0060	;29136
 	dc.w	$0680	;29138
+lb_2913a:
 	dc.w	$0308	;2913a
 	dc.w	$0000	;2913c
 	dc.w	$0000	;2913e
@@ -77427,6 +77240,7 @@ lb_20240:
 	dc.w	$0690	;2915a
 	dc.w	$0000	;2915c
 	dc.w	$0690	;2915e
+lb_29160:
 	dc.w	$0308	;29160
 	dc.w	$0000	;29162
 	dc.w	$0000	;29164
@@ -77446,6 +77260,7 @@ lb_20240:
 	dc.w	$0690	;29180
 	dc.w	$00e0	;29182
 	dc.w	$0680	;29184
+lb_29186:
 	dc.w	$0900	;29186
 	dc.w	$0000	;29188
 	dc.w	$0000	;2918a
@@ -77465,6 +77280,7 @@ lb_20240:
 	dc.w	$0680	;291a6
 	dc.w	$00c0	;291a8
 	dc.w	$0660	;291aa
+lb_291ac:
 	dc.w	$0900	;291ac
 	dc.w	$0000	;291ae
 	dc.w	$0000	;291b0
@@ -77484,6 +77300,7 @@ lb_20240:
 	dc.w	$0640	;291cc
 	dc.w	$0040	;291ce
 	dc.w	$0620	;291d0
+lb_291d2:
 	dc.w	$0100	;291d2
 	dc.w	$0000	;291d4
 	dc.w	$0000	;291d6
@@ -77501,6 +77318,7 @@ lb_20240:
 	dc.w	$0620	;291ee
 	dc.w	$0120	;291f0
 	dc.w	$0640	;291f2
+lb_291f4:
 	dc.w	$0100	;291f4
 	dc.w	$0000	;291f6
 	dc.w	$0000	;291f8
@@ -77518,6 +77336,7 @@ lb_20240:
 	dc.w	$0620	;29210
 	dc.w	$0020	;29212
 	dc.w	$0640	;29214
+lb_29216:
 	dc.w	$0201	;29216
 	dc.w	$0000	;29218
 	dc.w	$0000	;2921a
@@ -77539,6 +77358,7 @@ lb_20240:
 	dc.w	$0660	;2923a
 	dc.w	$0040	;2923c
 	dc.w	$0620	;2923e
+lb_29240:
 	dc.w	$030c	;29240
 	dc.w	$0000	;29242
 	dc.w	$0000	;29244
@@ -77558,6 +77378,7 @@ lb_20240:
 	dc.w	$0600	;29260
 	dc.w	$0150	;29262
 	dc.w	$0610	;29264
+lb_29266:
 	dc.w	$030c	;29266
 	dc.w	$0000	;29268
 	dc.w	$0000	;2926a
@@ -77575,6 +77396,7 @@ lb_20240:
 	dc.w	$05e0	;29282
 	dc.w	$0150	;29284
 	dc.w	$0600	;29286
+lb_29288:
 	dc.w	$030c	;29288
 	dc.w	$0000	;2928a
 	dc.w	$0000	;2928c
@@ -77594,6 +77416,7 @@ lb_20240:
 	dc.w	$05e8	;292a8
 	dc.w	$0000	;292aa
 	dc.w	$0600	;292ac
+lb_292ae:
 	dc.w	$010c	;292ae
 	dc.w	$0000	;292b0
 	dc.w	$0000	;292b2
@@ -77613,6 +77436,7 @@ lb_20240:
 	dc.w	$0620	;292ce
 	dc.w	$00a0	;292d0
 	dc.w	$05c0	;292d2
+lb_292d4:
 	dc.w	$010c	;292d4
 	dc.w	$0000	;292d6
 	dc.w	$0000	;292d8
@@ -77632,6 +77456,7 @@ lb_20240:
 	dc.w	$05c0	;292f4
 	dc.w	$0040	;292f6
 	dc.w	$0620	;292f8
+lb_292fa:
 	dc.w	$0108	;292fa
 	dc.w	$0000	;292fc
 	dc.w	$0000	;292fe
@@ -77651,6 +77476,7 @@ lb_20240:
 	dc.w	$0620	;2931a
 	dc.w	$0120	;2931c
 	dc.w	$0620	;2931e
+lb_29320:
 	dc.w	$0108	;29320
 	dc.w	$0000	;29322
 	dc.w	$0000	;29324
@@ -77670,6 +77496,7 @@ lb_20240:
 	dc.w	$0620	;29340
 	dc.w	$0000	;29342
 	dc.w	$0620	;29344
+lb_29346:
 	dc.w	$030c	;29346
 	dc.w	$0000	;29348
 	dc.w	$0000	;2934a
@@ -77687,6 +77514,7 @@ lb_20240:
 	dc.w	$05e0	;29362
 	dc.w	$0000	;29364
 	dc.w	$05f0	;29366
+lb_29368:
 	dc.w	$0201	;29368
 	dc.w	$0000	;2936a
 	dc.w	$0000	;2936c
@@ -77706,6 +77534,7 @@ lb_20240:
 	dc.w	$0610	;29388
 	dc.w	$0140	;2938a
 	dc.w	$0620	;2938c
+lb_2938e:
 	dc.w	$0201	;2938e
 	dc.w	$0000	;29390
 	dc.w	$0000	;29392
@@ -77725,6 +77554,7 @@ lb_20240:
 	dc.w	$0620	;293ae
 	dc.w	$0000	;293b0
 	dc.w	$0600	;293b2
+lb_293b4:
 	dc.w	$030c	;293b4
 	dc.w	$2511	;293b6
 	dc.w	$daef	;293b8
@@ -77744,6 +77574,7 @@ lb_20240:
 	dc.w	$05e0	;293d4
 	dc.w	$0138	;293d6
 	dc.w	$05f8	;293d8
+lb_293da:
 	dc.w	$060c	;293da
 	dc.w	$0000	;293dc
 	dc.w	$0000	;293de
@@ -77761,6 +77592,7 @@ lb_20240:
 	dc.w	$05b0	;293f6
 	dc.w	$00a0	;293f8
 	dc.w	$05c0	;293fa
+lb_293fc:
 	dc.w	$030c	;293fc
 	dc.w	$daef	;293fe
 	dc.w	$daef	;29400
@@ -77780,6 +77612,7 @@ lb_20240:
 	dc.w	$0590	;2941c
 	dc.w	$0018	;2941e
 	dc.w	$05e8	;29420
+lb_29422:
 	dc.w	$0608	;29422
 	dc.w	$0000	;29424
 	dc.w	$0000	;29426
@@ -77801,6 +77634,7 @@ lb_20240:
 	dc.w	$05b0	;29446
 	dc.w	$0080	;29448
 	dc.w	$05a0	;2944a
+lb_2944c:
 	dc.w	$030c	;2944c
 	dc.w	$0000	;2944e
 	dc.w	$0000	;29450
@@ -77820,6 +77654,7 @@ lb_20240:
 	dc.w	$0570	;2946c
 	dc.w	$0150	;2946e
 	dc.w	$05e0	;29470
+lb_29472:
 	dc.w	$0600	;29472
 	dc.w	$0000	;29474
 	dc.w	$0000	;29476
@@ -77839,6 +77674,7 @@ lb_20240:
 	dc.w	$0590	;29492
 	dc.w	$00c0	;29494
 	dc.w	$05a0	;29496
+lb_29498:
 	dc.w	$0600	;29498
 	dc.w	$0000	;2949a
 	dc.w	$0000	;2949c
@@ -77858,6 +77694,7 @@ lb_20240:
 	dc.w	$0580	;294b8
 	dc.w	$0080	;294ba
 	dc.w	$05a0	;294bc
+lb_294be:
 	dc.w	$030c	;294be
 	dc.w	$0000	;294c0
 	dc.w	$0000	;294c2
@@ -77877,6 +77714,7 @@ lb_20240:
 	dc.w	$0578	;294de
 	dc.w	$0000	;294e0
 	dc.w	$05d0	;294e2
+lb_294e4:
 	dc.w	$0100	;294e4
 	dc.w	$0fa3	;294e6
 	dc.w	$f05d	;294e8
@@ -77896,6 +77734,7 @@ lb_20240:
 	dc.w	$0590	;29504
 	dc.w	$00b0	;29506
 	dc.w	$0570	;29508
+lb_2950a:
 	dc.w	$0200	;2950a
 	dc.w	$0000	;2950c
 	dc.w	$0000	;2950e
@@ -77913,6 +77752,7 @@ lb_20240:
 	dc.w	$0550	;29526
 	dc.w	$00a0	;29528
 	dc.w	$0580	;2952a
+lb_2952c:
 	dc.w	$0100	;2952c
 	dc.w	$f05d	;2952e
 	dc.w	$f05d	;29530
@@ -77932,6 +77772,7 @@ lb_20240:
 	dc.w	$0590	;2954c
 	dc.w	$0040	;2954e
 	dc.w	$0560	;29550
+lb_29552:
 	dc.w	$0201	;29552
 	dc.w	$0000	;29554
 	dc.w	$0000	;29556
@@ -77953,6 +77794,7 @@ lb_20240:
 	dc.w	$0540	;29576
 	dc.w	$00d0	;29578
 	dc.w	$0550	;2957a
+lb_2957c:
 	dc.w	$0604	;2957c
 	dc.w	$0000	;2957e
 	dc.w	$0000	;29580
@@ -77972,6 +77814,7 @@ lb_20240:
 	dc.w	$0500	;2959c
 	dc.w	$0040	;2959e
 	dc.w	$0560	;295a0
+lb_295a2:
 	dc.w	$0604	;295a2
 	dc.w	$0000	;295a4
 	dc.w	$0000	;295a6
@@ -77991,6 +77834,7 @@ lb_20240:
 	dc.w	$0540	;295c2
 	dc.w	$0100	;295c4
 	dc.w	$0560	;295c6
+lb_295c8:
 	dc.w	$0100	;295c8
 	dc.w	$0000	;295ca
 	dc.w	$0000	;295cc
@@ -78010,6 +77854,7 @@ lb_20240:
 	dc.w	$0570	;295e8
 	dc.w	$00c0	;295ea
 	dc.w	$04e0	;295ec
+lb_295ee:
 	dc.w	$0100	;295ee
 	dc.w	$0000	;295f0
 	dc.w	$0000	;295f2
@@ -78029,6 +77874,7 @@ lb_20240:
 	dc.w	$04a0	;2960e
 	dc.w	$0080	;29610
 	dc.w	$04e0	;29612
+lb_29614:
 	dc.w	$0108	;29614
 	dc.w	$0000	;29616
 	dc.w	$0000	;29618
@@ -78046,6 +77892,7 @@ lb_20240:
 	dc.w	$04d0	;29630
 	dc.w	$0000	;29632
 	dc.w	$04e0	;29634
+lb_29636:
 	dc.w	$0108	;29636
 	dc.w	$e6ff	;29638
 	dc.w	$1901	;2963a
@@ -78063,6 +77910,7 @@ lb_20240:
 	dc.w	$04d0	;29652
 	dc.w	$0110	;29654
 	dc.w	$0490	;29656
+lb_29658:
 	dc.w	$0100	;29658
 	dc.w	$124b	;2965a
 	dc.w	$124b	;2965c
@@ -78082,6 +77930,7 @@ lb_20240:
 	dc.w	$04d0	;29678
 	dc.w	$0000	;2967a
 	dc.w	$04c0	;2967c
+lb_2967e:
 	dc.w	$0100	;2967e
 	dc.w	$e5e0	;29680
 	dc.w	$1a20	;29682
@@ -78101,6 +77950,7 @@ lb_20240:
 	dc.w	$04e0	;2969e
 	dc.w	$00a0	;296a0
 	dc.w	$04c0	;296a2
+lb_296a4:
 	dc.w	$0100	;296a4
 	dc.w	$1a20	;296a6
 	dc.w	$1a20	;296a8
@@ -78120,6 +77970,7 @@ lb_20240:
 	dc.w	$04e0	;296c4
 	dc.w	$0030	;296c6
 	dc.w	$0490	;296c8
+lb_296ca:
 	dc.w	$0608	;296ca
 	dc.w	$0000	;296cc
 	dc.w	$0000	;296ce
@@ -78137,6 +77988,7 @@ lb_20240:
 	dc.w	$0460	;296e6
 	dc.w	$0030	;296e8
 	dc.w	$0490	;296ea
+lb_296ec:
 	dc.w	$0201	;296ec
 	dc.w	$0000	;296ee
 	dc.w	$0000	;296f0
@@ -78154,6 +78006,7 @@ lb_20240:
 	dc.w	$0450	;29708
 	dc.w	$0150	;2970a
 	dc.w	$0490	;2970c
+lb_2970e:
 	dc.w	$0600	;2970e
 	dc.w	$0000	;29710
 	dc.w	$0000	;29712
@@ -78173,6 +78026,7 @@ lb_20240:
 	dc.w	$0470	;2972e
 	dc.w	$00a0	;29730
 	dc.w	$04c0	;29732
+lb_29734:
 	dc.w	$060c	;29734
 	dc.w	$0000	;29736
 	dc.w	$0000	;29738
@@ -78192,6 +78046,7 @@ lb_20240:
 	dc.w	$0450	;29754
 	dc.w	$0110	;29756
 	dc.w	$0490	;29758
+lb_2975a:
 	dc.w	$0600	;2975a
 	dc.w	$0000	;2975c
 	dc.w	$0000	;2975e
@@ -78213,6 +78068,7 @@ lb_20240:
 	dc.w	$0460	;2977e
 	dc.w	$0000	;29780
 	dc.w	$0440	;29782
+lb_29784:
 	dc.w	$0608	;29784
 	dc.w	$0000	;29786
 	dc.w	$0000	;29788
@@ -78232,6 +78088,7 @@ lb_20240:
 	dc.w	$0440	;297a4
 	dc.w	$0108	;297a6
 	dc.w	$0488	;297a8
+lb_297aa:
 	dc.w	$0108	;297aa
 	dc.w	$0000	;297ac
 	dc.w	$0000	;297ae
@@ -78251,6 +78108,7 @@ lb_20240:
 	dc.w	$0470	;297ca
 	dc.w	$00a0	;297cc
 	dc.w	$0420	;297ce
+lb_297d0:
 	dc.w	$0108	;297d0
 	dc.w	$0000	;297d2
 	dc.w	$0000	;297d4
@@ -78270,6 +78128,7 @@ lb_20240:
 	dc.w	$0470	;297f0
 	dc.w	$0040	;297f2
 	dc.w	$0460	;297f4
+lb_297f6:
 	dc.w	$0101	;297f6
 	dc.w	$1878	;297f8
 	dc.w	$1878	;297fa
@@ -78289,6 +78148,7 @@ lb_20240:
 	dc.w	$0460	;29816
 	dc.w	$00a8	;29818
 	dc.w	$0408	;2981a
+lb_2981c:
 	dc.w	$0101	;2981c
 	dc.w	$e907	;2981e
 	dc.w	$16f9	;29820
@@ -78308,6 +78168,7 @@ lb_20240:
 	dc.w	$0460	;2983c
 	dc.w	$0020	;2983e
 	dc.w	$0440	;29840
+lb_29842:
 	dc.w	$010c	;29842
 	dc.w	$0000	;29844
 	dc.w	$0000	;29846
@@ -78331,6 +78192,7 @@ lb_20240:
 	dc.w	$0410	;2986a
 	dc.w	$0150	;2986c
 	dc.w	$0440	;2986e
+lb_29870:
 	dc.w	$010c	;29870
 	dc.w	$0000	;29872
 	dc.w	$0000	;29874
@@ -78354,6 +78216,7 @@ lb_20240:
 	dc.w	$0440	;29898
 	dc.w	$0000	;2989a
 	dc.w	$0440	;2989c
+lb_2989e:
 	dc.w	$0600	;2989e
 	dc.w	$0000	;298a0
 	dc.w	$0000	;298a2
@@ -78371,6 +78234,7 @@ lb_20240:
 	dc.w	$03e0	;298ba
 	dc.w	$0150	;298bc
 	dc.w	$0410	;298be
+lb_298c0:
 	dc.w	$0100	;298c0
 	dc.w	$0000	;298c2
 	dc.w	$0000	;298c4
@@ -78388,6 +78252,7 @@ lb_20240:
 	dc.w	$03e0	;298dc
 	dc.w	$0010	;298de
 	dc.w	$0400	;298e0
+lb_298e2:
 	dc.w	$0100	;298e2
 	dc.w	$0000	;298e4
 	dc.w	$0000	;298e6
@@ -78405,6 +78270,7 @@ lb_20240:
 	dc.w	$03e0	;298fe
 	dc.w	$0070	;29900
 	dc.w	$03f0	;29902
+lb_29904:
 	dc.w	$0600	;29904
 	dc.w	$0000	;29906
 	dc.w	$0000	;29908
@@ -78424,6 +78290,7 @@ lb_20240:
 	dc.w	$0408	;29924
 	dc.w	$0080	;29926
 	dc.w	$03e0	;29928
+lb_2992a:
 	dc.w	$0200	;2992a
 	dc.w	$0000	;2992c
 	dc.w	$0000	;2992e
@@ -78443,6 +78310,7 @@ lb_20240:
 	dc.w	$03d0	;2994a
 	dc.w	$00d8	;2994c
 	dc.w	$03f8	;2994e
+lb_29950:
 	dc.w	$0200	;29950
 	dc.w	$0000	;29952
 	dc.w	$0000	;29954
@@ -78460,6 +78328,7 @@ lb_20240:
 	dc.w	$03d0	;2996c
 	dc.w	$0100	;2996e
 	dc.w	$03e0	;29970
+lb_29972:
 	dc.w	$0201	;29972
 	dc.w	$0000	;29974
 	dc.w	$0000	;29976
@@ -78479,6 +78348,7 @@ lb_20240:
 	dc.w	$03c8	;29992
 	dc.w	$00d0	;29994
 	dc.w	$03f0	;29996
+lb_29998:
 	dc.w	$0100	;29998
 	dc.w	$0000	;2999a
 	dc.w	$0000	;2999c
@@ -78498,6 +78368,7 @@ lb_20240:
 	dc.w	$0400	;299b8
 	dc.w	$0000	;299ba
 	dc.w	$0410	;299bc
+lb_299be:
 	dc.w	$010c	;299be
 	dc.w	$f0eb	;299c0
 	dc.w	$0f15	;299c2
@@ -78517,6 +78388,7 @@ lb_20240:
 	dc.w	$03c0	;299de
 	dc.w	$00c8	;299e0
 	dc.w	$03e8	;299e2
+lb_299e4:
 	dc.w	$0600	;299e4
 	dc.w	$0000	;299e6
 	dc.w	$0000	;299e8
@@ -78536,6 +78408,7 @@ lb_20240:
 	dc.w	$03e0	;29a04
 	dc.w	$0100	;29a06
 	dc.w	$03e0	;29a08
+lb_29a0a:
 	dc.w	$0108	;29a0a
 	dc.w	$2763	;29a0c
 	dc.w	$2763	;29a0e
@@ -78555,6 +78428,7 @@ lb_20240:
 	dc.w	$03e0	;29a2a
 	dc.w	$0100	;29a2c
 	dc.w	$03d0	;29a2e
+lb_29a30:
 	dc.w	$0108	;29a30
 	dc.w	$f0eb	;29a32
 	dc.w	$0f15	;29a34
@@ -78574,6 +78448,7 @@ lb_20240:
 	dc.w	$03b0	;29a50
 	dc.w	$00b8	;29a52
 	dc.w	$03d8	;29a54
+lb_29a56:
 	dc.w	$0101	;29a56
 	dc.w	$f0eb	;29a58
 	dc.w	$0f15	;29a5a
@@ -78593,6 +78468,7 @@ lb_20240:
 	dc.w	$03d0	;29a76
 	dc.w	$00a0	;29a78
 	dc.w	$03c0	;29a7a
+lb_29a7c:
 	dc.w	$0600	;29a7c
 	dc.w	$0000	;29a7e
 	dc.w	$0000	;29a80
@@ -78612,6 +78488,7 @@ lb_20240:
 	dc.w	$03d0	;29a9c
 	dc.w	$00c8	;29a9e
 	dc.w	$0398	;29aa0
+lb_29aa2:
 	dc.w	$0104	;29aa2
 	dc.w	$0000	;29aa4
 	dc.w	$0000	;29aa6
@@ -78631,6 +78508,7 @@ lb_20240:
 	dc.w	$03e0	;29ac2
 	dc.w	$0050	;29ac4
 	dc.w	$03e0	;29ac6
+lb_29ac8:
 	dc.w	$0100	;29ac8
 	dc.w	$0000	;29aca
 	dc.w	$0000	;29acc
@@ -78650,6 +78528,7 @@ lb_20240:
 	dc.w	$03b0	;29ae8
 	dc.w	$0120	;29aea
 	dc.w	$03b0	;29aec
+lb_29aee:
 	dc.w	$0100	;29aee
 	dc.w	$db0d	;29af0
 	dc.w	$24f3	;29af2
@@ -78669,6 +78548,7 @@ lb_20240:
 	dc.w	$0370	;29b0e
 	dc.w	$0108	;29b10
 	dc.w	$0398	;29b12
+lb_29b14:
 	dc.w	$0100	;29b14
 	dc.w	$1df8	;29b16
 	dc.w	$1df8	;29b18
@@ -78688,6 +78568,7 @@ lb_20240:
 	dc.w	$03a0	;29b34
 	dc.w	$0000	;29b36
 	dc.w	$0390	;29b38
+lb_29b3a:
 	dc.w	$0608	;29b3a
 	dc.w	$0000	;29b3c
 	dc.w	$0000	;29b3e
@@ -78705,6 +78586,7 @@ lb_20240:
 	dc.w	$0330	;29b56
 	dc.w	$0000	;29b58
 	dc.w	$0390	;29b5a
+lb_29b5c:
 	dc.w	$0200	;29b5c
 	dc.w	$0000	;29b5e
 	dc.w	$0000	;29b60
@@ -78724,6 +78606,7 @@ lb_20240:
 	dc.w	$0350	;29b7c
 	dc.w	$00e8	;29b7e
 	dc.w	$0378	;29b80
+lb_29b82:
 	dc.w	$0100	;29b82
 	dc.w	$1f33	;29b84
 	dc.w	$1f33	;29b86
@@ -78743,6 +78626,7 @@ lb_20240:
 	dc.w	$0330	;29ba2
 	dc.w	$0080	;29ba4
 	dc.w	$0310	;29ba6
+lb_29ba8:
 	dc.w	$0600	;29ba8
 	dc.w	$0000	;29baa
 	dc.w	$0000	;29bac
@@ -78762,6 +78646,7 @@ lb_20240:
 	dc.w	$0350	;29bc8
 	dc.w	$0130	;29bca
 	dc.w	$0370	;29bcc
+lb_29bce:
 	dc.w	$0200	;29bce
 	dc.w	$0000	;29bd0
 	dc.w	$0000	;29bd2
@@ -78781,6 +78666,7 @@ lb_20240:
 	dc.w	$0330	;29bee
 	dc.w	$00c8	;29bf0
 	dc.w	$0358	;29bf2
+lb_29bf4:
 	dc.w	$0101	;29bf4
 	dc.w	$1df8	;29bf6
 	dc.w	$1df8	;29bf8
@@ -78800,6 +78686,7 @@ lb_20240:
 	dc.w	$0350	;29c14
 	dc.w	$00d0	;29c16
 	dc.w	$0310	;29c18
+lb_29c1a:
 	dc.w	$0200	;29c1a
 	dc.w	$0000	;29c1c
 	dc.w	$0000	;29c1e
@@ -78821,6 +78708,7 @@ lb_20240:
 	dc.w	$0338	;29c3e
 	dc.w	$0080	;29c40
 	dc.w	$0310	;29c42
+lb_29c44:
 	dc.w	$0601	;29c44
 	dc.w	$0000	;29c46
 	dc.w	$0000	;29c48
@@ -78840,6 +78728,7 @@ lb_20240:
 	dc.w	$02f0	;29c64
 	dc.w	$0060	;29c66
 	dc.w	$0330	;29c68
+lb_29c6a:
 	dc.w	$010c	;29c6a
 	dc.w	$0000	;29c6c
 	dc.w	$0000	;29c6e
@@ -78859,6 +78748,7 @@ lb_20240:
 	dc.w	$0330	;29c8a
 	dc.w	$00f0	;29c8c
 	dc.w	$02f0	;29c8e
+lb_29c90:
 	dc.w	$0601	;29c90
 	dc.w	$0000	;29c92
 	dc.w	$0000	;29c94
@@ -78878,6 +78768,7 @@ lb_20240:
 	dc.w	$0330	;29cb0
 	dc.w	$0040	;29cb2
 	dc.w	$0310	;29cb4
+lb_29cb6:
 	dc.w	$0104	;29cb6
 	dc.w	$e208	;29cb8
 	dc.w	$1df8	;29cba
@@ -78897,6 +78788,7 @@ lb_20240:
 	dc.w	$0310	;29cd6
 	dc.w	$0148	;29cd8
 	dc.w	$0318	;29cda
+lb_29cdc:
 	dc.w	$0600	;29cdc
 	dc.w	$0000	;29cde
 	dc.w	$0000	;29ce0
@@ -78916,6 +78808,7 @@ lb_20240:
 	dc.w	$0310	;29cfc
 	dc.w	$00b0	;29cfe
 	dc.w	$02f0	;29d00
+lb_29d02:
 	dc.w	$030c	;29d02
 	dc.w	$ffff	;29d04
 	dc.w	$cbbf	;29d06
@@ -78935,6 +78828,7 @@ lb_20240:
 	dc.w	$0310	;29d22
 	dc.w	$0020	;29d24
 	dc.w	$02f0	;29d26
+lb_29d28:
 	dc.w	$0608	;29d28
 	dc.w	$0000	;29d2a
 	dc.w	$0000	;29d2c
@@ -78954,6 +78848,7 @@ lb_20240:
 	dc.w	$02b0	;29d48
 	dc.w	$0150	;29d4a
 	dc.w	$0310	;29d4c
+lb_29d4e:
 	dc.w	$0600	;29d4e
 	dc.w	$0000	;29d50
 	dc.w	$0000	;29d52
@@ -78973,6 +78868,7 @@ lb_20240:
 	dc.w	$02f0	;29d6e
 	dc.w	$00a0	;29d70
 	dc.w	$02f0	;29d72
+lb_29d74:
 	dc.w	$0600	;29d74
 	dc.w	$0000	;29d76
 	dc.w	$0000	;29d78
@@ -78994,6 +78890,7 @@ lb_20240:
 	dc.w	$02f0	;29d98
 	dc.w	$0000	;29d9a
 	dc.w	$02f0	;29d9c
+lb_29d9e:
 	dc.w	$0100	;29d9e
 	dc.w	$0000	;29da0
 	dc.w	$0000	;29da2
@@ -79013,6 +78910,7 @@ lb_20240:
 	dc.w	$02d0	;29dbe
 	dc.w	$0080	;29dc0
 	dc.w	$02d0	;29dc2
+lb_29dc4:
 	dc.w	$0104	;29dc4
 	dc.w	$e6ff	;29dc6
 	dc.w	$1901	;29dc8
@@ -79032,6 +78930,7 @@ lb_20240:
 	dc.w	$02f0	;29de4
 	dc.w	$00d0	;29de6
 	dc.w	$02d0	;29de8
+lb_29dea:
 	dc.w	$0100	;29dea
 	dc.w	$1df8	;29dec
 	dc.w	$1df8	;29dee
@@ -79051,6 +78950,7 @@ lb_20240:
 	dc.w	$02d0	;29e0a
 	dc.w	$0060	;29e0c
 	dc.w	$02f0	;29e0e
+lb_29e10:
 	dc.w	$0100	;29e10
 	dc.w	$0000	;29e12
 	dc.w	$0000	;29e14
@@ -79070,6 +78970,7 @@ lb_20240:
 	dc.w	$02c0	;29e30
 	dc.w	$0070	;29e32
 	dc.w	$02c0	;29e34
+lb_29e36:
 	dc.w	$0100	;29e36
 	dc.w	$0000	;29e38
 	dc.w	$0000	;29e3a
@@ -79089,6 +78990,7 @@ lb_20240:
 	dc.w	$02b0	;29e56
 	dc.w	$0060	;29e58
 	dc.w	$02b0	;29e5a
+lb_29e5c:
 	dc.w	$0100	;29e5c
 	dc.w	$0000	;29e5e
 	dc.w	$0000	;29e60
@@ -79108,6 +79010,7 @@ lb_20240:
 	dc.w	$02b0	;29e7c
 	dc.w	$0130	;29e7e
 	dc.w	$02b0	;29e80
+lb_29e82:
 	dc.w	$0101	;29e82
 	dc.w	$0000	;29e84
 	dc.w	$0000	;29e86
@@ -79127,6 +79030,7 @@ lb_20240:
 	dc.w	$02a0	;29ea2
 	dc.w	$0050	;29ea4
 	dc.w	$02a0	;29ea6
+lb_29ea8:
 	dc.w	$0101	;29ea8
 	dc.w	$0000	;29eaa
 	dc.w	$0000	;29eac
@@ -79150,6 +79054,7 @@ lb_20240:
 	dc.w	$02b0	;29ed0
 	dc.w	$0000	;29ed2
 	dc.w	$0290	;29ed4
+lb_29ed6:
 	dc.w	$0101	;29ed6
 	dc.w	$0000	;29ed8
 	dc.w	$0000	;29eda
@@ -79171,6 +79076,7 @@ lb_20240:
 	dc.w	$0290	;29efa
 	dc.w	$0040	;29efc
 	dc.w	$0290	;29efe
+lb_29f00:
 	dc.w	$030c	;29f00
 	dc.w	$0000	;29f02
 	dc.w	$0000	;29f04
@@ -79188,6 +79094,7 @@ lb_20240:
 	dc.w	$0260	;29f1c
 	dc.w	$0000	;29f1e
 	dc.w	$0290	;29f20
+lb_29f22:
 	dc.w	$0108	;29f22
 	dc.w	$0000	;29f24
 	dc.w	$0000	;29f26
@@ -79209,6 +79116,7 @@ lb_20240:
 	dc.w	$0290	;29f46
 	dc.w	$00a0	;29f48
 	dc.w	$0290	;29f4a
+lb_29f4c:
 	dc.w	$0101	;29f4c
 	dc.w	$0000	;29f4e
 	dc.w	$0000	;29f50
@@ -79226,6 +79134,7 @@ lb_20240:
 	dc.w	$0260	;29f68
 	dc.w	$0050	;29f6a
 	dc.w	$0260	;29f6c
+lb_29f6e:
 	dc.w	$0101	;29f6e
 	dc.w	$0cca	;29f70
 	dc.w	$0cca	;29f72
@@ -79245,6 +79154,7 @@ lb_20240:
 	dc.w	$0270	;29f8e
 	dc.w	$0070	;29f90
 	dc.w	$0240	;29f92
+lb_29f94:
 	dc.w	$030c	;29f94
 	dc.w	$0000	;29f96
 	dc.w	$0000	;29f98
@@ -79262,6 +79172,7 @@ lb_20240:
 	dc.w	$0240	;29fb0
 	dc.w	$0050	;29fb2
 	dc.w	$0260	;29fb4
+lb_29fb6:
 	dc.w	$030c	;29fb6
 	dc.w	$0000	;29fb8
 	dc.w	$d2bf	;29fba
@@ -79281,6 +79192,7 @@ lb_20240:
 	dc.w	$0220	;29fd6
 	dc.w	$0050	;29fd8
 	dc.w	$0260	;29fda
+lb_29fdc:
 	dc.w	$030c	;29fdc
 	dc.w	$0000	;29fde
 	dc.w	$0000	;29fe0
@@ -79300,6 +79212,7 @@ lb_20240:
 	dc.w	$0260	;29ffc
 	dc.w	$0000	;29ffe
 	dc.w	$0260	;2a000
+lb_2a002:
 	dc.w	$010c	;2a002
 	dc.w	$0000	;2a004
 	dc.w	$0000	;2a006
@@ -79319,6 +79232,7 @@ lb_20240:
 	dc.w	$0250	;2a022
 	dc.w	$0090	;2a024
 	dc.w	$0220	;2a026
+lb_2a028:
 	dc.w	$0600	;2a028
 	dc.w	$0000	;2a02a
 	dc.w	$0000	;2a02c
@@ -79338,6 +79252,7 @@ lb_20240:
 	dc.w	$01f0	;2a048
 	dc.w	$00a0	;2a04a
 	dc.w	$0210	;2a04c
+lb_2a04e:
 	dc.w	$0600	;2a04e
 	dc.w	$0000	;2a050
 	dc.w	$0000	;2a052
@@ -79357,6 +79272,7 @@ lb_20240:
 	dc.w	$0220	;2a06e
 	dc.w	$0000	;2a070
 	dc.w	$0200	;2a072
+lb_2a074:
 	dc.w	$0101	;2a074
 	dc.w	$124b	;2a076
 	dc.w	$edb5	;2a078
@@ -79376,6 +79292,7 @@ lb_20240:
 	dc.w	$0210	;2a094
 	dc.w	$0050	;2a096
 	dc.w	$0220	;2a098
+lb_2a09a:
 	dc.w	$0108	;2a09a
 	dc.w	$0000	;2a09c
 	dc.w	$0000	;2a09e
@@ -79393,6 +79310,7 @@ lb_20240:
 	dc.w	$01e0	;2a0b6
 	dc.w	$0150	;2a0b8
 	dc.w	$0200	;2a0ba
+lb_2a0bc:
 	dc.w	$0100	;2a0bc
 	dc.w	$e208	;2a0be
 	dc.w	$1df8	;2a0c0
@@ -79412,6 +79330,7 @@ lb_20240:
 	dc.w	$0210	;2a0dc
 	dc.w	$0080	;2a0de
 	dc.w	$01f0	;2a0e0
+lb_2a0e2:
 	dc.w	$0609	;2a0e2
 	dc.w	$0000	;2a0e4
 	dc.w	$0000	;2a0e6
@@ -79429,6 +79348,7 @@ lb_20240:
 	dc.w	$0200	;2a0fe
 	dc.w	$0000	;2a100
 	dc.w	$0200	;2a102
+lb_2a104:
 	dc.w	$0108	;2a104
 	dc.w	$0000	;2a106
 	dc.w	$0000	;2a108
@@ -79450,6 +79370,7 @@ lb_20240:
 	dc.w	$0250	;2a128
 	dc.w	$0100	;2a12a
 	dc.w	$0250	;2a12c
+lb_2a12e:
 	dc.w	$0100	;2a12e
 	dc.w	$0000	;2a130
 	dc.w	$0000	;2a132
@@ -79469,6 +79390,7 @@ lb_20240:
 	dc.w	$0180	;2a14e
 	dc.w	$00a8	;2a150
 	dc.w	$01c8	;2a152
+lb_2a154:
 	dc.w	$0100	;2a154
 	dc.w	$edb5	;2a156
 	dc.w	$124b	;2a158
@@ -79488,6 +79410,7 @@ lb_20240:
 	dc.w	$01f0	;2a174
 	dc.w	$0100	;2a176
 	dc.w	$01b0	;2a178
+lb_2a17a:
 	dc.w	$0108	;2a17a
 	dc.w	$0000	;2a17c
 	dc.w	$0000	;2a17e
@@ -79507,6 +79430,7 @@ lb_20240:
 	dc.w	$0210	;2a19a
 	dc.w	$0010	;2a19c
 	dc.w	$01d0	;2a19e
+lb_2a1a0:
 	dc.w	$0600	;2a1a0
 	dc.w	$0000	;2a1a2
 	dc.w	$0000	;2a1a4
@@ -79524,6 +79448,7 @@ lb_20240:
 	dc.w	$01a0	;2a1bc
 	dc.w	$0150	;2a1be
 	dc.w	$01e0	;2a1c0
+lb_2a1c2:
 	dc.w	$0101	;2a1c2
 	dc.w	$f63d	;2a1c4
 	dc.w	$09c3	;2a1c6
@@ -79543,6 +79468,7 @@ lb_20240:
 	dc.w	$01a0	;2a1e2
 	dc.w	$00d0	;2a1e4
 	dc.w	$01e0	;2a1e6
+lb_2a1e8:
 	dc.w	$010c	;2a1e8
 	dc.w	$0000	;2a1ea
 	dc.w	$0000	;2a1ec
@@ -79562,6 +79488,7 @@ lb_20240:
 	dc.w	$0180	;2a208
 	dc.w	$0010	;2a20a
 	dc.w	$01d0	;2a20c
+lb_2a20e:
 	dc.w	$0601	;2a20e
 	dc.w	$0000	;2a210
 	dc.w	$0000	;2a212
@@ -79583,6 +79510,7 @@ lb_20240:
 	dc.w	$01c8	;2a232
 	dc.w	$0080	;2a234
 	dc.w	$01a0	;2a236
+lb_2a238:
 	dc.w	$030c	;2a238
 	dc.w	$ffff	;2a23a
 	dc.w	$cbbf	;2a23c
@@ -79602,6 +79530,7 @@ lb_20240:
 	dc.w	$01a0	;2a258
 	dc.w	$00b0	;2a25a
 	dc.w	$0180	;2a25c
+lb_2a25e:
 	dc.w	$0205	;2a25e
 	dc.w	$0000	;2a260
 	dc.w	$0000	;2a262
@@ -79621,6 +79550,7 @@ lb_20240:
 	dc.w	$01a0	;2a27e
 	dc.w	$0060	;2a280
 	dc.w	$0180	;2a282
+lb_2a284:
 	dc.w	$0100	;2a284
 	dc.w	$0000	;2a286
 	dc.w	$0000	;2a288
@@ -79642,6 +79572,7 @@ lb_20240:
 	dc.w	$01a0	;2a2a8
 	dc.w	$00d0	;2a2aa
 	dc.w	$0160	;2a2ac
+lb_2a2ae:
 	dc.w	$0600	;2a2ae
 	dc.w	$0000	;2a2b0
 	dc.w	$0000	;2a2b2
@@ -79661,6 +79592,7 @@ lb_20240:
 	dc.w	$0160	;2a2ce
 	dc.w	$00b0	;2a2d0
 	dc.w	$0180	;2a2d2
+lb_2a2d4:
 	dc.w	$060c	;2a2d4
 	dc.w	$0000	;2a2d6
 	dc.w	$0000	;2a2d8
@@ -79682,6 +79614,7 @@ lb_20240:
 	dc.w	$0180	;2a2f8
 	dc.w	$0080	;2a2fa
 	dc.w	$0160	;2a2fc
+lb_2a2fe:
 	dc.w	$010c	;2a2fe
 	dc.w	$0000	;2a300
 	dc.w	$0000	;2a302
@@ -79703,6 +79636,7 @@ lb_20240:
 	dc.w	$0180	;2a322
 	dc.w	$0050	;2a324
 	dc.w	$0180	;2a326
+lb_2a328:
 	dc.w	$0108	;2a328
 	dc.w	$0000	;2a32a
 	dc.w	$0000	;2a32c
@@ -79722,6 +79656,7 @@ lb_20240:
 	dc.w	$0180	;2a348
 	dc.w	$0000	;2a34a
 	dc.w	$0180	;2a34c
+lb_2a34e:
 	dc.w	$0608	;2a34e
 	dc.w	$0000	;2a350
 	dc.w	$0000	;2a352
@@ -79745,6 +79680,7 @@ lb_20240:
 	dc.w	$0150	;2a376
 	dc.w	$0080	;2a378
 	dc.w	$0130	;2a37a
+lb_2a37c:
 	dc.w	$0108	;2a37c
 	dc.w	$0000	;2a37e
 	dc.w	$0000	;2a380
@@ -79766,6 +79702,7 @@ lb_20240:
 	dc.w	$0120	;2a3a0
 	dc.w	$0140	;2a3a2
 	dc.w	$0100	;2a3a4
+lb_2a3a6:
 	dc.w	$0108	;2a3a6
 	dc.w	$0000	;2a3a8
 	dc.w	$0000	;2a3aa
@@ -79787,6 +79724,7 @@ lb_20240:
 	dc.w	$0150	;2a3ca
 	dc.w	$00d0	;2a3cc
 	dc.w	$0130	;2a3ce
+lb_2a3d0:
 	dc.w	$0108	;2a3d0
 	dc.w	$0000	;2a3d2
 	dc.w	$0000	;2a3d4
@@ -79808,6 +79746,7 @@ lb_20240:
 	dc.w	$0150	;2a3f4
 	dc.w	$0000	;2a3f6
 	dc.w	$0130	;2a3f8
+lb_2a3fa:
 	dc.w	$0100	;2a3fa
 	dc.w	$f1c4	;2a3fc
 	dc.w	$0e3c	;2a3fe
@@ -79827,6 +79766,7 @@ lb_20240:
 	dc.w	$0120	;2a41a
 	dc.w	$0100	;2a41c
 	dc.w	$0100	;2a41e
+lb_2a420:
 	dc.w	$0101	;2a420
 	dc.w	$e208	;2a422
 	dc.w	$1df8	;2a424
@@ -79846,6 +79786,7 @@ lb_20240:
 	dc.w	$0130	;2a440
 	dc.w	$00b0	;2a442
 	dc.w	$0110	;2a444
+lb_2a446:
 	dc.w	$0101	;2a446
 	dc.w	$1df8	;2a448
 	dc.w	$1df8	;2a44a
@@ -79865,6 +79806,7 @@ lb_20240:
 	dc.w	$0130	;2a466
 	dc.w	$0040	;2a468
 	dc.w	$00f0	;2a46a
+lb_2a46c:
 	dc.w	$0100	;2a46c
 	dc.w	$0000	;2a46e
 	dc.w	$0000	;2a470
@@ -79882,6 +79824,7 @@ lb_20240:
 	dc.w	$00d0	;2a488
 	dc.w	$0000	;2a48a
 	dc.w	$0130	;2a48c
+lb_2a48e:
 	dc.w	$010c	;2a48e
 	dc.w	$0000	;2a490
 	dc.w	$0000	;2a492
@@ -79901,6 +79844,7 @@ lb_20240:
 	dc.w	$0110	;2a4ae
 	dc.w	$00a0	;2a4b0
 	dc.w	$0110	;2a4b2
+lb_2a4b4:
 	dc.w	$0600	;2a4b4
 	dc.w	$0000	;2a4b6
 	dc.w	$0000	;2a4b8
@@ -79922,6 +79866,7 @@ lb_20240:
 	dc.w	$0100	;2a4d8
 	dc.w	$0120	;2a4da
 	dc.w	$00e0	;2a4dc
+lb_2a4de:
 	dc.w	$0100	;2a4de
 	dc.w	$0000	;2a4e0
 	dc.w	$0000	;2a4e2
@@ -79939,6 +79884,7 @@ lb_20240:
 	dc.w	$00d0	;2a4fa
 	dc.w	$0110	;2a4fc
 	dc.w	$00f0	;2a4fe
+lb_2a500:
 	dc.w	$0100	;2a500
 	dc.w	$0000	;2a502
 	dc.w	$0000	;2a504
@@ -79958,6 +79904,7 @@ lb_20240:
 	dc.w	$00b0	;2a520
 	dc.w	$00d0	;2a522
 	dc.w	$00d0	;2a524
+lb_2a526:
 	dc.w	$0100	;2a526
 	dc.w	$0000	;2a528
 	dc.w	$0000	;2a52a
@@ -79979,6 +79926,7 @@ lb_20240:
 	dc.w	$00d0	;2a54a
 	dc.w	$0110	;2a54c
 	dc.w	$00b0	;2a54e
+lb_2a550:
 	dc.w	$0108	;2a550
 	dc.w	$0000	;2a552
 	dc.w	$0000	;2a554
@@ -80000,6 +79948,7 @@ lb_20240:
 	dc.w	$00d0	;2a574
 	dc.w	$00f0	;2a576
 	dc.w	$00d0	;2a578
+lb_2a57a:
 	dc.w	$0100	;2a57a
 	dc.w	$09c3	;2a57c
 	dc.w	$f63d	;2a57e
@@ -80019,6 +79968,7 @@ lb_20240:
 	dc.w	$00d0	;2a59a
 	dc.w	$00d0	;2a59c
 	dc.w	$00d0	;2a59e
+lb_2a5a0:
 	dc.w	$0100	;2a5a0
 	dc.w	$f63d	;2a5a2
 	dc.w	$f63d	;2a5a4
@@ -80038,6 +79988,7 @@ lb_20240:
 	dc.w	$00d0	;2a5c0
 	dc.w	$0060	;2a5c2
 	dc.w	$00d0	;2a5c4
+lb_2a5c6:
 	dc.w	$0108	;2a5c6
 	dc.w	$0000	;2a5c8
 	dc.w	$0000	;2a5ca
@@ -80059,6 +80010,7 @@ lb_20240:
 	dc.w	$00d0	;2a5ea
 	dc.w	$0040	;2a5ec
 	dc.w	$00b0	;2a5ee
+lb_2a5f0:
 	dc.w	$0108	;2a5f0
 	dc.w	$0000	;2a5f2
 	dc.w	$0000	;2a5f4
@@ -80080,6 +80032,7 @@ lb_20240:
 	dc.w	$00d0	;2a614
 	dc.w	$0000	;2a616
 	dc.w	$00d0	;2a618
+lb_2a61a:
 	dc.w	$0108	;2a61a
 	dc.w	$0000	;2a61c
 	dc.w	$f61f	;2a61e
@@ -80099,6 +80052,7 @@ lb_20240:
 	dc.w	$00b0	;2a63a
 	dc.w	$00a0	;2a63c
 	dc.w	$00b0	;2a63e
+lb_2a640:
 	dc.w	$0201	;2a640
 	dc.w	$0000	;2a642
 	dc.w	$0000	;2a644
@@ -80118,6 +80072,7 @@ lb_20240:
 	dc.w	$00b0	;2a660
 	dc.w	$00f0	;2a662
 	dc.w	$0090	;2a664
+lb_2a666:
 	dc.w	$0201	;2a666
 	dc.w	$0000	;2a668
 	dc.w	$0000	;2a66a
@@ -80137,6 +80092,7 @@ lb_20240:
 	dc.w	$00b0	;2a686
 	dc.w	$0020	;2a688
 	dc.w	$0090	;2a68a
+lb_2a68c:
 	dc.w	$010c	;2a68c
 	dc.w	$0000	;2a68e
 	dc.w	$0000	;2a690
@@ -80158,6 +80114,7 @@ lb_20240:
 	dc.w	$0090	;2a6b0
 	dc.w	$0130	;2a6b2
 	dc.w	$0090	;2a6b4
+lb_2a6b6:
 	dc.w	$010c	;2a6b6
 	dc.w	$0000	;2a6b8
 	dc.w	$0000	;2a6ba
@@ -80179,6 +80136,7 @@ lb_20240:
 	dc.w	$0090	;2a6da
 	dc.w	$00d0	;2a6dc
 	dc.w	$0090	;2a6de
+lb_2a6e0:
 	dc.w	$0108	;2a6e0
 	dc.w	$0000	;2a6e2
 	dc.w	$0000	;2a6e4
@@ -80198,6 +80156,7 @@ lb_20240:
 	dc.w	$0090	;2a700
 	dc.w	$00d0	;2a702
 	dc.w	$0070	;2a704
+lb_2a706:
 	dc.w	$0108	;2a706
 	dc.w	$0000	;2a708
 	dc.w	$0000	;2a70a
@@ -80221,6 +80180,7 @@ lb_20240:
 	dc.w	$0090	;2a72e
 	dc.w	$0080	;2a730
 	dc.w	$0090	;2a732
+lb_2a734:
 	dc.w	$010c	;2a734
 	dc.w	$0000	;2a736
 	dc.w	$0000	;2a738
@@ -80242,6 +80202,7 @@ lb_20240:
 	dc.w	$0090	;2a758
 	dc.w	$0040	;2a75a
 	dc.w	$0070	;2a75c
+lb_2a75e:
 	dc.w	$0108	;2a75e
 	dc.w	$0000	;2a760
 	dc.w	$0000	;2a762
@@ -80261,6 +80222,7 @@ lb_20240:
 	dc.w	$0070	;2a77e
 	dc.w	$0080	;2a780
 	dc.w	$0090	;2a782
+lb_2a784:
 	dc.w	$010c	;2a784
 	dc.w	$0000	;2a786
 	dc.w	$0000	;2a788
@@ -80282,6 +80244,7 @@ lb_20240:
 	dc.w	$0070	;2a7a8
 	dc.w	$0020	;2a7aa
 	dc.w	$0090	;2a7ac
+lb_2a7ae:
 	dc.w	$0201	;2a7ae
 	dc.w	$0000	;2a7b0
 	dc.w	$0000	;2a7b2
@@ -80301,6 +80264,7 @@ lb_20240:
 	dc.w	$0070	;2a7ce
 	dc.w	$00c0	;2a7d0
 	dc.w	$0060	;2a7d2
+lb_2a7d4:
 	dc.w	$0201	;2a7d4
 	dc.w	$0000	;2a7d6
 	dc.w	$0000	;2a7d8
@@ -80320,6 +80284,7 @@ lb_20240:
 	dc.w	$0070	;2a7f4
 	dc.w	$0070	;2a7f6
 	dc.w	$0060	;2a7f8
+lb_2a7fa:
 	dc.w	$0108	;2a7fa
 	dc.w	$0000	;2a7fc
 	dc.w	$0000	;2a7fe
@@ -80339,6 +80304,7 @@ lb_20240:
 	dc.w	$0060	;2a81a
 	dc.w	$00f0	;2a81c
 	dc.w	$0060	;2a81e
+lb_2a820:
 	dc.w	$010c	;2a820
 	dc.w	$0000	;2a822
 	dc.w	$0000	;2a824
@@ -80360,6 +80326,7 @@ lb_20240:
 	dc.w	$0060	;2a844
 	dc.w	$00d0	;2a846
 	dc.w	$0050	;2a848
+lb_2a84a:
 	dc.w	$010c	;2a84a
 	dc.w	$0000	;2a84c
 	dc.w	$0000	;2a84e
@@ -80381,6 +80348,7 @@ lb_20240:
 	dc.w	$0050	;2a86e
 	dc.w	$00c0	;2a870
 	dc.w	$0060	;2a872
+lb_2a874:
 	dc.w	$0108	;2a874
 	dc.w	$0000	;2a876
 	dc.w	$0000	;2a878
@@ -80400,6 +80368,7 @@ lb_20240:
 	dc.w	$0060	;2a894
 	dc.w	$00a0	;2a896
 	dc.w	$0060	;2a898
+lb_2a89a:
 	dc.w	$010c	;2a89a
 	dc.w	$0000	;2a89c
 	dc.w	$0000	;2a89e
@@ -80421,6 +80390,7 @@ lb_20240:
 	dc.w	$0060	;2a8be
 	dc.w	$0080	;2a8c0
 	dc.w	$0050	;2a8c2
+lb_2a8c4:
 	dc.w	$010c	;2a8c4
 	dc.w	$0000	;2a8c6
 	dc.w	$0000	;2a8c8
@@ -80442,6 +80412,7 @@ lb_20240:
 	dc.w	$0050	;2a8e8
 	dc.w	$0070	;2a8ea
 	dc.w	$0060	;2a8ec
+lb_2a8ee:
 	dc.w	$0108	;2a8ee
 	dc.w	$0000	;2a8f0
 	dc.w	$0000	;2a8f2
@@ -80461,6 +80432,7 @@ lb_20240:
 	dc.w	$0060	;2a90e
 	dc.w	$0000	;2a910
 	dc.w	$0060	;2a912
+lb_2a914:
 	dc.w	$010c	;2a914
 	dc.w	$0000	;2a916
 	dc.w	$0000	;2a918
@@ -80480,6 +80452,7 @@ lb_20240:
 	dc.w	$0030	;2a934
 	dc.w	$0130	;2a936
 	dc.w	$0040	;2a938
+lb_2a93a:
 	dc.w	$0108	;2a93a
 	dc.w	$0000	;2a93c
 	dc.w	$0000	;2a93e
@@ -80499,6 +80472,7 @@ lb_20240:
 	dc.w	$0040	;2a95a
 	dc.w	$0130	;2a95c
 	dc.w	$0040	;2a95e
+lb_2a960:
 	dc.w	$0108	;2a960
 	dc.w	$0000	;2a962
 	dc.w	$0000	;2a964
@@ -80516,6 +80490,7 @@ lb_20240:
 	dc.w	$0020	;2a97c
 	dc.w	$0130	;2a97e
 	dc.w	$0030	;2a980
+lb_2a982:
 	dc.w	$0108	;2a982
 	dc.w	$edb5	;2a984
 	dc.w	$edb5	;2a986
@@ -80533,6 +80508,7 @@ lb_20240:
 	dc.w	$0020	;2a99e
 	dc.w	$0130	;2a9a0
 	dc.w	$0020	;2a9a2
+lb_2a9a4:
 	dc.w	$0108	;2a9a4
 	dc.w	$0000	;2a9a6
 	dc.w	$ecea	;2a9a8
@@ -80552,6 +80528,7 @@ lb_20240:
 	dc.w	$0020	;2a9c4
 	dc.w	$0120	;2a9c6
 	dc.w	$0030	;2a9c8
+lb_2a9ca:
 	dc.w	$0108	;2a9ca
 	dc.w	$124b	;2a9cc
 	dc.w	$edb5	;2a9ce
@@ -80569,6 +80546,7 @@ lb_20240:
 	dc.w	$0020	;2a9e6
 	dc.w	$0110	;2a9e8
 	dc.w	$0020	;2a9ea
+lb_2a9ec:
 	dc.w	$0108	;2a9ec
 	dc.w	$0000	;2a9ee
 	dc.w	$0000	;2a9f0
@@ -80586,6 +80564,7 @@ lb_20240:
 	dc.w	$0020	;2aa08
 	dc.w	$0110	;2aa0a
 	dc.w	$0030	;2aa0c
+lb_2aa0e:
 	dc.w	$0108	;2aa0e
 	dc.w	$0000	;2aa10
 	dc.w	$0000	;2aa12
@@ -80603,6 +80582,7 @@ lb_20240:
 	dc.w	$0020	;2aa2a
 	dc.w	$00c0	;2aa2c
 	dc.w	$0030	;2aa2e
+lb_2aa30:
 	dc.w	$0108	;2aa30
 	dc.w	$edb5	;2aa32
 	dc.w	$edb5	;2aa34
@@ -80620,6 +80600,7 @@ lb_20240:
 	dc.w	$0020	;2aa4c
 	dc.w	$00c0	;2aa4e
 	dc.w	$0020	;2aa50
+lb_2aa52:
 	dc.w	$0108	;2aa52
 	dc.w	$0000	;2aa54
 	dc.w	$ecea	;2aa56
@@ -80639,6 +80620,7 @@ lb_20240:
 	dc.w	$0020	;2aa72
 	dc.w	$00b0	;2aa74
 	dc.w	$0030	;2aa76
+lb_2aa78:
 	dc.w	$0108	;2aa78
 	dc.w	$124b	;2aa7a
 	dc.w	$edb5	;2aa7c
@@ -80656,6 +80638,7 @@ lb_20240:
 	dc.w	$0020	;2aa94
 	dc.w	$00a0	;2aa96
 	dc.w	$0030	;2aa98
+lb_2aa9a:
 	dc.w	$0108	;2aa9a
 	dc.w	$0000	;2aa9c
 	dc.w	$0000	;2aa9e
@@ -80673,6 +80656,7 @@ lb_20240:
 	dc.w	$0020	;2aab6
 	dc.w	$00a0	;2aab8
 	dc.w	$0030	;2aaba
+lb_2aabc:
 	dc.w	$0108	;2aabc
 	dc.w	$edb5	;2aabe
 	dc.w	$edb5	;2aac0
@@ -80690,6 +80674,7 @@ lb_20240:
 	dc.w	$0030	;2aad8
 	dc.w	$0040	;2aada
 	dc.w	$0020	;2aadc
+lb_2aade:
 	dc.w	$0108	;2aade
 	dc.w	$0000	;2aae0
 	dc.w	$0000	;2aae2
@@ -80707,6 +80692,7 @@ lb_20240:
 	dc.w	$0020	;2aafa
 	dc.w	$0050	;2aafc
 	dc.w	$0030	;2aafe
+lb_2ab00:
 	dc.w	$0108	;2ab00
 	dc.w	$0000	;2ab02
 	dc.w	$ecea	;2ab04
@@ -80726,6 +80712,7 @@ lb_20240:
 	dc.w	$0030	;2ab20
 	dc.w	$0030	;2ab22
 	dc.w	$0030	;2ab24
+lb_2ab26:
 	dc.w	$0108	;2ab26
 	dc.w	$124b	;2ab28
 	dc.w	$edb5	;2ab2a
@@ -80743,6 +80730,7 @@ lb_20240:
 	dc.w	$0020	;2ab42
 	dc.w	$0030	;2ab44
 	dc.w	$0020	;2ab46
+lb_2ab48:
 	dc.w	$0108	;2ab48
 	dc.w	$0000	;2ab4a
 	dc.w	$0000	;2ab4c
@@ -80760,6 +80748,7 @@ lb_20240:
 	dc.w	$0030	;2ab64
 	dc.w	$0020	;2ab66
 	dc.w	$0020	;2ab68
+lb_2ab6a:
 	dc.w	$0108	;2ab6a
 	dc.w	$0000	;2ab6c
 	dc.w	$0000	;2ab6e
@@ -80779,6 +80768,7 @@ lb_20240:
 	dc.w	$0030	;2ab8a
 	dc.w	$0020	;2ab8c
 	dc.w	$0010	;2ab8e
+lb_2ab90:
 	dc.w	$0108	;2ab90
 	dc.w	$0000	;2ab92
 	dc.w	$0000	;2ab94
@@ -80796,6 +80786,7 @@ lb_20240:
 	dc.w	$0010	;2abac
 	dc.w	$0100	;2abae
 	dc.w	$0030	;2abb0
+lb_2abb2:
 	dc.w	$0200	;2abb2
 	dc.w	$0000	;2abb4
 	dc.w	$0000	;2abb6
@@ -80813,6 +80804,7 @@ lb_20240:
 	dc.w	$0010	;2abce
 	dc.w	$00e0	;2abd0
 	dc.w	$0030	;2abd2
+lb_2abd4:
 	dc.w	$0108	;2abd4
 	dc.w	$0000	;2abd6
 	dc.w	$0000	;2abd8
@@ -80830,6 +80822,7 @@ lb_20240:
 	dc.w	$0010	;2abf0
 	dc.w	$00e0	;2abf2
 	dc.w	$0030	;2abf4
+lb_2abf6:
 	dc.w	$0108	;2abf6
 	dc.w	$0000	;2abf8
 	dc.w	$0000	;2abfa
@@ -80847,6 +80840,7 @@ lb_20240:
 	dc.w	$0010	;2ac12
 	dc.w	$0090	;2ac14
 	dc.w	$0030	;2ac16
+lb_2ac18:
 	dc.w	$0200	;2ac18
 	dc.w	$0000	;2ac1a
 	dc.w	$0000	;2ac1c
@@ -80864,6 +80858,7 @@ lb_20240:
 	dc.w	$0010	;2ac34
 	dc.w	$0090	;2ac36
 	dc.w	$0010	;2ac38
+lb_2ac3a:
 	dc.w	$0108	;2ac3a
 	dc.w	$0000	;2ac3c
 	dc.w	$0000	;2ac3e
@@ -80881,6 +80876,7 @@ lb_20240:
 	dc.w	$0030	;2ac56
 	dc.w	$0050	;2ac58
 	dc.w	$0030	;2ac5a
+lb_2ac5c:
 	dc.w	$0200	;2ac5c
 	dc.w	$0000	;2ac5e
 	dc.w	$0000	;2ac60
@@ -80902,6 +80898,7 @@ lb_20240:
 	dc.w	$0000	;2ac80
 	dc.w	$0150	;2ac82
 	dc.w	$0010	;2ac84
+lb_2ac86:
 	dc.w	$0108	;2ac86
 	dc.w	$ecea	;2ac88
 	dc.w	$0000	;2ac8a
@@ -80921,6 +80918,7 @@ lb_20240:
 	dc.w	$0020	;2aca6
 	dc.w	$0120	;2aca8
 	dc.w	$0020	;2acaa
+lb_2acac:
 	dc.w	$0108	;2acac
 	dc.w	$0000	;2acae
 	dc.w	$0000	;2acb0
@@ -80940,6 +80938,7 @@ lb_20240:
 	dc.w	$0010	;2accc
 	dc.w	$0120	;2acce
 	dc.w	$0020	;2acd0
+lb_2acd2:
 	dc.w	$0108	;2acd2
 	dc.w	$1316	;2acd4
 	dc.w	$0000	;2acd6
@@ -80959,6 +80958,7 @@ lb_20240:
 	dc.w	$0020	;2acf2
 	dc.w	$0100	;2acf4
 	dc.w	$0020	;2acf6
+lb_2acf8:
 	dc.w	$0108	;2acf8
 	dc.w	$ecea	;2acfa
 	dc.w	$0000	;2acfc
@@ -80978,6 +80978,7 @@ lb_20240:
 	dc.w	$0010	;2ad18
 	dc.w	$00c0	;2ad1a
 	dc.w	$0020	;2ad1c
+lb_2ad1e:
 	dc.w	$0108	;2ad1e
 	dc.w	$0000	;2ad20
 	dc.w	$0000	;2ad22
@@ -80997,6 +80998,7 @@ lb_20240:
 	dc.w	$0020	;2ad3e
 	dc.w	$00a0	;2ad40
 	dc.w	$0020	;2ad42
+lb_2ad44:
 	dc.w	$0108	;2ad44
 	dc.w	$1316	;2ad46
 	dc.w	$0000	;2ad48
@@ -81016,6 +81018,7 @@ lb_20240:
 	dc.w	$0020	;2ad64
 	dc.w	$0090	;2ad66
 	dc.w	$0020	;2ad68
+lb_2ad6a:
 	dc.w	$0108	;2ad6a
 	dc.w	$ecea	;2ad6c
 	dc.w	$0000	;2ad6e
@@ -81035,6 +81038,7 @@ lb_20240:
 	dc.w	$0010	;2ad8a
 	dc.w	$0050	;2ad8c
 	dc.w	$0020	;2ad8e
+lb_2ad90:
 	dc.w	$0108	;2ad90
 	dc.w	$0000	;2ad92
 	dc.w	$0000	;2ad94
@@ -81054,6 +81058,7 @@ lb_20240:
 	dc.w	$0010	;2adb0
 	dc.w	$0040	;2adb2
 	dc.w	$0020	;2adb4
+lb_2adb6:
 	dc.w	$0108	;2adb6
 	dc.w	$1316	;2adb8
 	dc.w	$0000	;2adba
@@ -81073,6 +81078,7 @@ lb_20240:
 	dc.w	$0020	;2add6
 	dc.w	$0020	;2add8
 	dc.w	$0020	;2adda
+lb_2addc:
 	dc.w	$0200	;2addc
 	dc.w	$0000	;2adde
 	dc.w	$0000	;2ade0
@@ -81094,6 +81100,7 @@ lb_20240:
 	dc.w	$0000	;2ae00
 	dc.w	$0020	;2ae02
 	dc.w	$0010	;2ae04
+lb_2ae06:
 	dc.w	$030c	;2ae06
 	dc.w	$0000	;2ae08
 	dc.w	$0000	;2ae0a
@@ -81111,6 +81118,7 @@ lb_20240:
 	dc.w	$0000	;2ae22
 	dc.w	$0150	;2ae24
 	dc.w	$0010	;2ae26
+lb_2ae28:
 	dc.w	$0200	;2ae28
 	dc.w	$0000	;2ae2a
 	dc.w	$0000	;2ae2c
@@ -81130,6 +81138,7 @@ lb_20240:
 	dc.w	$0000	;2ae48
 	dc.w	$0130	;2ae4a
 	dc.w	$0010	;2ae4c
+lb_2ae4e:
 	dc.w	$030c	;2ae4e
 	dc.w	$0000	;2ae50
 	dc.w	$0000	;2ae52
@@ -81147,6 +81156,7 @@ lb_20240:
 	dc.w	$0000	;2ae6a
 	dc.w	$00e0	;2ae6c
 	dc.w	$0010	;2ae6e
+lb_2ae70:
 	dc.w	$0200	;2ae70
 	dc.w	$0000	;2ae72
 	dc.w	$0000	;2ae74
@@ -81166,6 +81176,7 @@ lb_20240:
 	dc.w	$0000	;2ae90
 	dc.w	$00e0	;2ae92
 	dc.w	$0010	;2ae94
+lb_2ae96:
 	dc.w	$030c	;2ae96
 	dc.w	$0000	;2ae98
 	dc.w	$0000	;2ae9a
@@ -81183,6 +81194,7 @@ lb_20240:
 	dc.w	$0000	;2aeb2
 	dc.w	$0070	;2aeb4
 	dc.w	$0010	;2aeb6
+lb_2aeb8:
 	dc.w	$0200	;2aeb8
 	dc.w	$0000	;2aeba
 	dc.w	$0000	;2aebc
@@ -81202,6 +81214,7 @@ lb_20240:
 	dc.w	$0010	;2aed8
 	dc.w	$0020	;2aeda
 	dc.w	$0010	;2aedc
+lb_2aede:
 	dc.w	$030c	;2aede
 	dc.w	$0000	;2aee0
 	dc.w	$0000	;2aee2
@@ -81219,6 +81232,7 @@ lb_20240:
 	dc.w	$0000	;2aefa
 	dc.w	$0000	;2aefc
 	dc.w	$0010	;2aefe
+lb_2af00:
 	dc.w	$0100	;2af00
 	dc.w	$0000	;2af02
 	dc.w	$0000	;2af04
@@ -81240,393 +81254,202 @@ lb_20240:
 	dc.w	$0380	;2af24
 	dc.w	$0050	;2af26
 	dc.w	$03e0	;2af28
+lb_2af2a:
 	dc.w	$00c1	;2af2a
-	dc.w	$0002	;2af2c
-	dc.w	$b230	;2af2e
-	dc.w	$0002	;2af30
-	dc.w	$b256	;2af32
-	dc.w	$0002	;2af34
-	dc.w	$b280	;2af36
-	dc.w	$0002	;2af38
-	dc.w	$b2aa	;2af3a
-	dc.w	$0002	;2af3c
-	dc.w	$b2d0	;2af3e
-	dc.w	$0002	;2af40
-	dc.w	$b2f6	;2af42
-	dc.w	$0002	;2af44
-	dc.w	$b31c	;2af46
-	dc.w	$0002	;2af48
-	dc.w	$b342	;2af4a
-	dc.w	$0002	;2af4c
-	dc.w	$b368	;2af4e
-	dc.w	$0002	;2af50
-	dc.w	$b38e	;2af52
-	dc.w	$0002	;2af54
-	dc.w	$b3b4	;2af56
-	dc.w	$0002	;2af58
-	dc.w	$b3d6	;2af5a
-	dc.w	$0002	;2af5c
-	dc.w	$b404	;2af5e
-	dc.w	$0002	;2af60
-	dc.w	$b42a	;2af62
-	dc.w	$0002	;2af64
-	dc.w	$b450	;2af66
-	dc.w	$0002	;2af68
-	dc.w	$b476	;2af6a
-	dc.w	$0002	;2af6c
-	dc.w	$b49c	;2af6e
-	dc.w	$0002	;2af70
-	dc.w	$b4c2	;2af72
-	dc.w	$0002	;2af74
-	dc.w	$b4e4	;2af76
-	dc.w	$0002	;2af78
-	dc.w	$b50a	;2af7a
-	dc.w	$0002	;2af7c
-	dc.w	$b530	;2af7e
-	dc.w	$0002	;2af80
-	dc.w	$b55a	;2af82
-	dc.w	$0002	;2af84
-	dc.w	$b584	;2af86
-	dc.w	$0002	;2af88
-	dc.w	$b5ae	;2af8a
-	dc.w	$0002	;2af8c
-	dc.w	$b5d8	;2af8e
-	dc.w	$0002	;2af90
-	dc.w	$b602	;2af92
-	dc.w	$0002	;2af94
-	dc.w	$b628	;2af96
-	dc.w	$0002	;2af98
-	dc.w	$b652	;2af9a
-	dc.w	$0002	;2af9c
-	dc.w	$b678	;2af9e
-	dc.w	$0002	;2afa0
-	dc.w	$b69e	;2afa2
-	dc.w	$0002	;2afa4
-	dc.w	$b6c4	;2afa6
-	dc.w	$0002	;2afa8
-	dc.w	$b6ea	;2afaa
-	dc.w	$0002	;2afac
-	dc.w	$b710	;2afae
-	dc.w	$0002	;2afb0
-	dc.w	$b736	;2afb2
-	dc.w	$0002	;2afb4
-	dc.w	$b75c	;2afb6
-	dc.w	$0002	;2afb8
-	dc.w	$b782	;2afba
-	dc.w	$0002	;2afbc
-	dc.w	$b7a4	;2afbe
-	dc.w	$0002	;2afc0
-	dc.w	$b7ca	;2afc2
-	dc.w	$0002	;2afc4
-	dc.w	$b7f0	;2afc6
-	dc.w	$0002	;2afc8
-	dc.w	$b812	;2afca
-	dc.w	$0002	;2afcc
-	dc.w	$b838	;2afce
-	dc.w	$0002	;2afd0
-	dc.w	$b85e	;2afd2
-	dc.w	$0002	;2afd4
-	dc.w	$b884	;2afd6
-	dc.w	$0002	;2afd8
-	dc.w	$b8aa	;2afda
-	dc.w	$0002	;2afdc
-	dc.w	$b8d0	;2afde
-	dc.w	$0002	;2afe0
-	dc.w	$b8f6	;2afe2
-	dc.w	$0002	;2afe4
-	dc.w	$b91c	;2afe6
-	dc.w	$0002	;2afe8
-	dc.w	$b942	;2afea
-	dc.w	$0002	;2afec
-	dc.w	$b968	;2afee
-	dc.w	$0002	;2aff0
-	dc.w	$b992	;2aff2
-	dc.w	$0002	;2aff4
-	dc.w	$b9b8	;2aff6
-	dc.w	$0002	;2aff8
-	dc.w	$b9de	;2affa
-	dc.w	$0002	;2affc
-	dc.w	$ba08	;2affe
-	dc.w	$0002	;2b000
-	dc.w	$ba2e	;2b002
-	dc.w	$0002	;2b004
-	dc.w	$ba54	;2b006
-	dc.w	$0002	;2b008
-	dc.w	$ba7a	;2b00a
-	dc.w	$0002	;2b00c
-	dc.w	$baa0	;2b00e
-	dc.w	$0002	;2b010
-	dc.w	$bac6	;2b012
-	dc.w	$0002	;2b014
-	dc.w	$baec	;2b016
-	dc.w	$0002	;2b018
-	dc.w	$bb12	;2b01a
-	dc.w	$0002	;2b01c
-	dc.w	$bb38	;2b01e
-	dc.w	$0002	;2b020
-	dc.w	$bb5e	;2b022
-	dc.w	$0002	;2b024
-	dc.w	$bb84	;2b026
-	dc.w	$0002	;2b028
-	dc.w	$bbaa	;2b02a
-	dc.w	$0002	;2b02c
-	dc.w	$bbd0	;2b02e
-	dc.w	$0002	;2b030
-	dc.w	$bbf6	;2b032
-	dc.w	$0002	;2b034
-	dc.w	$bc1c	;2b036
-	dc.w	$0002	;2b038
-	dc.w	$bc42	;2b03a
-	dc.w	$0002	;2b03c
-	dc.w	$bc68	;2b03e
-	dc.w	$0002	;2b040
-	dc.w	$bc8e	;2b042
-	dc.w	$0002	;2b044
-	dc.w	$bcb4	;2b046
-	dc.w	$0002	;2b048
-	dc.w	$bcda	;2b04a
-	dc.w	$0002	;2b04c
-	dc.w	$bd00	;2b04e
-	dc.w	$0002	;2b050
-	dc.w	$bd26	;2b052
-	dc.w	$0002	;2b054
-	dc.w	$bd4c	;2b056
-	dc.w	$0002	;2b058
-	dc.w	$bd72	;2b05a
-	dc.w	$0002	;2b05c
-	dc.w	$bd98	;2b05e
-	dc.w	$0002	;2b060
-	dc.w	$bdbe	;2b062
-	dc.w	$0002	;2b064
-	dc.w	$bde4	;2b066
-	dc.w	$0002	;2b068
-	dc.w	$be0a	;2b06a
-	dc.w	$0002	;2b06c
-	dc.w	$be2c	;2b06e
-	dc.w	$0002	;2b070
-	dc.w	$be52	;2b072
-	dc.w	$0002	;2b074
-	dc.w	$be78	;2b076
-	dc.w	$0002	;2b078
-	dc.w	$be9e	;2b07a
-	dc.w	$0002	;2b07c
-	dc.w	$bec4	;2b07e
-	dc.w	$0002	;2b080
-	dc.w	$beea	;2b082
-	dc.w	$0002	;2b084
-	dc.w	$bf0c	;2b086
-	dc.w	$0002	;2b088
-	dc.w	$bf36	;2b08a
-	dc.w	$0002	;2b08c
-	dc.w	$bf5c	;2b08e
-	dc.w	$0002	;2b090
-	dc.w	$bf82	;2b092
-	dc.w	$0002	;2b094
-	dc.w	$bfa8	;2b096
-	dc.w	$0002	;2b098
-	dc.w	$bfca	;2b09a
-	dc.w	$0002	;2b09c
-	dc.w	$bfec	;2b09e
-	dc.w	$0002	;2b0a0
-	dc.w	$c012	;2b0a2
-	dc.w	$0002	;2b0a4
-	dc.w	$c034	;2b0a6
-	dc.w	$0002	;2b0a8
-	dc.w	$c05a	;2b0aa
-	dc.w	$0002	;2b0ac
-	dc.w	$c080	;2b0ae
-	dc.w	$0002	;2b0b0
-	dc.w	$c0aa	;2b0b2
-	dc.w	$0002	;2b0b4
-	dc.w	$c0cc	;2b0b6
-	dc.w	$0002	;2b0b8
-	dc.w	$c0ee	;2b0ba
-	dc.w	$0002	;2b0bc
-	dc.w	$c110	;2b0be
-	dc.w	$0002	;2b0c0
-	dc.w	$c136	;2b0c2
-	dc.w	$0002	;2b0c4
-	dc.w	$c15c	;2b0c6
-	dc.w	$0002	;2b0c8
-	dc.w	$c182	;2b0ca
-	dc.w	$0002	;2b0cc
-	dc.w	$c1ac	;2b0ce
-	dc.w	$0002	;2b0d0
-	dc.w	$c1d2	;2b0d2
-	dc.w	$0002	;2b0d4
-	dc.w	$c1f8	;2b0d6
-	dc.w	$0002	;2b0d8
-	dc.w	$c21e	;2b0da
-	dc.w	$0002	;2b0dc
-	dc.w	$c244	;2b0de
-	dc.w	$0002	;2b0e0
-	dc.w	$c26a	;2b0e2
-	dc.w	$0002	;2b0e4
-	dc.w	$c290	;2b0e6
-	dc.w	$0002	;2b0e8
-	dc.w	$c2b6	;2b0ea
-	dc.w	$0002	;2b0ec
-	dc.w	$c2d8	;2b0ee
-	dc.w	$0002	;2b0f0
-	dc.w	$c2fe	;2b0f2
-	dc.w	$0002	;2b0f4
-	dc.w	$c320	;2b0f6
-	dc.w	$0002	;2b0f8
-	dc.w	$c342	;2b0fa
-	dc.w	$0002	;2b0fc
-	dc.w	$c368	;2b0fe
-	dc.w	$0002	;2b100
-	dc.w	$c38e	;2b102
-	dc.w	$0002	;2b104
-	dc.w	$c3b4	;2b106
-	dc.w	$0002	;2b108
-	dc.w	$c3da	;2b10a
-	dc.w	$0002	;2b10c
-	dc.w	$c400	;2b10e
-	dc.w	$0002	;2b110
-	dc.w	$c426	;2b112
-	dc.w	$0002	;2b114
-	dc.w	$c44c	;2b116
-	dc.w	$0002	;2b118
-	dc.w	$c472	;2b11a
-	dc.w	$0002	;2b11c
-	dc.w	$c498	;2b11e
-	dc.w	$0002	;2b120
-	dc.w	$c4be	;2b122
-	dc.w	$0002	;2b124
-	dc.w	$c4e4	;2b126
-	dc.w	$0002	;2b128
-	dc.w	$c50a	;2b12a
-	dc.w	$0002	;2b12c
-	dc.w	$c530	;2b12e
-	dc.w	$0002	;2b130
-	dc.w	$c556	;2b132
-	dc.w	$0002	;2b134
-	dc.w	$c57c	;2b136
-	dc.w	$0002	;2b138
-	dc.w	$c5a2	;2b13a
-	dc.w	$0002	;2b13c
-	dc.w	$c5c4	;2b13e
-	dc.w	$0002	;2b140
-	dc.w	$c5ea	;2b142
-	dc.w	$0002	;2b144
-	dc.w	$c610	;2b146
-	dc.w	$0002	;2b148
-	dc.w	$c636	;2b14a
-	dc.w	$0002	;2b14c
-	dc.w	$c65c	;2b14e
-	dc.w	$0002	;2b150
-	dc.w	$c682	;2b152
-	dc.w	$0002	;2b154
-	dc.w	$c6ac	;2b156
-	dc.w	$0002	;2b158
-	dc.w	$c6d2	;2b15a
-	dc.w	$0002	;2b15c
-	dc.w	$c6f4	;2b15e
-	dc.w	$0002	;2b160
-	dc.w	$c71e	;2b162
-	dc.w	$0002	;2b164
-	dc.w	$c744	;2b166
-	dc.w	$0002	;2b168
-	dc.w	$c766	;2b16a
-	dc.w	$0002	;2b16c
-	dc.w	$c78c	;2b16e
-	dc.w	$0002	;2b170
-	dc.w	$c7b2	;2b172
-	dc.w	$0002	;2b174
-	dc.w	$c7d8	;2b176
-	dc.w	$0002	;2b178
-	dc.w	$c7fe	;2b17a
-	dc.w	$0002	;2b17c
-	dc.w	$c824	;2b17e
-	dc.w	$0002	;2b180
-	dc.w	$c84a	;2b182
-	dc.w	$0002	;2b184
-	dc.w	$c870	;2b186
-	dc.w	$0002	;2b188
-	dc.w	$c896	;2b18a
-	dc.w	$0002	;2b18c
-	dc.w	$c8c4	;2b18e
-	dc.w	$0002	;2b190
-	dc.w	$c8e6	;2b192
-	dc.w	$0002	;2b194
-	dc.w	$c90c	;2b196
-	dc.w	$0002	;2b198
-	dc.w	$c932	;2b19a
-	dc.w	$0002	;2b19c
-	dc.w	$c958	;2b19e
-	dc.w	$0002	;2b1a0
-	dc.w	$c97a	;2b1a2
-	dc.w	$0002	;2b1a4
-	dc.w	$c99c	;2b1a6
-	dc.w	$0002	;2b1a8
-	dc.w	$c9c2	;2b1aa
-	dc.w	$0002	;2b1ac
-	dc.w	$c9e8	;2b1ae
-	dc.w	$0002	;2b1b0
-	dc.w	$ca12	;2b1b2
-	dc.w	$0002	;2b1b4
-	dc.w	$ca34	;2b1b6
-	dc.w	$0002	;2b1b8
-	dc.w	$ca5a	;2b1ba
-	dc.w	$0002	;2b1bc
-	dc.w	$ca80	;2b1be
-	dc.w	$0002	;2b1c0
-	dc.w	$caa6	;2b1c2
-	dc.w	$0002	;2b1c4
-	dc.w	$cacc	;2b1c6
-	dc.w	$0002	;2b1c8
-	dc.w	$caee	;2b1ca
-	dc.w	$0002	;2b1cc
-	dc.w	$cb14	;2b1ce
-	dc.w	$0002	;2b1d0
-	dc.w	$cb3a	;2b1d2
-	dc.w	$0002	;2b1d4
-	dc.w	$cb60	;2b1d6
-	dc.w	$0002	;2b1d8
-	dc.w	$cb86	;2b1da
-	dc.w	$0002	;2b1dc
-	dc.w	$cbac	;2b1de
-	dc.w	$0002	;2b1e0
-	dc.w	$cbd2	;2b1e2
-	dc.w	$0002	;2b1e4
-	dc.w	$cbf8	;2b1e6
-	dc.w	$0002	;2b1e8
-	dc.w	$cc22	;2b1ea
-	dc.w	$0002	;2b1ec
-	dc.w	$cc44	;2b1ee
-	dc.w	$0002	;2b1f0
-	dc.w	$cc6a	;2b1f2
-	dc.w	$0002	;2b1f4
-	dc.w	$cc90	;2b1f6
-	dc.w	$0002	;2b1f8
-	dc.w	$ccb6	;2b1fa
-	dc.w	$0002	;2b1fc
-	dc.w	$ccd8	;2b1fe
-	dc.w	$0002	;2b200
-	dc.w	$ccfe	;2b202
-	dc.w	$0002	;2b204
-	dc.w	$cd24	;2b206
-	dc.w	$0002	;2b208
-	dc.w	$cd4a	;2b20a
-	dc.w	$0002	;2b20c
-	dc.w	$cd70	;2b20e
-	dc.w	$0002	;2b210
-	dc.w	$cd96	;2b212
-	dc.w	$0002	;2b214
-	dc.w	$cdb8	;2b216
-	dc.w	$0002	;2b218
-	dc.w	$cdde	;2b21a
-	dc.w	$0002	;2b21c
-	dc.w	$ce04	;2b21e
-	dc.w	$0002	;2b220
-	dc.w	$ce26	;2b222
-	dc.w	$0002	;2b224
-	dc.w	$ce4c	;2b226
-	dc.w	$0002	;2b228
-	dc.w	$ce72	;2b22a
-	dc.w	$0002	;2b22c
-	dc.w	$ce98	;2b22e
+	dc.l	lb_2b230	;2af2c
+	dc.l	lb_2b256	;2af30
+	dc.l	lb_2b280	;2af34
+	dc.l	lb_2b2aa	;2af38
+	dc.l	lb_2b2d0	;2af3c
+	dc.l	lb_2b2f6	;2af40
+	dc.l	lb_2b31c	;2af44
+	dc.l	lb_2b342	;2af48
+	dc.l	lb_2b368	;2af4c
+	dc.l	lb_2b38e	;2af50
+	dc.l	lb_2b3b4	;2af54
+	dc.l	lb_2b3d6	;2af58
+	dc.l	lb_2b404	;2af5c
+	dc.l	lb_2b42a	;2af60
+	dc.l	lb_2b450	;2af64
+	dc.l	lb_2b476	;2af68
+	dc.l	lb_2b49c	;2af6c
+	dc.l	lb_2b4c2	;2af70
+	dc.l	lb_2b4e4	;2af74
+	dc.l	lb_2b50a	;2af78
+	dc.l	lb_2b530	;2af7c
+	dc.l	lb_2b55a	;2af80
+	dc.l	lb_2b584	;2af84
+	dc.l	lb_2b5ae	;2af88
+	dc.l	lb_2b5d8	;2af8c
+	dc.l	lb_2b602	;2af90
+	dc.l	lb_2b628	;2af94
+	dc.l	lb_2b652	;2af98
+	dc.l	lb_2b678	;2af9c
+	dc.l	lb_2b69e	;2afa0
+	dc.l	lb_2b6c4	;2afa4
+	dc.l	lb_2b6ea	;2afa8
+	dc.l	lb_2b710	;2afac
+	dc.l	lb_2b736	;2afb0
+	dc.l	lb_2b75c	;2afb4
+	dc.l	lb_2b782	;2afb8
+	dc.l	lb_2b7a4	;2afbc
+	dc.l	lb_2b7ca	;2afc0
+	dc.l	lb_2b7f0	;2afc4
+	dc.l	lb_2b812	;2afc8
+	dc.l	lb_2b838	;2afcc
+	dc.l	lb_2b85e	;2afd0
+	dc.l	lb_2b884	;2afd4
+	dc.l	lb_2b8aa	;2afd8
+	dc.l	lb_2b8d0	;2afdc
+	dc.l	lb_2b8f6	;2afe0
+	dc.l	lb_2b91c	;2afe4
+	dc.l	lb_2b942	;2afe8
+	dc.l	lb_2b968	;2afec
+	dc.l	lb_2b992	;2aff0
+	dc.l	lb_2b9b8	;2aff4
+	dc.l	lb_2b9de	;2aff8
+	dc.l	lb_2ba08	;2affc
+	dc.l	lb_2ba2e	;2b000
+	dc.l	lb_2ba54	;2b004
+	dc.l	lb_2ba7a	;2b008
+	dc.l	lb_2baa0	;2b00c
+	dc.l	lb_2bac6	;2b010
+	dc.l	lb_2baec	;2b014
+	dc.l	lb_2bb12	;2b018
+	dc.l	lb_2bb38	;2b01c
+	dc.l	lb_2bb5e	;2b020
+	dc.l	lb_2bb84	;2b024
+	dc.l	lb_2bbaa	;2b028
+	dc.l	lb_2bbd0	;2b02c
+	dc.l	lb_2bbf6	;2b030
+	dc.l	lb_2bc1c	;2b034
+	dc.l	lb_2bc42	;2b038
+	dc.l	lb_2bc68	;2b03c
+	dc.l	lb_2bc8e	;2b040
+	dc.l	lb_2bcb4	;2b044
+	dc.l	lb_2bcda	;2b048
+	dc.l	lb_2bd00	;2b04c
+	dc.l	lb_2bd26	;2b050
+	dc.l	lb_2bd4c	;2b054
+	dc.l	lb_2bd72	;2b058
+	dc.l	lb_2bd98	;2b05c
+	dc.l	lb_2bdbe	;2b060
+	dc.l	lb_2bde4	;2b064
+	dc.l	lb_2be0a	;2b068
+	dc.l	lb_2be2c	;2b06c
+	dc.l	lb_2be52	;2b070
+	dc.l	lb_2be78	;2b074
+	dc.l	lb_2be9e	;2b078
+	dc.l	lb_2bec4	;2b07c
+	dc.l	lb_2beea	;2b080
+	dc.l	lb_2bf0c	;2b084
+	dc.l	lb_2bf36	;2b088
+	dc.l	lb_2bf5c	;2b08c
+	dc.l	lb_2bf82	;2b090
+	dc.l	lb_2bfa8	;2b094
+	dc.l	lb_2bfca	;2b098
+	dc.l	lb_2bfec	;2b09c
+	dc.l	lb_2c012	;2b0a0
+	dc.l	lb_2c034	;2b0a4
+	dc.l	lb_2c05a	;2b0a8
+	dc.l	lb_2c080	;2b0ac
+	dc.l	lb_2c0aa	;2b0b0
+	dc.l	lb_2c0cc	;2b0b4
+	dc.l	lb_2c0ee	;2b0b8
+	dc.l	lb_2c110	;2b0bc
+	dc.l	lb_2c136	;2b0c0
+	dc.l	lb_2c15c	;2b0c4
+	dc.l	lb_2c182	;2b0c8
+	dc.l	lb_2c1ac	;2b0cc
+	dc.l	lb_2c1d2	;2b0d0
+	dc.l	lb_2c1f8	;2b0d4
+	dc.l	lb_2c21e	;2b0d8
+	dc.l	lb_2c244	;2b0dc
+	dc.l	lb_2c26a	;2b0e0
+	dc.l	lb_2c290	;2b0e4
+	dc.l	lb_2c2b6	;2b0e8
+	dc.l	lb_2c2d8	;2b0ec
+	dc.l	lb_2c2fe	;2b0f0
+	dc.l	lb_2c320	;2b0f4
+	dc.l	lb_2c342	;2b0f8
+	dc.l	lb_2c368	;2b0fc
+	dc.l	lb_2c38e	;2b100
+	dc.l	lb_2c3b4	;2b104
+	dc.l	lb_2c3da	;2b108
+	dc.l	lb_2c400	;2b10c
+	dc.l	lb_2c426	;2b110
+	dc.l	lb_2c44c	;2b114
+	dc.l	lb_2c472	;2b118
+	dc.l	lb_2c498	;2b11c
+	dc.l	lb_2c4be	;2b120
+	dc.l	lb_2c4e4	;2b124
+	dc.l	lb_2c50a	;2b128
+	dc.l	lb_2c530	;2b12c
+	dc.l	lb_2c556	;2b130
+	dc.l	lb_2c57c	;2b134
+	dc.l	lb_2c5a2	;2b138
+	dc.l	lb_2c5c4	;2b13c
+	dc.l	lb_2c5ea	;2b140
+	dc.l	lb_2c610	;2b144
+	dc.l	lb_2c636	;2b148
+	dc.l	lb_2c65c	;2b14c
+	dc.l	lb_2c682	;2b150
+	dc.l	lb_2c6ac	;2b154
+	dc.l	lb_2c6d2	;2b158
+	dc.l	lb_2c6f4	;2b15c
+	dc.l	lb_2c71e	;2b160
+	dc.l	lb_2c744	;2b164
+	dc.l	lb_2c766	;2b168
+	dc.l	lb_2c78c	;2b16c
+	dc.l	lb_2c7b2	;2b170
+	dc.l	lb_2c7d8	;2b174
+	dc.l	lb_2c7fe	;2b178
+	dc.l	lb_2c824	;2b17c
+	dc.l	lb_2c84a	;2b180
+	dc.l	lb_2c870	;2b184
+	dc.l	lb_2c896	;2b188
+	dc.l	lb_2c8c4	;2b18c
+	dc.l	lb_2c8e6	;2b190
+	dc.l	lb_2c90c	;2b194
+	dc.l	lb_2c932	;2b198
+	dc.l	lb_2c958	;2b19c
+	dc.l	lb_2c97a	;2b1a0
+	dc.l	lb_2c99c	;2b1a4
+	dc.l	lb_2c9c2	;2b1a8
+	dc.l	lb_2c9e8	;2b1ac
+	dc.l	lb_2ca12	;2b1b0
+	dc.l	lb_2ca34	;2b1b4
+	dc.l	lb_2ca5a	;2b1b8
+	dc.l	lb_2ca80	;2b1bc
+	dc.l	lb_2caa6	;2b1c0
+	dc.l	lb_2cacc	;2b1c4
+	dc.l	lb_2caee	;2b1c8
+	dc.l	lb_2cb14	;2b1cc
+	dc.l	lb_2cb3a	;2b1d0
+	dc.l	lb_2cb60	;2b1d4
+	dc.l	lb_2cb86	;2b1d8
+	dc.l	lb_2cbac	;2b1dc
+	dc.l	lb_2cbd2	;2b1e0
+	dc.l	lb_2cbf8	;2b1e4
+	dc.l	lb_2cc22	;2b1e8
+	dc.l	lb_2cc44	;2b1ec
+	dc.l	lb_2cc6a	;2b1f0
+	dc.l	lb_2cc90	;2b1f4
+	dc.l	lb_2ccb6	;2b1f8
+	dc.l	lb_2ccd8	;2b1fc
+	dc.l	lb_2ccfe	;2b200
+	dc.l	lb_2cd24	;2b204
+	dc.l	lb_2cd4a	;2b208
+	dc.l	lb_2cd70	;2b20c
+	dc.l	lb_2cd96	;2b210
+	dc.l	lb_2cdb8	;2b214
+	dc.l	lb_2cdde	;2b218
+	dc.l	lb_2ce04	;2b21c
+	dc.l	lb_2ce26	;2b220
+	dc.l	lb_2ce4c	;2b224
+	dc.l	lb_2ce72	;2b228
+	dc.l	lb_2ce98	;2b22c
+lb_2b230:
 	dc.w	$0308	;2b230
 	dc.w	$0000	;2b232
 	dc.w	$0000	;2b234
@@ -81646,6 +81469,7 @@ lb_20240:
 	dc.w	$0660	;2b250
 	dc.w	$0080	;2b252
 	dc.w	$0660	;2b254
+lb_2b256:
 	dc.w	$0308	;2b256
 	dc.w	$0000	;2b258
 	dc.w	$0000	;2b25a
@@ -81667,6 +81491,7 @@ lb_20240:
 	dc.w	$0660	;2b27a
 	dc.w	$00c0	;2b27c
 	dc.w	$0630	;2b27e
+lb_2b280:
 	dc.w	$0901	;2b280
 	dc.w	$0000	;2b282
 	dc.w	$0000	;2b284
@@ -81688,6 +81513,7 @@ lb_20240:
 	dc.w	$0630	;2b2a4
 	dc.w	$0068	;2b2a6
 	dc.w	$0618	;2b2a8
+lb_2b2aa:
 	dc.w	$0308	;2b2aa
 	dc.w	$0000	;2b2ac
 	dc.w	$0000	;2b2ae
@@ -81707,6 +81533,7 @@ lb_20240:
 	dc.w	$0660	;2b2ca
 	dc.w	$0000	;2b2cc
 	dc.w	$0660	;2b2ce
+lb_2b2d0:
 	dc.w	$0101	;2b2d0
 	dc.w	$0000	;2b2d2
 	dc.w	$0000	;2b2d4
@@ -81726,6 +81553,7 @@ lb_20240:
 	dc.w	$0608	;2b2f0
 	dc.w	$00d8	;2b2f2
 	dc.w	$0618	;2b2f4
+lb_2b2f6:
 	dc.w	$0101	;2b2f6
 	dc.w	$0000	;2b2f8
 	dc.w	$0000	;2b2fa
@@ -81745,6 +81573,7 @@ lb_20240:
 	dc.w	$0618	;2b316
 	dc.w	$0058	;2b318
 	dc.w	$0608	;2b31a
+lb_2b31c:
 	dc.w	$0101	;2b31c
 	dc.w	$e907	;2b31e
 	dc.w	$16f9	;2b320
@@ -81764,6 +81593,7 @@ lb_20240:
 	dc.w	$0608	;2b33c
 	dc.w	$00c0	;2b33e
 	dc.w	$05e0	;2b340
+lb_2b342:
 	dc.w	$0101	;2b342
 	dc.w	$16f9	;2b344
 	dc.w	$16f9	;2b346
@@ -81783,6 +81613,7 @@ lb_20240:
 	dc.w	$0608	;2b362
 	dc.w	$0040	;2b364
 	dc.w	$05f0	;2b366
+lb_2b368:
 	dc.w	$0701	;2b368
 	dc.w	$124b	;2b36a
 	dc.w	$edb5	;2b36c
@@ -81802,6 +81633,7 @@ lb_20240:
 	dc.w	$05c0	;2b388
 	dc.w	$0100	;2b38a
 	dc.w	$05f0	;2b38c
+lb_2b38e:
 	dc.w	$0701	;2b38e
 	dc.w	$edb5	;2b390
 	dc.w	$edb5	;2b392
@@ -81821,6 +81653,7 @@ lb_20240:
 	dc.w	$05f0	;2b3ae
 	dc.w	$0010	;2b3b0
 	dc.w	$05c0	;2b3b2
+lb_2b3b4:
 	dc.w	$0100	;2b3b4
 	dc.w	$0000	;2b3b6
 	dc.w	$0000	;2b3b8
@@ -81838,6 +81671,7 @@ lb_20240:
 	dc.w	$05b0	;2b3d0
 	dc.w	$0010	;2b3d2
 	dc.w	$05c0	;2b3d4
+lb_2b3d6:
 	dc.w	$030c	;2b3d6
 	dc.w	$0000	;2b3d8
 	dc.w	$d2bf	;2b3da
@@ -81861,6 +81695,7 @@ lb_20240:
 	dc.w	$05e0	;2b3fe
 	dc.w	$0038	;2b400
 	dc.w	$0598	;2b402
+lb_2b404:
 	dc.w	$0101	;2b404
 	dc.w	$dbdf	;2b406
 	dc.w	$2421	;2b408
@@ -81880,6 +81715,7 @@ lb_20240:
 	dc.w	$05c0	;2b424
 	dc.w	$0108	;2b426
 	dc.w	$0598	;2b428
+lb_2b42a:
 	dc.w	$0101	;2b42a
 	dc.w	$0000	;2b42c
 	dc.w	$0000	;2b42e
@@ -81899,6 +81735,7 @@ lb_20240:
 	dc.w	$05b0	;2b44a
 	dc.w	$0150	;2b44c
 	dc.w	$05c0	;2b44e
+lb_2b450:
 	dc.w	$0101	;2b450
 	dc.w	$2421	;2b452
 	dc.w	$2421	;2b454
@@ -81918,6 +81755,7 @@ lb_20240:
 	dc.w	$05b0	;2b470
 	dc.w	$0000	;2b472
 	dc.w	$05b0	;2b474
+lb_2b476:
 	dc.w	$0109	;2b476
 	dc.w	$0000	;2b478
 	dc.w	$0000	;2b47a
@@ -81937,6 +81775,7 @@ lb_20240:
 	dc.w	$0570	;2b496
 	dc.w	$0150	;2b498
 	dc.w	$05b0	;2b49a
+lb_2b49c:
 	dc.w	$0101	;2b49c
 	dc.w	$0000	;2b49e
 	dc.w	$0000	;2b4a0
@@ -81956,6 +81795,7 @@ lb_20240:
 	dc.w	$0578	;2b4bc
 	dc.w	$0000	;2b4be
 	dc.w	$05b0	;2b4c0
+lb_2b4c2:
 	dc.w	$0109	;2b4c2
 	dc.w	$0000	;2b4c4
 	dc.w	$0000	;2b4c6
@@ -81973,6 +81813,7 @@ lb_20240:
 	dc.w	$0588	;2b4de
 	dc.w	$0000	;2b4e0
 	dc.w	$05a0	;2b4e2
+lb_2b4e4:
 	dc.w	$0701	;2b4e4
 	dc.w	$e907	;2b4e6
 	dc.w	$16f9	;2b4e8
@@ -81992,6 +81833,7 @@ lb_20240:
 	dc.w	$0570	;2b504
 	dc.w	$0128	;2b506
 	dc.w	$0588	;2b508
+lb_2b50a:
 	dc.w	$0701	;2b50a
 	dc.w	$16f9	;2b50c
 	dc.w	$16f9	;2b50e
@@ -82011,6 +81853,7 @@ lb_20240:
 	dc.w	$0588	;2b52a
 	dc.w	$0000	;2b52c
 	dc.w	$0570	;2b52e
+lb_2b530:
 	dc.w	$030c	;2b530
 	dc.w	$0000	;2b532
 	dc.w	$0000	;2b534
@@ -82032,6 +81875,7 @@ lb_20240:
 	dc.w	$0578	;2b554
 	dc.w	$00c8	;2b556
 	dc.w	$0578	;2b558
+lb_2b55a:
 	dc.w	$030c	;2b55a
 	dc.w	$0000	;2b55c
 	dc.w	$0000	;2b55e
@@ -82053,6 +81897,7 @@ lb_20240:
 	dc.w	$0578	;2b57e
 	dc.w	$0038	;2b580
 	dc.w	$0578	;2b582
+lb_2b584:
 	dc.w	$0308	;2b584
 	dc.w	$0000	;2b586
 	dc.w	$0000	;2b588
@@ -82074,6 +81919,7 @@ lb_20240:
 	dc.w	$0548	;2b5a8
 	dc.w	$00d8	;2b5aa
 	dc.w	$0568	;2b5ac
+lb_2b5ae:
 	dc.w	$0308	;2b5ae
 	dc.w	$0000	;2b5b0
 	dc.w	$0000	;2b5b2
@@ -82095,6 +81941,7 @@ lb_20240:
 	dc.w	$0578	;2b5d2
 	dc.w	$0068	;2b5d4
 	dc.w	$0568	;2b5d6
+lb_2b5d8:
 	dc.w	$0308	;2b5d8
 	dc.w	$0000	;2b5da
 	dc.w	$0000	;2b5dc
@@ -82116,6 +81963,7 @@ lb_20240:
 	dc.w	$0548	;2b5fc
 	dc.w	$0068	;2b5fe
 	dc.w	$0568	;2b600
+lb_2b602:
 	dc.w	$0100	;2b602
 	dc.w	$0000	;2b604
 	dc.w	$0000	;2b606
@@ -82135,6 +81983,7 @@ lb_20240:
 	dc.w	$0558	;2b622
 	dc.w	$0000	;2b624
 	dc.w	$0570	;2b626
+lb_2b628:
 	dc.w	$0100	;2b628
 	dc.w	$0000	;2b62a
 	dc.w	$0000	;2b62c
@@ -82156,6 +82005,7 @@ lb_20240:
 	dc.w	$0570	;2b64c
 	dc.w	$0128	;2b64e
 	dc.w	$0558	;2b650
+lb_2b652:
 	dc.w	$0100	;2b652
 	dc.w	$e52a	;2b654
 	dc.w	$1ad6	;2b656
@@ -82175,6 +82025,7 @@ lb_20240:
 	dc.w	$0530	;2b672
 	dc.w	$0000	;2b674
 	dc.w	$0500	;2b676
+lb_2b678:
 	dc.w	$0100	;2b678
 	dc.w	$1ad6	;2b67a
 	dc.w	$1ad6	;2b67c
@@ -82194,6 +82045,7 @@ lb_20240:
 	dc.w	$0520	;2b698
 	dc.w	$0128	;2b69a
 	dc.w	$0548	;2b69c
+lb_2b69e:
 	dc.w	$0100	;2b69e
 	dc.w	$0000	;2b6a0
 	dc.w	$0000	;2b6a2
@@ -82213,6 +82065,7 @@ lb_20240:
 	dc.w	$0500	;2b6be
 	dc.w	$0000	;2b6c0
 	dc.w	$04f0	;2b6c2
+lb_2b6c4:
 	dc.w	$0100	;2b6c4
 	dc.w	$0000	;2b6c6
 	dc.w	$0000	;2b6c8
@@ -82232,6 +82085,7 @@ lb_20240:
 	dc.w	$04f0	;2b6e4
 	dc.w	$00f8	;2b6e6
 	dc.w	$0548	;2b6e8
+lb_2b6ea:
 	dc.w	$0100	;2b6ea
 	dc.w	$0000	;2b6ec
 	dc.w	$0000	;2b6ee
@@ -82251,6 +82105,7 @@ lb_20240:
 	dc.w	$0548	;2b70a
 	dc.w	$00a0	;2b70c
 	dc.w	$0530	;2b70e
+lb_2b710:
 	dc.w	$0100	;2b710
 	dc.w	$0000	;2b712
 	dc.w	$0000	;2b714
@@ -82270,6 +82125,7 @@ lb_20240:
 	dc.w	$0548	;2b730
 	dc.w	$0028	;2b732
 	dc.w	$04e8	;2b734
+lb_2b736:
 	dc.w	$0100	;2b736
 	dc.w	$e52a	;2b738
 	dc.w	$1ad6	;2b73a
@@ -82289,6 +82145,7 @@ lb_20240:
 	dc.w	$0540	;2b756
 	dc.w	$0000	;2b758
 	dc.w	$04f0	;2b75a
+lb_2b75c:
 	dc.w	$0108	;2b75c
 	dc.w	$1ad6	;2b75e
 	dc.w	$1ad6	;2b760
@@ -82308,6 +82165,7 @@ lb_20240:
 	dc.w	$04e0	;2b77c
 	dc.w	$00f0	;2b77e
 	dc.w	$0540	;2b780
+lb_2b782:
 	dc.w	$0101	;2b782
 	dc.w	$0000	;2b784
 	dc.w	$28f8	;2b786
@@ -82325,6 +82183,7 @@ lb_20240:
 	dc.w	$04e8	;2b79e
 	dc.w	$00a0	;2b7a0
 	dc.w	$0500	;2b7a2
+lb_2b7a4:
 	dc.w	$0100	;2b7a4
 	dc.w	$0000	;2b7a6
 	dc.w	$0000	;2b7a8
@@ -82344,6 +82203,7 @@ lb_20240:
 	dc.w	$0518	;2b7c4
 	dc.w	$00a0	;2b7c6
 	dc.w	$0530	;2b7c8
+lb_2b7ca:
 	dc.w	$0100	;2b7ca
 	dc.w	$0000	;2b7cc
 	dc.w	$0000	;2b7ce
@@ -82363,6 +82223,7 @@ lb_20240:
 	dc.w	$04b8	;2b7ea
 	dc.w	$00b8	;2b7ec
 	dc.w	$0518	;2b7ee
+lb_2b7f0:
 	dc.w	$0101	;2b7f0
 	dc.w	$0000	;2b7f2
 	dc.w	$0000	;2b7f4
@@ -82380,6 +82241,7 @@ lb_20240:
 	dc.w	$04e8	;2b80c
 	dc.w	$0088	;2b80e
 	dc.w	$04e8	;2b810
+lb_2b812:
 	dc.w	$0700	;2b812
 	dc.w	$1df8	;2b814
 	dc.w	$1df8	;2b816
@@ -82399,6 +82261,7 @@ lb_20240:
 	dc.w	$04d0	;2b832
 	dc.w	$0118	;2b834
 	dc.w	$04e8	;2b836
+lb_2b838:
 	dc.w	$0701	;2b838
 	dc.w	$efd1	;2b83a
 	dc.w	$102f	;2b83c
@@ -82418,6 +82281,7 @@ lb_20240:
 	dc.w	$04e8	;2b858
 	dc.w	$00a0	;2b85a
 	dc.w	$04d0	;2b85c
+lb_2b85e:
 	dc.w	$0701	;2b85e
 	dc.w	$102f	;2b860
 	dc.w	$102f	;2b862
@@ -82437,6 +82301,7 @@ lb_20240:
 	dc.w	$04e8	;2b87e
 	dc.w	$0070	;2b880
 	dc.w	$04d0	;2b882
+lb_2b884:
 	dc.w	$0700	;2b884
 	dc.w	$e208	;2b886
 	dc.w	$1df8	;2b888
@@ -82456,6 +82321,7 @@ lb_20240:
 	dc.w	$04e8	;2b8a4
 	dc.w	$0010	;2b8a6
 	dc.w	$04d0	;2b8a8
+lb_2b8aa:
 	dc.w	$0101	;2b8aa
 	dc.w	$0000	;2b8ac
 	dc.w	$0000	;2b8ae
@@ -82475,6 +82341,7 @@ lb_20240:
 	dc.w	$04b8	;2b8ca
 	dc.w	$00d0	;2b8cc
 	dc.w	$04d0	;2b8ce
+lb_2b8d0:
 	dc.w	$0304	;2b8d0
 	dc.w	$0000	;2b8d2
 	dc.w	$cbbf	;2b8d4
@@ -82494,6 +82361,7 @@ lb_20240:
 	dc.w	$04b8	;2b8f0
 	dc.w	$00a0	;2b8f2
 	dc.w	$04d0	;2b8f4
+lb_2b8f6:
 	dc.w	$0101	;2b8f6
 	dc.w	$0000	;2b8f8
 	dc.w	$0000	;2b8fa
@@ -82513,6 +82381,7 @@ lb_20240:
 	dc.w	$04b8	;2b916
 	dc.w	$0070	;2b918
 	dc.w	$04d0	;2b91a
+lb_2b91c:
 	dc.w	$0700	;2b91c
 	dc.w	$0f15	;2b91e
 	dc.w	$0f15	;2b920
@@ -82532,6 +82401,7 @@ lb_20240:
 	dc.w	$04b8	;2b93c
 	dc.w	$00a0	;2b93e
 	dc.w	$04a0	;2b940
+lb_2b942:
 	dc.w	$0700	;2b942
 	dc.w	$f0eb	;2b944
 	dc.w	$0f15	;2b946
@@ -82551,6 +82421,7 @@ lb_20240:
 	dc.w	$04b8	;2b962
 	dc.w	$0080	;2b964
 	dc.w	$04b0	;2b966
+lb_2b968:
 	dc.w	$0100	;2b968
 	dc.w	$0000	;2b96a
 	dc.w	$0000	;2b96c
@@ -82572,6 +82443,7 @@ lb_20240:
 	dc.w	$04b0	;2b98c
 	dc.w	$0130	;2b98e
 	dc.w	$04d0	;2b990
+lb_2b992:
 	dc.w	$0701	;2b992
 	dc.w	$f0eb	;2b994
 	dc.w	$0f15	;2b996
@@ -82591,6 +82463,7 @@ lb_20240:
 	dc.w	$04b8	;2b9b2
 	dc.w	$00d0	;2b9b4
 	dc.w	$04a0	;2b9b6
+lb_2b9b8:
 	dc.w	$0701	;2b9b8
 	dc.w	$0f15	;2b9ba
 	dc.w	$0f15	;2b9bc
@@ -82610,6 +82483,7 @@ lb_20240:
 	dc.w	$04b8	;2b9d8
 	dc.w	$0040	;2b9da
 	dc.w	$04a0	;2b9dc
+lb_2b9de:
 	dc.w	$0100	;2b9de
 	dc.w	$0000	;2b9e0
 	dc.w	$0000	;2b9e2
@@ -82631,6 +82505,7 @@ lb_20240:
 	dc.w	$04c0	;2ba02
 	dc.w	$0000	;2ba04
 	dc.w	$0480	;2ba06
+lb_2ba08:
 	dc.w	$0701	;2ba08
 	dc.w	$0f15	;2ba0a
 	dc.w	$0f15	;2ba0c
@@ -82650,6 +82525,7 @@ lb_20240:
 	dc.w	$04b0	;2ba28
 	dc.w	$00a8	;2ba2a
 	dc.w	$0498	;2ba2c
+lb_2ba2e:
 	dc.w	$0701	;2ba2e
 	dc.w	$f0eb	;2ba30
 	dc.w	$0f15	;2ba32
@@ -82669,6 +82545,7 @@ lb_20240:
 	dc.w	$04b0	;2ba4e
 	dc.w	$0070	;2ba50
 	dc.w	$04a0	;2ba52
+lb_2ba54:
 	dc.w	$0100	;2ba54
 	dc.w	$0000	;2ba56
 	dc.w	$0000	;2ba58
@@ -82688,6 +82565,7 @@ lb_20240:
 	dc.w	$0488	;2ba74
 	dc.w	$0100	;2ba76
 	dc.w	$04a0	;2ba78
+lb_2ba7a:
 	dc.w	$0304	;2ba7a
 	dc.w	$0000	;2ba7c
 	dc.w	$cbbf	;2ba7e
@@ -82707,6 +82585,7 @@ lb_20240:
 	dc.w	$0488	;2ba9a
 	dc.w	$00d0	;2ba9c
 	dc.w	$04a0	;2ba9e
+lb_2baa0:
 	dc.w	$0108	;2baa0
 	dc.w	$0000	;2baa2
 	dc.w	$0000	;2baa4
@@ -82726,6 +82605,7 @@ lb_20240:
 	dc.w	$0488	;2bac0
 	dc.w	$00a0	;2bac2
 	dc.w	$04a0	;2bac4
+lb_2bac6:
 	dc.w	$0304	;2bac6
 	dc.w	$0000	;2bac8
 	dc.w	$cbbf	;2baca
@@ -82745,6 +82625,7 @@ lb_20240:
 	dc.w	$04a0	;2bae6
 	dc.w	$0058	;2bae8
 	dc.w	$0488	;2baea
+lb_2baec:
 	dc.w	$0100	;2baec
 	dc.w	$0000	;2baee
 	dc.w	$0000	;2baf0
@@ -82764,6 +82645,7 @@ lb_20240:
 	dc.w	$0488	;2bb0c
 	dc.w	$0040	;2bb0e
 	dc.w	$04a0	;2bb10
+lb_2bb12:
 	dc.w	$0700	;2bb12
 	dc.w	$e208	;2bb14
 	dc.w	$1df8	;2bb16
@@ -82783,6 +82665,7 @@ lb_20240:
 	dc.w	$0470	;2bb32
 	dc.w	$0118	;2bb34
 	dc.w	$0488	;2bb36
+lb_2bb38:
 	dc.w	$0700	;2bb38
 	dc.w	$1df8	;2bb3a
 	dc.w	$1df8	;2bb3c
@@ -82802,6 +82685,7 @@ lb_20240:
 	dc.w	$0470	;2bb58
 	dc.w	$00e8	;2bb5a
 	dc.w	$0488	;2bb5c
+lb_2bb5e:
 	dc.w	$0700	;2bb5e
 	dc.w	$e208	;2bb60
 	dc.w	$1df8	;2bb62
@@ -82821,6 +82705,7 @@ lb_20240:
 	dc.w	$0488	;2bb7e
 	dc.w	$00a0	;2bb80
 	dc.w	$0470	;2bb82
+lb_2bb84:
 	dc.w	$0700	;2bb84
 	dc.w	$1df8	;2bb86
 	dc.w	$1df8	;2bb88
@@ -82840,6 +82725,7 @@ lb_20240:
 	dc.w	$0488	;2bba4
 	dc.w	$0070	;2bba6
 	dc.w	$0470	;2bba8
+lb_2bbaa:
 	dc.w	$0700	;2bbaa
 	dc.w	$e208	;2bbac
 	dc.w	$1df8	;2bbae
@@ -82859,6 +82745,7 @@ lb_20240:
 	dc.w	$0488	;2bbca
 	dc.w	$0040	;2bbcc
 	dc.w	$0470	;2bbce
+lb_2bbd0:
 	dc.w	$0700	;2bbd0
 	dc.w	$1df8	;2bbd2
 	dc.w	$1df8	;2bbd4
@@ -82878,6 +82765,7 @@ lb_20240:
 	dc.w	$0470	;2bbf0
 	dc.w	$0028	;2bbf2
 	dc.w	$0488	;2bbf4
+lb_2bbf6:
 	dc.w	$0100	;2bbf6
 	dc.w	$0000	;2bbf8
 	dc.w	$0000	;2bbfa
@@ -82897,6 +82785,7 @@ lb_20240:
 	dc.w	$0480	;2bc16
 	dc.w	$0000	;2bc18
 	dc.w	$0450	;2bc1a
+lb_2bc1c:
 	dc.w	$0108	;2bc1c
 	dc.w	$0000	;2bc1e
 	dc.w	$0000	;2bc20
@@ -82916,6 +82805,7 @@ lb_20240:
 	dc.w	$0470	;2bc3c
 	dc.w	$00b8	;2bc3e
 	dc.w	$0458	;2bc40
+lb_2bc42:
 	dc.w	$0108	;2bc42
 	dc.w	$0000	;2bc44
 	dc.w	$0000	;2bc46
@@ -82935,6 +82825,7 @@ lb_20240:
 	dc.w	$0470	;2bc62
 	dc.w	$0058	;2bc64
 	dc.w	$0458	;2bc66
+lb_2bc68:
 	dc.w	$0100	;2bc68
 	dc.w	$0000	;2bc6a
 	dc.w	$0000	;2bc6c
@@ -82954,6 +82845,7 @@ lb_20240:
 	dc.w	$0430	;2bc88
 	dc.w	$0150	;2bc8a
 	dc.w	$0490	;2bc8c
+lb_2bc8e:
 	dc.w	$0100	;2bc8e
 	dc.w	$0000	;2bc90
 	dc.w	$0000	;2bc92
@@ -82973,6 +82865,7 @@ lb_20240:
 	dc.w	$0458	;2bcae
 	dc.w	$0100	;2bcb0
 	dc.w	$0470	;2bcb2
+lb_2bcb4:
 	dc.w	$0100	;2bcb4
 	dc.w	$0000	;2bcb6
 	dc.w	$0000	;2bcb8
@@ -82992,6 +82885,7 @@ lb_20240:
 	dc.w	$0470	;2bcd4
 	dc.w	$0058	;2bcd6
 	dc.w	$0428	;2bcd8
+lb_2bcda:
 	dc.w	$0100	;2bcda
 	dc.w	$0000	;2bcdc
 	dc.w	$0000	;2bcde
@@ -83011,6 +82905,7 @@ lb_20240:
 	dc.w	$0470	;2bcfa
 	dc.w	$0010	;2bcfc
 	dc.w	$0440	;2bcfe
+lb_2bd00:
 	dc.w	$0108	;2bd00
 	dc.w	$0000	;2bd02
 	dc.w	$0000	;2bd04
@@ -83030,6 +82925,7 @@ lb_20240:
 	dc.w	$0440	;2bd20
 	dc.w	$00b8	;2bd22
 	dc.w	$0458	;2bd24
+lb_2bd26:
 	dc.w	$0108	;2bd26
 	dc.w	$0000	;2bd28
 	dc.w	$0000	;2bd2a
@@ -83049,6 +82945,7 @@ lb_20240:
 	dc.w	$0450	;2bd46
 	dc.w	$0000	;2bd48
 	dc.w	$0420	;2bd4a
+lb_2bd4c:
 	dc.w	$0700	;2bd4c
 	dc.w	$207c	;2bd4e
 	dc.w	$207c	;2bd50
@@ -83068,6 +82965,7 @@ lb_20240:
 	dc.w	$0410	;2bd6c
 	dc.w	$00e8	;2bd6e
 	dc.w	$0428	;2bd70
+lb_2bd72:
 	dc.w	$0700	;2bd72
 	dc.w	$df84	;2bd74
 	dc.w	$207c	;2bd76
@@ -83087,6 +82985,7 @@ lb_20240:
 	dc.w	$0410	;2bd92
 	dc.w	$00b8	;2bd94
 	dc.w	$0428	;2bd96
+lb_2bd98:
 	dc.w	$0700	;2bd98
 	dc.w	$207c	;2bd9a
 	dc.w	$207c	;2bd9c
@@ -83106,6 +83005,7 @@ lb_20240:
 	dc.w	$0410	;2bdb8
 	dc.w	$0088	;2bdba
 	dc.w	$0428	;2bdbc
+lb_2bdbe:
 	dc.w	$0700	;2bdbe
 	dc.w	$df84	;2bdc0
 	dc.w	$207c	;2bdc2
@@ -83125,6 +83025,7 @@ lb_20240:
 	dc.w	$0410	;2bdde
 	dc.w	$0058	;2bde0
 	dc.w	$0428	;2bde2
+lb_2bde4:
 	dc.w	$0700	;2bde4
 	dc.w	$207c	;2bde6
 	dc.w	$207c	;2bde8
@@ -83144,6 +83045,7 @@ lb_20240:
 	dc.w	$0428	;2be04
 	dc.w	$0010	;2be06
 	dc.w	$0410	;2be08
+lb_2be0a:
 	dc.w	$0100	;2be0a
 	dc.w	$0000	;2be0c
 	dc.w	$0000	;2be0e
@@ -83161,6 +83063,7 @@ lb_20240:
 	dc.w	$03f8	;2be26
 	dc.w	$0040	;2be28
 	dc.w	$0410	;2be2a
+lb_2be2c:
 	dc.w	$0100	;2be2c
 	dc.w	$0000	;2be2e
 	dc.w	$0000	;2be30
@@ -83180,6 +83083,7 @@ lb_20240:
 	dc.w	$03f8	;2be4c
 	dc.w	$0000	;2be4e
 	dc.w	$0420	;2be50
+lb_2be52:
 	dc.w	$0108	;2be52
 	dc.w	$0000	;2be54
 	dc.w	$0000	;2be56
@@ -83199,6 +83103,7 @@ lb_20240:
 	dc.w	$0410	;2be72
 	dc.w	$00b8	;2be74
 	dc.w	$03f8	;2be76
+lb_2be78:
 	dc.w	$0108	;2be78
 	dc.w	$0000	;2be7a
 	dc.w	$0000	;2be7c
@@ -83218,6 +83123,7 @@ lb_20240:
 	dc.w	$0410	;2be98
 	dc.w	$0058	;2be9a
 	dc.w	$03f8	;2be9c
+lb_2be9e:
 	dc.w	$0100	;2be9e
 	dc.w	$0000	;2bea0
 	dc.w	$0000	;2bea2
@@ -83237,6 +83143,7 @@ lb_20240:
 	dc.w	$0410	;2bebe
 	dc.w	$00d0	;2bec0
 	dc.w	$03e0	;2bec2
+lb_2bec4:
 	dc.w	$0100	;2bec4
 	dc.w	$0000	;2bec6
 	dc.w	$0000	;2bec8
@@ -83256,6 +83163,7 @@ lb_20240:
 	dc.w	$0410	;2bee4
 	dc.w	$0070	;2bee6
 	dc.w	$03e0	;2bee8
+lb_2beea:
 	dc.w	$0700	;2beea
 	dc.w	$0000	;2beec
 	dc.w	$189d	;2beee
@@ -83273,6 +83181,7 @@ lb_20240:
 	dc.w	$03f8	;2bf06
 	dc.w	$0028	;2bf08
 	dc.w	$03f8	;2bf0a
+lb_2bf0c:
 	dc.w	$0100	;2bf0c
 	dc.w	$0000	;2bf0e
 	dc.w	$0000	;2bf10
@@ -83294,6 +83203,7 @@ lb_20240:
 	dc.w	$0430	;2bf30
 	dc.w	$00e8	;2bf32
 	dc.w	$03c8	;2bf34
+lb_2bf36:
 	dc.w	$0700	;2bf36
 	dc.w	$0cca	;2bf38
 	dc.w	$0cca	;2bf3a
@@ -83313,6 +83223,7 @@ lb_20240:
 	dc.w	$03f8	;2bf56
 	dc.w	$0040	;2bf58
 	dc.w	$03e0	;2bf5a
+lb_2bf5c:
 	dc.w	$0708	;2bf5c
 	dc.w	$f336	;2bf5e
 	dc.w	$0cca	;2bf60
@@ -83332,6 +83243,7 @@ lb_20240:
 	dc.w	$03f8	;2bf7c
 	dc.w	$0010	;2bf7e
 	dc.w	$03e0	;2bf80
+lb_2bf82:
 	dc.w	$0100	;2bf82
 	dc.w	$0000	;2bf84
 	dc.w	$0000	;2bf86
@@ -83351,6 +83263,7 @@ lb_20240:
 	dc.w	$03e0	;2bfa2
 	dc.w	$0000	;2bfa4
 	dc.w	$03f0	;2bfa6
+lb_2bfa8:
 	dc.w	$0100	;2bfa8
 	dc.w	$0000	;2bfaa
 	dc.w	$0000	;2bfac
@@ -83368,6 +83281,7 @@ lb_20240:
 	dc.w	$03c8	;2bfc4
 	dc.w	$0070	;2bfc6
 	dc.w	$03e0	;2bfc8
+lb_2bfca:
 	dc.w	$0700	;2bfca
 	dc.w	$189d	;2bfcc
 	dc.w	$0000	;2bfce
@@ -83385,6 +83299,7 @@ lb_20240:
 	dc.w	$03e0	;2bfe6
 	dc.w	$0058	;2bfe8
 	dc.w	$03c8	;2bfea
+lb_2bfec:
 	dc.w	$0108	;2bfec
 	dc.w	$0000	;2bfee
 	dc.w	$0000	;2bff0
@@ -83404,6 +83319,7 @@ lb_20240:
 	dc.w	$03c8	;2c00c
 	dc.w	$0040	;2c00e
 	dc.w	$03e0	;2c010
+lb_2c012:
 	dc.w	$0708	;2c012
 	dc.w	$e763	;2c014
 	dc.w	$0000	;2c016
@@ -83421,6 +83337,7 @@ lb_20240:
 	dc.w	$03c8	;2c02e
 	dc.w	$0010	;2c030
 	dc.w	$03e0	;2c032
+lb_2c034:
 	dc.w	$0708	;2c034
 	dc.w	$0cca	;2c036
 	dc.w	$f336	;2c038
@@ -83440,6 +83357,7 @@ lb_20240:
 	dc.w	$03c8	;2c054
 	dc.w	$0040	;2c056
 	dc.w	$03b0	;2c058
+lb_2c05a:
 	dc.w	$0700	;2c05a
 	dc.w	$f336	;2c05c
 	dc.w	$f336	;2c05e
@@ -83459,6 +83377,7 @@ lb_20240:
 	dc.w	$03c8	;2c07a
 	dc.w	$0010	;2c07c
 	dc.w	$03b0	;2c07e
+lb_2c080:
 	dc.w	$0100	;2c080
 	dc.w	$0000	;2c082
 	dc.w	$0000	;2c084
@@ -83480,6 +83399,7 @@ lb_20240:
 	dc.w	$03f8	;2c0a4
 	dc.w	$0058	;2c0a6
 	dc.w	$0398	;2c0a8
+lb_2c0aa:
 	dc.w	$0708	;2c0aa
 	dc.w	$0000	;2c0ac
 	dc.w	$e763	;2c0ae
@@ -83497,6 +83417,7 @@ lb_20240:
 	dc.w	$0398	;2c0c6
 	dc.w	$0040	;2c0c8
 	dc.w	$03b0	;2c0ca
+lb_2c0cc:
 	dc.w	$0101	;2c0cc
 	dc.w	$0000	;2c0ce
 	dc.w	$0000	;2c0d0
@@ -83514,6 +83435,7 @@ lb_20240:
 	dc.w	$0388	;2c0e8
 	dc.w	$0000	;2c0ea
 	dc.w	$03c0	;2c0ec
+lb_2c0ee:
 	dc.w	$0101	;2c0ee
 	dc.w	$0000	;2c0f0
 	dc.w	$0000	;2c0f2
@@ -83531,6 +83453,7 @@ lb_20240:
 	dc.w	$03d0	;2c10a
 	dc.w	$0100	;2c10c
 	dc.w	$0380	;2c10e
+lb_2c110:
 	dc.w	$0101	;2c110
 	dc.w	$0000	;2c112
 	dc.w	$0000	;2c114
@@ -83550,6 +83473,7 @@ lb_20240:
 	dc.w	$0350	;2c130
 	dc.w	$0058	;2c132
 	dc.w	$0398	;2c134
+lb_2c136:
 	dc.w	$0101	;2c136
 	dc.w	$0000	;2c138
 	dc.w	$0000	;2c13a
@@ -83569,6 +83493,7 @@ lb_20240:
 	dc.w	$0380	;2c156
 	dc.w	$00e0	;2c158
 	dc.w	$0360	;2c15a
+lb_2c15c:
 	dc.w	$0701	;2c15c
 	dc.w	$2029	;2c15e
 	dc.w	$2029	;2c160
@@ -83588,6 +83513,7 @@ lb_20240:
 	dc.w	$0368	;2c17c
 	dc.w	$0038	;2c17e
 	dc.w	$0388	;2c180
+lb_2c182:
 	dc.w	$0100	;2c182
 	dc.w	$0000	;2c184
 	dc.w	$0000	;2c186
@@ -83609,6 +83535,7 @@ lb_20240:
 	dc.w	$02f8	;2c1a6
 	dc.w	$0078	;2c1a8
 	dc.w	$02f8	;2c1aa
+lb_2c1ac:
 	dc.w	$0701	;2c1ac
 	dc.w	$dfd7	;2c1ae
 	dc.w	$2029	;2c1b0
@@ -83628,6 +83555,7 @@ lb_20240:
 	dc.w	$0368	;2c1cc
 	dc.w	$00f8	;2c1ce
 	dc.w	$0348	;2c1d0
+lb_2c1d2:
 	dc.w	$0101	;2c1d2
 	dc.w	$0000	;2c1d4
 	dc.w	$0000	;2c1d6
@@ -83647,6 +83575,7 @@ lb_20240:
 	dc.w	$0348	;2c1f2
 	dc.w	$00e0	;2c1f4
 	dc.w	$0360	;2c1f6
+lb_2c1f8:
 	dc.w	$030c	;2c1f8
 	dc.w	$daef	;2c1fa
 	dc.w	$daef	;2c1fc
@@ -83666,6 +83595,7 @@ lb_20240:
 	dc.w	$0368	;2c218
 	dc.w	$0020	;2c21a
 	dc.w	$0330	;2c21c
+lb_2c21e:
 	dc.w	$0100	;2c21e
 	dc.w	$0000	;2c220
 	dc.w	$0000	;2c222
@@ -83685,6 +83615,7 @@ lb_20240:
 	dc.w	$02f8	;2c23e
 	dc.w	$0000	;2c240
 	dc.w	$0350	;2c242
+lb_2c244:
 	dc.w	$0101	;2c244
 	dc.w	$0000	;2c246
 	dc.w	$0000	;2c248
@@ -83704,6 +83635,7 @@ lb_20240:
 	dc.w	$0320	;2c264
 	dc.w	$0088	;2c266
 	dc.w	$0308	;2c268
+lb_2c26a:
 	dc.w	$0100	;2c26a
 	dc.w	$edb5	;2c26c
 	dc.w	$124b	;2c26e
@@ -83723,6 +83655,7 @@ lb_20240:
 	dc.w	$0330	;2c28a
 	dc.w	$00f0	;2c28c
 	dc.w	$02d0	;2c28e
+lb_2c290:
 	dc.w	$030c	;2c290
 	dc.w	$2511	;2c292
 	dc.w	$daef	;2c294
@@ -83742,6 +83675,7 @@ lb_20240:
 	dc.w	$0310	;2c2b0
 	dc.w	$00f8	;2c2b2
 	dc.w	$0348	;2c2b4
+lb_2c2b6:
 	dc.w	$0708	;2c2b6
 	dc.w	$0000	;2c2b8
 	dc.w	$1e38	;2c2ba
@@ -83759,6 +83693,7 @@ lb_20240:
 	dc.w	$02f8	;2c2d2
 	dc.w	$0008	;2c2d4
 	dc.w	$02f8	;2c2d6
+lb_2c2d8:
 	dc.w	$0101	;2c2d8
 	dc.w	$ec0e	;2c2da
 	dc.w	$ec0e	;2c2dc
@@ -83778,6 +83713,7 @@ lb_20240:
 	dc.w	$0308	;2c2f8
 	dc.w	$0040	;2c2fa
 	dc.w	$02c0	;2c2fc
+lb_2c2fe:
 	dc.w	$0108	;2c2fe
 	dc.w	$0000	;2c300
 	dc.w	$0000	;2c302
@@ -83795,6 +83731,7 @@ lb_20240:
 	dc.w	$0310	;2c31a
 	dc.w	$0110	;2c31c
 	dc.w	$02d0	;2c31e
+lb_2c320:
 	dc.w	$0201	;2c320
 	dc.w	$0000	;2c322
 	dc.w	$0000	;2c324
@@ -83812,6 +83749,7 @@ lb_20240:
 	dc.w	$02c0	;2c33c
 	dc.w	$0000	;2c33e
 	dc.w	$0300	;2c340
+lb_2c342:
 	dc.w	$0108	;2c342
 	dc.w	$edb5	;2c344
 	dc.w	$edb5	;2c346
@@ -83831,6 +83769,7 @@ lb_20240:
 	dc.w	$0290	;2c362
 	dc.w	$0110	;2c364
 	dc.w	$02d0	;2c366
+lb_2c368:
 	dc.w	$0708	;2c368
 	dc.w	$f1c4	;2c36a
 	dc.w	$f1c4	;2c36c
@@ -83850,6 +83789,7 @@ lb_20240:
 	dc.w	$0270	;2c388
 	dc.w	$00f0	;2c38a
 	dc.w	$02d0	;2c38c
+lb_2c38e:
 	dc.w	$0700	;2c38e
 	dc.w	$0e3c	;2c390
 	dc.w	$f1c4	;2c392
@@ -83869,6 +83809,7 @@ lb_20240:
 	dc.w	$02d0	;2c3ae
 	dc.w	$0090	;2c3b0
 	dc.w	$0270	;2c3b2
+lb_2c3b4:
 	dc.w	$070c	;2c3b4
 	dc.w	$1ad6	;2c3b6
 	dc.w	$1ad6	;2c3b8
@@ -83888,6 +83829,7 @@ lb_20240:
 	dc.w	$02a8	;2c3d4
 	dc.w	$0040	;2c3d6
 	dc.w	$02c0	;2c3d8
+lb_2c3da:
 	dc.w	$010c	;2c3da
 	dc.w	$0000	;2c3dc
 	dc.w	$0000	;2c3de
@@ -83907,6 +83849,7 @@ lb_20240:
 	dc.w	$0290	;2c3fa
 	dc.w	$0000	;2c3fc
 	dc.w	$0280	;2c3fe
+lb_2c400:
 	dc.w	$0700	;2c400
 	dc.w	$1ad6	;2c402
 	dc.w	$1ad6	;2c404
@@ -83926,6 +83869,7 @@ lb_20240:
 	dc.w	$0270	;2c420
 	dc.w	$0058	;2c422
 	dc.w	$02a8	;2c424
+lb_2c426:
 	dc.w	$0108	;2c426
 	dc.w	$0000	;2c428
 	dc.w	$0000	;2c42a
@@ -83945,6 +83889,7 @@ lb_20240:
 	dc.w	$0270	;2c446
 	dc.w	$00f0	;2c448
 	dc.w	$0290	;2c44a
+lb_2c44c:
 	dc.w	$0108	;2c44c
 	dc.w	$0000	;2c44e
 	dc.w	$0000	;2c450
@@ -83964,6 +83909,7 @@ lb_20240:
 	dc.w	$0280	;2c46c
 	dc.w	$0000	;2c46e
 	dc.w	$0260	;2c470
+lb_2c472:
 	dc.w	$0708	;2c472
 	dc.w	$f1c4	;2c474
 	dc.w	$0e3c	;2c476
@@ -83983,6 +83929,7 @@ lb_20240:
 	dc.w	$0270	;2c492
 	dc.w	$00f0	;2c494
 	dc.w	$0250	;2c496
+lb_2c498:
 	dc.w	$0708	;2c498
 	dc.w	$0e3c	;2c49a
 	dc.w	$0e3c	;2c49c
@@ -84002,6 +83949,7 @@ lb_20240:
 	dc.w	$0250	;2c4b8
 	dc.w	$00d0	;2c4ba
 	dc.w	$0270	;2c4bc
+lb_2c4be:
 	dc.w	$0100	;2c4be
 	dc.w	$e208	;2c4c0
 	dc.w	$1df8	;2c4c2
@@ -84021,6 +83969,7 @@ lb_20240:
 	dc.w	$0270	;2c4de
 	dc.w	$00e0	;2c4e0
 	dc.w	$0200	;2c4e2
+lb_2c4e4:
 	dc.w	$0100	;2c4e4
 	dc.w	$e52a	;2c4e6
 	dc.w	$e52a	;2c4e8
@@ -84040,6 +83989,7 @@ lb_20240:
 	dc.w	$0210	;2c504
 	dc.w	$0090	;2c506
 	dc.w	$0270	;2c508
+lb_2c50a:
 	dc.w	$0101	;2c50a
 	dc.w	$1ad6	;2c50c
 	dc.w	$1ad6	;2c50e
@@ -84059,6 +84009,7 @@ lb_20240:
 	dc.w	$0258	;2c52a
 	dc.w	$0060	;2c52c
 	dc.w	$0240	;2c52e
+lb_2c530:
 	dc.w	$0101	;2c530
 	dc.w	$0000	;2c532
 	dc.w	$0000	;2c534
@@ -84078,6 +84029,7 @@ lb_20240:
 	dc.w	$0238	;2c550
 	dc.w	$0058	;2c552
 	dc.w	$0228	;2c554
+lb_2c556:
 	dc.w	$0101	;2c556
 	dc.w	$0000	;2c558
 	dc.w	$0000	;2c55a
@@ -84097,6 +84049,7 @@ lb_20240:
 	dc.w	$0260	;2c576
 	dc.w	$0000	;2c578
 	dc.w	$0220	;2c57a
+lb_2c57c:
 	dc.w	$0101	;2c57c
 	dc.w	$0000	;2c57e
 	dc.w	$0000	;2c580
@@ -84116,6 +84069,7 @@ lb_20240:
 	dc.w	$0228	;2c59c
 	dc.w	$0038	;2c59e
 	dc.w	$0208	;2c5a0
+lb_2c5a2:
 	dc.w	$0108	;2c5a2
 	dc.w	$0000	;2c5a4
 	dc.w	$0000	;2c5a6
@@ -84133,6 +84087,7 @@ lb_20240:
 	dc.w	$01b0	;2c5be
 	dc.w	$0150	;2c5c0
 	dc.w	$0250	;2c5c2
+lb_2c5c4:
 	dc.w	$030c	;2c5c4
 	dc.w	$ffff	;2c5c6
 	dc.w	$cbbf	;2c5c8
@@ -84152,6 +84107,7 @@ lb_20240:
 	dc.w	$0220	;2c5e4
 	dc.w	$0040	;2c5e6
 	dc.w	$0200	;2c5e8
+lb_2c5ea:
 	dc.w	$0100	;2c5ea
 	dc.w	$0000	;2c5ec
 	dc.w	$0000	;2c5ee
@@ -84171,6 +84127,7 @@ lb_20240:
 	dc.w	$01e0	;2c60a
 	dc.w	$0038	;2c60c
 	dc.w	$0208	;2c60e
+lb_2c610:
 	dc.w	$0200	;2c610
 	dc.w	$0000	;2c612
 	dc.w	$0000	;2c614
@@ -84190,6 +84147,7 @@ lb_20240:
 	dc.w	$0200	;2c630
 	dc.w	$0000	;2c632
 	dc.w	$01d0	;2c634
+lb_2c636:
 	dc.w	$0108	;2c636
 	dc.w	$e208	;2c638
 	dc.w	$e208	;2c63a
@@ -84209,6 +84167,7 @@ lb_20240:
 	dc.w	$0200	;2c656
 	dc.w	$00e0	;2c658
 	dc.w	$0200	;2c65a
+lb_2c65c:
 	dc.w	$0100	;2c65c
 	dc.w	$0000	;2c65e
 	dc.w	$0000	;2c660
@@ -84228,6 +84187,7 @@ lb_20240:
 	dc.w	$0210	;2c67c
 	dc.w	$0060	;2c67e
 	dc.w	$01e0	;2c680
+lb_2c682:
 	dc.w	$0101	;2c682
 	dc.w	$0000	;2c684
 	dc.w	$0000	;2c686
@@ -84249,6 +84209,7 @@ lb_20240:
 	dc.w	$0190	;2c6a6
 	dc.w	$00e0	;2c6a8
 	dc.w	$0200	;2c6aa
+lb_2c6ac:
 	dc.w	$0201	;2c6ac
 	dc.w	$0000	;2c6ae
 	dc.w	$0000	;2c6b0
@@ -84268,6 +84229,7 @@ lb_20240:
 	dc.w	$01e8	;2c6cc
 	dc.w	$0000	;2c6ce
 	dc.w	$01a0	;2c6d0
+lb_2c6d2:
 	dc.w	$0109	;2c6d2
 	dc.w	$0000	;2c6d4
 	dc.w	$0000	;2c6d6
@@ -84285,6 +84247,7 @@ lb_20240:
 	dc.w	$01b0	;2c6ee
 	dc.w	$00e8	;2c6f0
 	dc.w	$01c8	;2c6f2
+lb_2c6f4:
 	dc.w	$0100	;2c6f4
 	dc.w	$0000	;2c6f6
 	dc.w	$0000	;2c6f8
@@ -84306,6 +84269,7 @@ lb_20240:
 	dc.w	$01c8	;2c718
 	dc.w	$00c8	;2c71a
 	dc.w	$01e8	;2c71c
+lb_2c71e:
 	dc.w	$010c	;2c71e
 	dc.w	$0000	;2c720
 	dc.w	$0000	;2c722
@@ -84325,6 +84289,7 @@ lb_20240:
 	dc.w	$01e0	;2c73e
 	dc.w	$0000	;2c740
 	dc.w	$0180	;2c742
+lb_2c744:
 	dc.w	$0108	;2c744
 	dc.w	$0000	;2c746
 	dc.w	$0000	;2c748
@@ -84342,6 +84307,7 @@ lb_20240:
 	dc.w	$0180	;2c760
 	dc.w	$0060	;2c762
 	dc.w	$01c0	;2c764
+lb_2c766:
 	dc.w	$030c	;2c766
 	dc.w	$daef	;2c768
 	dc.w	$daef	;2c76a
@@ -84361,6 +84327,7 @@ lb_20240:
 	dc.w	$01a8	;2c786
 	dc.w	$00f0	;2c788
 	dc.w	$0190	;2c78a
+lb_2c78c:
 	dc.w	$0101	;2c78c
 	dc.w	$16b0	;2c78e
 	dc.w	$16b0	;2c790
@@ -84380,6 +84347,7 @@ lb_20240:
 	dc.w	$01a8	;2c7ac
 	dc.w	$0100	;2c7ae
 	dc.w	$01b0	;2c7b0
+lb_2c7b2:
 	dc.w	$0701	;2c7b2
 	dc.w	$df56	;2c7b4
 	dc.w	$20aa	;2c7b6
@@ -84399,6 +84367,7 @@ lb_20240:
 	dc.w	$01a0	;2c7d2
 	dc.w	$0060	;2c7d4
 	dc.w	$0180	;2c7d6
+lb_2c7d8:
 	dc.w	$030c	;2c7d8
 	dc.w	$2512	;2c7da
 	dc.w	$daee	;2c7dc
@@ -84418,6 +84387,7 @@ lb_20240:
 	dc.w	$0190	;2c7f8
 	dc.w	$00d8	;2c7fa
 	dc.w	$0178	;2c7fc
+lb_2c7fe:
 	dc.w	$030c	;2c7fe
 	dc.w	$2512	;2c800
 	dc.w	$daee	;2c802
@@ -84437,6 +84407,7 @@ lb_20240:
 	dc.w	$0158	;2c81e
 	dc.w	$00d8	;2c820
 	dc.w	$0178	;2c822
+lb_2c824:
 	dc.w	$0101	;2c824
 	dc.w	$0000	;2c826
 	dc.w	$0000	;2c828
@@ -84456,6 +84427,7 @@ lb_20240:
 	dc.w	$0160	;2c844
 	dc.w	$00a8	;2c846
 	dc.w	$0178	;2c848
+lb_2c84a:
 	dc.w	$0700	;2c84a
 	dc.w	$16b0	;2c84c
 	dc.w	$16b0	;2c84e
@@ -84475,6 +84447,7 @@ lb_20240:
 	dc.w	$0170	;2c86a
 	dc.w	$0128	;2c86c
 	dc.w	$0188	;2c86e
+lb_2c870:
 	dc.w	$010c	;2c870
 	dc.w	$0000	;2c872
 	dc.w	$0000	;2c874
@@ -84494,6 +84467,7 @@ lb_20240:
 	dc.w	$0180	;2c890
 	dc.w	$0050	;2c892
 	dc.w	$0180	;2c894
+lb_2c896:
 	dc.w	$0108	;2c896
 	dc.w	$0000	;2c898
 	dc.w	$0000	;2c89a
@@ -84517,6 +84491,7 @@ lb_20240:
 	dc.w	$0180	;2c8be
 	dc.w	$0000	;2c8c0
 	dc.w	$0160	;2c8c2
+lb_2c8c4:
 	dc.w	$030c	;2c8c4
 	dc.w	$0000	;2c8c6
 	dc.w	$0000	;2c8c8
@@ -84534,6 +84509,7 @@ lb_20240:
 	dc.w	$0140	;2c8e0
 	dc.w	$00d8	;2c8e2
 	dc.w	$0148	;2c8e4
+lb_2c8e6:
 	dc.w	$030c	;2c8e6
 	dc.w	$2511	;2c8e8
 	dc.w	$daef	;2c8ea
@@ -84553,6 +84529,7 @@ lb_20240:
 	dc.w	$0148	;2c906
 	dc.w	$00c0	;2c908
 	dc.w	$0160	;2c90a
+lb_2c90c:
 	dc.w	$0100	;2c90c
 	dc.w	$1a20	;2c90e
 	dc.w	$e5e0	;2c910
@@ -84572,6 +84549,7 @@ lb_20240:
 	dc.w	$0140	;2c92c
 	dc.w	$00c0	;2c92e
 	dc.w	$0130	;2c930
+lb_2c932:
 	dc.w	$0100	;2c932
 	dc.w	$e950	;2c934
 	dc.w	$e950	;2c936
@@ -84591,6 +84569,7 @@ lb_20240:
 	dc.w	$0150	;2c952
 	dc.w	$0088	;2c954
 	dc.w	$0158	;2c956
+lb_2c958:
 	dc.w	$0101	;2c958
 	dc.w	$0000	;2c95a
 	dc.w	$0000	;2c95c
@@ -84608,6 +84587,7 @@ lb_20240:
 	dc.w	$00d0	;2c974
 	dc.w	$0150	;2c976
 	dc.w	$0180	;2c978
+lb_2c97a:
 	dc.w	$030c	;2c97a
 	dc.w	$0000	;2c97c
 	dc.w	$0000	;2c97e
@@ -84625,6 +84605,7 @@ lb_20240:
 	dc.w	$0120	;2c996
 	dc.w	$00c0	;2c998
 	dc.w	$0130	;2c99a
+lb_2c99c:
 	dc.w	$030c	;2c99c
 	dc.w	$2512	;2c99e
 	dc.w	$daee	;2c9a0
@@ -84644,6 +84625,7 @@ lb_20240:
 	dc.w	$0140	;2c9bc
 	dc.w	$0088	;2c9be
 	dc.w	$0128	;2c9c0
+lb_2c9c2:
 	dc.w	$0101	;2c9c2
 	dc.w	$e950	;2c9c4
 	dc.w	$e950	;2c9c6
@@ -84663,6 +84645,7 @@ lb_20240:
 	dc.w	$0150	;2c9e2
 	dc.w	$0048	;2c9e4
 	dc.w	$0108	;2c9e6
+lb_2c9e8:
 	dc.w	$0108	;2c9e8
 	dc.w	$0000	;2c9ea
 	dc.w	$0000	;2c9ec
@@ -84684,6 +84667,7 @@ lb_20240:
 	dc.w	$0140	;2ca0c
 	dc.w	$00c0	;2ca0e
 	dc.w	$0120	;2ca10
+lb_2ca12:
 	dc.w	$010c	;2ca12
 	dc.w	$0000	;2ca14
 	dc.w	$0000	;2ca16
@@ -84701,6 +84685,7 @@ lb_20240:
 	dc.w	$0118	;2ca2e
 	dc.w	$00f0	;2ca30
 	dc.w	$0130	;2ca32
+lb_2ca34:
 	dc.w	$030c	;2ca34
 	dc.w	$2512	;2ca36
 	dc.w	$daee	;2ca38
@@ -84720,6 +84705,7 @@ lb_20240:
 	dc.w	$0128	;2ca54
 	dc.w	$0070	;2ca56
 	dc.w	$0110	;2ca58
+lb_2ca5a:
 	dc.w	$0101	;2ca5a
 	dc.w	$0000	;2ca5c
 	dc.w	$0000	;2ca5e
@@ -84739,6 +84725,7 @@ lb_20240:
 	dc.w	$0110	;2ca7a
 	dc.w	$0028	;2ca7c
 	dc.w	$00f8	;2ca7e
+lb_2ca80:
 	dc.w	$0701	;2ca80
 	dc.w	$e831	;2ca82
 	dc.w	$e831	;2ca84
@@ -84758,6 +84745,7 @@ lb_20240:
 	dc.w	$0108	;2caa0
 	dc.w	$00c0	;2caa2
 	dc.w	$00f0	;2caa4
+lb_2caa6:
 	dc.w	$030c	;2caa6
 	dc.w	$2512	;2caa8
 	dc.w	$daee	;2caaa
@@ -84777,6 +84765,7 @@ lb_20240:
 	dc.w	$00f0	;2cac6
 	dc.w	$0070	;2cac8
 	dc.w	$0110	;2caca
+lb_2cacc:
 	dc.w	$0109	;2cacc
 	dc.w	$0000	;2cace
 	dc.w	$0000	;2cad0
@@ -84794,6 +84783,7 @@ lb_20240:
 	dc.w	$0110	;2cae8
 	dc.w	$0000	;2caea
 	dc.w	$0110	;2caec
+lb_2caee:
 	dc.w	$0100	;2caee
 	dc.w	$ef6c	;2caf0
 	dc.w	$ef6c	;2caf2
@@ -84813,6 +84803,7 @@ lb_20240:
 	dc.w	$00c8	;2cb0e
 	dc.w	$0080	;2cb10
 	dc.w	$00b0	;2cb12
+lb_2cb14:
 	dc.w	$030c	;2cb14
 	dc.w	$2512	;2cb16
 	dc.w	$daee	;2cb18
@@ -84832,6 +84823,7 @@ lb_20240:
 	dc.w	$00d8	;2cb34
 	dc.w	$0058	;2cb36
 	dc.w	$00f8	;2cb38
+lb_2cb3a:
 	dc.w	$0100	;2cb3a
 	dc.w	$0000	;2cb3c
 	dc.w	$0000	;2cb3e
@@ -84851,6 +84843,7 @@ lb_20240:
 	dc.w	$00d0	;2cb5a
 	dc.w	$0128	;2cb5c
 	dc.w	$00f8	;2cb5e
+lb_2cb60:
 	dc.w	$0701	;2cb60
 	dc.w	$08d3	;2cb62
 	dc.w	$08d3	;2cb64
@@ -84870,6 +84863,7 @@ lb_20240:
 	dc.w	$00f0	;2cb80
 	dc.w	$00a0	;2cb82
 	dc.w	$00d0	;2cb84
+lb_2cb86:
 	dc.w	$0101	;2cb86
 	dc.w	$07e0	;2cb88
 	dc.w	$07e0	;2cb8a
@@ -84889,6 +84883,7 @@ lb_20240:
 	dc.w	$00f8	;2cba6
 	dc.w	$0000	;2cba8
 	dc.w	$00d0	;2cbaa
+lb_2cbac:
 	dc.w	$030c	;2cbac
 	dc.w	$daee	;2cbae
 	dc.w	$daee	;2cbb0
@@ -84908,6 +84903,7 @@ lb_20240:
 	dc.w	$00e0	;2cbcc
 	dc.w	$0018	;2cbce
 	dc.w	$00b8	;2cbd0
+lb_2cbd2:
 	dc.w	$0701	;2cbd2
 	dc.w	$0d06	;2cbd4
 	dc.w	$0d06	;2cbd6
@@ -84927,6 +84923,7 @@ lb_20240:
 	dc.w	$00d0	;2cbf2
 	dc.w	$0078	;2cbf4
 	dc.w	$00a8	;2cbf6
+lb_2cbf8:
 	dc.w	$010c	;2cbf8
 	dc.w	$0000	;2cbfa
 	dc.w	$0000	;2cbfc
@@ -84948,6 +84945,7 @@ lb_20240:
 	dc.w	$00f8	;2cc1c
 	dc.w	$0108	;2cc1e
 	dc.w	$0118	;2cc20
+lb_2cc22:
 	dc.w	$0700	;2cc22
 	dc.w	$124b	;2cc24
 	dc.w	$124b	;2cc26
@@ -84965,6 +84963,7 @@ lb_20240:
 	dc.w	$0080	;2cc3e
 	dc.w	$0000	;2cc40
 	dc.w	$00d0	;2cc42
+lb_2cc44:
 	dc.w	$0100	;2cc44
 	dc.w	$0000	;2cc46
 	dc.w	$0000	;2cc48
@@ -84984,6 +84983,7 @@ lb_20240:
 	dc.w	$00b0	;2cc64
 	dc.w	$0068	;2cc66
 	dc.w	$00c8	;2cc68
+lb_2cc6a:
 	dc.w	$0700	;2cc6a
 	dc.w	$e929	;2cc6c
 	dc.w	$e929	;2cc6e
@@ -85003,6 +85003,7 @@ lb_20240:
 	dc.w	$0060	;2cc8a
 	dc.w	$00d0	;2cc8c
 	dc.w	$0050	;2cc8e
+lb_2cc90:
 	dc.w	$0701	;2cc90
 	dc.w	$124b	;2cc92
 	dc.w	$124b	;2cc94
@@ -85022,6 +85023,7 @@ lb_20240:
 	dc.w	$00a8	;2ccb0
 	dc.w	$0050	;2ccb2
 	dc.w	$0080	;2ccb4
+lb_2ccb6:
 	dc.w	$0100	;2ccb6
 	dc.w	$f09d	;2ccb8
 	dc.w	$0f63	;2ccba
@@ -85039,6 +85041,7 @@ lb_20240:
 	dc.w	$00d0	;2ccd2
 	dc.w	$00a0	;2ccd4
 	dc.w	$0020	;2ccd6
+lb_2ccd8:
 	dc.w	$0700	;2ccd8
 	dc.w	$1533	;2ccda
 	dc.w	$1533	;2ccdc
@@ -85058,6 +85061,7 @@ lb_20240:
 	dc.w	$0080	;2ccf8
 	dc.w	$0040	;2ccfa
 	dc.w	$0080	;2ccfc
+lb_2ccfe:
 	dc.w	$0700	;2ccfe
 	dc.w	$124b	;2cd00
 	dc.w	$124b	;2cd02
@@ -85077,6 +85081,7 @@ lb_20240:
 	dc.w	$0080	;2cd1e
 	dc.w	$0030	;2cd20
 	dc.w	$0080	;2cd22
+lb_2cd24:
 	dc.w	$0701	;2cd24
 	dc.w	$0f15	;2cd26
 	dc.w	$0f15	;2cd28
@@ -85096,6 +85101,7 @@ lb_20240:
 	dc.w	$0080	;2cd44
 	dc.w	$0020	;2cd46
 	dc.w	$0080	;2cd48
+lb_2cd4a:
 	dc.w	$0701	;2cd4a
 	dc.w	$0b99	;2cd4c
 	dc.w	$0b99	;2cd4e
@@ -85115,6 +85121,7 @@ lb_20240:
 	dc.w	$0080	;2cd6a
 	dc.w	$0010	;2cd6c
 	dc.w	$0080	;2cd6e
+lb_2cd70:
 	dc.w	$0701	;2cd70
 	dc.w	$07e0	;2cd72
 	dc.w	$07e0	;2cd74
@@ -85134,6 +85141,7 @@ lb_20240:
 	dc.w	$0030	;2cd90
 	dc.w	$0010	;2cd92
 	dc.w	$0080	;2cd94
+lb_2cd96:
 	dc.w	$0101	;2cd96
 	dc.w	$0000	;2cd98
 	dc.w	$0000	;2cd9a
@@ -85151,6 +85159,7 @@ lb_20240:
 	dc.w	$0020	;2cdb2
 	dc.w	$0000	;2cdb4
 	dc.w	$0080	;2cdb6
+lb_2cdb8:
 	dc.w	$0200	;2cdb8
 	dc.w	$0000	;2cdba
 	dc.w	$0000	;2cdbc
@@ -85170,6 +85179,7 @@ lb_20240:
 	dc.w	$0028	;2cdd8
 	dc.w	$0060	;2cdda
 	dc.w	$0070	;2cddc
+lb_2cdde:
 	dc.w	$0108	;2cdde
 	dc.w	$0000	;2cde0
 	dc.w	$0000	;2cde2
@@ -85189,6 +85199,7 @@ lb_20240:
 	dc.w	$0050	;2cdfe
 	dc.w	$00c0	;2ce00
 	dc.w	$0060	;2ce02
+lb_2ce04:
 	dc.w	$030c	;2ce04
 	dc.w	$0000	;2ce06
 	dc.w	$0000	;2ce08
@@ -85206,6 +85217,7 @@ lb_20240:
 	dc.w	$0020	;2ce20
 	dc.w	$0060	;2ce22
 	dc.w	$0060	;2ce24
+lb_2ce26:
 	dc.w	$0200	;2ce26
 	dc.w	$0000	;2ce28
 	dc.w	$0000	;2ce2a
@@ -85225,6 +85237,7 @@ lb_20240:
 	dc.w	$0020	;2ce46
 	dc.w	$00a0	;2ce48
 	dc.w	$0020	;2ce4a
+lb_2ce4c:
 	dc.w	$030c	;2ce4c
 	dc.w	$0000	;2ce4e
 	dc.w	$0000	;2ce50
@@ -85244,6 +85257,7 @@ lb_20240:
 	dc.w	$0020	;2ce6c
 	dc.w	$0060	;2ce6e
 	dc.w	$0020	;2ce70
+lb_2ce72:
 	dc.w	$030c	;2ce72
 	dc.w	$0000	;2ce74
 	dc.w	$d2bf	;2ce76
@@ -85263,6 +85277,7 @@ lb_20240:
 	dc.w	$0000	;2ce92
 	dc.w	$0060	;2ce94
 	dc.w	$0020	;2ce96
+lb_2ce98:
 	dc.w	$0308	;2ce98
 	dc.w	$0000	;2ce9a
 	dc.w	$0000	;2ce9c
@@ -85282,421 +85297,216 @@ lb_20240:
 	dc.w	$0000	;2ceb8
 	dc.w	$0150	;2ceba
 	dc.w	$0010	;2cebc
+lb_2cebe:
 	dc.w	$00cf	;2cebe
-	dc.w	$0002	;2cec0
-	dc.w	$d1fc	;2cec2
-	dc.w	$0002	;2cec4
-	dc.w	$d222	;2cec6
-	dc.w	$0002	;2cec8
-	dc.w	$d248	;2ceca
-	dc.w	$0002	;2cecc
-	dc.w	$d272	;2cece
-	dc.w	$0002	;2ced0
-	dc.w	$d298	;2ced2
-	dc.w	$0002	;2ced4
-	dc.w	$d2be	;2ced6
-	dc.w	$0002	;2ced8
-	dc.w	$d2e4	;2ceda
-	dc.w	$0002	;2cedc
-	dc.w	$d30a	;2cede
-	dc.w	$0002	;2cee0
-	dc.w	$d330	;2cee2
-	dc.w	$0002	;2cee4
-	dc.w	$d356	;2cee6
-	dc.w	$0002	;2cee8
-	dc.w	$d380	;2ceea
-	dc.w	$0002	;2ceec
-	dc.w	$d3aa	;2ceee
-	dc.w	$0002	;2cef0
-	dc.w	$d3d0	;2cef2
-	dc.w	$0002	;2cef4
-	dc.w	$d3f6	;2cef6
-	dc.w	$0002	;2cef8
-	dc.w	$d41c	;2cefa
-	dc.w	$0002	;2cefc
-	dc.w	$d442	;2cefe
-	dc.w	$0002	;2cf00
-	dc.w	$d468	;2cf02
-	dc.w	$0002	;2cf04
-	dc.w	$d48e	;2cf06
-	dc.w	$0002	;2cf08
-	dc.w	$d4b8	;2cf0a
-	dc.w	$0002	;2cf0c
-	dc.w	$d4e2	;2cf0e
-	dc.w	$0002	;2cf10
-	dc.w	$d508	;2cf12
-	dc.w	$0002	;2cf14
-	dc.w	$d52e	;2cf16
-	dc.w	$0002	;2cf18
-	dc.w	$d550	;2cf1a
-	dc.w	$0002	;2cf1c
-	dc.w	$d576	;2cf1e
-	dc.w	$0002	;2cf20
-	dc.w	$d59c	;2cf22
-	dc.w	$0002	;2cf24
-	dc.w	$d5be	;2cf26
-	dc.w	$0002	;2cf28
-	dc.w	$d5e0	;2cf2a
-	dc.w	$0002	;2cf2c
-	dc.w	$d60e	;2cf2e
-	dc.w	$0002	;2cf30
-	dc.w	$d644	;2cf32
-	dc.w	$0002	;2cf34
-	dc.w	$d67a	;2cf36
-	dc.w	$0002	;2cf38
-	dc.w	$d6a0	;2cf3a
-	dc.w	$0002	;2cf3c
-	dc.w	$d6c6	;2cf3e
-	dc.w	$0002	;2cf40
-	dc.w	$d6ec	;2cf42
-	dc.w	$0002	;2cf44
-	dc.w	$d712	;2cf46
-	dc.w	$0002	;2cf48
-	dc.w	$d738	;2cf4a
-	dc.w	$0002	;2cf4c
-	dc.w	$d75e	;2cf4e
-	dc.w	$0002	;2cf50
-	dc.w	$d78c	;2cf52
-	dc.w	$0002	;2cf54
-	dc.w	$d7ba	;2cf56
-	dc.w	$0002	;2cf58
-	dc.w	$d7e8	;2cf5a
-	dc.w	$0002	;2cf5c
-	dc.w	$d80e	;2cf5e
-	dc.w	$0002	;2cf60
-	dc.w	$d834	;2cf62
-	dc.w	$0002	;2cf64
-	dc.w	$d85a	;2cf66
-	dc.w	$0002	;2cf68
-	dc.w	$d888	;2cf6a
-	dc.w	$0002	;2cf6c
-	dc.w	$d8b6	;2cf6e
-	dc.w	$0002	;2cf70
-	dc.w	$d8dc	;2cf72
-	dc.w	$0002	;2cf74
-	dc.w	$d902	;2cf76
-	dc.w	$0002	;2cf78
-	dc.w	$d930	;2cf7a
-	dc.w	$0002	;2cf7c
-	dc.w	$d956	;2cf7e
-	dc.w	$0002	;2cf80
-	dc.w	$d97c	;2cf82
-	dc.w	$0002	;2cf84
-	dc.w	$d99e	;2cf86
-	dc.w	$0002	;2cf88
-	dc.w	$d9c0	;2cf8a
-	dc.w	$0002	;2cf8c
-	dc.w	$d9ee	;2cf8e
-	dc.w	$0002	;2cf90
-	dc.w	$da14	;2cf92
-	dc.w	$0002	;2cf94
-	dc.w	$da3a	;2cf96
-	dc.w	$0002	;2cf98
-	dc.w	$da60	;2cf9a
-	dc.w	$0002	;2cf9c
-	dc.w	$da82	;2cf9e
-	dc.w	$0002	;2cfa0
-	dc.w	$daa4	;2cfa2
-	dc.w	$0002	;2cfa4
-	dc.w	$dac6	;2cfa6
-	dc.w	$0002	;2cfa8
-	dc.w	$daec	;2cfaa
-	dc.w	$0002	;2cfac
-	dc.w	$db0e	;2cfae
-	dc.w	$0002	;2cfb0
-	dc.w	$db34	;2cfb2
-	dc.w	$0002	;2cfb4
-	dc.w	$db62	;2cfb6
-	dc.w	$0002	;2cfb8
-	dc.w	$db90	;2cfba
-	dc.w	$0002	;2cfbc
-	dc.w	$dbb6	;2cfbe
-	dc.w	$0002	;2cfc0
-	dc.w	$dbdc	;2cfc2
-	dc.w	$0002	;2cfc4
-	dc.w	$dc02	;2cfc6
-	dc.w	$0002	;2cfc8
-	dc.w	$dc24	;2cfca
-	dc.w	$0002	;2cfcc
-	dc.w	$dc46	;2cfce
-	dc.w	$0002	;2cfd0
-	dc.w	$dc6c	;2cfd2
-	dc.w	$0002	;2cfd4
-	dc.w	$dc92	;2cfd6
-	dc.w	$0002	;2cfd8
-	dc.w	$dcb8	;2cfda
-	dc.w	$0002	;2cfdc
-	dc.w	$dcde	;2cfde
-	dc.w	$0002	;2cfe0
-	dc.w	$dd04	;2cfe2
-	dc.w	$0002	;2cfe4
-	dc.w	$dd32	;2cfe6
-	dc.w	$0002	;2cfe8
-	dc.w	$dd60	;2cfea
-	dc.w	$0002	;2cfec
-	dc.w	$dd86	;2cfee
-	dc.w	$0002	;2cff0
-	dc.w	$ddac	;2cff2
-	dc.w	$0002	;2cff4
-	dc.w	$ddd2	;2cff6
-	dc.w	$0002	;2cff8
-	dc.w	$ddf8	;2cffa
-	dc.w	$0002	;2cffc
-	dc.w	$de1e	;2cffe
-	dc.w	$0002	;2d000
-	dc.w	$de48	;2d002
-	dc.w	$0002	;2d004
-	dc.w	$de6e	;2d006
-	dc.w	$0002	;2d008
-	dc.w	$de94	;2d00a
-	dc.w	$0002	;2d00c
-	dc.w	$debe	;2d00e
-	dc.w	$0002	;2d010
-	dc.w	$dee4	;2d012
-	dc.w	$0002	;2d014
-	dc.w	$df0a	;2d016
-	dc.w	$0002	;2d018
-	dc.w	$df2c	;2d01a
-	dc.w	$0002	;2d01c
-	dc.w	$df4e	;2d01e
-	dc.w	$0002	;2d020
-	dc.w	$df70	;2d022
-	dc.w	$0002	;2d024
-	dc.w	$df96	;2d026
-	dc.w	$0002	;2d028
-	dc.w	$dfb8	;2d02a
-	dc.w	$0002	;2d02c
-	dc.w	$dfda	;2d02e
-	dc.w	$0002	;2d030
-	dc.w	$dffc	;2d032
-	dc.w	$0002	;2d034
-	dc.w	$e01e	;2d036
-	dc.w	$0002	;2d038
-	dc.w	$e044	;2d03a
-	dc.w	$0002	;2d03c
-	dc.w	$e06a	;2d03e
-	dc.w	$0002	;2d040
-	dc.w	$e090	;2d042
-	dc.w	$0002	;2d044
-	dc.w	$e0b6	;2d046
-	dc.w	$0002	;2d048
-	dc.w	$e0e4	;2d04a
-	dc.w	$0002	;2d04c
-	dc.w	$e112	;2d04e
-	dc.w	$0002	;2d050
-	dc.w	$e134	;2d052
-	dc.w	$0002	;2d054
-	dc.w	$e15a	;2d056
-	dc.w	$0002	;2d058
-	dc.w	$e180	;2d05a
-	dc.w	$0002	;2d05c
-	dc.w	$e1a6	;2d05e
-	dc.w	$0002	;2d060
-	dc.w	$e1cc	;2d062
-	dc.w	$0002	;2d064
-	dc.w	$e1f2	;2d066
-	dc.w	$0002	;2d068
-	dc.w	$e218	;2d06a
-	dc.w	$0002	;2d06c
-	dc.w	$e23a	;2d06e
-	dc.w	$0002	;2d070
-	dc.w	$e260	;2d072
-	dc.w	$0002	;2d074
-	dc.w	$e286	;2d076
-	dc.w	$0002	;2d078
-	dc.w	$e2ac	;2d07a
-	dc.w	$0002	;2d07c
-	dc.w	$e2d2	;2d07e
-	dc.w	$0002	;2d080
-	dc.w	$e2f4	;2d082
-	dc.w	$0002	;2d084
-	dc.w	$e31e	;2d086
-	dc.w	$0002	;2d088
-	dc.w	$e348	;2d08a
-	dc.w	$0002	;2d08c
-	dc.w	$e36e	;2d08e
-	dc.w	$0002	;2d090
-	dc.w	$e394	;2d092
-	dc.w	$0002	;2d094
-	dc.w	$e3be	;2d096
-	dc.w	$0002	;2d098
-	dc.w	$e3e8	;2d09a
-	dc.w	$0002	;2d09c
-	dc.w	$e40e	;2d09e
-	dc.w	$0002	;2d0a0
-	dc.w	$e434	;2d0a2
-	dc.w	$0002	;2d0a4
-	dc.w	$e45a	;2d0a6
-	dc.w	$0002	;2d0a8
-	dc.w	$e480	;2d0aa
-	dc.w	$0002	;2d0ac
-	dc.w	$e4a6	;2d0ae
-	dc.w	$0002	;2d0b0
-	dc.w	$e4cc	;2d0b2
-	dc.w	$0002	;2d0b4
-	dc.w	$e4f2	;2d0b6
-	dc.w	$0002	;2d0b8
-	dc.w	$e518	;2d0ba
-	dc.w	$0002	;2d0bc
-	dc.w	$e53a	;2d0be
-	dc.w	$0002	;2d0c0
-	dc.w	$e55c	;2d0c2
-	dc.w	$0002	;2d0c4
-	dc.w	$e582	;2d0c6
-	dc.w	$0002	;2d0c8
-	dc.w	$e5a8	;2d0ca
-	dc.w	$0002	;2d0cc
-	dc.w	$e5d2	;2d0ce
-	dc.w	$0002	;2d0d0
-	dc.w	$e5fc	;2d0d2
-	dc.w	$0002	;2d0d4
-	dc.w	$e622	;2d0d6
-	dc.w	$0002	;2d0d8
-	dc.w	$e648	;2d0da
-	dc.w	$0002	;2d0dc
-	dc.w	$e66e	;2d0de
-	dc.w	$0002	;2d0e0
-	dc.w	$e694	;2d0e2
-	dc.w	$0002	;2d0e4
-	dc.w	$e6ba	;2d0e6
-	dc.w	$0002	;2d0e8
-	dc.w	$e6e0	;2d0ea
-	dc.w	$0002	;2d0ec
-	dc.w	$e706	;2d0ee
-	dc.w	$0002	;2d0f0
-	dc.w	$e72c	;2d0f2
-	dc.w	$0002	;2d0f4
-	dc.w	$e752	;2d0f6
-	dc.w	$0002	;2d0f8
-	dc.w	$e778	;2d0fa
-	dc.w	$0002	;2d0fc
-	dc.w	$e79e	;2d0fe
-	dc.w	$0002	;2d100
-	dc.w	$e7c0	;2d102
-	dc.w	$0002	;2d104
-	dc.w	$e7e2	;2d106
-	dc.w	$0002	;2d108
-	dc.w	$e80c	;2d10a
-	dc.w	$0002	;2d10c
-	dc.w	$e832	;2d10e
-	dc.w	$0002	;2d110
-	dc.w	$e858	;2d112
-	dc.w	$0002	;2d114
-	dc.w	$e87e	;2d116
-	dc.w	$0002	;2d118
-	dc.w	$e8ac	;2d11a
-	dc.w	$0002	;2d11c
-	dc.w	$e8d2	;2d11e
-	dc.w	$0002	;2d120
-	dc.w	$e8f8	;2d122
-	dc.w	$0002	;2d124
-	dc.w	$e91e	;2d126
-	dc.w	$0002	;2d128
-	dc.w	$e944	;2d12a
-	dc.w	$0002	;2d12c
-	dc.w	$e966	;2d12e
-	dc.w	$0002	;2d130
-	dc.w	$e988	;2d132
-	dc.w	$0002	;2d134
-	dc.w	$e9ae	;2d136
-	dc.w	$0002	;2d138
-	dc.w	$e9d4	;2d13a
-	dc.w	$0002	;2d13c
-	dc.w	$e9fa	;2d13e
-	dc.w	$0002	;2d140
-	dc.w	$ea20	;2d142
-	dc.w	$0002	;2d144
-	dc.w	$ea46	;2d146
-	dc.w	$0002	;2d148
-	dc.w	$ea6c	;2d14a
-	dc.w	$0002	;2d14c
-	dc.w	$ea92	;2d14e
-	dc.w	$0002	;2d150
-	dc.w	$eab8	;2d152
-	dc.w	$0002	;2d154
-	dc.w	$eada	;2d156
-	dc.w	$0002	;2d158
-	dc.w	$eafc	;2d15a
-	dc.w	$0002	;2d15c
-	dc.w	$eb22	;2d15e
-	dc.w	$0002	;2d160
-	dc.w	$eb48	;2d162
-	dc.w	$0002	;2d164
-	dc.w	$eb6e	;2d166
-	dc.w	$0002	;2d168
-	dc.w	$eb94	;2d16a
-	dc.w	$0002	;2d16c
-	dc.w	$ebba	;2d16e
-	dc.w	$0002	;2d170
-	dc.w	$ebe0	;2d172
-	dc.w	$0002	;2d174
-	dc.w	$ec06	;2d176
-	dc.w	$0002	;2d178
-	dc.w	$ec2c	;2d17a
-	dc.w	$0002	;2d17c
-	dc.w	$ec52	;2d17e
-	dc.w	$0002	;2d180
-	dc.w	$ec74	;2d182
-	dc.w	$0002	;2d184
-	dc.w	$ec9a	;2d186
-	dc.w	$0002	;2d188
-	dc.w	$ecc0	;2d18a
-	dc.w	$0002	;2d18c
-	dc.w	$ece6	;2d18e
-	dc.w	$0002	;2d190
-	dc.w	$ed0c	;2d192
-	dc.w	$0002	;2d194
-	dc.w	$ed32	;2d196
-	dc.w	$0002	;2d198
-	dc.w	$ed54	;2d19a
-	dc.w	$0002	;2d19c
-	dc.w	$ed7a	;2d19e
-	dc.w	$0002	;2d1a0
-	dc.w	$eda0	;2d1a2
-	dc.w	$0002	;2d1a4
-	dc.w	$edc6	;2d1a6
-	dc.w	$0002	;2d1a8
-	dc.w	$ede8	;2d1aa
-	dc.w	$0002	;2d1ac
-	dc.w	$ee0a	;2d1ae
-	dc.w	$0002	;2d1b0
-	dc.w	$ee30	;2d1b2
-	dc.w	$0002	;2d1b4
-	dc.w	$ee56	;2d1b6
-	dc.w	$0002	;2d1b8
-	dc.w	$ee78	;2d1ba
-	dc.w	$0002	;2d1bc
-	dc.w	$ee9a	;2d1be
-	dc.w	$0002	;2d1c0
-	dc.w	$eec0	;2d1c2
-	dc.w	$0002	;2d1c4
-	dc.w	$eee6	;2d1c6
-	dc.w	$0002	;2d1c8
-	dc.w	$ef08	;2d1ca
-	dc.w	$0002	;2d1cc
-	dc.w	$ef2a	;2d1ce
-	dc.w	$0002	;2d1d0
-	dc.w	$ef4c	;2d1d2
-	dc.w	$0002	;2d1d4
-	dc.w	$ef72	;2d1d6
-	dc.w	$0002	;2d1d8
-	dc.w	$ef98	;2d1da
-	dc.w	$0002	;2d1dc
-	dc.w	$efba	;2d1de
-	dc.w	$0002	;2d1e0
-	dc.w	$efdc	;2d1e2
-	dc.w	$0002	;2d1e4
-	dc.w	$effe	;2d1e6
-	dc.w	$0002	;2d1e8
-	dc.w	$f020	;2d1ea
-	dc.w	$0002	;2d1ec
-	dc.w	$f046	;2d1ee
-	dc.w	$0002	;2d1f0
-	dc.w	$f070	;2d1f2
-	dc.w	$0002	;2d1f4
-	dc.w	$f096	;2d1f6
-	dc.w	$0002	;2d1f8
-	dc.w	$f0bc	;2d1fa
+	dc.l	lb_2d1fc	;2cec0
+	dc.l	lb_2d222	;2cec4
+	dc.l	lb_2d248	;2cec8
+	dc.l	lb_2d272	;2cecc
+	dc.l	lb_2d298	;2ced0
+	dc.l	lb_2d2be	;2ced4
+	dc.l	lb_2d2e4	;2ced8
+	dc.l	lb_2d30a	;2cedc
+	dc.l	lb_2d330	;2cee0
+	dc.l	lb_2d356	;2cee4
+	dc.l	lb_2d380	;2cee8
+	dc.l	lb_2d3aa	;2ceec
+	dc.l	lb_2d3d0	;2cef0
+	dc.l	lb_2d3f6	;2cef4
+	dc.l	lb_2d41c	;2cef8
+	dc.l	lb_2d442	;2cefc
+	dc.l	lb_2d468	;2cf00
+	dc.l	lb_2d48e	;2cf04
+	dc.l	lb_2d4b8	;2cf08
+	dc.l	lb_2d4e2	;2cf0c
+	dc.l	lb_2d508	;2cf10
+	dc.l	lb_2d52e	;2cf14
+	dc.l	lb_2d550	;2cf18
+	dc.l	lb_2d576	;2cf1c
+	dc.l	lb_2d59c	;2cf20
+	dc.l	lb_2d5be	;2cf24
+	dc.l	lb_2d5e0	;2cf28
+	dc.l	lb_2d60e	;2cf2c
+	dc.l	lb_2d644	;2cf30
+	dc.l	lb_2d67a	;2cf34
+	dc.l	lb_2d6a0	;2cf38
+	dc.l	lb_2d6c6	;2cf3c
+	dc.l	lb_2d6ec	;2cf40
+	dc.l	lb_2d712	;2cf44
+	dc.l	lb_2d738	;2cf48
+	dc.l	lb_2d75e	;2cf4c
+	dc.l	lb_2d78c	;2cf50
+	dc.l	lb_2d7ba	;2cf54
+	dc.l	lb_2d7e8	;2cf58
+	dc.l	lb_2d80e	;2cf5c
+	dc.l	lb_2d834	;2cf60
+	dc.l	lb_2d85a	;2cf64
+	dc.l	lb_2d888	;2cf68
+	dc.l	lb_2d8b6	;2cf6c
+	dc.l	lb_2d8dc	;2cf70
+	dc.l	lb_2d902	;2cf74
+	dc.l	lb_2d930	;2cf78
+	dc.l	lb_2d956	;2cf7c
+	dc.l	lb_2d97c	;2cf80
+	dc.l	lb_2d99e	;2cf84
+	dc.l	lb_2d9c0	;2cf88
+	dc.l	lb_2d9ee	;2cf8c
+	dc.l	lb_2da14	;2cf90
+	dc.l	lb_2da3a	;2cf94
+	dc.l	lb_2da60	;2cf98
+	dc.l	lb_2da82	;2cf9c
+	dc.l	lb_2daa4	;2cfa0
+	dc.l	lb_2dac6	;2cfa4
+	dc.l	lb_2daec	;2cfa8
+	dc.l	lb_2db0e	;2cfac
+	dc.l	lb_2db34	;2cfb0
+	dc.l	lb_2db62	;2cfb4
+	dc.l	lb_2db90	;2cfb8
+	dc.l	lb_2dbb6	;2cfbc
+	dc.l	lb_2dbdc	;2cfc0
+	dc.l	lb_2dc02	;2cfc4
+	dc.l	lb_2dc24	;2cfc8
+	dc.l	lb_2dc46	;2cfcc
+	dc.l	lb_2dc6c	;2cfd0
+	dc.l	lb_2dc92	;2cfd4
+	dc.l	lb_2dcb8	;2cfd8
+	dc.l	lb_2dcde	;2cfdc
+	dc.l	lb_2dd04	;2cfe0
+	dc.l	lb_2dd32	;2cfe4
+	dc.l	lb_2dd60	;2cfe8
+	dc.l	lb_2dd86	;2cfec
+	dc.l	lb_2ddac	;2cff0
+	dc.l	lb_2ddd2	;2cff4
+	dc.l	lb_2ddf8	;2cff8
+	dc.l	lb_2de1e	;2cffc
+	dc.l	lb_2de48	;2d000
+	dc.l	lb_2de6e	;2d004
+	dc.l	lb_2de94	;2d008
+	dc.l	lb_2debe	;2d00c
+	dc.l	lb_2dee4	;2d010
+	dc.l	lb_2df0a	;2d014
+	dc.l	lb_2df2c	;2d018
+	dc.l	lb_2df4e	;2d01c
+	dc.l	lb_2df70	;2d020
+	dc.l	lb_2df96	;2d024
+	dc.l	lb_2dfb8	;2d028
+	dc.l	lb_2dfda	;2d02c
+	dc.l	lb_2dffc	;2d030
+	dc.l	lb_2e01e	;2d034
+	dc.l	lb_2e044	;2d038
+	dc.l	lb_2e06a	;2d03c
+	dc.l	lb_2e090	;2d040
+	dc.l	lb_2e0b6	;2d044
+	dc.l	lb_2e0e4	;2d048
+	dc.l	lb_2e112	;2d04c
+	dc.l	lb_2e134	;2d050
+	dc.l	lb_2e15a	;2d054
+	dc.l	lb_2e180	;2d058
+	dc.l	lb_2e1a6	;2d05c
+	dc.l	lb_2e1cc	;2d060
+	dc.l	lb_2e1f2	;2d064
+	dc.l	lb_2e218	;2d068
+	dc.l	lb_2e23a	;2d06c
+	dc.l	lb_2e260	;2d070
+	dc.l	lb_2e286	;2d074
+	dc.l	lb_2e2ac	;2d078
+	dc.l	lb_2e2d2	;2d07c
+	dc.l	lb_2e2f4	;2d080
+	dc.l	lb_2e31e	;2d084
+	dc.l	lb_2e348	;2d088
+	dc.l	lb_2e36e	;2d08c
+	dc.l	lb_2e394	;2d090
+	dc.l	lb_2e3be	;2d094
+	dc.l	lb_2e3e8	;2d098
+	dc.l	lb_2e40e	;2d09c
+	dc.l	lb_2e434	;2d0a0
+	dc.l	lb_2e45a	;2d0a4
+	dc.l	lb_2e480	;2d0a8
+	dc.l	lb_2e4a6	;2d0ac
+	dc.l	lb_2e4cc	;2d0b0
+	dc.l	lb_2e4f2	;2d0b4
+	dc.l	lb_2e518	;2d0b8
+	dc.l	lb_2e53a	;2d0bc
+	dc.l	lb_2e55c	;2d0c0
+	dc.l	lb_2e582	;2d0c4
+	dc.l	lb_2e5a8	;2d0c8
+	dc.l	lb_2e5d2	;2d0cc
+	dc.l	lb_2e5fc	;2d0d0
+	dc.l	lb_2e622	;2d0d4
+	dc.l	lb_2e648	;2d0d8
+	dc.l	lb_2e66e	;2d0dc
+	dc.l	lb_2e694	;2d0e0
+	dc.l	lb_2e6ba	;2d0e4
+	dc.l	lb_2e6e0	;2d0e8
+	dc.l	lb_2e706	;2d0ec
+	dc.l	lb_2e72c	;2d0f0
+	dc.l	lb_2e752	;2d0f4
+	dc.l	lb_2e778	;2d0f8
+	dc.l	lb_2e79e	;2d0fc
+	dc.l	lb_2e7c0	;2d100
+	dc.l	lb_2e7e2	;2d104
+	dc.l	lb_2e80c	;2d108
+	dc.l	lb_2e832	;2d10c
+	dc.l	lb_2e858	;2d110
+	dc.l	lb_2e87e	;2d114
+	dc.l	lb_2e8ac	;2d118
+	dc.l	lb_2e8d2	;2d11c
+	dc.l	lb_2e8f8	;2d120
+	dc.l	lb_2e91e	;2d124
+	dc.l	lb_2e944	;2d128
+	dc.l	lb_2e966	;2d12c
+	dc.l	lb_2e988	;2d130
+	dc.l	lb_2e9ae	;2d134
+	dc.l	lb_2e9d4	;2d138
+	dc.l	lb_2e9fa	;2d13c
+	dc.l	lb_2ea20	;2d140
+	dc.l	lb_2ea46	;2d144
+	dc.l	lb_2ea6c	;2d148
+	dc.l	lb_2ea92	;2d14c
+	dc.l	lb_2eab8	;2d150
+	dc.l	lb_2eada	;2d154
+	dc.l	lb_2eafc	;2d158
+	dc.l	lb_2eb22	;2d15c
+	dc.l	lb_2eb48	;2d160
+	dc.l	lb_2eb6e	;2d164
+	dc.l	lb_2eb94	;2d168
+	dc.l	lb_2ebba	;2d16c
+	dc.l	lb_2ebe0	;2d170
+	dc.l	lb_2ec06	;2d174
+	dc.l	lb_2ec2c	;2d178
+	dc.l	lb_2ec52	;2d17c
+	dc.l	lb_2ec74	;2d180
+	dc.l	lb_2ec9a	;2d184
+	dc.l	lb_2ecc0	;2d188
+	dc.l	lb_2ece6	;2d18c
+	dc.l	lb_2ed0c	;2d190
+	dc.l	lb_2ed32	;2d194
+	dc.l	lb_2ed54	;2d198
+	dc.l	lb_2ed7a	;2d19c
+	dc.l	lb_2eda0	;2d1a0
+	dc.l	lb_2edc6	;2d1a4
+	dc.l	lb_2ede8	;2d1a8
+	dc.l	lb_2ee0a	;2d1ac
+	dc.l	lb_2ee30	;2d1b0
+	dc.l	lb_2ee56	;2d1b4
+	dc.l	lb_2ee78	;2d1b8
+	dc.l	lb_2ee9a	;2d1bc
+	dc.l	lb_2eec0	;2d1c0
+	dc.l	lb_2eee6	;2d1c4
+	dc.l	lb_2ef08	;2d1c8
+	dc.l	lb_2ef2a	;2d1cc
+	dc.l	lb_2ef4c	;2d1d0
+	dc.l	lb_2ef72	;2d1d4
+	dc.l	lb_2ef98	;2d1d8
+	dc.l	lb_2efba	;2d1dc
+	dc.l	lb_2efdc	;2d1e0
+	dc.l	lb_2effe	;2d1e4
+	dc.l	lb_2f020	;2d1e8
+	dc.l	lb_2f046	;2d1ec
+	dc.l	lb_2f070	;2d1f0
+	dc.l	lb_2f096	;2d1f4
+	dc.l	lb_2f0bc	;2d1f8
+lb_2d1fc:
 	dc.w	$0308	;2d1fc
 	dc.w	$0000	;2d1fe
 	dc.w	$0000	;2d200
@@ -85716,6 +85526,7 @@ lb_20240:
 	dc.w	$0690	;2d21c
 	dc.w	$00e0	;2d21e
 	dc.w	$0690	;2d220
+lb_2d222:
 	dc.w	$0308	;2d222
 	dc.w	$0000	;2d224
 	dc.w	$0000	;2d226
@@ -85735,6 +85546,7 @@ lb_20240:
 	dc.w	$0690	;2d242
 	dc.w	$0000	;2d244
 	dc.w	$0650	;2d246
+lb_2d248:
 	dc.w	$0308	;2d248
 	dc.w	$0000	;2d24a
 	dc.w	$0000	;2d24c
@@ -85756,6 +85568,7 @@ lb_20240:
 	dc.w	$0690	;2d26c
 	dc.w	$0070	;2d26e
 	dc.w	$0690	;2d270
+lb_2d272:
 	dc.w	$0909	;2d272
 	dc.w	$0000	;2d274
 	dc.w	$0000	;2d276
@@ -85775,6 +85588,7 @@ lb_20240:
 	dc.w	$0658	;2d292
 	dc.w	$00d8	;2d294
 	dc.w	$0618	;2d296
+lb_2d298:
 	dc.w	$0909	;2d298
 	dc.w	$0000	;2d29a
 	dc.w	$0000	;2d29c
@@ -85783,6 +85597,7 @@ lb_20240:
 	dc.w	$8000	;2d2a2
 	dc.w	$05f8	;2d2a4
 	dc.w	$0018	;2d2a6
+lb_2d2a8:
 	dc.w	$0658	;2d2a8
 	dc.w	$0078	;2d2aa
 	dc.w	$0004	;2d2ac
@@ -85794,6 +85609,7 @@ lb_20240:
 	dc.w	$0658	;2d2b8
 	dc.w	$0018	;2d2ba
 	dc.w	$0638	;2d2bc
+lb_2d2be:
 	dc.w	$030c	;2d2be
 	dc.w	$0000	;2d2c0
 	dc.w	$0000	;2d2c2
@@ -85813,6 +85629,7 @@ lb_20240:
 	dc.w	$0650	;2d2de
 	dc.w	$00f8	;2d2e0
 	dc.w	$05f8	;2d2e2
+lb_2d2e4:
 	dc.w	$030c	;2d2e4
 	dc.w	$0000	;2d2e6
 	dc.w	$0000	;2d2e8
@@ -85832,6 +85649,7 @@ lb_20240:
 	dc.w	$05f8	;2d304
 	dc.w	$0000	;2d306
 	dc.w	$0650	;2d308
+lb_2d30a:
 	dc.w	$030c	;2d30a
 	dc.w	$0000	;2d30c
 	dc.w	$0000	;2d30e
@@ -85851,6 +85669,7 @@ lb_20240:
 	dc.w	$05b0	;2d32a
 	dc.w	$0150	;2d32c
 	dc.w	$0630	;2d32e
+lb_2d330:
 	dc.w	$030c	;2d330
 	dc.w	$0000	;2d332
 	dc.w	$0000	;2d334
@@ -85870,6 +85689,7 @@ lb_20240:
 	dc.w	$05b8	;2d350
 	dc.w	$0000	;2d352
 	dc.w	$0630	;2d354
+lb_2d356:
 	dc.w	$0109	;2d356
 	dc.w	$0000	;2d358
 	dc.w	$0000	;2d35a
@@ -85891,6 +85711,7 @@ lb_20240:
 	dc.w	$05f8	;2d37a
 	dc.w	$00d8	;2d37c
 	dc.w	$0618	;2d37e
+lb_2d380:
 	dc.w	$0109	;2d380
 	dc.w	$0000	;2d382
 	dc.w	$0000	;2d384
@@ -85912,6 +85733,7 @@ lb_20240:
 	dc.w	$05f8	;2d3a4
 	dc.w	$0058	;2d3a6
 	dc.w	$05d8	;2d3a8
+lb_2d3aa:
 	dc.w	$0101	;2d3aa
 	dc.w	$0000	;2d3ac
 	dc.w	$0000	;2d3ae
@@ -85931,6 +85753,7 @@ lb_20240:
 	dc.w	$05b8	;2d3ca
 	dc.w	$00d8	;2d3cc
 	dc.w	$05b8	;2d3ce
+lb_2d3d0:
 	dc.w	$0101	;2d3d0
 	dc.w	$0000	;2d3d2
 	dc.w	$0000	;2d3d4
@@ -85950,6 +85773,7 @@ lb_20240:
 	dc.w	$05c8	;2d3f0
 	dc.w	$00a8	;2d3f2
 	dc.w	$05e8	;2d3f4
+lb_2d3f6:
 	dc.w	$0e0c	;2d3f6
 	dc.w	$0002	;2d3f8
 	dc.w	$cbbf	;2d3fa
@@ -85969,6 +85793,7 @@ lb_20240:
 	dc.w	$05c8	;2d416
 	dc.w	$0098	;2d418
 	dc.w	$05b8	;2d41a
+lb_2d41c:
 	dc.w	$0100	;2d41c
 	dc.w	$0000	;2d41e
 	dc.w	$0000	;2d420
@@ -85988,6 +85813,7 @@ lb_20240:
 	dc.w	$05b8	;2d43c
 	dc.w	$00a8	;2d43e
 	dc.w	$05a8	;2d440
+lb_2d442:
 	dc.w	$0100	;2d442
 	dc.w	$0000	;2d444
 	dc.w	$0000	;2d446
@@ -86007,6 +85833,7 @@ lb_20240:
 	dc.w	$05a8	;2d462
 	dc.w	$0098	;2d464
 	dc.w	$05b8	;2d466
+lb_2d468:
 	dc.w	$0308	;2d468
 	dc.w	$0000	;2d46a
 	dc.w	$0000	;2d46c
@@ -86026,6 +85853,7 @@ lb_20240:
 	dc.w	$0588	;2d488
 	dc.w	$0108	;2d48a
 	dc.w	$0588	;2d48c
+lb_2d48e:
 	dc.w	$0109	;2d48e
 	dc.w	$0000	;2d490
 	dc.w	$0000	;2d492
@@ -86047,6 +85875,7 @@ lb_20240:
 	dc.w	$05b8	;2d4b2
 	dc.w	$00b0	;2d4b4
 	dc.w	$05a0	;2d4b6
+lb_2d4b8:
 	dc.w	$0109	;2d4b8
 	dc.w	$0000	;2d4ba
 	dc.w	$0000	;2d4bc
@@ -86068,6 +85897,7 @@ lb_20240:
 	dc.w	$05b8	;2d4dc
 	dc.w	$0078	;2d4de
 	dc.w	$05b8	;2d4e0
+lb_2d4e2:
 	dc.w	$0308	;2d4e2
 	dc.w	$0000	;2d4e4
 	dc.w	$0000	;2d4e6
@@ -86087,6 +85917,7 @@ lb_20240:
 	dc.w	$0598	;2d502
 	dc.w	$0078	;2d504
 	dc.w	$05b8	;2d506
+lb_2d508:
 	dc.w	$0109	;2d508
 	dc.w	$0000	;2d50a
 	dc.w	$0000	;2d50c
@@ -86106,6 +85937,7 @@ lb_20240:
 	dc.w	$0590	;2d528
 	dc.w	$00b0	;2d52a
 	dc.w	$05a0	;2d52c
+lb_2d52e:
 	dc.w	$0109	;2d52e
 	dc.w	$0000	;2d530
 	dc.w	$0000	;2d532
@@ -86123,6 +85955,7 @@ lb_20240:
 	dc.w	$0590	;2d54a
 	dc.w	$00a0	;2d54c
 	dc.w	$05a0	;2d54e
+lb_2d550:
 	dc.w	$0809	;2d550
 	dc.w	$0000	;2d552
 	dc.w	$0000	;2d554
@@ -86142,6 +85975,7 @@ lb_20240:
 	dc.w	$0598	;2d570
 	dc.w	$00c8	;2d572
 	dc.w	$0588	;2d574
+lb_2d576:
 	dc.w	$0809	;2d576
 	dc.w	$0000	;2d578
 	dc.w	$0000	;2d57a
@@ -86161,6 +85995,7 @@ lb_20240:
 	dc.w	$0598	;2d596
 	dc.w	$0068	;2d598
 	dc.w	$0588	;2d59a
+lb_2d59c:
 	dc.w	$0308	;2d59c
 	dc.w	$0000	;2d59e
 	dc.w	$0000	;2d5a0
@@ -86178,6 +86013,7 @@ lb_20240:
 	dc.w	$0540	;2d5b8
 	dc.w	$0150	;2d5ba
 	dc.w	$05b0	;2d5bc
+lb_2d5be:
 	dc.w	$0308	;2d5be
 	dc.w	$0000	;2d5c0
 	dc.w	$0000	;2d5c2
@@ -86195,6 +86031,7 @@ lb_20240:
 	dc.w	$05b0	;2d5da
 	dc.w	$0000	;2d5dc
 	dc.w	$05b0	;2d5de
+lb_2d5e0:
 	dc.w	$030c	;2d5e0
 	dc.w	$0000	;2d5e2
 	dc.w	$d2bf	;2d5e4
@@ -86218,6 +86055,7 @@ lb_20240:
 	dc.w	$0590	;2d608
 	dc.w	$0078	;2d60a
 	dc.w	$0578	;2d60c
+lb_2d60e:
 	dc.w	$0109	;2d60e
 	dc.w	$0000	;2d610
 	dc.w	$0000	;2d612
@@ -86245,6 +86083,7 @@ lb_20240:
 	dc.w	$0558	;2d63e
 	dc.w	$00f0	;2d640
 	dc.w	$0540	;2d642
+lb_2d644:
 	dc.w	$0109	;2d644
 	dc.w	$0000	;2d646
 	dc.w	$0000	;2d648
@@ -86272,6 +86111,7 @@ lb_20240:
 	dc.w	$0570	;2d674
 	dc.w	$0030	;2d676
 	dc.w	$0550	;2d678
+lb_2d67a:
 	dc.w	$030c	;2d67a
 	dc.w	$0000	;2d67c
 	dc.w	$0000	;2d67e
@@ -86291,6 +86131,7 @@ lb_20240:
 	dc.w	$0558	;2d69a
 	dc.w	$0078	;2d69c
 	dc.w	$0558	;2d69e
+lb_2d6a0:
 	dc.w	$0308	;2d6a0
 	dc.w	$0000	;2d6a2
 	dc.w	$0000	;2d6a4
@@ -86310,6 +86151,7 @@ lb_20240:
 	dc.w	$0540	;2d6c0
 	dc.w	$0120	;2d6c2
 	dc.w	$0570	;2d6c4
+lb_2d6c6:
 	dc.w	$0308	;2d6c6
 	dc.w	$0000	;2d6c8
 	dc.w	$0000	;2d6ca
@@ -86329,6 +86171,7 @@ lb_20240:
 	dc.w	$0570	;2d6e6
 	dc.w	$0000	;2d6e8
 	dc.w	$0540	;2d6ea
+lb_2d6ec:
 	dc.w	$0809	;2d6ec
 	dc.w	$0000	;2d6ee
 	dc.w	$0000	;2d6f0
@@ -86348,6 +86191,7 @@ lb_20240:
 	dc.w	$0538	;2d70c
 	dc.w	$0120	;2d70e
 	dc.w	$0550	;2d710
+lb_2d712:
 	dc.w	$0809	;2d712
 	dc.w	$0000	;2d714
 	dc.w	$0000	;2d716
@@ -86367,6 +86211,7 @@ lb_20240:
 	dc.w	$0550	;2d732
 	dc.w	$0018	;2d734
 	dc.w	$0538	;2d736
+lb_2d738:
 	dc.w	$030c	;2d738
 	dc.w	$0000	;2d73a
 	dc.w	$0000	;2d73c
@@ -86386,6 +86231,7 @@ lb_20240:
 	dc.w	$0540	;2d758
 	dc.w	$0040	;2d75a
 	dc.w	$0540	;2d75c
+lb_2d75e:
 	dc.w	$0109	;2d75e
 	dc.w	$0000	;2d760
 	dc.w	$0000	;2d762
@@ -86409,6 +86255,7 @@ lb_20240:
 	dc.w	$0538	;2d786
 	dc.w	$0128	;2d788
 	dc.w	$0528	;2d78a
+lb_2d78c:
 	dc.w	$0109	;2d78c
 	dc.w	$0000	;2d78e
 	dc.w	$0000	;2d790
@@ -86432,6 +86279,7 @@ lb_20240:
 	dc.w	$0520	;2d7b4
 	dc.w	$0000	;2d7b6
 	dc.w	$0500	;2d7b8
+lb_2d7ba:
 	dc.w	$0308	;2d7ba
 	dc.w	$0000	;2d7bc
 	dc.w	$0000	;2d7be
@@ -86455,6 +86303,7 @@ lb_20240:
 	dc.w	$04f8	;2d7e2
 	dc.w	$0128	;2d7e4
 	dc.w	$0528	;2d7e6
+lb_2d7e8:
 	dc.w	$0809	;2d7e8
 	dc.w	$0000	;2d7ea
 	dc.w	$0000	;2d7ec
@@ -86474,6 +86323,7 @@ lb_20240:
 	dc.w	$04e8	;2d808
 	dc.w	$0128	;2d80a
 	dc.w	$04f8	;2d80c
+lb_2d80e:
 	dc.w	$0809	;2d80e
 	dc.w	$0000	;2d810
 	dc.w	$0000	;2d812
@@ -86493,6 +86343,7 @@ lb_20240:
 	dc.w	$04e0	;2d82e
 	dc.w	$0028	;2d830
 	dc.w	$04f8	;2d832
+lb_2d834:
 	dc.w	$0308	;2d834
 	dc.w	$0000	;2d836
 	dc.w	$0000	;2d838
@@ -86512,6 +86363,7 @@ lb_20240:
 	dc.w	$04c8	;2d854
 	dc.w	$00f0	;2d856
 	dc.w	$04e0	;2d858
+lb_2d85a:
 	dc.w	$0109	;2d85a
 	dc.w	$0000	;2d85c
 	dc.w	$0000	;2d85e
@@ -86535,6 +86387,7 @@ lb_20240:
 	dc.w	$04e0	;2d882
 	dc.w	$00d8	;2d884
 	dc.w	$04c8	;2d886
+lb_2d888:
 	dc.w	$0109	;2d888
 	dc.w	$0000	;2d88a
 	dc.w	$0000	;2d88c
@@ -86558,6 +86411,7 @@ lb_20240:
 	dc.w	$04c8	;2d8b0
 	dc.w	$0060	;2d8b2
 	dc.w	$04e0	;2d8b4
+lb_2d8b6:
 	dc.w	$030c	;2d8b6
 	dc.w	$0000	;2d8b8
 	dc.w	$0000	;2d8ba
@@ -86577,6 +86431,7 @@ lb_20240:
 	dc.w	$0500	;2d8d6
 	dc.w	$00e0	;2d8d8
 	dc.w	$0490	;2d8da
+lb_2d8dc:
 	dc.w	$030c	;2d8dc
 	dc.w	$0000	;2d8de
 	dc.w	$0000	;2d8e0
@@ -86596,6 +86451,7 @@ lb_20240:
 	dc.w	$0490	;2d8fc
 	dc.w	$0000	;2d8fe
 	dc.w	$0500	;2d900
+lb_2d902:
 	dc.w	$0308	;2d902
 	dc.w	$0000	;2d904
 	dc.w	$0000	;2d906
@@ -86619,6 +86475,7 @@ lb_20240:
 	dc.w	$04a8	;2d92a
 	dc.w	$00d8	;2d92c
 	dc.w	$04c8	;2d92e
+lb_2d930:
 	dc.w	$0809	;2d930
 	dc.w	$0000	;2d932
 	dc.w	$0000	;2d934
@@ -86638,6 +86495,7 @@ lb_20240:
 	dc.w	$0498	;2d950
 	dc.w	$00d8	;2d952
 	dc.w	$04a8	;2d954
+lb_2d956:
 	dc.w	$0809	;2d956
 	dc.w	$0000	;2d958
 	dc.w	$0000	;2d95a
@@ -86657,6 +86515,7 @@ lb_20240:
 	dc.w	$0490	;2d976
 	dc.w	$0078	;2d978
 	dc.w	$04a8	;2d97a
+lb_2d97c:
 	dc.w	$0809	;2d97c
 	dc.w	$0000	;2d97e
 	dc.w	$0000	;2d980
@@ -86674,6 +86533,7 @@ lb_20240:
 	dc.w	$0470	;2d998
 	dc.w	$00e0	;2d99a
 	dc.w	$0490	;2d99c
+lb_2d99e:
 	dc.w	$0809	;2d99e
 	dc.w	$0000	;2d9a0
 	dc.w	$0000	;2d9a2
@@ -86691,6 +86551,7 @@ lb_20240:
 	dc.w	$0470	;2d9ba
 	dc.w	$0090	;2d9bc
 	dc.w	$0490	;2d9be
+lb_2d9c0:
 	dc.w	$0109	;2d9c0
 	dc.w	$0000	;2d9c2
 	dc.w	$0000	;2d9c4
@@ -86714,6 +86575,7 @@ lb_20240:
 	dc.w	$0470	;2d9e8
 	dc.w	$00c0	;2d9ea
 	dc.w	$0490	;2d9ec
+lb_2d9ee:
 	dc.w	$0809	;2d9ee
 	dc.w	$edb5	;2d9f0
 	dc.w	$124b	;2d9f2
@@ -86733,6 +86595,7 @@ lb_20240:
 	dc.w	$0470	;2da0e
 	dc.w	$00c8	;2da10
 	dc.w	$0458	;2da12
+lb_2da14:
 	dc.w	$0809	;2da14
 	dc.w	$124b	;2da16
 	dc.w	$124b	;2da18
@@ -86752,6 +86615,7 @@ lb_20240:
 	dc.w	$0470	;2da34
 	dc.w	$0040	;2da36
 	dc.w	$0440	;2da38
+lb_2da3a:
 	dc.w	$030c	;2da3a
 	dc.w	$0000	;2da3c
 	dc.w	$0000	;2da3e
@@ -86771,6 +86635,7 @@ lb_20240:
 	dc.w	$0458	;2da5a
 	dc.w	$0088	;2da5c
 	dc.w	$0458	;2da5e
+lb_2da60:
 	dc.w	$0308	;2da60
 	dc.w	$0000	;2da62
 	dc.w	$0000	;2da64
@@ -86788,6 +86653,7 @@ lb_20240:
 	dc.w	$0400	;2da7c
 	dc.w	$0150	;2da7e
 	dc.w	$0470	;2da80
+lb_2da82:
 	dc.w	$0308	;2da82
 	dc.w	$0000	;2da84
 	dc.w	$0000	;2da86
@@ -86805,6 +86671,7 @@ lb_20240:
 	dc.w	$0470	;2da9e
 	dc.w	$0000	;2daa0
 	dc.w	$0470	;2daa2
+lb_2daa4:
 	dc.w	$030c	;2daa4
 	dc.w	$0000	;2daa6
 	dc.w	$0000	;2daa8
@@ -86822,6 +86689,7 @@ lb_20240:
 	dc.w	$0428	;2dac0
 	dc.w	$00b8	;2dac2
 	dc.w	$0428	;2dac4
+lb_2dac6:
 	dc.w	$0308	;2dac6
 	dc.w	$0000	;2dac8
 	dc.w	$0000	;2daca
@@ -86841,6 +86709,7 @@ lb_20240:
 	dc.w	$0428	;2dae6
 	dc.w	$0098	;2dae8
 	dc.w	$0428	;2daea
+lb_2daec:
 	dc.w	$030c	;2daec
 	dc.w	$0000	;2daee
 	dc.w	$0000	;2daf0
@@ -86858,6 +86727,7 @@ lb_20240:
 	dc.w	$03e8	;2db08
 	dc.w	$0098	;2db0a
 	dc.w	$0428	;2db0c
+lb_2db0e:
 	dc.w	$0100	;2db0e
 	dc.w	$0000	;2db10
 	dc.w	$0000	;2db12
@@ -86877,6 +86747,7 @@ lb_20240:
 	dc.w	$0400	;2db2e
 	dc.w	$0140	;2db30
 	dc.w	$0410	;2db32
+lb_2db34:
 	dc.w	$0100	;2db34
 	dc.w	$0000	;2db36
 	dc.w	$0000	;2db38
@@ -86900,6 +86771,7 @@ lb_20240:
 	dc.w	$0440	;2db5c
 	dc.w	$00b8	;2db5e
 	dc.w	$03e8	;2db60
+lb_2db62:
 	dc.w	$0100	;2db62
 	dc.w	$0000	;2db64
 	dc.w	$0000	;2db66
@@ -86923,6 +86795,7 @@ lb_20240:
 	dc.w	$0410	;2db8a
 	dc.w	$0060	;2db8c
 	dc.w	$03c0	;2db8e
+lb_2db90:
 	dc.w	$0100	;2db90
 	dc.w	$0000	;2db92
 	dc.w	$0000	;2db94
@@ -86942,6 +86815,7 @@ lb_20240:
 	dc.w	$0410	;2dbb0
 	dc.w	$0000	;2dbb2
 	dc.w	$0400	;2dbb4
+lb_2dbb6:
 	dc.w	$0109	;2dbb6
 	dc.w	$0000	;2dbb8
 	dc.w	$0000	;2dbba
@@ -86961,6 +86835,7 @@ lb_20240:
 	dc.w	$03f0	;2dbd6
 	dc.w	$0138	;2dbd8
 	dc.w	$0408	;2dbda
+lb_2dbdc:
 	dc.w	$0109	;2dbdc
 	dc.w	$0000	;2dbde
 	dc.w	$0000	;2dbe0
@@ -86980,6 +86855,7 @@ lb_20240:
 	dc.w	$0408	;2dbfc
 	dc.w	$0000	;2dbfe
 	dc.w	$03f0	;2dc00
+lb_2dc02:
 	dc.w	$0308	;2dc02
 	dc.w	$0000	;2dc04
 	dc.w	$0000	;2dc06
@@ -86997,6 +86873,7 @@ lb_20240:
 	dc.w	$03e8	;2dc1e
 	dc.w	$0098	;2dc20
 	dc.w	$03e8	;2dc22
+lb_2dc24:
 	dc.w	$0308	;2dc24
 	dc.w	$0000	;2dc26
 	dc.w	$0000	;2dc28
@@ -87014,6 +86891,7 @@ lb_20240:
 	dc.w	$03c8	;2dc40
 	dc.w	$00b8	;2dc42
 	dc.w	$03e8	;2dc44
+lb_2dc46:
 	dc.w	$0101	;2dc46
 	dc.w	$0000	;2dc48
 	dc.w	$0000	;2dc4a
@@ -87033,6 +86911,7 @@ lb_20240:
 	dc.w	$03a8	;2dc66
 	dc.w	$00a8	;2dc68
 	dc.w	$03d8	;2dc6a
+lb_2dc6c:
 	dc.w	$0101	;2dc6c
 	dc.w	$0000	;2dc6e
 	dc.w	$0000	;2dc70
@@ -87052,6 +86931,7 @@ lb_20240:
 	dc.w	$03d8	;2dc8c
 	dc.w	$0078	;2dc8e
 	dc.w	$03a8	;2dc90
+lb_2dc92:
 	dc.w	$0d0c	;2dc92
 	dc.w	$fffe	;2dc94
 	dc.w	$cbbf	;2dc96
@@ -87071,6 +86951,7 @@ lb_20240:
 	dc.w	$0398	;2dcb2
 	dc.w	$00b8	;2dcb4
 	dc.w	$03a8	;2dcb6
+lb_2dcb8:
 	dc.w	$0101	;2dcb8
 	dc.w	$0000	;2dcba
 	dc.w	$0000	;2dcbc
@@ -87090,6 +86971,7 @@ lb_20240:
 	dc.w	$03c0	;2dcd8
 	dc.w	$00c0	;2dcda
 	dc.w	$03c0	;2dcdc
+lb_2dcde:
 	dc.w	$0101	;2dcde
 	dc.w	$0000	;2dce0
 	dc.w	$0000	;2dce2
@@ -87109,6 +86991,7 @@ lb_20240:
 	dc.w	$03c0	;2dcfe
 	dc.w	$0000	;2dd00
 	dc.w	$03c0	;2dd02
+lb_2dd04:
 	dc.w	$0100	;2dd04
 	dc.w	$0000	;2dd06
 	dc.w	$0000	;2dd08
@@ -87132,6 +87015,7 @@ lb_20240:
 	dc.w	$0398	;2dd2c
 	dc.w	$00a8	;2dd2e
 	dc.w	$0378	;2dd30
+lb_2dd32:
 	dc.w	$0100	;2dd32
 	dc.w	$0000	;2dd34
 	dc.w	$0000	;2dd36
@@ -87155,6 +87039,7 @@ lb_20240:
 	dc.w	$03a8	;2dd5a
 	dc.w	$0070	;2dd5c
 	dc.w	$03a0	;2dd5e
+lb_2dd60:
 	dc.w	$0801	;2dd60
 	dc.w	$0000	;2dd62
 	dc.w	$0000	;2dd64
@@ -87174,6 +87059,7 @@ lb_20240:
 	dc.w	$0390	;2dd80
 	dc.w	$00e0	;2dd82
 	dc.w	$03a0	;2dd84
+lb_2dd86:
 	dc.w	$0801	;2dd86
 	dc.w	$0000	;2dd88
 	dc.w	$0000	;2dd8a
@@ -87193,6 +87079,7 @@ lb_20240:
 	dc.w	$03a0	;2dda6
 	dc.w	$0060	;2dda8
 	dc.w	$0390	;2ddaa
+lb_2ddac:
 	dc.w	$0201	;2ddac
 	dc.w	$0000	;2ddae
 	dc.w	$0000	;2ddb0
@@ -87212,6 +87099,7 @@ lb_20240:
 	dc.w	$0370	;2ddcc
 	dc.w	$00a8	;2ddce
 	dc.w	$0378	;2ddd0
+lb_2ddd2:
 	dc.w	$030c	;2ddd2
 	dc.w	$0000	;2ddd4
 	dc.w	$0000	;2ddd6
@@ -87231,6 +87119,7 @@ lb_20240:
 	dc.w	$0370	;2ddf2
 	dc.w	$0150	;2ddf4
 	dc.w	$03b0	;2ddf6
+lb_2ddf8:
 	dc.w	$030c	;2ddf8
 	dc.w	$0000	;2ddfa
 	dc.w	$0000	;2ddfc
@@ -87250,6 +87139,7 @@ lb_20240:
 	dc.w	$0348	;2de18
 	dc.w	$0000	;2de1a
 	dc.w	$03b0	;2de1c
+lb_2de1e:
 	dc.w	$0201	;2de1e
 	dc.w	$0000	;2de20
 	dc.w	$0000	;2de22
@@ -87271,6 +87161,7 @@ lb_20240:
 	dc.w	$0370	;2de42
 	dc.w	$00f0	;2de44
 	dc.w	$0390	;2de46
+lb_2de48:
 	dc.w	$080c	;2de48
 	dc.w	$0000	;2de4a
 	dc.w	$0000	;2de4c
@@ -87290,6 +87181,7 @@ lb_20240:
 	dc.w	$0370	;2de68
 	dc.w	$00b0	;2de6a
 	dc.w	$0370	;2de6c
+lb_2de6e:
 	dc.w	$080c	;2de6e
 	dc.w	$0000	;2de70
 	dc.w	$0000	;2de72
@@ -87309,6 +87201,7 @@ lb_20240:
 	dc.w	$0370	;2de8e
 	dc.w	$0090	;2de90
 	dc.w	$0370	;2de92
+lb_2de94:
 	dc.w	$0201	;2de94
 	dc.w	$0000	;2de96
 	dc.w	$0000	;2de98
@@ -87330,6 +87223,7 @@ lb_20240:
 	dc.w	$0390	;2deb8
 	dc.w	$0040	;2deba
 	dc.w	$0370	;2debc
+lb_2debe:
 	dc.w	$0800	;2debe
 	dc.w	$0000	;2dec0
 	dc.w	$0000	;2dec2
@@ -87349,6 +87243,7 @@ lb_20240:
 	dc.w	$0370	;2dede
 	dc.w	$00c0	;2dee0
 	dc.w	$0370	;2dee2
+lb_2dee4:
 	dc.w	$0800	;2dee4
 	dc.w	$0000	;2dee6
 	dc.w	$0000	;2dee8
@@ -87368,6 +87263,7 @@ lb_20240:
 	dc.w	$0370	;2df04
 	dc.w	$0080	;2df06
 	dc.w	$0370	;2df08
+lb_2df0a:
 	dc.w	$010e	;2df0a
 	dc.w	$0000	;2df0c
 	dc.w	$0000	;2df0e
@@ -87385,6 +87281,7 @@ lb_20240:
 	dc.w	$0340	;2df26
 	dc.w	$00a8	;2df28
 	dc.w	$0368	;2df2a
+lb_2df2c:
 	dc.w	$0106	;2df2c
 	dc.w	$0000	;2df2e
 	dc.w	$0000	;2df30
@@ -87402,6 +87299,7 @@ lb_20240:
 	dc.w	$0340	;2df48
 	dc.w	$00e8	;2df4a
 	dc.w	$0348	;2df4c
+lb_2df4e:
 	dc.w	$0106	;2df4e
 	dc.w	$0000	;2df50
 	dc.w	$0000	;2df52
@@ -87419,6 +87317,7 @@ lb_20240:
 	dc.w	$0340	;2df6a
 	dc.w	$0068	;2df6c
 	dc.w	$0348	;2df6e
+lb_2df70:
 	dc.w	$0106	;2df70
 	dc.w	$0000	;2df72
 	dc.w	$0000	;2df74
@@ -87438,6 +87337,7 @@ lb_20240:
 	dc.w	$0340	;2df90
 	dc.w	$0060	;2df92
 	dc.w	$0340	;2df94
+lb_2df96:
 	dc.w	$0308	;2df96
 	dc.w	$0000	;2df98
 	dc.w	$0000	;2df9a
@@ -87455,6 +87355,7 @@ lb_20240:
 	dc.w	$02e0	;2dfb2
 	dc.w	$0150	;2dfb4
 	dc.w	$0370	;2dfb6
+lb_2dfb8:
 	dc.w	$0102	;2dfb8
 	dc.w	$0000	;2dfba
 	dc.w	$0000	;2dfbc
@@ -87472,6 +87373,7 @@ lb_20240:
 	dc.w	$0328	;2dfd4
 	dc.w	$00f0	;2dfd6
 	dc.w	$0340	;2dfd8
+lb_2dfda:
 	dc.w	$0102	;2dfda
 	dc.w	$0000	;2dfdc
 	dc.w	$0000	;2dfde
@@ -87489,6 +87391,7 @@ lb_20240:
 	dc.w	$0340	;2dff6
 	dc.w	$0048	;2dff8
 	dc.w	$0328	;2dffa
+lb_2dffc:
 	dc.w	$0308	;2dffc
 	dc.w	$0000	;2dffe
 	dc.w	$0000	;2e000
@@ -87506,6 +87409,7 @@ lb_20240:
 	dc.w	$0328	;2e018
 	dc.w	$0000	;2e01a
 	dc.w	$0370	;2e01c
+lb_2e01e:
 	dc.w	$010a	;2e01e
 	dc.w	$0000	;2e020
 	dc.w	$0000	;2e022
@@ -87525,6 +87429,7 @@ lb_20240:
 	dc.w	$0330	;2e03e
 	dc.w	$0060	;2e040
 	dc.w	$0330	;2e042
+lb_2e044:
 	dc.w	$0103	;2e044
 	dc.w	$0000	;2e046
 	dc.w	$0000	;2e048
@@ -87544,6 +87449,7 @@ lb_20240:
 	dc.w	$0310	;2e064
 	dc.w	$0060	;2e066
 	dc.w	$0310	;2e068
+lb_2e06a:
 	dc.w	$0102	;2e06a
 	dc.w	$0000	;2e06c
 	dc.w	$0000	;2e06e
@@ -87563,6 +87469,7 @@ lb_20240:
 	dc.w	$0328	;2e08a
 	dc.w	$0100	;2e08c
 	dc.w	$0320	;2e08e
+lb_2e090:
 	dc.w	$0102	;2e090
 	dc.w	$0000	;2e092
 	dc.w	$0000	;2e094
@@ -87582,6 +87489,7 @@ lb_20240:
 	dc.w	$0328	;2e0b0
 	dc.w	$0000	;2e0b2
 	dc.w	$02e0	;2e0b4
+lb_2e0b6:
 	dc.w	$0103	;2e0b6
 	dc.w	$0000	;2e0b8
 	dc.w	$0000	;2e0ba
@@ -87605,6 +87513,7 @@ lb_20240:
 	dc.w	$0310	;2e0de
 	dc.w	$00f0	;2e0e0
 	dc.w	$02f0	;2e0e2
+lb_2e0e4:
 	dc.w	$0103	;2e0e4
 	dc.w	$0000	;2e0e6
 	dc.w	$0000	;2e0e8
@@ -87628,6 +87537,7 @@ lb_20240:
 	dc.w	$0320	;2e10c
 	dc.w	$0000	;2e10e
 	dc.w	$02d0	;2e110
+lb_2e112:
 	dc.w	$010b	;2e112
 	dc.w	$0000	;2e114
 	dc.w	$0000	;2e116
@@ -87645,6 +87555,7 @@ lb_20240:
 	dc.w	$02c8	;2e12e
 	dc.w	$00d0	;2e130
 	dc.w	$02f0	;2e132
+lb_2e134:
 	dc.w	$030c	;2e134
 	dc.w	$0000	;2e136
 	dc.w	$cbbf	;2e138
@@ -87664,6 +87575,7 @@ lb_20240:
 	dc.w	$02f0	;2e154
 	dc.w	$00e0	;2e156
 	dc.w	$02f0	;2e158
+lb_2e15a:
 	dc.w	$0201	;2e15a
 	dc.w	$0000	;2e15c
 	dc.w	$0000	;2e15e
@@ -87683,6 +87595,7 @@ lb_20240:
 	dc.w	$02f0	;2e17a
 	dc.w	$00a8	;2e17c
 	dc.w	$02c8	;2e17e
+lb_2e180:
 	dc.w	$030c	;2e180
 	dc.w	$0000	;2e182
 	dc.w	$cbbf	;2e184
@@ -87702,6 +87615,7 @@ lb_20240:
 	dc.w	$02f0	;2e1a0
 	dc.w	$0060	;2e1a2
 	dc.w	$02f0	;2e1a4
+lb_2e1a6:
 	dc.w	$0201	;2e1a6
 	dc.w	$0000	;2e1a8
 	dc.w	$0000	;2e1aa
@@ -87721,6 +87635,7 @@ lb_20240:
 	dc.w	$02c8	;2e1c6
 	dc.w	$0080	;2e1c8
 	dc.w	$02f0	;2e1ca
+lb_2e1cc:
 	dc.w	$030c	;2e1cc
 	dc.w	$0000	;2e1ce
 	dc.w	$0000	;2e1d0
@@ -87740,6 +87655,7 @@ lb_20240:
 	dc.w	$02b8	;2e1ec
 	dc.w	$00a8	;2e1ee
 	dc.w	$02b8	;2e1f0
+lb_2e1f2:
 	dc.w	$030c	;2e1f2
 	dc.w	$0000	;2e1f4
 	dc.w	$0000	;2e1f6
@@ -87759,6 +87675,7 @@ lb_20240:
 	dc.w	$02b8	;2e212
 	dc.w	$0058	;2e214
 	dc.w	$02b8	;2e216
+lb_2e218:
 	dc.w	$030c	;2e218
 	dc.w	$0000	;2e21a
 	dc.w	$0000	;2e21c
@@ -87776,6 +87693,7 @@ lb_20240:
 	dc.w	$0288	;2e234
 	dc.w	$00a8	;2e236
 	dc.w	$02a8	;2e238
+lb_2e23a:
 	dc.w	$0308	;2e23a
 	dc.w	$0000	;2e23c
 	dc.w	$0000	;2e23e
@@ -87795,6 +87713,7 @@ lb_20240:
 	dc.w	$02b8	;2e25a
 	dc.w	$00f8	;2e25c
 	dc.w	$02b8	;2e25e
+lb_2e260:
 	dc.w	$0308	;2e260
 	dc.w	$0000	;2e262
 	dc.w	$0000	;2e264
@@ -87814,6 +87733,7 @@ lb_20240:
 	dc.w	$02b8	;2e280
 	dc.w	$0028	;2e282
 	dc.w	$02b8	;2e284
+lb_2e286:
 	dc.w	$0809	;2e286
 	dc.w	$0cca	;2e288
 	dc.w	$0cca	;2e28a
@@ -87833,6 +87753,7 @@ lb_20240:
 	dc.w	$02b8	;2e2a6
 	dc.w	$00e0	;2e2a8
 	dc.w	$0270	;2e2aa
+lb_2e2ac:
 	dc.w	$0809	;2e2ac
 	dc.w	$f336	;2e2ae
 	dc.w	$0cca	;2e2b0
@@ -87852,6 +87773,7 @@ lb_20240:
 	dc.w	$02b8	;2e2cc
 	dc.w	$0010	;2e2ce
 	dc.w	$02a0	;2e2d0
+lb_2e2d2:
 	dc.w	$0108	;2e2d2
 	dc.w	$0000	;2e2d4
 	dc.w	$0000	;2e2d6
@@ -87869,6 +87791,7 @@ lb_20240:
 	dc.w	$0278	;2e2ee
 	dc.w	$00a8	;2e2f0
 	dc.w	$0288	;2e2f2
+lb_2e2f4:
 	dc.w	$030c	;2e2f4
 	dc.w	$0000	;2e2f6
 	dc.w	$0000	;2e2f8
@@ -87890,6 +87813,7 @@ lb_20240:
 	dc.w	$02a0	;2e318
 	dc.w	$0140	;2e31a
 	dc.w	$02a0	;2e31c
+lb_2e31e:
 	dc.w	$030c	;2e31e
 	dc.w	$0000	;2e320
 	dc.w	$0000	;2e322
@@ -87911,6 +87835,7 @@ lb_20240:
 	dc.w	$02a0	;2e342
 	dc.w	$0000	;2e344
 	dc.w	$02a0	;2e346
+lb_2e348:
 	dc.w	$0100	;2e348
 	dc.w	$0000	;2e34a
 	dc.w	$0000	;2e34c
@@ -87930,6 +87855,7 @@ lb_20240:
 	dc.w	$0288	;2e368
 	dc.w	$00a8	;2e36a
 	dc.w	$0288	;2e36c
+lb_2e36e:
 	dc.w	$0100	;2e36e
 	dc.w	$0000	;2e370
 	dc.w	$0000	;2e372
@@ -87949,6 +87875,7 @@ lb_20240:
 	dc.w	$0288	;2e38e
 	dc.w	$0088	;2e390
 	dc.w	$0288	;2e392
+lb_2e394:
 	dc.w	$0101	;2e394
 	dc.w	$0000	;2e396
 	dc.w	$0000	;2e398
@@ -87970,6 +87897,7 @@ lb_20240:
 	dc.w	$0278	;2e3b8
 	dc.w	$00a8	;2e3ba
 	dc.w	$0268	;2e3bc
+lb_2e3be:
 	dc.w	$0101	;2e3be
 	dc.w	$0000	;2e3c0
 	dc.w	$0000	;2e3c2
@@ -87991,6 +87919,7 @@ lb_20240:
 	dc.w	$0278	;2e3e2
 	dc.w	$0040	;2e3e4
 	dc.w	$0220	;2e3e6
+lb_2e3e8:
 	dc.w	$010c	;2e3e8
 	dc.w	$0000	;2e3ea
 	dc.w	$0000	;2e3ec
@@ -88010,6 +87939,7 @@ lb_20240:
 	dc.w	$0210	;2e408
 	dc.w	$00a8	;2e40a
 	dc.w	$0268	;2e40c
+lb_2e40e:
 	dc.w	$010c	;2e40e
 	dc.w	$0000	;2e410
 	dc.w	$0000	;2e412
@@ -88029,6 +87959,7 @@ lb_20240:
 	dc.w	$0268	;2e42e
 	dc.w	$0050	;2e430
 	dc.w	$0210	;2e432
+lb_2e434:
 	dc.w	$0800	;2e434
 	dc.w	$e907	;2e436
 	dc.w	$16f9	;2e438
@@ -88048,6 +87979,7 @@ lb_20240:
 	dc.w	$0230	;2e454
 	dc.w	$0110	;2e456
 	dc.w	$0220	;2e458
+lb_2e45a:
 	dc.w	$0108	;2e45a
 	dc.w	$0000	;2e45c
 	dc.w	$0000	;2e45e
@@ -88067,6 +87999,7 @@ lb_20240:
 	dc.w	$0208	;2e47a
 	dc.w	$00a8	;2e47c
 	dc.w	$0258	;2e47e
+lb_2e480:
 	dc.w	$0108	;2e480
 	dc.w	$0000	;2e482
 	dc.w	$0000	;2e484
@@ -88086,6 +88019,7 @@ lb_20240:
 	dc.w	$0258	;2e4a0
 	dc.w	$0058	;2e4a2
 	dc.w	$0208	;2e4a4
+lb_2e4a6:
 	dc.w	$0800	;2e4a6
 	dc.w	$16f9	;2e4a8
 	dc.w	$16f9	;2e4aa
@@ -88105,6 +88039,7 @@ lb_20240:
 	dc.w	$0230	;2e4c6
 	dc.w	$0018	;2e4c8
 	dc.w	$0218	;2e4ca
+lb_2e4cc:
 	dc.w	$0801	;2e4cc
 	dc.w	$e907	;2e4ce
 	dc.w	$16f9	;2e4d0
@@ -88124,6 +88059,7 @@ lb_20240:
 	dc.w	$0220	;2e4ec
 	dc.w	$0100	;2e4ee
 	dc.w	$0210	;2e4f0
+lb_2e4f2:
 	dc.w	$0801	;2e4f2
 	dc.w	$16f9	;2e4f4
 	dc.w	$16f9	;2e4f6
@@ -88143,6 +88079,7 @@ lb_20240:
 	dc.w	$0220	;2e512
 	dc.w	$0028	;2e514
 	dc.w	$0208	;2e516
+lb_2e518:
 	dc.w	$010c	;2e518
 	dc.w	$0000	;2e51a
 	dc.w	$0000	;2e51c
@@ -88160,6 +88097,7 @@ lb_20240:
 	dc.w	$01f8	;2e534
 	dc.w	$0100	;2e536
 	dc.w	$0210	;2e538
+lb_2e53a:
 	dc.w	$010c	;2e53a
 	dc.w	$0000	;2e53c
 	dc.w	$0000	;2e53e
@@ -88177,6 +88115,7 @@ lb_20240:
 	dc.w	$0210	;2e556
 	dc.w	$0038	;2e558
 	dc.w	$01f8	;2e55a
+lb_2e55c:
 	dc.w	$0108	;2e55c
 	dc.w	$0000	;2e55e
 	dc.w	$0000	;2e560
@@ -88196,6 +88135,7 @@ lb_20240:
 	dc.w	$0200	;2e57c
 	dc.w	$00f8	;2e57e
 	dc.w	$0208	;2e580
+lb_2e582:
 	dc.w	$0108	;2e582
 	dc.w	$0000	;2e584
 	dc.w	$0000	;2e586
@@ -88215,6 +88155,7 @@ lb_20240:
 	dc.w	$0208	;2e5a2
 	dc.w	$0050	;2e5a4
 	dc.w	$0200	;2e5a6
+lb_2e5a8:
 	dc.w	$0101	;2e5a8
 	dc.w	$0000	;2e5aa
 	dc.w	$0000	;2e5ac
@@ -88236,6 +88177,7 @@ lb_20240:
 	dc.w	$01d8	;2e5cc
 	dc.w	$00c8	;2e5ce
 	dc.w	$01d8	;2e5d0
+lb_2e5d2:
 	dc.w	$0101	;2e5d2
 	dc.w	$0000	;2e5d4
 	dc.w	$0000	;2e5d6
@@ -88257,6 +88199,7 @@ lb_20240:
 	dc.w	$01e8	;2e5f6
 	dc.w	$00a8	;2e5f8
 	dc.w	$0208	;2e5fa
+lb_2e5fc:
 	dc.w	$0100	;2e5fc
 	dc.w	$0000	;2e5fe
 	dc.w	$0000	;2e600
@@ -88276,6 +88219,7 @@ lb_20240:
 	dc.w	$0230	;2e61c
 	dc.w	$00e8	;2e61e
 	dc.w	$01c8	;2e620
+lb_2e622:
 	dc.w	$0800	;2e622
 	dc.w	$e208	;2e624
 	dc.w	$1df8	;2e626
@@ -88295,6 +88239,7 @@ lb_20240:
 	dc.w	$01f8	;2e642
 	dc.w	$00d0	;2e644
 	dc.w	$01e0	;2e646
+lb_2e648:
 	dc.w	$0800	;2e648
 	dc.w	$1df8	;2e64a
 	dc.w	$1df8	;2e64c
@@ -88314,6 +88259,7 @@ lb_20240:
 	dc.w	$01e0	;2e668
 	dc.w	$0068	;2e66a
 	dc.w	$01f8	;2e66c
+lb_2e66e:
 	dc.w	$0100	;2e66e
 	dc.w	$0000	;2e670
 	dc.w	$0000	;2e672
@@ -88333,6 +88279,7 @@ lb_20240:
 	dc.w	$0230	;2e68e
 	dc.w	$0000	;2e690
 	dc.w	$01c0	;2e692
+lb_2e694:
 	dc.w	$0c0c	;2e694
 	dc.w	$0002	;2e696
 	dc.w	$cbbf	;2e698
@@ -88352,6 +88299,7 @@ lb_20240:
 	dc.w	$01e8	;2e6b4
 	dc.w	$0098	;2e6b6
 	dc.w	$01d8	;2e6b8
+lb_2e6ba:
 	dc.w	$0100	;2e6ba
 	dc.w	$0000	;2e6bc
 	dc.w	$0000	;2e6be
@@ -88371,6 +88319,7 @@ lb_20240:
 	dc.w	$01d8	;2e6da
 	dc.w	$00a8	;2e6dc
 	dc.w	$01c8	;2e6de
+lb_2e6e0:
 	dc.w	$0100	;2e6e0
 	dc.w	$0000	;2e6e2
 	dc.w	$0000	;2e6e4
@@ -88390,6 +88339,7 @@ lb_20240:
 	dc.w	$01d8	;2e700
 	dc.w	$0088	;2e702
 	dc.w	$01d8	;2e704
+lb_2e706:
 	dc.w	$0201	;2e706
 	dc.w	$0000	;2e708
 	dc.w	$0000	;2e70a
@@ -88409,6 +88359,7 @@ lb_20240:
 	dc.w	$01e0	;2e726
 	dc.w	$00a8	;2e728
 	dc.w	$01b8	;2e72a
+lb_2e72c:
 	dc.w	$0201	;2e72c
 	dc.w	$0000	;2e72e
 	dc.w	$0000	;2e730
@@ -88428,6 +88379,7 @@ lb_20240:
 	dc.w	$01b8	;2e74c
 	dc.w	$0080	;2e74e
 	dc.w	$01e0	;2e750
+lb_2e752:
 	dc.w	$0104	;2e752
 	dc.w	$0000	;2e754
 	dc.w	$0000	;2e756
@@ -88447,6 +88399,7 @@ lb_20240:
 	dc.w	$01c8	;2e772
 	dc.w	$00d8	;2e774
 	dc.w	$01d8	;2e776
+lb_2e778:
 	dc.w	$0104	;2e778
 	dc.w	$0000	;2e77a
 	dc.w	$0000	;2e77c
@@ -88466,6 +88419,7 @@ lb_20240:
 	dc.w	$01a8	;2e798
 	dc.w	$0078	;2e79a
 	dc.w	$01d8	;2e79c
+lb_2e79e:
 	dc.w	$0108	;2e79e
 	dc.w	$e907	;2e7a0
 	dc.w	$16f9	;2e7a2
@@ -88483,6 +88437,7 @@ lb_20240:
 	dc.w	$01c0	;2e7ba
 	dc.w	$0120	;2e7bc
 	dc.w	$0190	;2e7be
+lb_2e7c0:
 	dc.w	$0108	;2e7c0
 	dc.w	$16f9	;2e7c2
 	dc.w	$16f9	;2e7c4
@@ -88500,6 +88455,7 @@ lb_20240:
 	dc.w	$0190	;2e7dc
 	dc.w	$0000	;2e7de
 	dc.w	$01c0	;2e7e0
+lb_2e7e2:
 	dc.w	$0100	;2e7e2
 	dc.w	$0000	;2e7e4
 	dc.w	$0000	;2e7e6
@@ -88521,6 +88477,7 @@ lb_20240:
 	dc.w	$01b0	;2e806
 	dc.w	$00e8	;2e808
 	dc.w	$01c8	;2e80a
+lb_2e80c:
 	dc.w	$0100	;2e80c
 	dc.w	$0000	;2e80e
 	dc.w	$0000	;2e810
@@ -88540,6 +88497,7 @@ lb_20240:
 	dc.w	$01c8	;2e82c
 	dc.w	$0050	;2e82e
 	dc.w	$01b0	;2e830
+lb_2e832:
 	dc.w	$0801	;2e832
 	dc.w	$1baf	;2e834
 	dc.w	$e451	;2e836
@@ -88559,6 +88517,7 @@ lb_20240:
 	dc.w	$01b0	;2e852
 	dc.w	$00d0	;2e854
 	dc.w	$0180	;2e856
+lb_2e858:
 	dc.w	$0801	;2e858
 	dc.w	$e451	;2e85a
 	dc.w	$e451	;2e85c
@@ -88578,6 +88537,7 @@ lb_20240:
 	dc.w	$01b0	;2e878
 	dc.w	$0030	;2e87a
 	dc.w	$0190	;2e87c
+lb_2e87e:
 	dc.w	$010c	;2e87e
 	dc.w	$0000	;2e880
 	dc.w	$0000	;2e882
@@ -88601,6 +88561,7 @@ lb_20240:
 	dc.w	$0180	;2e8a6
 	dc.w	$0080	;2e8a8
 	dc.w	$0180	;2e8aa
+lb_2e8ac:
 	dc.w	$0100	;2e8ac
 	dc.w	$0000	;2e8ae
 	dc.w	$0000	;2e8b0
@@ -88620,6 +88581,7 @@ lb_20240:
 	dc.w	$0190	;2e8cc
 	dc.w	$0120	;2e8ce
 	dc.w	$0190	;2e8d0
+lb_2e8d2:
 	dc.w	$0100	;2e8d2
 	dc.w	$0000	;2e8d4
 	dc.w	$0000	;2e8d6
@@ -88639,6 +88601,7 @@ lb_20240:
 	dc.w	$0190	;2e8f2
 	dc.w	$0000	;2e8f4
 	dc.w	$0190	;2e8f6
+lb_2e8f8:
 	dc.w	$010c	;2e8f8
 	dc.w	$0000	;2e8fa
 	dc.w	$0000	;2e8fc
@@ -88658,6 +88621,7 @@ lb_20240:
 	dc.w	$0170	;2e918
 	dc.w	$00d0	;2e91a
 	dc.w	$0140	;2e91c
+lb_2e91e:
 	dc.w	$010c	;2e91e
 	dc.w	$0000	;2e920
 	dc.w	$0000	;2e922
@@ -88677,6 +88641,7 @@ lb_20240:
 	dc.w	$0140	;2e93e
 	dc.w	$0050	;2e940
 	dc.w	$0170	;2e942
+lb_2e944:
 	dc.w	$0108	;2e944
 	dc.w	$e907	;2e946
 	dc.w	$e907	;2e948
@@ -88694,6 +88659,7 @@ lb_20240:
 	dc.w	$0120	;2e960
 	dc.w	$0120	;2e962
 	dc.w	$0150	;2e964
+lb_2e966:
 	dc.w	$0108	;2e966
 	dc.w	$16f9	;2e968
 	dc.w	$e907	;2e96a
@@ -88711,6 +88677,7 @@ lb_20240:
 	dc.w	$0120	;2e982
 	dc.w	$0030	;2e984
 	dc.w	$0150	;2e986
+lb_2e988:
 	dc.w	$0108	;2e988
 	dc.w	$0000	;2e98a
 	dc.w	$0000	;2e98c
@@ -88730,6 +88697,7 @@ lb_20240:
 	dc.w	$0120	;2e9a8
 	dc.w	$00d0	;2e9aa
 	dc.w	$0140	;2e9ac
+lb_2e9ae:
 	dc.w	$0108	;2e9ae
 	dc.w	$16f9	;2e9b0
 	dc.w	$e907	;2e9b2
@@ -88749,6 +88717,7 @@ lb_20240:
 	dc.w	$0120	;2e9ce
 	dc.w	$0120	;2e9d0
 	dc.w	$0150	;2e9d2
+lb_2e9d4:
 	dc.w	$0108	;2e9d4
 	dc.w	$e907	;2e9d6
 	dc.w	$e907	;2e9d8
@@ -88768,6 +88737,7 @@ lb_20240:
 	dc.w	$0100	;2e9f4
 	dc.w	$0030	;2e9f6
 	dc.w	$0150	;2e9f8
+lb_2e9fa:
 	dc.w	$0108	;2e9fa
 	dc.w	$0000	;2e9fc
 	dc.w	$0000	;2e9fe
@@ -88787,6 +88757,7 @@ lb_20240:
 	dc.w	$0120	;2ea1a
 	dc.w	$00d0	;2ea1c
 	dc.w	$0140	;2ea1e
+lb_2ea20:
 	dc.w	$0108	;2ea20
 	dc.w	$0000	;2ea22
 	dc.w	$0000	;2ea24
@@ -88806,6 +88777,7 @@ lb_20240:
 	dc.w	$0120	;2ea40
 	dc.w	$0080	;2ea42
 	dc.w	$0140	;2ea44
+lb_2ea46:
 	dc.w	$0100	;2ea46
 	dc.w	$0000	;2ea48
 	dc.w	$0000	;2ea4a
@@ -88825,6 +88797,7 @@ lb_20240:
 	dc.w	$0120	;2ea66
 	dc.w	$00a0	;2ea68
 	dc.w	$0120	;2ea6a
+lb_2ea6c:
 	dc.w	$0101	;2ea6c
 	dc.w	$0000	;2ea6e
 	dc.w	$0000	;2ea70
@@ -88844,6 +88817,7 @@ lb_20240:
 	dc.w	$0118	;2ea8c
 	dc.w	$0068	;2ea8e
 	dc.w	$00e8	;2ea90
+lb_2ea92:
 	dc.w	$0108	;2ea92
 	dc.w	$e907	;2ea94
 	dc.w	$16f9	;2ea96
@@ -88863,6 +88837,7 @@ lb_20240:
 	dc.w	$0120	;2eab2
 	dc.w	$0120	;2eab4
 	dc.w	$0120	;2eab6
+lb_2eab8:
 	dc.w	$0108	;2eab8
 	dc.w	$0000	;2eaba
 	dc.w	$0000	;2eabc
@@ -88880,6 +88855,7 @@ lb_20240:
 	dc.w	$0100	;2ead4
 	dc.w	$00f0	;2ead6
 	dc.w	$0100	;2ead8
+lb_2eada:
 	dc.w	$0108	;2eada
 	dc.w	$0000	;2eadc
 	dc.w	$0000	;2eade
@@ -88897,6 +88873,7 @@ lb_20240:
 	dc.w	$0100	;2eaf6
 	dc.w	$0050	;2eaf8
 	dc.w	$0100	;2eafa
+lb_2eafc:
 	dc.w	$0108	;2eafc
 	dc.w	$16f9	;2eafe
 	dc.w	$16f9	;2eb00
@@ -88916,6 +88893,7 @@ lb_20240:
 	dc.w	$0100	;2eb1c
 	dc.w	$0030	;2eb1e
 	dc.w	$0120	;2eb20
+lb_2eb22:
 	dc.w	$0100	;2eb22
 	dc.w	$0000	;2eb24
 	dc.w	$0000	;2eb26
@@ -88935,6 +88913,7 @@ lb_20240:
 	dc.w	$0110	;2eb42
 	dc.w	$0150	;2eb44
 	dc.w	$0120	;2eb46
+lb_2eb48:
 	dc.w	$0108	;2eb48
 	dc.w	$0000	;2eb4a
 	dc.w	$0000	;2eb4c
@@ -88954,6 +88933,7 @@ lb_20240:
 	dc.w	$0120	;2eb68
 	dc.w	$0000	;2eb6a
 	dc.w	$0110	;2eb6c
+lb_2eb6e:
 	dc.w	$0100	;2eb6e
 	dc.w	$e208	;2eb70
 	dc.w	$e208	;2eb72
@@ -88973,6 +88953,7 @@ lb_20240:
 	dc.w	$00f0	;2eb8e
 	dc.w	$00f0	;2eb90
 	dc.w	$0100	;2eb92
+lb_2eb94:
 	dc.w	$0100	;2eb94
 	dc.w	$1df8	;2eb96
 	dc.w	$e208	;2eb98
@@ -88992,6 +88973,7 @@ lb_20240:
 	dc.w	$0100	;2ebb4
 	dc.w	$0050	;2ebb6
 	dc.w	$00f0	;2ebb8
+lb_2ebba:
 	dc.w	$0201	;2ebba
 	dc.w	$0000	;2ebbc
 	dc.w	$0000	;2ebbe
@@ -89011,6 +88993,7 @@ lb_20240:
 	dc.w	$00d0	;2ebda
 	dc.w	$0150	;2ebdc
 	dc.w	$0110	;2ebde
+lb_2ebe0:
 	dc.w	$0201	;2ebe0
 	dc.w	$0000	;2ebe2
 	dc.w	$0000	;2ebe4
@@ -89030,6 +89013,7 @@ lb_20240:
 	dc.w	$00c8	;2ec00
 	dc.w	$0000	;2ec02
 	dc.w	$0110	;2ec04
+lb_2ec06:
 	dc.w	$0809	;2ec06
 	dc.w	$0000	;2ec08
 	dc.w	$de15	;2ec0a
@@ -89049,6 +89033,7 @@ lb_20240:
 	dc.w	$00c8	;2ec26
 	dc.w	$00e8	;2ec28
 	dc.w	$00e8	;2ec2a
+lb_2ec2c:
 	dc.w	$0801	;2ec2c
 	dc.w	$0000	;2ec2e
 	dc.w	$ce07	;2ec30
@@ -89068,6 +89053,7 @@ lb_20240:
 	dc.w	$00c8	;2ec4c
 	dc.w	$0088	;2ec4e
 	dc.w	$00c8	;2ec50
+lb_2ec52:
 	dc.w	$0101	;2ec52
 	dc.w	$0000	;2ec54
 	dc.w	$0000	;2ec56
@@ -89085,6 +89071,7 @@ lb_20240:
 	dc.w	$00a8	;2ec6e
 	dc.w	$00e8	;2ec70
 	dc.w	$00e8	;2ec72
+lb_2ec74:
 	dc.w	$0809	;2ec74
 	dc.w	$de15	;2ec76
 	dc.w	$0000	;2ec78
@@ -89104,6 +89091,7 @@ lb_20240:
 	dc.w	$00c8	;2ec94
 	dc.w	$00c8	;2ec96
 	dc.w	$0088	;2ec98
+lb_2ec9a:
 	dc.w	$0800	;2ec9a
 	dc.w	$ce07	;2ec9c
 	dc.w	$0000	;2ec9e
@@ -89123,6 +89111,7 @@ lb_20240:
 	dc.w	$00b8	;2ecba
 	dc.w	$00b8	;2ecbc
 	dc.w	$0098	;2ecbe
+lb_2ecc0:
 	dc.w	$0b0c	;2ecc0
 	dc.w	$0000	;2ecc2
 	dc.w	$d2bf	;2ecc4
@@ -89142,6 +89131,7 @@ lb_20240:
 	dc.w	$00b8	;2ece0
 	dc.w	$0098	;2ece2
 	dc.w	$00b8	;2ece4
+lb_2ece6:
 	dc.w	$0800	;2ece6
 	dc.w	$31f9	;2ece8
 	dc.w	$0000	;2ecea
@@ -89161,6 +89151,7 @@ lb_20240:
 	dc.w	$00b8	;2ed06
 	dc.w	$0088	;2ed08
 	dc.w	$00c8	;2ed0a
+lb_2ed0c:
 	dc.w	$0809	;2ed0c
 	dc.w	$21eb	;2ed0e
 	dc.w	$0000	;2ed10
@@ -89180,6 +89171,7 @@ lb_20240:
 	dc.w	$00c8	;2ed2c
 	dc.w	$0068	;2ed2e
 	dc.w	$00e8	;2ed30
+lb_2ed32:
 	dc.w	$0101	;2ed32
 	dc.w	$0000	;2ed34
 	dc.w	$0000	;2ed36
@@ -89197,6 +89189,7 @@ lb_20240:
 	dc.w	$00e8	;2ed4e
 	dc.w	$0028	;2ed50
 	dc.w	$00a8	;2ed52
+lb_2ed54:
 	dc.w	$030c	;2ed54
 	dc.w	$0000	;2ed56
 	dc.w	$0000	;2ed58
@@ -89216,6 +89209,7 @@ lb_20240:
 	dc.w	$0050	;2ed74
 	dc.w	$0150	;2ed76
 	dc.w	$00d0	;2ed78
+lb_2ed7a:
 	dc.w	$0800	;2ed7a
 	dc.w	$0000	;2ed7c
 	dc.w	$31f9	;2ed7e
@@ -89235,6 +89229,7 @@ lb_20240:
 	dc.w	$0098	;2ed9a
 	dc.w	$0098	;2ed9c
 	dc.w	$0098	;2ed9e
+lb_2eda0:
 	dc.w	$030c	;2eda0
 	dc.w	$0000	;2eda2
 	dc.w	$0000	;2eda4
@@ -89254,6 +89249,7 @@ lb_20240:
 	dc.w	$0090	;2edc0
 	dc.w	$0000	;2edc2
 	dc.w	$00d0	;2edc4
+lb_2edc6:
 	dc.w	$0101	;2edc6
 	dc.w	$0000	;2edc8
 	dc.w	$0000	;2edca
@@ -89271,6 +89267,7 @@ lb_20240:
 	dc.w	$0080	;2ede2
 	dc.w	$0110	;2ede4
 	dc.w	$0090	;2ede6
+lb_2ede8:
 	dc.w	$0101	;2ede8
 	dc.w	$0000	;2edea
 	dc.w	$0000	;2edec
@@ -89288,6 +89285,7 @@ lb_20240:
 	dc.w	$0080	;2ee04
 	dc.w	$0040	;2ee06
 	dc.w	$0090	;2ee08
+lb_2ee0a:
 	dc.w	$0809	;2ee0a
 	dc.w	$0000	;2ee0c
 	dc.w	$21eb	;2ee0e
@@ -89307,6 +89305,7 @@ lb_20240:
 	dc.w	$0088	;2ee2a
 	dc.w	$0088	;2ee2c
 	dc.w	$0088	;2ee2e
+lb_2ee30:
 	dc.w	$0801	;2ee30
 	dc.w	$0000	;2ee32
 	dc.w	$189d	;2ee34
@@ -89326,6 +89325,7 @@ lb_20240:
 	dc.w	$0080	;2ee50
 	dc.w	$0100	;2ee52
 	dc.w	$0080	;2ee54
+lb_2ee56:
 	dc.w	$0809	;2ee56
 	dc.w	$e907	;2ee58
 	dc.w	$16f9	;2ee5a
@@ -89343,6 +89343,7 @@ lb_20240:
 	dc.w	$0050	;2ee72
 	dc.w	$0100	;2ee74
 	dc.w	$0080	;2ee76
+lb_2ee78:
 	dc.w	$0809	;2ee78
 	dc.w	$16f9	;2ee7a
 	dc.w	$16f9	;2ee7c
@@ -89360,6 +89361,7 @@ lb_20240:
 	dc.w	$0080	;2ee94
 	dc.w	$0050	;2ee96
 	dc.w	$0050	;2ee98
+lb_2ee9a:
 	dc.w	$0801	;2ee9a
 	dc.w	$0000	;2ee9c
 	dc.w	$189d	;2ee9e
@@ -89379,6 +89381,7 @@ lb_20240:
 	dc.w	$0080	;2eeba
 	dc.w	$0040	;2eebc
 	dc.w	$0080	;2eebe
+lb_2eec0:
 	dc.w	$0801	;2eec0
 	dc.w	$e763	;2eec2
 	dc.w	$0000	;2eec4
@@ -89398,6 +89401,7 @@ lb_20240:
 	dc.w	$0040	;2eee0
 	dc.w	$0100	;2eee2
 	dc.w	$0050	;2eee4
+lb_2eee6:
 	dc.w	$0101	;2eee6
 	dc.w	$0000	;2eee8
 	dc.w	$0000	;2eeea
@@ -89415,6 +89419,7 @@ lb_20240:
 	dc.w	$0068	;2ef02
 	dc.w	$0068	;2ef04
 	dc.w	$0068	;2ef06
+lb_2ef08:
 	dc.w	$0101	;2ef08
 	dc.w	$0000	;2ef0a
 	dc.w	$0000	;2ef0c
@@ -89432,6 +89437,7 @@ lb_20240:
 	dc.w	$0040	;2ef24
 	dc.w	$00d0	;2ef26
 	dc.w	$0050	;2ef28
+lb_2ef2a:
 	dc.w	$0101	;2ef2a
 	dc.w	$0000	;2ef2c
 	dc.w	$0000	;2ef2e
@@ -89449,6 +89455,7 @@ lb_20240:
 	dc.w	$0040	;2ef46
 	dc.w	$0090	;2ef48
 	dc.w	$0040	;2ef4a
+lb_2ef4c:
 	dc.w	$0801	;2ef4c
 	dc.w	$189d	;2ef4e
 	dc.w	$0000	;2ef50
@@ -89468,6 +89475,7 @@ lb_20240:
 	dc.w	$0040	;2ef6c
 	dc.w	$0080	;2ef6e
 	dc.w	$0050	;2ef70
+lb_2ef72:
 	dc.w	$030c	;2ef72
 	dc.w	$0000	;2ef74
 	dc.w	$0000	;2ef76
@@ -89487,6 +89495,7 @@ lb_20240:
 	dc.w	$0050	;2ef92
 	dc.w	$0140	;2ef94
 	dc.w	$0040	;2ef96
+lb_2ef98:
 	dc.w	$0109	;2ef98
 	dc.w	$0000	;2ef9a
 	dc.w	$0000	;2ef9c
@@ -89504,6 +89513,7 @@ lb_20240:
 	dc.w	$0050	;2efb4
 	dc.w	$0100	;2efb6
 	dc.w	$0050	;2efb8
+lb_2efba:
 	dc.w	$0109	;2efba
 	dc.w	$e907	;2efbc
 	dc.w	$16f9	;2efbe
@@ -89521,6 +89531,7 @@ lb_20240:
 	dc.w	$0040	;2efd6
 	dc.w	$0110	;2efd8
 	dc.w	$0010	;2efda
+lb_2efdc:
 	dc.w	$0109	;2efdc
 	dc.w	$0000	;2efde
 	dc.w	$0000	;2efe0
@@ -89538,6 +89549,7 @@ lb_20240:
 	dc.w	$0000	;2eff8
 	dc.w	$0050	;2effa
 	dc.w	$0050	;2effc
+lb_2effe:
 	dc.w	$0109	;2effe
 	dc.w	$16f9	;2f000
 	dc.w	$16f9	;2f002
@@ -89555,6 +89567,7 @@ lb_20240:
 	dc.w	$0010	;2f01a
 	dc.w	$0010	;2f01c
 	dc.w	$0040	;2f01e
+lb_2f020:
 	dc.w	$030c	;2f020
 	dc.w	$0000	;2f022
 	dc.w	$0000	;2f024
@@ -89574,6 +89587,7 @@ lb_20240:
 	dc.w	$0040	;2f040
 	dc.w	$0000	;2f042
 	dc.w	$0050	;2f044
+lb_2f046:
 	dc.w	$030c	;2f046
 	dc.w	$0000	;2f048
 	dc.w	$0000	;2f04a
@@ -89595,6 +89609,7 @@ lb_20240:
 	dc.w	$0040	;2f06a
 	dc.w	$00c0	;2f06c
 	dc.w	$0040	;2f06e
+lb_2f070:
 	dc.w	$030c	;2f070
 	dc.w	$0000	;2f072
 	dc.w	$0000	;2f074
@@ -89614,6 +89629,7 @@ lb_20240:
 	dc.w	$0040	;2f090
 	dc.w	$0050	;2f092
 	dc.w	$0040	;2f094
+lb_2f096:
 	dc.w	$030c	;2f096
 	dc.w	$0000	;2f098
 	dc.w	$0000	;2f09a
@@ -89633,6 +89649,7 @@ lb_20240:
 	dc.w	$0010	;2f0b6
 	dc.w	$0110	;2f0b8
 	dc.w	$0010	;2f0ba
+lb_2f0bc:
 	dc.w	$030c	;2f0bc
 	dc.w	$0000	;2f0be
 	dc.w	$0000	;2f0c0
@@ -89652,113 +89669,62 @@ lb_20240:
 	dc.w	$0010	;2f0dc
 	dc.w	$0010	;2f0de
 	dc.w	$0010	;2f0e0
+lb_2f0e2:
 	dc.w	$0035	;2f0e2
-	dc.w	$0002	;2f0e4
-	dc.w	$f1b8	;2f0e6
-	dc.w	$0002	;2f0e8
-	dc.w	$f1da	;2f0ea
-	dc.w	$0002	;2f0ec
-	dc.w	$f1fc	;2f0ee
-	dc.w	$0002	;2f0f0
-	dc.w	$f222	;2f0f2
-	dc.w	$0002	;2f0f4
-	dc.w	$f24c	;2f0f6
-	dc.w	$0002	;2f0f8
-	dc.w	$f276	;2f0fa
-	dc.w	$0002	;2f0fc
-	dc.w	$f29c	;2f0fe
-	dc.w	$0002	;2f100
-	dc.w	$f2c2	;2f102
-	dc.w	$0002	;2f104
-	dc.w	$f2e4	;2f106
-	dc.w	$0002	;2f108
-	dc.w	$f306	;2f10a
-	dc.w	$0002	;2f10c
-	dc.w	$f32c	;2f10e
-	dc.w	$0002	;2f110
-	dc.w	$f352	;2f112
-	dc.w	$0002	;2f114
-	dc.w	$f378	;2f116
-	dc.w	$0002	;2f118
-	dc.w	$f39e	;2f11a
-	dc.w	$0002	;2f11c
-	dc.w	$f3c4	;2f11e
-	dc.w	$0002	;2f120
-	dc.w	$f3ea	;2f122
-	dc.w	$0002	;2f124
-	dc.w	$f410	;2f126
-	dc.w	$0002	;2f128
-	dc.w	$f436	;2f12a
-	dc.w	$0002	;2f12c
-	dc.w	$f45c	;2f12e
-	dc.w	$0002	;2f130
-	dc.w	$f482	;2f132
-	dc.w	$0002	;2f134
-	dc.w	$f4b0	;2f136
-	dc.w	$0002	;2f138
-	dc.w	$f4d6	;2f13a
-	dc.w	$0002	;2f13c
-	dc.w	$f4fc	;2f13e
-	dc.w	$0002	;2f140
-	dc.w	$f51e	;2f142
-	dc.w	$0002	;2f144
-	dc.w	$f540	;2f146
-	dc.w	$0002	;2f148
-	dc.w	$f566	;2f14a
-	dc.w	$0002	;2f14c
-	dc.w	$f58c	;2f14e
-	dc.w	$0002	;2f150
-	dc.w	$f5ba	;2f152
-	dc.w	$0002	;2f154
-	dc.w	$f5e0	;2f156
-	dc.w	$0002	;2f158
-	dc.w	$f606	;2f15a
-	dc.w	$0002	;2f15c
-	dc.w	$f628	;2f15e
-	dc.w	$0002	;2f160
-	dc.w	$f64a	;2f162
-	dc.w	$0002	;2f164
-	dc.w	$f670	;2f166
-	dc.w	$0002	;2f168
-	dc.w	$f69e	;2f16a
-	dc.w	$0002	;2f16c
-	dc.w	$f6c4	;2f16e
-	dc.w	$0002	;2f170
-	dc.w	$f6ea	;2f172
-	dc.w	$0002	;2f174
-	dc.w	$f710	;2f176
-	dc.w	$0002	;2f178
-	dc.w	$f736	;2f17a
-	dc.w	$0002	;2f17c
-	dc.w	$f758	;2f17e
-	dc.w	$0002	;2f180
-	dc.w	$f77e	;2f182
-	dc.w	$0002	;2f184
-	dc.w	$f7b0	;2f186
-	dc.w	$0002	;2f188
-	dc.w	$f7e2	;2f18a
-	dc.w	$0002	;2f18c
-	dc.w	$f808	;2f18e
-	dc.w	$0002	;2f190
-	dc.w	$f82e	;2f192
-	dc.w	$0002	;2f194
-	dc.w	$f850	;2f196
-	dc.w	$0002	;2f198
-	dc.w	$f872	;2f19a
-	dc.w	$0002	;2f19c
-	dc.w	$f894	;2f19e
-	dc.w	$0002	;2f1a0
-	dc.w	$f8ba	;2f1a2
-	dc.w	$0002	;2f1a4
-	dc.w	$f8e0	;2f1a6
-	dc.w	$0002	;2f1a8
-	dc.w	$f906	;2f1aa
-	dc.w	$0002	;2f1ac
-	dc.w	$f92c	;2f1ae
-	dc.w	$0002	;2f1b0
-	dc.w	$f952	;2f1b2
-	dc.w	$0002	;2f1b4
-	dc.w	$f978	;2f1b6
+	dc.l	lb_2f1b8	;2f0e4
+	dc.l	lb_2f1da	;2f0e8
+	dc.l	lb_2f1fc	;2f0ec
+	dc.l	lb_2f222	;2f0f0
+	dc.l	lb_2f24c	;2f0f4
+	dc.l	lb_2f276	;2f0f8
+	dc.l	lb_2f29c	;2f0fc
+	dc.l	lb_2f2c2	;2f100
+	dc.l	lb_2f2e4	;2f104
+	dc.l	lb_2f306	;2f108
+	dc.l	lb_2f32c	;2f10c
+	dc.l	lb_2f352	;2f110
+	dc.l	lb_2f378	;2f114
+	dc.l	lb_2f39e	;2f118
+	dc.l	lb_2f3c4	;2f11c
+	dc.l	lb_2f3ea	;2f120
+	dc.l	lb_2f410	;2f124
+	dc.l	lb_2f436	;2f128
+	dc.l	lb_2f45c	;2f12c
+	dc.l	lb_2f482	;2f130
+	dc.l	lb_2f4b0	;2f134
+	dc.l	lb_2f4d6	;2f138
+	dc.l	lb_2f4fc	;2f13c
+	dc.l	lb_2f51e	;2f140
+	dc.l	lb_2f540	;2f144
+	dc.l	lb_2f566	;2f148
+	dc.l	lb_2f58c	;2f14c
+	dc.l	lb_2f5ba	;2f150
+	dc.l	lb_2f5e0	;2f154
+	dc.l	lb_2f606	;2f158
+	dc.l	lb_2f628	;2f15c
+	dc.l	lb_2f64a	;2f160
+	dc.l	lb_2f670	;2f164
+	dc.l	lb_2f69e	;2f168
+	dc.l	lb_2f6c4	;2f16c
+	dc.l	lb_2f6ea	;2f170
+	dc.l	lb_2f710	;2f174
+	dc.l	lb_2f736	;2f178
+	dc.l	lb_2f758	;2f17c
+	dc.l	lb_2f77e	;2f180
+	dc.l	lb_2f7b0	;2f184
+	dc.l	lb_2f7e2	;2f188
+	dc.l	lb_2f808	;2f18c
+	dc.l	lb_2f82e	;2f190
+	dc.l	lb_2f850	;2f194
+	dc.l	lb_2f872	;2f198
+	dc.l	lb_2f894	;2f19c
+	dc.l	lb_2f8ba	;2f1a0
+	dc.l	lb_2f8e0	;2f1a4
+	dc.l	lb_2f906	;2f1a8
+	dc.l	lb_2f92c	;2f1ac
+	dc.l	lb_2f952	;2f1b0
+	dc.l	lb_2f978	;2f1b4
+lb_2f1b8:
 	dc.w	$0108	;2f1b8
 	dc.w	$0000	;2f1ba
 	dc.w	$0000	;2f1bc
@@ -89776,6 +89742,7 @@ lb_20240:
 	dc.w	$01c8	;2f1d4
 	dc.w	$0150	;2f1d6
 	dc.w	$01d0	;2f1d8
+lb_2f1da:
 	dc.w	$0108	;2f1da
 	dc.w	$0000	;2f1dc
 	dc.w	$0000	;2f1de
@@ -89793,6 +89760,7 @@ lb_20240:
 	dc.w	$01c8	;2f1f6
 	dc.w	$0010	;2f1f8
 	dc.w	$01d0	;2f1fa
+lb_2f1fc:
 	dc.w	$0908	;2f1fc
 	dc.w	$0000	;2f1fe
 	dc.w	$0000	;2f200
@@ -89812,6 +89780,7 @@ lb_20240:
 	dc.w	$01d0	;2f21c
 	dc.w	$0090	;2f21e
 	dc.w	$01d0	;2f220
+lb_2f222:
 	dc.w	$0908	;2f222
 	dc.w	$0000	;2f224
 	dc.w	$0000	;2f226
@@ -89833,6 +89802,7 @@ lb_20240:
 	dc.w	$01d0	;2f246
 	dc.w	$00c0	;2f248
 	dc.w	$01d0	;2f24a
+lb_2f24c:
 	dc.w	$0908	;2f24c
 	dc.w	$0000	;2f24e
 	dc.w	$0000	;2f250
@@ -89854,6 +89824,7 @@ lb_20240:
 	dc.w	$01d0	;2f270
 	dc.w	$0030	;2f272
 	dc.w	$01d0	;2f274
+lb_2f276:
 	dc.w	$0108	;2f276
 	dc.w	$0000	;2f278
 	dc.w	$0000	;2f27a
@@ -89873,6 +89844,7 @@ lb_20240:
 	dc.w	$01c0	;2f296
 	dc.w	$0090	;2f298
 	dc.w	$01c0	;2f29a
+lb_2f29c:
 	dc.w	$0108	;2f29c
 	dc.w	$0000	;2f29e
 	dc.w	$0000	;2f2a0
@@ -89892,6 +89864,7 @@ lb_20240:
 	dc.w	$0170	;2f2bc
 	dc.w	$0120	;2f2be
 	dc.w	$0170	;2f2c0
+lb_2f2c2:
 	dc.w	$0108	;2f2c2
 	dc.w	$0000	;2f2c4
 	dc.w	$0000	;2f2c6
@@ -89909,6 +89882,7 @@ lb_20240:
 	dc.w	$0190	;2f2de
 	dc.w	$0120	;2f2e0
 	dc.w	$01a0	;2f2e2
+lb_2f2e4:
 	dc.w	$0108	;2f2e4
 	dc.w	$0000	;2f2e6
 	dc.w	$0000	;2f2e8
@@ -89926,6 +89900,7 @@ lb_20240:
 	dc.w	$0190	;2f300
 	dc.w	$0040	;2f302
 	dc.w	$01a0	;2f304
+lb_2f306:
 	dc.w	$0108	;2f306
 	dc.w	$0000	;2f308
 	dc.w	$0000	;2f30a
@@ -89945,6 +89920,7 @@ lb_20240:
 	dc.w	$0170	;2f326
 	dc.w	$0010	;2f328
 	dc.w	$0170	;2f32a
+lb_2f32c:
 	dc.w	$010c	;2f32c
 	dc.w	$0000	;2f32e
 	dc.w	$0000	;2f330
@@ -89964,6 +89940,7 @@ lb_20240:
 	dc.w	$0168	;2f34c
 	dc.w	$0140	;2f34e
 	dc.w	$0170	;2f350
+lb_2f352:
 	dc.w	$010c	;2f352
 	dc.w	$0000	;2f354
 	dc.w	$0000	;2f356
@@ -89983,6 +89960,7 @@ lb_20240:
 	dc.w	$0170	;2f372
 	dc.w	$0008	;2f374
 	dc.w	$0168	;2f376
+lb_2f378:
 	dc.w	$0801	;2f378
 	dc.w	$0000	;2f37a
 	dc.w	$0000	;2f37c
@@ -90002,6 +89980,7 @@ lb_20240:
 	dc.w	$0138	;2f398
 	dc.w	$0150	;2f39a
 	dc.w	$0140	;2f39c
+lb_2f39e:
 	dc.w	$0801	;2f39e
 	dc.w	$0000	;2f3a0
 	dc.w	$0000	;2f3a2
@@ -90021,6 +90000,7 @@ lb_20240:
 	dc.w	$01c8	;2f3be
 	dc.w	$0000	;2f3c0
 	dc.w	$01d0	;2f3c2
+lb_2f3c4:
 	dc.w	$0801	;2f3c4
 	dc.w	$0000	;2f3c6
 	dc.w	$0000	;2f3c8
@@ -90040,6 +90020,7 @@ lb_20240:
 	dc.w	$01a0	;2f3e4
 	dc.w	$00e0	;2f3e6
 	dc.w	$01a0	;2f3e8
+lb_2f3ea:
 	dc.w	$010c	;2f3ea
 	dc.w	$0000	;2f3ec
 	dc.w	$0000	;2f3ee
@@ -90059,6 +90040,7 @@ lb_20240:
 	dc.w	$01a0	;2f40a
 	dc.w	$0070	;2f40c
 	dc.w	$01a0	;2f40e
+lb_2f410:
 	dc.w	$0801	;2f410
 	dc.w	$0000	;2f412
 	dc.w	$0000	;2f414
@@ -90078,6 +90060,7 @@ lb_20240:
 	dc.w	$01a0	;2f430
 	dc.w	$0030	;2f432
 	dc.w	$0190	;2f434
+lb_2f436:
 	dc.w	$010c	;2f436
 	dc.w	$0000	;2f438
 	dc.w	$0000	;2f43a
@@ -90097,6 +90080,7 @@ lb_20240:
 	dc.w	$0158	;2f456
 	dc.w	$0140	;2f458
 	dc.w	$0160	;2f45a
+lb_2f45c:
 	dc.w	$010c	;2f45c
 	dc.w	$0000	;2f45e
 	dc.w	$0000	;2f460
@@ -90116,6 +90100,7 @@ lb_20240:
 	dc.w	$0160	;2f47c
 	dc.w	$0008	;2f47e
 	dc.w	$0158	;2f480
+lb_2f482:
 	dc.w	$0108	;2f482
 	dc.w	$0000	;2f484
 	dc.w	$0000	;2f486
@@ -90139,6 +90124,7 @@ lb_20240:
 	dc.w	$0160	;2f4aa
 	dc.w	$0008	;2f4ac
 	dc.w	$0138	;2f4ae
+lb_2f4b0:
 	dc.w	$0800	;2f4b0
 	dc.w	$0000	;2f4b2
 	dc.w	$0000	;2f4b4
@@ -90158,6 +90144,7 @@ lb_20240:
 	dc.w	$0140	;2f4d0
 	dc.w	$0138	;2f4d2
 	dc.w	$0128	;2f4d4
+lb_2f4d6:
 	dc.w	$0800	;2f4d6
 	dc.w	$0000	;2f4d8
 	dc.w	$0000	;2f4da
@@ -90177,6 +90164,7 @@ lb_20240:
 	dc.w	$0128	;2f4f6
 	dc.w	$0000	;2f4f8
 	dc.w	$0140	;2f4fa
+lb_2f4fc:
 	dc.w	$0808	;2f4fc
 	dc.w	$0000	;2f4fe
 	dc.w	$0000	;2f500
@@ -90194,6 +90182,7 @@ lb_20240:
 	dc.w	$0110	;2f518
 	dc.w	$0150	;2f51a
 	dc.w	$0120	;2f51c
+lb_2f51e:
 	dc.w	$0808	;2f51e
 	dc.w	$0000	;2f520
 	dc.w	$0000	;2f522
@@ -90211,6 +90200,7 @@ lb_20240:
 	dc.w	$0118	;2f53a
 	dc.w	$0000	;2f53c
 	dc.w	$0120	;2f53e
+lb_2f540:
 	dc.w	$0801	;2f540
 	dc.w	$0000	;2f542
 	dc.w	$0000	;2f544
@@ -90230,6 +90220,7 @@ lb_20240:
 	dc.w	$0110	;2f560
 	dc.w	$0138	;2f562
 	dc.w	$0128	;2f564
+lb_2f566:
 	dc.w	$0801	;2f566
 	dc.w	$0000	;2f568
 	dc.w	$0000	;2f56a
@@ -90249,6 +90240,7 @@ lb_20240:
 	dc.w	$0128	;2f586
 	dc.w	$0000	;2f588
 	dc.w	$0110	;2f58a
+lb_2f58c:
 	dc.w	$0108	;2f58c
 	dc.w	$0000	;2f58e
 	dc.w	$0000	;2f590
@@ -90272,6 +90264,7 @@ lb_20240:
 	dc.w	$0118	;2f5b4
 	dc.w	$0048	;2f5b6
 	dc.w	$0118	;2f5b8
+lb_2f5ba:
 	dc.w	$010c	;2f5ba
 	dc.w	$0000	;2f5bc
 	dc.w	$0000	;2f5be
@@ -90291,6 +90284,7 @@ lb_20240:
 	dc.w	$00d8	;2f5da
 	dc.w	$0148	;2f5dc
 	dc.w	$00f8	;2f5de
+lb_2f5e0:
 	dc.w	$010c	;2f5e0
 	dc.w	$0000	;2f5e2
 	dc.w	$0000	;2f5e4
@@ -90310,6 +90304,7 @@ lb_20240:
 	dc.w	$0118	;2f600
 	dc.w	$0008	;2f602
 	dc.w	$00f8	;2f604
+lb_2f606:
 	dc.w	$0801	;2f606
 	dc.w	$0000	;2f608
 	dc.w	$0000	;2f60a
@@ -90327,6 +90322,7 @@ lb_20240:
 	dc.w	$00c8	;2f622
 	dc.w	$00f8	;2f624
 	dc.w	$00e8	;2f626
+lb_2f628:
 	dc.w	$0801	;2f628
 	dc.w	$0000	;2f62a
 	dc.w	$0000	;2f62c
@@ -90344,6 +90340,7 @@ lb_20240:
 	dc.w	$00c8	;2f644
 	dc.w	$0098	;2f646
 	dc.w	$00e8	;2f648
+lb_2f64a:
 	dc.w	$010c	;2f64a
 	dc.w	$0000	;2f64c
 	dc.w	$0000	;2f64e
@@ -90363,6 +90360,7 @@ lb_20240:
 	dc.w	$00e8	;2f66a
 	dc.w	$00d8	;2f66c
 	dc.w	$00c8	;2f66e
+lb_2f670:
 	dc.w	$010c	;2f670
 	dc.w	$0000	;2f672
 	dc.w	$0000	;2f674
@@ -90386,6 +90384,7 @@ lb_20240:
 	dc.w	$00e8	;2f698
 	dc.w	$0078	;2f69a
 	dc.w	$00c8	;2f69c
+lb_2f69e:
 	dc.w	$010c	;2f69e
 	dc.w	$0000	;2f6a0
 	dc.w	$0000	;2f6a2
@@ -90405,6 +90404,7 @@ lb_20240:
 	dc.w	$00a8	;2f6be
 	dc.w	$0078	;2f6c0
 	dc.w	$00c8	;2f6c2
+lb_2f6c4:
 	dc.w	$0801	;2f6c4
 	dc.w	$0000	;2f6c6
 	dc.w	$0000	;2f6c8
@@ -90424,6 +90424,7 @@ lb_20240:
 	dc.w	$00f0	;2f6e4
 	dc.w	$0148	;2f6e6
 	dc.w	$00f8	;2f6e8
+lb_2f6ea:
 	dc.w	$0801	;2f6ea
 	dc.w	$0000	;2f6ec
 	dc.w	$0000	;2f6ee
@@ -90443,6 +90444,7 @@ lb_20240:
 	dc.w	$00f8	;2f70a
 	dc.w	$0000	;2f70c
 	dc.w	$00f0	;2f70e
+lb_2f710:
 	dc.w	$010c	;2f710
 	dc.w	$0000	;2f712
 	dc.w	$0000	;2f714
@@ -90462,6 +90464,7 @@ lb_20240:
 	dc.w	$00e8	;2f730
 	dc.w	$0138	;2f732
 	dc.w	$0048	;2f734
+lb_2f736:
 	dc.w	$0108	;2f736
 	dc.w	$0000	;2f738
 	dc.w	$0000	;2f73a
@@ -90479,6 +90482,7 @@ lb_20240:
 	dc.w	$0078	;2f752
 	dc.w	$00d8	;2f754
 	dc.w	$00a8	;2f756
+lb_2f758:
 	dc.w	$010c	;2f758
 	dc.w	$0000	;2f75a
 	dc.w	$0000	;2f75c
@@ -90498,6 +90502,7 @@ lb_20240:
 	dc.w	$00e8	;2f778
 	dc.w	$0008	;2f77a
 	dc.w	$00d8	;2f77c
+lb_2f77e:
 	dc.w	$0108	;2f77e
 	dc.w	$0000	;2f780
 	dc.w	$0000	;2f782
@@ -90523,6 +90528,7 @@ lb_20240:
 	dc.w	$00e8	;2f7aa
 	dc.w	$0128	;2f7ac
 	dc.w	$00f8	;2f7ae
+lb_2f7b0:
 	dc.w	$0108	;2f7b0
 	dc.w	$0000	;2f7b2
 	dc.w	$0000	;2f7b4
@@ -90548,6 +90554,7 @@ lb_20240:
 	dc.w	$00e8	;2f7dc
 	dc.w	$0018	;2f7de
 	dc.w	$0048	;2f7e0
+lb_2f7e2:
 	dc.w	$0108	;2f7e2
 	dc.w	$0000	;2f7e4
 	dc.w	$0000	;2f7e6
@@ -90567,6 +90574,7 @@ lb_20240:
 	dc.w	$0038	;2f802
 	dc.w	$0138	;2f804
 	dc.w	$0048	;2f806
+lb_2f808:
 	dc.w	$0108	;2f808
 	dc.w	$0000	;2f80a
 	dc.w	$0000	;2f80c
@@ -90586,6 +90594,7 @@ lb_20240:
 	dc.w	$0048	;2f828
 	dc.w	$0008	;2f82a
 	dc.w	$0038	;2f82c
+lb_2f82e:
 	dc.w	$0800	;2f82e
 	dc.w	$0000	;2f830
 	dc.w	$0000	;2f832
@@ -90603,6 +90612,7 @@ lb_20240:
 	dc.w	$0000	;2f84a
 	dc.w	$0150	;2f84c
 	dc.w	$0040	;2f84e
+lb_2f850:
 	dc.w	$0108	;2f850
 	dc.w	$0000	;2f852
 	dc.w	$0000	;2f854
@@ -90620,6 +90630,7 @@ lb_20240:
 	dc.w	$0018	;2f86c
 	dc.w	$00a8	;2f86e
 	dc.w	$0028	;2f870
+lb_2f872:
 	dc.w	$0800	;2f872
 	dc.w	$0000	;2f874
 	dc.w	$0000	;2f876
@@ -90637,6 +90648,7 @@ lb_20240:
 	dc.w	$0000	;2f88e
 	dc.w	$0000	;2f890
 	dc.w	$0040	;2f892
+lb_2f894:
 	dc.w	$0800	;2f894
 	dc.w	$0000	;2f896
 	dc.w	$0000	;2f898
@@ -90656,6 +90668,7 @@ lb_20240:
 	dc.w	$0018	;2f8b4
 	dc.w	$0098	;2f8b6
 	dc.w	$0018	;2f8b8
+lb_2f8ba:
 	dc.w	$0800	;2f8ba
 	dc.w	$0000	;2f8bc
 	dc.w	$0000	;2f8be
@@ -90675,6 +90688,7 @@ lb_20240:
 	dc.w	$0008	;2f8da
 	dc.w	$00c8	;2f8dc
 	dc.w	$0008	;2f8de
+lb_2f8e0:
 	dc.w	$0800	;2f8e0
 	dc.w	$0000	;2f8e2
 	dc.w	$0000	;2f8e4
@@ -90694,6 +90708,7 @@ lb_20240:
 	dc.w	$0000	;2f900
 	dc.w	$0088	;2f902
 	dc.w	$0008	;2f904
+lb_2f906:
 	dc.w	$0908	;2f906
 	dc.w	$0000	;2f908
 	dc.w	$0000	;2f90a
@@ -90713,6 +90728,7 @@ lb_20240:
 	dc.w	$01d0	;2f926
 	dc.w	$0010	;2f928
 	dc.w	$01d0	;2f92a
+lb_2f92c:
 	dc.w	$0908	;2f92c
 	dc.w	$0000	;2f92e
 	dc.w	$0000	;2f930
@@ -90732,6 +90748,7 @@ lb_20240:
 	dc.w	$01d0	;2f94c
 	dc.w	$0120	;2f94e
 	dc.w	$01d0	;2f950
+lb_2f952:
 	dc.w	$090c	;2f952
 	dc.w	$0000	;2f954
 	dc.w	$0000	;2f956
@@ -90751,6 +90768,7 @@ lb_20240:
 	dc.w	$01d0	;2f972
 	dc.w	$0008	;2f974
 	dc.w	$01c8	;2f976
+lb_2f978:
 	dc.w	$090c	;2f978
 	dc.w	$0000	;2f97a
 	dc.w	$0000	;2f97c
@@ -90770,577 +90788,294 @@ lb_20240:
 	dc.w	$01c8	;2f998
 	dc.w	$0140	;2f99a
 	dc.w	$01d0	;2f99c
+lb_2f99e:
 	dc.w	$011d	;2f99e
-	dc.w	$0002	;2f9a0
-	dc.w	$fe14	;2f9a2
-	dc.w	$0002	;2f9a4
-	dc.w	$fe3a	;2f9a6
-	dc.w	$0002	;2f9a8
-	dc.w	$fe5c	;2f9aa
-	dc.w	$0002	;2f9ac
-	dc.w	$fe82	;2f9ae
-	dc.w	$0002	;2f9b0
-	dc.w	$fea8	;2f9b2
-	dc.w	$0002	;2f9b4
-	dc.w	$fece	;2f9b6
-	dc.w	$0002	;2f9b8
-	dc.w	$fef4	;2f9ba
-	dc.w	$0002	;2f9bc
-	dc.w	$ff1a	;2f9be
-	dc.w	$0002	;2f9c0
-	dc.w	$ff40	;2f9c2
-	dc.w	$0002	;2f9c4
-	dc.w	$ff6a	;2f9c6
-	dc.w	$0002	;2f9c8
-	dc.w	$ff90	;2f9ca
-	dc.w	$0002	;2f9cc
-	dc.w	$ffb6	;2f9ce
-	dc.w	$0002	;2f9d0
-	dc.w	$ffdc	;2f9d2
-	dc.w	$0003	;2f9d4
-	dc.w	$0002	;2f9d6
-	dc.w	$0003	;2f9d8
-	dc.w	$0024	;2f9da
-	dc.w	$0003	;2f9dc
-	dc.w	$0046	;2f9de
-	dc.w	$0003	;2f9e0
-	dc.w	$006c	;2f9e2
-	dc.w	$0003	;2f9e4
-	dc.w	$0092	;2f9e6
-	dc.w	$0003	;2f9e8
-	dc.w	$00b8	;2f9ea
-	dc.w	$0003	;2f9ec
-	dc.w	$00de	;2f9ee
-	dc.w	$0003	;2f9f0
-	dc.w	$0104	;2f9f2
-	dc.w	$0003	;2f9f4
-	dc.w	$012a	;2f9f6
-	dc.w	$0003	;2f9f8
-	dc.w	$0150	;2f9fa
-	dc.w	$0003	;2f9fc
-	dc.w	$0176	;2f9fe
-	dc.w	$0003	;2fa00
-	dc.w	$019c	;2fa02
-	dc.w	$0003	;2fa04
-	dc.w	$01c2	;2fa06
-	dc.w	$0003	;2fa08
-	dc.w	$01e8	;2fa0a
-	dc.w	$0003	;2fa0c
-	dc.w	$020e	;2fa0e
-	dc.w	$0003	;2fa10
-	dc.w	$0234	;2fa12
-	dc.w	$0003	;2fa14
-	dc.w	$025a	;2fa16
-	dc.w	$0003	;2fa18
-	dc.w	$0280	;2fa1a
-	dc.w	$0003	;2fa1c
-	dc.w	$02a6	;2fa1e
-	dc.w	$0003	;2fa20
-	dc.w	$02cc	;2fa22
-	dc.w	$0003	;2fa24
-	dc.w	$02ee	;2fa26
-	dc.w	$0003	;2fa28
-	dc.w	$0310	;2fa2a
-	dc.w	$0003	;2fa2c
-	dc.w	$0332	;2fa2e
-	dc.w	$0003	;2fa30
-	dc.w	$0358	;2fa32
-	dc.w	$0003	;2fa34
-	dc.w	$037e	;2fa36
-	dc.w	$0003	;2fa38
-	dc.w	$03a4	;2fa3a
-	dc.w	$0003	;2fa3c
-	dc.w	$03ca	;2fa3e
-	dc.w	$0003	;2fa40
-	dc.w	$03f0	;2fa42
-	dc.w	$0003	;2fa44
-	dc.w	$0416	;2fa46
-	dc.w	$0003	;2fa48
-	dc.w	$043c	;2fa4a
-	dc.w	$0003	;2fa4c
-	dc.w	$0466	;2fa4e
-	dc.w	$0003	;2fa50
-	dc.w	$0490	;2fa52
-	dc.w	$0003	;2fa54
-	dc.w	$04b6	;2fa56
-	dc.w	$0003	;2fa58
-	dc.w	$04dc	;2fa5a
-	dc.w	$0003	;2fa5c
-	dc.w	$0502	;2fa5e
-	dc.w	$0003	;2fa60
-	dc.w	$0524	;2fa62
-	dc.w	$0003	;2fa64
-	dc.w	$0546	;2fa66
-	dc.w	$0003	;2fa68
-	dc.w	$0568	;2fa6a
-	dc.w	$0003	;2fa6c
-	dc.w	$058e	;2fa6e
-	dc.w	$0003	;2fa70
-	dc.w	$05b4	;2fa72
-	dc.w	$0003	;2fa74
-	dc.w	$05da	;2fa76
-	dc.w	$0003	;2fa78
-	dc.w	$0604	;2fa7a
-	dc.w	$0003	;2fa7c
-	dc.w	$062a	;2fa7e
-	dc.w	$0003	;2fa80
-	dc.w	$0650	;2fa82
-	dc.w	$0003	;2fa84
-	dc.w	$067a	;2fa86
-	dc.w	$0003	;2fa88
-	dc.w	$069c	;2fa8a
-	dc.w	$0003	;2fa8c
-	dc.w	$06be	;2fa8e
-	dc.w	$0003	;2fa90
-	dc.w	$06e4	;2fa92
-	dc.w	$0003	;2fa94
-	dc.w	$070a	;2fa96
-	dc.w	$0003	;2fa98
-	dc.w	$0730	;2fa9a
-	dc.w	$0003	;2fa9c
-	dc.w	$0756	;2fa9e
-	dc.w	$0003	;2faa0
-	dc.w	$077c	;2faa2
-	dc.w	$0003	;2faa4
-	dc.w	$07a2	;2faa6
-	dc.w	$0003	;2faa8
-	dc.w	$07c8	;2faaa
-	dc.w	$0003	;2faac
-	dc.w	$07ee	;2faae
-	dc.w	$0003	;2fab0
-	dc.w	$0814	;2fab2
-	dc.w	$0003	;2fab4
-	dc.w	$083a	;2fab6
-	dc.w	$0003	;2fab8
-	dc.w	$0860	;2faba
-	dc.w	$0003	;2fabc
-	dc.w	$0886	;2fabe
-	dc.w	$0003	;2fac0
-	dc.w	$08ac	;2fac2
-	dc.w	$0003	;2fac4
-	dc.w	$08d2	;2fac6
-	dc.w	$0003	;2fac8
-	dc.w	$08f8	;2faca
-	dc.w	$0003	;2facc
-	dc.w	$091e	;2face
-	dc.w	$0003	;2fad0
-	dc.w	$0940	;2fad2
-	dc.w	$0003	;2fad4
-	dc.w	$0966	;2fad6
-	dc.w	$0003	;2fad8
-	dc.w	$098c	;2fada
-	dc.w	$0003	;2fadc
-	dc.w	$09b2	;2fade
-	dc.w	$0003	;2fae0
-	dc.w	$09d8	;2fae2
-	dc.w	$0003	;2fae4
-	dc.w	$09fe	;2fae6
-	dc.w	$0003	;2fae8
-	dc.w	$0a24	;2faea
-	dc.w	$0003	;2faec
-	dc.w	$0a46	;2faee
-	dc.w	$0003	;2faf0
-	dc.w	$0a6c	;2faf2
-	dc.w	$0003	;2faf4
-	dc.w	$0a92	;2faf6
-	dc.w	$0003	;2faf8
-	dc.w	$0ab8	;2fafa
-	dc.w	$0003	;2fafc
-	dc.w	$0ada	;2fafe
-	dc.w	$0003	;2fb00
-	dc.w	$0b00	;2fb02
-	dc.w	$0003	;2fb04
-	dc.w	$0b26	;2fb06
-	dc.w	$0003	;2fb08
-	dc.w	$0b4c	;2fb0a
-	dc.w	$0003	;2fb0c
-	dc.w	$0b72	;2fb0e
-	dc.w	$0003	;2fb10
-	dc.w	$0b98	;2fb12
-	dc.w	$0003	;2fb14
-	dc.w	$0bbe	;2fb16
-	dc.w	$0003	;2fb18
-	dc.w	$0be4	;2fb1a
-	dc.w	$0003	;2fb1c
-	dc.w	$0c0a	;2fb1e
-	dc.w	$0003	;2fb20
-	dc.w	$0c30	;2fb22
-	dc.w	$0003	;2fb24
-	dc.w	$0c56	;2fb26
-	dc.w	$0003	;2fb28
-	dc.w	$0c7c	;2fb2a
-	dc.w	$0003	;2fb2c
-	dc.w	$0ca2	;2fb2e
-	dc.w	$0003	;2fb30
-	dc.w	$0cc8	;2fb32
-	dc.w	$0003	;2fb34
-	dc.w	$0cee	;2fb36
-	dc.w	$0003	;2fb38
-	dc.w	$0d14	;2fb3a
-	dc.w	$0003	;2fb3c
-	dc.w	$0d3a	;2fb3e
-	dc.w	$0003	;2fb40
-	dc.w	$0d64	;2fb42
-	dc.w	$0003	;2fb44
-	dc.w	$0d8e	;2fb46
-	dc.w	$0003	;2fb48
-	dc.w	$0db4	;2fb4a
-	dc.w	$0003	;2fb4c
-	dc.w	$0dda	;2fb4e
-	dc.w	$0003	;2fb50
-	dc.w	$0e00	;2fb52
-	dc.w	$0003	;2fb54
-	dc.w	$0e26	;2fb56
-	dc.w	$0003	;2fb58
-	dc.w	$0e4c	;2fb5a
-	dc.w	$0003	;2fb5c
-	dc.w	$0e72	;2fb5e
-	dc.w	$0003	;2fb60
-	dc.w	$0e9c	;2fb62
-	dc.w	$0003	;2fb64
-	dc.w	$0ec6	;2fb66
-	dc.w	$0003	;2fb68
-	dc.w	$0ee8	;2fb6a
-	dc.w	$0003	;2fb6c
-	dc.w	$0f0a	;2fb6e
-	dc.w	$0003	;2fb70
-	dc.w	$0f2c	;2fb72
-	dc.w	$0003	;2fb74
-	dc.w	$0f4e	;2fb76
-	dc.w	$0003	;2fb78
-	dc.w	$0f70	;2fb7a
-	dc.w	$0003	;2fb7c
-	dc.w	$0f92	;2fb7e
-	dc.w	$0003	;2fb80
-	dc.w	$0fb4	;2fb82
-	dc.w	$0003	;2fb84
-	dc.w	$0fd6	;2fb86
-	dc.w	$0003	;2fb88
-	dc.w	$0ff8	;2fb8a
-	dc.w	$0003	;2fb8c
-	dc.w	$101a	;2fb8e
-	dc.w	$0003	;2fb90
-	dc.w	$1040	;2fb92
-	dc.w	$0003	;2fb94
-	dc.w	$1066	;2fb96
-	dc.w	$0003	;2fb98
-	dc.w	$1088	;2fb9a
-	dc.w	$0003	;2fb9c
-	dc.w	$10aa	;2fb9e
-	dc.w	$0003	;2fba0
-	dc.w	$10cc	;2fba2
-	dc.w	$0003	;2fba4
-	dc.w	$10ee	;2fba6
-	dc.w	$0003	;2fba8
-	dc.w	$1110	;2fbaa
-	dc.w	$0003	;2fbac
-	dc.w	$1132	;2fbae
-	dc.w	$0003	;2fbb0
-	dc.w	$1154	;2fbb2
-	dc.w	$0003	;2fbb4
-	dc.w	$1176	;2fbb6
-	dc.w	$0003	;2fbb8
-	dc.w	$1198	;2fbba
-	dc.w	$0003	;2fbbc
-	dc.w	$11ba	;2fbbe
-	dc.w	$0003	;2fbc0
-	dc.w	$11dc	;2fbc2
-	dc.w	$0003	;2fbc4
-	dc.w	$11fe	;2fbc6
-	dc.w	$0003	;2fbc8
-	dc.w	$1220	;2fbca
-	dc.w	$0003	;2fbcc
-	dc.w	$1242	;2fbce
-	dc.w	$0003	;2fbd0
-	dc.w	$1264	;2fbd2
-	dc.w	$0003	;2fbd4
-	dc.w	$1286	;2fbd6
-	dc.w	$0003	;2fbd8
-	dc.w	$12a8	;2fbda
-	dc.w	$0003	;2fbdc
-	dc.w	$12ca	;2fbde
-	dc.w	$0003	;2fbe0
-	dc.w	$12ec	;2fbe2
-	dc.w	$0003	;2fbe4
-	dc.w	$130e	;2fbe6
-	dc.w	$0003	;2fbe8
-	dc.w	$1330	;2fbea
-	dc.w	$0003	;2fbec
-	dc.w	$1352	;2fbee
-	dc.w	$0003	;2fbf0
-	dc.w	$1378	;2fbf2
-	dc.w	$0003	;2fbf4
-	dc.w	$139e	;2fbf6
-	dc.w	$0003	;2fbf8
-	dc.w	$13c0	;2fbfa
-	dc.w	$0003	;2fbfc
-	dc.w	$13e2	;2fbfe
-	dc.w	$0003	;2fc00
-	dc.w	$1404	;2fc02
-	dc.w	$0003	;2fc04
-	dc.w	$1426	;2fc06
-	dc.w	$0003	;2fc08
-	dc.w	$144c	;2fc0a
-	dc.w	$0003	;2fc0c
-	dc.w	$1472	;2fc0e
-	dc.w	$0003	;2fc10
-	dc.w	$1494	;2fc12
-	dc.w	$0003	;2fc14
-	dc.w	$14b6	;2fc16
-	dc.w	$0003	;2fc18
-	dc.w	$14dc	;2fc1a
-	dc.w	$0003	;2fc1c
-	dc.w	$1502	;2fc1e
-	dc.w	$0003	;2fc20
-	dc.w	$1528	;2fc22
-	dc.w	$0003	;2fc24
-	dc.w	$154e	;2fc26
-	dc.w	$0003	;2fc28
-	dc.w	$1574	;2fc2a
-	dc.w	$0003	;2fc2c
-	dc.w	$159a	;2fc2e
-	dc.w	$0003	;2fc30
-	dc.w	$15c4	;2fc32
-	dc.w	$0003	;2fc34
-	dc.w	$15ee	;2fc36
-	dc.w	$0003	;2fc38
-	dc.w	$1614	;2fc3a
-	dc.w	$0003	;2fc3c
-	dc.w	$163a	;2fc3e
-	dc.w	$0003	;2fc40
-	dc.w	$1660	;2fc42
-	dc.w	$0003	;2fc44
-	dc.w	$1686	;2fc46
-	dc.w	$0003	;2fc48
-	dc.w	$16ac	;2fc4a
-	dc.w	$0003	;2fc4c
-	dc.w	$16ce	;2fc4e
-	dc.w	$0003	;2fc50
-	dc.w	$16f4	;2fc52
-	dc.w	$0003	;2fc54
-	dc.w	$171a	;2fc56
-	dc.w	$0003	;2fc58
-	dc.w	$1740	;2fc5a
-	dc.w	$0003	;2fc5c
-	dc.w	$1766	;2fc5e
-	dc.w	$0003	;2fc60
-	dc.w	$1788	;2fc62
-	dc.w	$0003	;2fc64
-	dc.w	$17ae	;2fc66
-	dc.w	$0003	;2fc68
-	dc.w	$17d4	;2fc6a
-	dc.w	$0003	;2fc6c
-	dc.w	$17fa	;2fc6e
-	dc.w	$0003	;2fc70
-	dc.w	$1820	;2fc72
-	dc.w	$0003	;2fc74
-	dc.w	$1846	;2fc76
-	dc.w	$0003	;2fc78
-	dc.w	$186c	;2fc7a
-	dc.w	$0003	;2fc7c
-	dc.w	$1892	;2fc7e
-	dc.w	$0003	;2fc80
-	dc.w	$18b8	;2fc82
-	dc.w	$0003	;2fc84
-	dc.w	$18de	;2fc86
-	dc.w	$0003	;2fc88
-	dc.w	$1904	;2fc8a
-	dc.w	$0003	;2fc8c
-	dc.w	$192a	;2fc8e
-	dc.w	$0003	;2fc90
-	dc.w	$1950	;2fc92
-	dc.w	$0003	;2fc94
-	dc.w	$1972	;2fc96
-	dc.w	$0003	;2fc98
-	dc.w	$1998	;2fc9a
-	dc.w	$0003	;2fc9c
-	dc.w	$19be	;2fc9e
-	dc.w	$0003	;2fca0
-	dc.w	$19e0	;2fca2
-	dc.w	$0003	;2fca4
-	dc.w	$1a06	;2fca6
-	dc.w	$0003	;2fca8
-	dc.w	$1a2c	;2fcaa
-	dc.w	$0003	;2fcac
-	dc.w	$1a52	;2fcae
-	dc.w	$0003	;2fcb0
-	dc.w	$1a78	;2fcb2
-	dc.w	$0003	;2fcb4
-	dc.w	$1a9e	;2fcb6
-	dc.w	$0003	;2fcb8
-	dc.w	$1ac4	;2fcba
-	dc.w	$0003	;2fcbc
-	dc.w	$1aea	;2fcbe
-	dc.w	$0003	;2fcc0
-	dc.w	$1b10	;2fcc2
-	dc.w	$0003	;2fcc4
-	dc.w	$1b36	;2fcc6
-	dc.w	$0003	;2fcc8
-	dc.w	$1b5c	;2fcca
-	dc.w	$0003	;2fccc
-	dc.w	$1b82	;2fcce
-	dc.w	$0003	;2fcd0
-	dc.w	$1ba4	;2fcd2
-	dc.w	$0003	;2fcd4
-	dc.w	$1bc6	;2fcd6
-	dc.w	$0003	;2fcd8
-	dc.w	$1bec	;2fcda
-	dc.w	$0003	;2fcdc
-	dc.w	$1c12	;2fcde
-	dc.w	$0003	;2fce0
-	dc.w	$1c38	;2fce2
-	dc.w	$0003	;2fce4
-	dc.w	$1c5e	;2fce6
-	dc.w	$0003	;2fce8
-	dc.w	$1c84	;2fcea
-	dc.w	$0003	;2fcec
-	dc.w	$1caa	;2fcee
-	dc.w	$0003	;2fcf0
-	dc.w	$1cd0	;2fcf2
-	dc.w	$0003	;2fcf4
-	dc.w	$1cf6	;2fcf6
-	dc.w	$0003	;2fcf8
-	dc.w	$1d1c	;2fcfa
-	dc.w	$0003	;2fcfc
-	dc.w	$1d42	;2fcfe
-	dc.w	$0003	;2fd00
-	dc.w	$1d6c	;2fd02
-	dc.w	$0003	;2fd04
-	dc.w	$1d96	;2fd06
-	dc.w	$0003	;2fd08
-	dc.w	$1dbc	;2fd0a
-	dc.w	$0003	;2fd0c
-	dc.w	$1de2	;2fd0e
-	dc.w	$0003	;2fd10
-	dc.w	$1e08	;2fd12
-	dc.w	$0003	;2fd14
-	dc.w	$1e2e	;2fd16
-	dc.w	$0003	;2fd18
-	dc.w	$1e54	;2fd1a
-	dc.w	$0003	;2fd1c
-	dc.w	$1e7a	;2fd1e
-	dc.w	$0003	;2fd20
-	dc.w	$1ea0	;2fd22
-	dc.w	$0003	;2fd24
-	dc.w	$1ec6	;2fd26
-	dc.w	$0003	;2fd28
-	dc.w	$1eec	;2fd2a
-	dc.w	$0003	;2fd2c
-	dc.w	$1f12	;2fd2e
-	dc.w	$0003	;2fd30
-	dc.w	$1f38	;2fd32
-	dc.w	$0003	;2fd34
-	dc.w	$1f5e	;2fd36
-	dc.w	$0003	;2fd38
-	dc.w	$1f84	;2fd3a
-	dc.w	$0003	;2fd3c
-	dc.w	$1faa	;2fd3e
-	dc.w	$0003	;2fd40
-	dc.w	$1fd0	;2fd42
-	dc.w	$0003	;2fd44
-	dc.w	$1ff6	;2fd46
-	dc.w	$0003	;2fd48
-	dc.w	$201c	;2fd4a
-	dc.w	$0003	;2fd4c
-	dc.w	$2042	;2fd4e
-	dc.w	$0003	;2fd50
-	dc.w	$2068	;2fd52
-	dc.w	$0003	;2fd54
-	dc.w	$208e	;2fd56
-	dc.w	$0003	;2fd58
-	dc.w	$20b4	;2fd5a
-	dc.w	$0003	;2fd5c
-	dc.w	$20da	;2fd5e
-	dc.w	$0003	;2fd60
-	dc.w	$20fc	;2fd62
-	dc.w	$0003	;2fd64
-	dc.w	$2122	;2fd66
-	dc.w	$0003	;2fd68
-	dc.w	$2148	;2fd6a
-	dc.w	$0003	;2fd6c
-	dc.w	$216e	;2fd6e
-	dc.w	$0003	;2fd70
-	dc.w	$2194	;2fd72
-	dc.w	$0003	;2fd74
-	dc.w	$21ba	;2fd76
-	dc.w	$0003	;2fd78
-	dc.w	$21e8	;2fd7a
-	dc.w	$0003	;2fd7c
-	dc.w	$220e	;2fd7e
-	dc.w	$0003	;2fd80
-	dc.w	$2234	;2fd82
-	dc.w	$0003	;2fd84
-	dc.w	$2256	;2fd86
-	dc.w	$0003	;2fd88
-	dc.w	$2278	;2fd8a
-	dc.w	$0003	;2fd8c
-	dc.w	$229e	;2fd8e
-	dc.w	$0003	;2fd90
-	dc.w	$22c4	;2fd92
-	dc.w	$0003	;2fd94
-	dc.w	$22ea	;2fd96
-	dc.w	$0003	;2fd98
-	dc.w	$2310	;2fd9a
-	dc.w	$0003	;2fd9c
-	dc.w	$2336	;2fd9e
-	dc.w	$0003	;2fda0
-	dc.w	$235c	;2fda2
-	dc.w	$0003	;2fda4
-	dc.w	$2382	;2fda6
-	dc.w	$0003	;2fda8
-	dc.w	$23a8	;2fdaa
-	dc.w	$0003	;2fdac
-	dc.w	$23ce	;2fdae
-	dc.w	$0003	;2fdb0
-	dc.w	$23f4	;2fdb2
-	dc.w	$0003	;2fdb4
-	dc.w	$241a	;2fdb6
-	dc.w	$0003	;2fdb8
-	dc.w	$2440	;2fdba
-	dc.w	$0003	;2fdbc
-	dc.w	$2466	;2fdbe
-	dc.w	$0003	;2fdc0
-	dc.w	$248c	;2fdc2
-	dc.w	$0003	;2fdc4
-	dc.w	$24b2	;2fdc6
-	dc.w	$0003	;2fdc8
-	dc.w	$24d4	;2fdca
-	dc.w	$0003	;2fdcc
-	dc.w	$24f6	;2fdce
-	dc.w	$0003	;2fdd0
-	dc.w	$251c	;2fdd2
-	dc.w	$0003	;2fdd4
-	dc.w	$2546	;2fdd6
-	dc.w	$0003	;2fdd8
-	dc.w	$2570	;2fdda
-	dc.w	$0003	;2fddc
-	dc.w	$259a	;2fdde
-	dc.w	$0003	;2fde0
-	dc.w	$25c4	;2fde2
-	dc.w	$0003	;2fde4
-	dc.w	$25ea	;2fde6
-	dc.w	$0003	;2fde8
-	dc.w	$260c	;2fdea
-	dc.w	$0003	;2fdec
-	dc.w	$262e	;2fdee
-	dc.w	$0003	;2fdf0
-	dc.w	$2658	;2fdf2
-	dc.w	$0003	;2fdf4
-	dc.w	$267a	;2fdf6
-	dc.w	$0003	;2fdf8
-	dc.w	$26a4	;2fdfa
-	dc.w	$0003	;2fdfc
-	dc.w	$26c6	;2fdfe
-	dc.w	$0003	;2fe00
-	dc.w	$26f0	;2fe02
-	dc.w	$0003	;2fe04
-	dc.w	$2716	;2fe06
-	dc.w	$0003	;2fe08
-	dc.w	$273c	;2fe0a
-	dc.w	$0003	;2fe0c
-	dc.w	$2762	;2fe0e
-	dc.w	$0003	;2fe10
-	dc.w	$2788	;2fe12
+	dc.l	lb_2fe14	;2f9a0
+	dc.l	lb_2fe3a	;2f9a4
+	dc.l	lb_2fe5c	;2f9a8
+	dc.l	lb_2fe82	;2f9ac
+	dc.l	lb_2fea8	;2f9b0
+	dc.l	lb_2fece	;2f9b4
+	dc.l	lb_2fef4	;2f9b8
+	dc.l	lb_2ff1a	;2f9bc
+	dc.l	lb_2ff40	;2f9c0
+	dc.l	lb_2ff6a	;2f9c4
+	dc.l	lb_2ff90	;2f9c8
+	dc.l	lb_2ffb6	;2f9cc
+	dc.l	lb_2ffdc	;2f9d0
+	dc.l	lb_30002	;2f9d4
+	dc.l	lb_30024	;2f9d8
+	dc.l	lb_30046	;2f9dc
+	dc.l	lb_3006c	;2f9e0
+	dc.l	lb_30092	;2f9e4
+	dc.l	lb_300b8	;2f9e8
+	dc.l	lb_300de	;2f9ec
+	dc.l	lb_30104	;2f9f0
+	dc.l	lb_3012a	;2f9f4
+	dc.l	lb_30150	;2f9f8
+	dc.l	lb_30176	;2f9fc
+	dc.l	lb_3019c	;2fa00
+	dc.l	lb_301c2	;2fa04
+	dc.l	lb_301e8	;2fa08
+	dc.l	lb_3020e	;2fa0c
+	dc.l	lb_30234	;2fa10
+	dc.l	lb_3025a	;2fa14
+	dc.l	lb_30280	;2fa18
+	dc.l	lb_302a6	;2fa1c
+	dc.l	lb_302cc	;2fa20
+	dc.l	lb_302ee	;2fa24
+	dc.l	lb_30310	;2fa28
+	dc.l	lb_30332	;2fa2c
+	dc.l	lb_30358	;2fa30
+	dc.l	lb_3037e	;2fa34
+	dc.l	lb_303a4	;2fa38
+	dc.l	lb_303ca	;2fa3c
+	dc.l	lb_303f0	;2fa40
+	dc.l	lb_30416	;2fa44
+	dc.l	lb_3043c	;2fa48
+	dc.l	lb_30466	;2fa4c
+	dc.l	lb_30490	;2fa50
+	dc.l	lb_304b6	;2fa54
+	dc.l	lb_304dc	;2fa58
+	dc.l	lb_30502	;2fa5c
+	dc.l	lb_30524	;2fa60
+	dc.l	lb_30546	;2fa64
+	dc.l	lb_30568	;2fa68
+	dc.l	lb_3058e	;2fa6c
+	dc.l	lb_305b4	;2fa70
+	dc.l	lb_305da	;2fa74
+	dc.l	lb_30604	;2fa78
+	dc.l	lb_3062a	;2fa7c
+	dc.l	lb_30650	;2fa80
+	dc.l	lb_3067a	;2fa84
+	dc.l	lb_3069c	;2fa88
+	dc.l	lb_306be	;2fa8c
+	dc.l	lb_306e4	;2fa90
+	dc.l	lb_3070a	;2fa94
+	dc.l	lb_30730	;2fa98
+	dc.l	lb_30756	;2fa9c
+	dc.l	lb_3077c	;2faa0
+	dc.l	lb_307a2	;2faa4
+	dc.l	lb_307c8	;2faa8
+	dc.l	lb_307ee	;2faac
+	dc.l	lb_30814	;2fab0
+	dc.l	lb_3083a	;2fab4
+	dc.l	lb_30860	;2fab8
+	dc.l	lb_30886	;2fabc
+	dc.l	lb_308ac	;2fac0
+	dc.l	lb_308d2	;2fac4
+	dc.l	lb_308f8	;2fac8
+	dc.l	lb_3091e	;2facc
+	dc.l	lb_30940	;2fad0
+	dc.l	lb_30966	;2fad4
+	dc.l	lb_3098c	;2fad8
+	dc.l	lb_309b2	;2fadc
+	dc.l	lb_309d8	;2fae0
+	dc.l	lb_309fe	;2fae4
+	dc.l	lb_30a24	;2fae8
+	dc.l	lb_30a46	;2faec
+	dc.l	lb_30a6c	;2faf0
+	dc.l	lb_30a92	;2faf4
+	dc.l	lb_30ab8	;2faf8
+	dc.l	lb_30ada	;2fafc
+	dc.l	lb_30b00	;2fb00
+	dc.l	lb_30b26	;2fb04
+	dc.l	lb_30b4c	;2fb08
+	dc.l	lb_30b72	;2fb0c
+	dc.l	lb_30b98	;2fb10
+	dc.l	lb_30bbe	;2fb14
+	dc.l	lb_30be4	;2fb18
+	dc.l	lb_30c0a	;2fb1c
+	dc.l	lb_30c30	;2fb20
+	dc.l	lb_30c56	;2fb24
+	dc.l	lb_30c7c	;2fb28
+	dc.l	lb_30ca2	;2fb2c
+	dc.l	lb_30cc8	;2fb30
+	dc.l	lb_30cee	;2fb34
+	dc.l	lb_30d14	;2fb38
+	dc.l	lb_30d3a	;2fb3c
+	dc.l	lb_30d64	;2fb40
+	dc.l	lb_30d8e	;2fb44
+	dc.l	lb_30db4	;2fb48
+	dc.l	lb_30dda	;2fb4c
+	dc.l	lb_30e00	;2fb50
+	dc.l	lb_30e26	;2fb54
+	dc.l	lb_30e4c	;2fb58
+	dc.l	lb_30e72	;2fb5c
+	dc.l	lb_30e9c	;2fb60
+	dc.l	lb_30ec6	;2fb64
+	dc.l	lb_30ee8	;2fb68
+	dc.l	lb_30f0a	;2fb6c
+	dc.l	lb_30f2c	;2fb70
+	dc.l	lb_30f4e	;2fb74
+	dc.l	lb_30f70	;2fb78
+	dc.l	lb_30f92	;2fb7c
+	dc.l	lb_30fb4	;2fb80
+	dc.l	lb_30fd6	;2fb84
+	dc.l	lb_30ff8	;2fb88
+	dc.l	lb_3101a	;2fb8c
+	dc.l	lb_31040	;2fb90
+	dc.l	lb_31066	;2fb94
+	dc.l	lb_31088	;2fb98
+	dc.l	lb_310aa	;2fb9c
+	dc.l	lb_310cc	;2fba0
+	dc.l	lb_310ee	;2fba4
+	dc.l	lb_31110	;2fba8
+	dc.l	lb_31132	;2fbac
+	dc.l	lb_31154	;2fbb0
+	dc.l	lb_31176	;2fbb4
+	dc.l	lb_31198	;2fbb8
+	dc.l	lb_311ba	;2fbbc
+	dc.l	lb_311dc	;2fbc0
+	dc.l	lb_311fe	;2fbc4
+	dc.l	lb_31220	;2fbc8
+	dc.l	lb_31242	;2fbcc
+	dc.l	lb_31264	;2fbd0
+	dc.l	lb_31286	;2fbd4
+	dc.l	lb_312a8	;2fbd8
+	dc.l	lb_312ca	;2fbdc
+	dc.l	lb_312ec	;2fbe0
+	dc.l	lb_3130e	;2fbe4
+	dc.l	lb_31330	;2fbe8
+	dc.l	lb_31352	;2fbec
+	dc.l	lb_31378	;2fbf0
+	dc.l	lb_3139e	;2fbf4
+	dc.l	lb_313c0	;2fbf8
+	dc.l	lb_313e2	;2fbfc
+	dc.l	lb_31404	;2fc00
+	dc.l	lb_31426	;2fc04
+	dc.l	lb_3144c	;2fc08
+	dc.l	lb_31472	;2fc0c
+	dc.l	lb_31494	;2fc10
+	dc.l	lb_314b6	;2fc14
+	dc.l	lb_314dc	;2fc18
+	dc.l	lb_31502	;2fc1c
+	dc.l	lb_31528	;2fc20
+	dc.l	lb_3154e	;2fc24
+	dc.l	lb_31574	;2fc28
+	dc.l	lb_3159a	;2fc2c
+	dc.l	lb_315c4	;2fc30
+	dc.l	lb_315ee	;2fc34
+	dc.l	lb_31614	;2fc38
+	dc.l	lb_3163a	;2fc3c
+	dc.l	lb_31660	;2fc40
+	dc.l	lb_31686	;2fc44
+	dc.l	lb_316ac	;2fc48
+	dc.l	lb_316ce	;2fc4c
+	dc.l	lb_316f4	;2fc50
+	dc.l	lb_3171a	;2fc54
+	dc.l	lb_31740	;2fc58
+	dc.l	lb_31766	;2fc5c
+	dc.l	lb_31788	;2fc60
+	dc.l	lb_317ae	;2fc64
+	dc.l	lb_317d4	;2fc68
+	dc.l	lb_317fa	;2fc6c
+	dc.l	lb_31820	;2fc70
+	dc.l	lb_31846	;2fc74
+	dc.l	lb_3186c	;2fc78
+	dc.l	lb_31892	;2fc7c
+	dc.l	lb_318b8	;2fc80
+	dc.l	lb_318de	;2fc84
+	dc.l	lb_31904	;2fc88
+	dc.l	lb_3192a	;2fc8c
+	dc.l	lb_31950	;2fc90
+	dc.l	lb_31972	;2fc94
+	dc.l	lb_31998	;2fc98
+	dc.l	lb_319be	;2fc9c
+	dc.l	lb_319e0	;2fca0
+	dc.l	lb_31a06	;2fca4
+	dc.l	lb_31a2c	;2fca8
+	dc.l	lb_31a52	;2fcac
+	dc.l	lb_31a78	;2fcb0
+	dc.l	lb_31a9e	;2fcb4
+	dc.l	lb_31ac4	;2fcb8
+	dc.l	lb_31aea	;2fcbc
+	dc.l	lb_31b10	;2fcc0
+	dc.l	lb_31b36	;2fcc4
+	dc.l	lb_31b5c	;2fcc8
+	dc.l	lb_31b82	;2fccc
+	dc.l	lb_31ba4	;2fcd0
+	dc.l	lb_31bc6	;2fcd4
+	dc.l	lb_31bec	;2fcd8
+	dc.l	lb_31c12	;2fcdc
+	dc.l	lb_31c38	;2fce0
+	dc.l	lb_31c5e	;2fce4
+	dc.l	lb_31c84	;2fce8
+	dc.l	lb_31caa	;2fcec
+	dc.l	lb_31cd0	;2fcf0
+	dc.l	lb_31cf6	;2fcf4
+	dc.l	lb_31d1c	;2fcf8
+	dc.l	lb_31d42	;2fcfc
+	dc.l	lb_31d6c	;2fd00
+	dc.l	lb_31d96	;2fd04
+	dc.l	lb_31dbc	;2fd08
+	dc.l	lb_31de2	;2fd0c
+	dc.l	lb_31e08	;2fd10
+	dc.l	lb_31e2e	;2fd14
+	dc.l	lb_31e54	;2fd18
+	dc.l	lb_31e7a	;2fd1c
+	dc.l	lb_31ea0	;2fd20
+	dc.l	lb_31ec6	;2fd24
+	dc.l	lb_31eec	;2fd28
+	dc.l	lb_31f12	;2fd2c
+	dc.l	lb_31f38	;2fd30
+	dc.l	lb_31f5e	;2fd34
+	dc.l	lb_31f84	;2fd38
+	dc.l	lb_31faa	;2fd3c
+	dc.l	lb_31fd0	;2fd40
+	dc.l	lb_31ff6	;2fd44
+	dc.l	lb_3201c	;2fd48
+	dc.l	lb_32042	;2fd4c
+	dc.l	lb_32068	;2fd50
+	dc.l	lb_3208e	;2fd54
+	dc.l	lb_320b4	;2fd58
+	dc.l	lb_320da	;2fd5c
+	dc.l	lb_320fc	;2fd60
+	dc.l	lb_32122	;2fd64
+	dc.l	lb_32148	;2fd68
+	dc.l	lb_3216e	;2fd6c
+	dc.l	lb_32194	;2fd70
+	dc.l	lb_321ba	;2fd74
+	dc.l	lb_321e8	;2fd78
+	dc.l	lb_3220e	;2fd7c
+	dc.l	lb_32234	;2fd80
+	dc.l	lb_32256	;2fd84
+	dc.l	lb_32278	;2fd88
+	dc.l	lb_3229e	;2fd8c
+	dc.l	lb_322c4	;2fd90
+	dc.l	lb_322ea	;2fd94
+	dc.l	lb_32310	;2fd98
+	dc.l	lb_32336	;2fd9c
+	dc.l	lb_3235c	;2fda0
+	dc.l	lb_32382	;2fda4
+	dc.l	lb_323a8	;2fda8
+	dc.l	lb_323ce	;2fdac
+	dc.l	lb_323f4	;2fdb0
+	dc.l	lb_3241a	;2fdb4
+	dc.l	lb_32440	;2fdb8
+	dc.l	lb_32466	;2fdbc
+	dc.l	lb_3248c	;2fdc0
+	dc.l	lb_324b2	;2fdc4
+	dc.l	lb_324d4	;2fdc8
+	dc.l	lb_324f6	;2fdcc
+	dc.l	lb_3251c	;2fdd0
+	dc.l	lb_32546	;2fdd4
+	dc.l	lb_32570	;2fdd8
+	dc.l	lb_3259a	;2fddc
+	dc.l	lb_325c4	;2fde0
+	dc.l	lb_325ea	;2fde4
+	dc.l	lb_3260c	;2fde8
+	dc.l	lb_3262e	;2fdec
+	dc.l	lb_32658	;2fdf0
+	dc.l	lb_3267a	;2fdf4
+	dc.l	lb_326a4	;2fdf8
+	dc.l	lb_326c6	;2fdfc
+	dc.l	lb_326f0	;2fe00
+	dc.l	lb_32716	;2fe04
+	dc.l	lb_3273c	;2fe08
+	dc.l	lb_32762	;2fe0c
+	dc.l	lb_32788	;2fe10
+lb_2fe14:
 	dc.w	$0308	;2fe14
 	dc.w	$0000	;2fe16
 	dc.w	$0000	;2fe18
@@ -91360,6 +91095,7 @@ lb_20240:
 	dc.w	$06b8	;2fe34
 	dc.w	$00f0	;2fe36
 	dc.w	$06e0	;2fe38
+lb_2fe3a:
 	dc.w	$0100	;2fe3a
 	dc.w	$0000	;2fe3c
 	dc.w	$0000	;2fe3e
@@ -91377,6 +91113,7 @@ lb_20240:
 	dc.w	$0698	;2fe56
 	dc.w	$00c8	;2fe58
 	dc.w	$06b8	;2fe5a
+lb_2fe5c:
 	dc.w	$0308	;2fe5c
 	dc.w	$0000	;2fe5e
 	dc.w	$0000	;2fe60
@@ -91396,6 +91133,7 @@ lb_20240:
 	dc.w	$06e0	;2fe7c
 	dc.w	$00f0	;2fe7e
 	dc.w	$06e0	;2fe80
+lb_2fe82:
 	dc.w	$0901	;2fe82
 	dc.w	$0000	;2fe84
 	dc.w	$0000	;2fe86
@@ -91415,6 +91153,7 @@ lb_20240:
 	dc.w	$0678	;2fea2
 	dc.w	$00c8	;2fea4
 	dc.w	$06b8	;2fea6
+lb_2fea8:
 	dc.w	$0901	;2fea8
 	dc.w	$0000	;2feaa
 	dc.w	$0000	;2feac
@@ -91434,6 +91173,7 @@ lb_20240:
 	dc.w	$06b8	;2fec8
 	dc.w	$0048	;2feca
 	dc.w	$0678	;2fecc
+lb_2fece:
 	dc.w	$0308	;2fece
 	dc.w	$0000	;2fed0
 	dc.w	$0000	;2fed2
@@ -91453,6 +91193,7 @@ lb_20240:
 	dc.w	$06e0	;2feee
 	dc.w	$0000	;2fef0
 	dc.w	$06e0	;2fef2
+lb_2fef4:
 	dc.w	$0101	;2fef4
 	dc.w	$0f15	;2fef6
 	dc.w	$f0eb	;2fef8
@@ -91472,6 +91213,7 @@ lb_20240:
 	dc.w	$0650	;2ff14
 	dc.w	$0108	;2ff16
 	dc.w	$0678	;2ff18
+lb_2ff1a:
 	dc.w	$0101	;2ff1a
 	dc.w	$f0eb	;2ff1c
 	dc.w	$f0eb	;2ff1e
@@ -91491,6 +91233,7 @@ lb_20240:
 	dc.w	$0678	;2ff3a
 	dc.w	$0020	;2ff3c
 	dc.w	$0650	;2ff3e
+lb_2ff40:
 	dc.w	$030c	;2ff40
 	dc.w	$0000	;2ff42
 	dc.w	$cbbf	;2ff44
@@ -91512,6 +91255,7 @@ lb_20240:
 	dc.w	$0608	;2ff64
 	dc.w	$0110	;2ff66
 	dc.w	$0630	;2ff68
+lb_2ff6a:
 	dc.w	$0100	;2ff6a
 	dc.w	$0000	;2ff6c
 	dc.w	$0000	;2ff6e
@@ -91531,6 +91275,7 @@ lb_20240:
 	dc.w	$0650	;2ff8a
 	dc.w	$0110	;2ff8c
 	dc.w	$0630	;2ff8e
+lb_2ff90:
 	dc.w	$0100	;2ff90
 	dc.w	$0000	;2ff92
 	dc.w	$0000	;2ff94
@@ -91550,6 +91295,7 @@ lb_20240:
 	dc.w	$0630	;2ffb0
 	dc.w	$0020	;2ffb2
 	dc.w	$0650	;2ffb4
+lb_2ffb6:
 	dc.w	$0100	;2ffb6
 	dc.w	$13f2	;2ffb8
 	dc.w	$13f2	;2ffba
@@ -91569,6 +91315,7 @@ lb_20240:
 	dc.w	$0630	;2ffd6
 	dc.w	$00c8	;2ffd8
 	dc.w	$05e8	;2ffda
+lb_2ffdc:
 	dc.w	$0100	;2ffdc
 	dc.w	$ec0e	;2ffde
 	dc.w	$13f2	;2ffe0
@@ -91588,6 +91335,7 @@ lb_20240:
 	dc.w	$0630	;2fffc
 	dc.w	$0020	;2fffe
 	dc.w	$0610	;30000
+lb_30002:
 	dc.w	$030c	;30002
 	dc.w	$0000	;30004
 	dc.w	$0000	;30006
@@ -91605,6 +91353,7 @@ lb_20240:
 	dc.w	$05e8	;3001e
 	dc.w	$00e8	;30020
 	dc.w	$0608	;30022
+lb_30024:
 	dc.w	$030c	;30024
 	dc.w	$0000	;30026
 	dc.w	$0000	;30028
@@ -91622,6 +91371,7 @@ lb_20240:
 	dc.w	$05e8	;30040
 	dc.w	$00a8	;30042
 	dc.w	$0608	;30044
+lb_30046:
 	dc.w	$0100	;30046
 	dc.w	$0000	;30048
 	dc.w	$0000	;3004a
@@ -91641,6 +91391,7 @@ lb_20240:
 	dc.w	$0630	;30066
 	dc.w	$00e8	;30068
 	dc.w	$05c8	;3006a
+lb_3006c:
 	dc.w	$0100	;3006c
 	dc.w	$0000	;3006e
 	dc.w	$0000	;30070
@@ -91660,6 +91411,7 @@ lb_20240:
 	dc.w	$0630	;3008c
 	dc.w	$0000	;3008e
 	dc.w	$0610	;30090
+lb_30092:
 	dc.w	$0100	;30092
 	dc.w	$0000	;30094
 	dc.w	$0000	;30096
@@ -91679,6 +91431,7 @@ lb_20240:
 	dc.w	$05c8	;300b2
 	dc.w	$00a8	;300b4
 	dc.w	$0608	;300b6
+lb_300b8:
 	dc.w	$0100	;300b8
 	dc.w	$0000	;300ba
 	dc.w	$0000	;300bc
@@ -91698,6 +91451,7 @@ lb_20240:
 	dc.w	$0608	;300d8
 	dc.w	$0068	;300da
 	dc.w	$05c8	;300dc
+lb_300de:
 	dc.w	$0100	;300de
 	dc.w	$0000	;300e0
 	dc.w	$0000	;300e2
@@ -91717,6 +91471,7 @@ lb_20240:
 	dc.w	$05f0	;300fe
 	dc.w	$0150	;30100
 	dc.w	$0610	;30102
+lb_30104:
 	dc.w	$0100	;30104
 	dc.w	$0000	;30106
 	dc.w	$0000	;30108
@@ -91736,6 +91491,7 @@ lb_20240:
 	dc.w	$0610	;30124
 	dc.w	$0000	;30126
 	dc.w	$05f0	;30128
+lb_3012a:
 	dc.w	$0101	;3012a
 	dc.w	$0000	;3012c
 	dc.w	$0000	;3012e
@@ -91755,6 +91511,7 @@ lb_20240:
 	dc.w	$05a8	;3014a
 	dc.w	$00a8	;3014c
 	dc.w	$05e8	;3014e
+lb_30150:
 	dc.w	$0101	;30150
 	dc.w	$0000	;30152
 	dc.w	$0000	;30154
@@ -91774,6 +91531,7 @@ lb_20240:
 	dc.w	$05b8	;30170
 	dc.w	$00a8	;30172
 	dc.w	$05e8	;30174
+lb_30176:
 	dc.w	$0100	;30176
 	dc.w	$0000	;30178
 	dc.w	$0000	;3017a
@@ -91793,6 +91551,7 @@ lb_20240:
 	dc.w	$05d0	;30196
 	dc.w	$0150	;30198
 	dc.w	$05f0	;3019a
+lb_3019c:
 	dc.w	$0100	;3019c
 	dc.w	$0000	;3019e
 	dc.w	$0000	;301a0
@@ -91812,6 +91571,7 @@ lb_20240:
 	dc.w	$05f0	;301bc
 	dc.w	$0000	;301be
 	dc.w	$05d0	;301c0
+lb_301c2:
 	dc.w	$0b0c	;301c2
 	dc.w	$0002	;301c4
 	dc.w	$cbbf	;301c6
@@ -91831,6 +91591,7 @@ lb_20240:
 	dc.w	$05b8	;301e2
 	dc.w	$0098	;301e4
 	dc.w	$05a8	;301e6
+lb_301e8:
 	dc.w	$0100	;301e8
 	dc.w	$0000	;301ea
 	dc.w	$0000	;301ec
@@ -91850,6 +91611,7 @@ lb_20240:
 	dc.w	$05b0	;30208
 	dc.w	$0150	;3020a
 	dc.w	$05d0	;3020c
+lb_3020e:
 	dc.w	$0100	;3020e
 	dc.w	$0000	;30210
 	dc.w	$0000	;30212
@@ -91869,6 +91631,7 @@ lb_20240:
 	dc.w	$05d0	;3022e
 	dc.w	$0000	;30230
 	dc.w	$05b0	;30232
+lb_30234:
 	dc.w	$0100	;30234
 	dc.w	$0000	;30236
 	dc.w	$0000	;30238
@@ -91888,6 +91651,7 @@ lb_20240:
 	dc.w	$05a8	;30254
 	dc.w	$00b8	;30256
 	dc.w	$05a8	;30258
+lb_3025a:
 	dc.w	$0100	;3025a
 	dc.w	$0000	;3025c
 	dc.w	$0000	;3025e
@@ -91907,6 +91671,7 @@ lb_20240:
 	dc.w	$05a8	;3027a
 	dc.w	$0068	;3027c
 	dc.w	$05a8	;3027e
+lb_30280:
 	dc.w	$0100	;30280
 	dc.w	$e451	;30282
 	dc.w	$1baf	;30284
@@ -91926,6 +91691,7 @@ lb_20240:
 	dc.w	$05a8	;302a0
 	dc.w	$00c0	;302a2
 	dc.w	$0580	;302a4
+lb_302a6:
 	dc.w	$0100	;302a6
 	dc.w	$1baf	;302a8
 	dc.w	$1baf	;302aa
@@ -91945,6 +91711,7 @@ lb_20240:
 	dc.w	$05a8	;302c6
 	dc.w	$0048	;302c8
 	dc.w	$0588	;302ca
+lb_302cc:
 	dc.w	$0100	;302cc
 	dc.w	$0000	;302ce
 	dc.w	$0000	;302d0
@@ -91962,6 +91729,7 @@ lb_20240:
 	dc.w	$0540	;302e8
 	dc.w	$0150	;302ea
 	dc.w	$05b0	;302ec
+lb_302ee:
 	dc.w	$0100	;302ee
 	dc.w	$0000	;302f0
 	dc.w	$0000	;302f2
@@ -91980,6 +91748,7 @@ lb_302fe:
 	dc.w	$0578	;3030a
 	dc.w	$0000	;3030c
 	dc.w	$05b0	;3030e
+lb_30310:
 	dc.w	$0100	;30310
 	dc.w	$0000	;30312
 	dc.w	$0000	;30314
@@ -91997,6 +91766,7 @@ lb_302fe:
 	dc.w	$0568	;3032c
 	dc.w	$00c0	;3032e
 	dc.w	$0580	;30330
+lb_30332:
 	dc.w	$0100	;30332
 	dc.w	$0000	;30334
 	dc.w	$0000	;30336
@@ -92016,6 +91786,7 @@ lb_302fe:
 	dc.w	$0568	;30352
 	dc.w	$00c0	;30354
 	dc.w	$0580	;30356
+lb_30358:
 	dc.w	$0100	;30358
 	dc.w	$0000	;3035a
 	dc.w	$0000	;3035c
@@ -92035,6 +91806,7 @@ lb_302fe:
 	dc.w	$0568	;30378
 	dc.w	$0090	;3037a
 	dc.w	$0580	;3037c
+lb_3037e:
 	dc.w	$0100	;3037e
 	dc.w	$0000	;30380
 	dc.w	$0000	;30382
@@ -92054,6 +91826,7 @@ lb_302fe:
 	dc.w	$0588	;3039e
 	dc.w	$00e0	;303a0
 	dc.w	$0560	;303a2
+lb_303a4:
 	dc.w	$0100	;303a4
 	dc.w	$0000	;303a6
 	dc.w	$0000	;303a8
@@ -92073,6 +91846,7 @@ lb_302fe:
 	dc.w	$0588	;303c4
 	dc.w	$0020	;303c6
 	dc.w	$0560	;303c8
+lb_303ca:
 	dc.w	$0100	;303ca
 	dc.w	$e451	;303cc
 	dc.w	$1baf	;303ce
@@ -92092,6 +91866,7 @@ lb_302fe:
 	dc.w	$0560	;303ea
 	dc.w	$0108	;303ec
 	dc.w	$0538	;303ee
+lb_303f0:
 	dc.w	$0100	;303f0
 	dc.w	$1baf	;303f2
 	dc.w	$1baf	;303f4
@@ -92111,6 +91886,7 @@ lb_302fe:
 	dc.w	$0560	;30410
 	dc.w	$0000	;30412
 	dc.w	$0540	;30414
+lb_30416:
 	dc.w	$0100	;30416
 	dc.w	$124b	;30418
 	dc.w	$edb5	;3041a
@@ -92130,6 +91906,7 @@ lb_302fe:
 	dc.w	$0518	;30436
 	dc.w	$00d8	;30438
 	dc.w	$0568	;3043a
+lb_3043c:
 	dc.w	$0100	;3043c
 	dc.w	$0000	;3043e
 	dc.w	$0000	;30440
@@ -92151,6 +91928,7 @@ lb_302fe:
 	dc.w	$0500	;30460
 	dc.w	$00f0	;30462
 	dc.w	$0520	;30464
+lb_30466:
 	dc.w	$0100	;30466
 	dc.w	$0000	;30468
 	dc.w	$0000	;3046a
@@ -92172,6 +91950,7 @@ lb_302fe:
 	dc.w	$0568	;3048a
 	dc.w	$0060	;3048c
 	dc.w	$0520	;3048e
+lb_30490:
 	dc.w	$0100	;30490
 	dc.w	$edb5	;30492
 	dc.w	$edb5	;30494
@@ -92191,6 +91970,7 @@ lb_302fe:
 	dc.w	$0568	;304b0
 	dc.w	$0028	;304b2
 	dc.w	$0518	;304b4
+lb_304b6:
 	dc.w	$0201	;304b6
 	dc.w	$0000	;304b8
 	dc.w	$0000	;304ba
@@ -92210,6 +91990,7 @@ lb_302fe:
 	dc.w	$0500	;304d6
 	dc.w	$00a8	;304d8
 	dc.w	$0538	;304da
+lb_304dc:
 	dc.w	$0201	;304dc
 	dc.w	$0000	;304de
 	dc.w	$0000	;304e0
@@ -92229,6 +92010,7 @@ lb_302fe:
 	dc.w	$0528	;304fc
 	dc.w	$00a8	;304fe
 	dc.w	$0538	;30500
+lb_30502:
 	dc.w	$030c	;30502
 	dc.w	$0000	;30504
 	dc.w	$cbbf	;30506
@@ -92246,6 +92028,7 @@ lb_302fe:
 	dc.w	$0500	;3051e
 	dc.w	$00a8	;30520
 	dc.w	$0528	;30522
+lb_30524:
 	dc.w	$0101	;30524
 	dc.w	$0000	;30526
 	dc.w	$0000	;30528
@@ -92263,6 +92046,7 @@ lb_302fe:
 	dc.w	$0500	;30540
 	dc.w	$00f0	;30542
 	dc.w	$0520	;30544
+lb_30546:
 	dc.w	$0101	;30546
 	dc.w	$0000	;30548
 	dc.w	$0000	;3054a
@@ -92280,6 +92064,7 @@ lb_302fe:
 	dc.w	$04e0	;30562
 	dc.w	$0060	;30564
 	dc.w	$0520	;30566
+lb_30568:
 	dc.w	$0201	;30568
 	dc.w	$0000	;3056a
 	dc.w	$0000	;3056c
@@ -92299,6 +92084,7 @@ lb_302fe:
 	dc.w	$04f8	;30588
 	dc.w	$00d0	;3058a
 	dc.w	$0500	;3058c
+lb_3058e:
 	dc.w	$0200	;3058e
 	dc.w	$0000	;30590
 	dc.w	$0000	;30592
@@ -92318,6 +92104,7 @@ lb_302fe:
 	dc.w	$04e0	;305ae
 	dc.w	$00d0	;305b0
 	dc.w	$0500	;305b2
+lb_305b4:
 	dc.w	$0201	;305b4
 	dc.w	$0000	;305b6
 	dc.w	$0000	;305b8
@@ -92337,6 +92124,7 @@ lb_302fe:
 	dc.w	$04e0	;305d4
 	dc.w	$0080	;305d6
 	dc.w	$0500	;305d8
+lb_305da:
 	dc.w	$0108	;305da
 	dc.w	$0000	;305dc
 	dc.w	$0000	;305de
@@ -92358,6 +92146,7 @@ lb_302fe:
 	dc.w	$0540	;305fe
 	dc.w	$0120	;30600
 	dc.w	$0510	;30602
+lb_30604:
 	dc.w	$010c	;30604
 	dc.w	$0000	;30606
 	dc.w	$0000	;30608
@@ -92377,6 +92166,7 @@ lb_302fe:
 	dc.w	$0500	;30624
 	dc.w	$00e0	;30626
 	dc.w	$0500	;30628
+lb_3062a:
 	dc.w	$010c	;3062a
 	dc.w	$0000	;3062c
 	dc.w	$0000	;3062e
@@ -92396,6 +92186,7 @@ lb_302fe:
 	dc.w	$04d8	;3064a
 	dc.w	$0090	;3064c
 	dc.w	$04e0	;3064e
+lb_30650:
 	dc.w	$0108	;30650
 	dc.w	$0000	;30652
 	dc.w	$0000	;30654
@@ -92417,6 +92208,7 @@ lb_302fe:
 	dc.w	$04c0	;30674
 	dc.w	$0030	;30676
 	dc.w	$0510	;30678
+lb_3067a:
 	dc.w	$010c	;3067a
 	dc.w	$0000	;3067c
 	dc.w	$0000	;3067e
@@ -92434,6 +92226,7 @@ lb_302fe:
 	dc.w	$04c0	;30696
 	dc.w	$0120	;30698
 	dc.w	$0510	;3069a
+lb_3069c:
 	dc.w	$010c	;3069c
 	dc.w	$0000	;3069e
 	dc.w	$0000	;306a0
@@ -92451,6 +92244,7 @@ lb_302fe:
 	dc.w	$04e8	;306b8
 	dc.w	$0030	;306ba
 	dc.w	$0510	;306bc
+lb_306be:
 	dc.w	$0108	;306be
 	dc.w	$0000	;306c0
 	dc.w	$0000	;306c2
@@ -92470,6 +92264,7 @@ lb_302fe:
 	dc.w	$04e0	;306de
 	dc.w	$00f0	;306e0
 	dc.w	$0500	;306e2
+lb_306e4:
 	dc.w	$0108	;306e4
 	dc.w	$0000	;306e6
 	dc.w	$0000	;306e8
@@ -92489,6 +92284,7 @@ lb_302fe:
 	dc.w	$04d8	;30704
 	dc.w	$0060	;30706
 	dc.w	$0500	;30708
+lb_3070a:
 	dc.w	$0100	;3070a
 	dc.w	$e208	;3070c
 	dc.w	$1df8	;3070e
@@ -92508,6 +92304,7 @@ lb_302fe:
 	dc.w	$04c0	;3072a
 	dc.w	$00f8	;3072c
 	dc.w	$04e8	;3072e
+lb_30730:
 	dc.w	$0100	;30730
 	dc.w	$1df8	;30732
 	dc.w	$1df8	;30734
@@ -92527,6 +92324,7 @@ lb_302fe:
 	dc.w	$04e8	;30750
 	dc.w	$0030	;30752
 	dc.w	$04c0	;30754
+lb_30756:
 	dc.w	$0100	;30756
 	dc.w	$0000	;30758
 	dc.w	$0000	;3075a
@@ -92546,6 +92344,7 @@ lb_302fe:
 	dc.w	$04e0	;30776
 	dc.w	$0090	;30778
 	dc.w	$04e0	;3077a
+lb_3077c:
 	dc.w	$0100	;3077c
 	dc.w	$0000	;3077e
 	dc.w	$0000	;30780
@@ -92565,6 +92364,7 @@ lb_302fe:
 	dc.w	$04c0	;3079c
 	dc.w	$0100	;3079e
 	dc.w	$04a0	;307a0
+lb_307a2:
 	dc.w	$0100	;307a2
 	dc.w	$0000	;307a4
 	dc.w	$0000	;307a6
@@ -92584,6 +92384,7 @@ lb_302fe:
 	dc.w	$04a0	;307c2
 	dc.w	$0030	;307c4
 	dc.w	$04c0	;307c6
+lb_307c8:
 	dc.w	$0100	;307c8
 	dc.w	$0000	;307ca
 	dc.w	$0000	;307cc
@@ -92603,6 +92404,7 @@ lb_302fe:
 	dc.w	$04a8	;307e8
 	dc.w	$0128	;307ea
 	dc.w	$0498	;307ec
+lb_307ee:
 	dc.w	$0100	;307ee
 	dc.w	$0000	;307f0
 	dc.w	$0000	;307f2
@@ -92622,6 +92424,7 @@ lb_302fe:
 	dc.w	$04a8	;3080e
 	dc.w	$0008	;30810
 	dc.w	$0498	;30812
+lb_30814:
 	dc.w	$0100	;30814
 	dc.w	$0000	;30816
 	dc.w	$0000	;30818
@@ -92641,6 +92444,7 @@ lb_302fe:
 	dc.w	$0488	;30834
 	dc.w	$0128	;30836
 	dc.w	$0498	;30838
+lb_3083a:
 	dc.w	$0108	;3083a
 	dc.w	$0000	;3083c
 	dc.w	$2d41	;3083e
@@ -92660,6 +92464,7 @@ lb_302fe:
 	dc.w	$04a0	;3085a
 	dc.w	$0050	;3085c
 	dc.w	$04a0	;3085e
+lb_30860:
 	dc.w	$0100	;30860
 	dc.w	$0000	;30862
 	dc.w	$0000	;30864
@@ -92679,6 +92484,7 @@ lb_302fe:
 	dc.w	$0498	;30880
 	dc.w	$0018	;30882
 	dc.w	$0488	;30884
+lb_30886:
 	dc.w	$0100	;30886
 	dc.w	$0000	;30888
 	dc.w	$0000	;3088a
@@ -92698,6 +92504,7 @@ lb_302fe:
 	dc.w	$04a0	;308a6
 	dc.w	$0100	;308a8
 	dc.w	$0450	;308aa
+lb_308ac:
 	dc.w	$0100	;308ac
 	dc.w	$0000	;308ae
 	dc.w	$0000	;308b0
@@ -92717,6 +92524,7 @@ lb_302fe:
 	dc.w	$04a0	;308cc
 	dc.w	$0000	;308ce
 	dc.w	$0480	;308d0
+lb_308d2:
 	dc.w	$0100	;308d2
 	dc.w	$1a20	;308d4
 	dc.w	$1a20	;308d6
@@ -92736,6 +92544,7 @@ lb_302fe:
 	dc.w	$0488	;308f2
 	dc.w	$0100	;308f4
 	dc.w	$04a0	;308f6
+lb_308f8:
 	dc.w	$0100	;308f8
 	dc.w	$e5e0	;308fa
 	dc.w	$1a20	;308fc
@@ -92755,6 +92564,7 @@ lb_302fe:
 	dc.w	$0448	;30918
 	dc.w	$0050	;3091a
 	dc.w	$04a0	;3091c
+lb_3091e:
 	dc.w	$0108	;3091e
 	dc.w	$0000	;30920
 	dc.w	$0000	;30922
@@ -92772,6 +92582,7 @@ lb_302fe:
 	dc.w	$0448	;3093a
 	dc.w	$00d0	;3093c
 	dc.w	$0470	;3093e
+lb_30940:
 	dc.w	$0100	;30940
 	dc.w	$0000	;30942
 	dc.w	$0000	;30944
@@ -92791,6 +92602,7 @@ lb_302fe:
 	dc.w	$0460	;30960
 	dc.w	$0150	;30962
 	dc.w	$0480	;30964
+lb_30966:
 	dc.w	$0100	;30966
 	dc.w	$0000	;30968
 	dc.w	$0000	;3096a
@@ -92810,6 +92622,7 @@ lb_302fe:
 	dc.w	$0480	;30986
 	dc.w	$0000	;30988
 	dc.w	$0460	;3098a
+lb_3098c:
 	dc.w	$0100	;3098c
 	dc.w	$0000	;3098e
 	dc.w	$0000	;30990
@@ -92829,6 +92642,7 @@ lb_302fe:
 	dc.w	$0460	;309ac
 	dc.w	$0120	;309ae
 	dc.w	$0430	;309b0
+lb_309b2:
 	dc.w	$0100	;309b2
 	dc.w	$0000	;309b4
 	dc.w	$0000	;309b6
@@ -92848,6 +92662,7 @@ lb_302fe:
 	dc.w	$0418	;309d2
 	dc.w	$00a8	;309d4
 	dc.w	$03f8	;309d6
+lb_309d8:
 	dc.w	$0100	;309d8
 	dc.w	$0000	;309da
 	dc.w	$0000	;309dc
@@ -92867,6 +92682,7 @@ lb_302fe:
 	dc.w	$0418	;309f8
 	dc.w	$0038	;309fa
 	dc.w	$0488	;309fc
+lb_309fe:
 	dc.w	$0100	;309fe
 	dc.w	$0000	;30a00
 	dc.w	$0000	;30a02
@@ -92886,6 +92702,7 @@ lb_302fe:
 	dc.w	$0460	;30a1e
 	dc.w	$0000	;30a20
 	dc.w	$0440	;30a22
+lb_30a24:
 	dc.w	$0100	;30a24
 	dc.w	$0000	;30a26
 	dc.w	$0000	;30a28
@@ -92903,6 +92720,7 @@ lb_302fe:
 	dc.w	$0420	;30a40
 	dc.w	$0150	;30a42
 	dc.w	$0440	;30a44
+lb_30a46:
 	dc.w	$0201	;30a46
 	dc.w	$0000	;30a48
 	dc.w	$0000	;30a4a
@@ -92922,6 +92740,7 @@ lb_302fe:
 	dc.w	$0420	;30a66
 	dc.w	$0108	;30a68
 	dc.w	$0448	;30a6a
+lb_30a6c:
 	dc.w	$0108	;30a6c
 	dc.w	$0000	;30a6e
 	dc.w	$0000	;30a70
@@ -92941,6 +92760,7 @@ lb_302fe:
 	dc.w	$0430	;30a8c
 	dc.w	$00a8	;30a8e
 	dc.w	$0448	;30a90
+lb_30a92:
 	dc.w	$0201	;30a92
 	dc.w	$0000	;30a94
 	dc.w	$0000	;30a96
@@ -92960,6 +92780,7 @@ lb_302fe:
 	dc.w	$0418	;30ab2
 	dc.w	$0050	;30ab4
 	dc.w	$0440	;30ab6
+lb_30ab8:
 	dc.w	$0100	;30ab8
 	dc.w	$0000	;30aba
 	dc.w	$0000	;30abc
@@ -92977,6 +92798,7 @@ lb_302fe:
 	dc.w	$0420	;30ad4
 	dc.w	$0000	;30ad6
 	dc.w	$0440	;30ad8
+lb_30ada:
 	dc.w	$0201	;30ada
 	dc.w	$0000	;30adc
 	dc.w	$0000	;30ade
@@ -92996,6 +92818,7 @@ lb_302fe:
 	dc.w	$0450	;30afa
 	dc.w	$00a8	;30afc
 	dc.w	$03f8	;30afe
+lb_30b00:
 	dc.w	$0201	;30b00
 	dc.w	$0000	;30b02
 	dc.w	$0000	;30b04
@@ -93015,6 +92838,7 @@ lb_302fe:
 	dc.w	$0450	;30b20
 	dc.w	$0048	;30b22
 	dc.w	$0448	;30b24
+lb_30b26:
 	dc.w	$010c	;30b26
 	dc.w	$0000	;30b28
 	dc.w	$0000	;30b2a
@@ -93034,6 +92858,7 @@ lb_302fe:
 	dc.w	$03f0	;30b46
 	dc.w	$0100	;30b48
 	dc.w	$0440	;30b4a
+lb_30b4c:
 	dc.w	$010c	;30b4c
 	dc.w	$0000	;30b4e
 	dc.w	$0000	;30b50
@@ -93053,6 +92878,7 @@ lb_302fe:
 	dc.w	$0440	;30b6c
 	dc.w	$0000	;30b6e
 	dc.w	$03f0	;30b70
+lb_30b72:
 	dc.w	$010c	;30b72
 	dc.w	$0000	;30b74
 	dc.w	$0000	;30b76
@@ -93072,6 +92898,7 @@ lb_302fe:
 	dc.w	$0420	;30b92
 	dc.w	$0130	;30b94
 	dc.w	$0420	;30b96
+lb_30b98:
 	dc.w	$010c	;30b98
 	dc.w	$0000	;30b9a
 	dc.w	$0000	;30b9c
@@ -93091,6 +92918,7 @@ lb_302fe:
 	dc.w	$0438	;30bb8
 	dc.w	$00a8	;30bba
 	dc.w	$03e8	;30bbc
+lb_30bbe:
 	dc.w	$010c	;30bbe
 	dc.w	$0000	;30bc0
 	dc.w	$0000	;30bc2
@@ -93110,6 +92938,7 @@ lb_302fe:
 	dc.w	$03e8	;30bde
 	dc.w	$0058	;30be0
 	dc.w	$0438	;30be2
+lb_30be4:
 	dc.w	$010c	;30be4
 	dc.w	$0000	;30be6
 	dc.w	$0000	;30be8
@@ -93129,6 +92958,7 @@ lb_302fe:
 	dc.w	$0420	;30c04
 	dc.w	$0000	;30c06
 	dc.w	$0420	;30c08
+lb_30c0a:
 	dc.w	$0108	;30c0a
 	dc.w	$0000	;30c0c
 	dc.w	$0000	;30c0e
@@ -93148,6 +92978,7 @@ lb_302fe:
 	dc.w	$0410	;30c2a
 	dc.w	$0100	;30c2c
 	dc.w	$0430	;30c2e
+lb_30c30:
 	dc.w	$0108	;30c30
 	dc.w	$0000	;30c32
 	dc.w	$0000	;30c34
@@ -93167,6 +92998,7 @@ lb_302fe:
 	dc.w	$0430	;30c50
 	dc.w	$0030	;30c52
 	dc.w	$0410	;30c54
+lb_30c56:
 	dc.w	$0108	;30c56
 	dc.w	$0000	;30c58
 	dc.w	$0000	;30c5a
@@ -93186,6 +93018,7 @@ lb_302fe:
 	dc.w	$03e0	;30c76
 	dc.w	$0120	;30c78
 	dc.w	$0410	;30c7a
+lb_30c7c:
 	dc.w	$0108	;30c7c
 	dc.w	$0000	;30c7e
 	dc.w	$0000	;30c80
@@ -93205,6 +93038,7 @@ lb_302fe:
 	dc.w	$0400	;30c9c
 	dc.w	$0030	;30c9e
 	dc.w	$0410	;30ca0
+lb_30ca2:
 	dc.w	$0201	;30ca2
 	dc.w	$0000	;30ca4
 	dc.w	$0000	;30ca6
@@ -93224,6 +93058,7 @@ lb_302fe:
 	dc.w	$0400	;30cc2
 	dc.w	$0110	;30cc4
 	dc.w	$03f0	;30cc6
+lb_30cc8:
 	dc.w	$0201	;30cc8
 	dc.w	$0000	;30cca
 	dc.w	$0000	;30ccc
@@ -93243,6 +93078,7 @@ lb_302fe:
 	dc.w	$0400	;30ce8
 	dc.w	$00c8	;30cea
 	dc.w	$03b8	;30cec
+lb_30cee:
 	dc.w	$0201	;30cee
 	dc.w	$0000	;30cf0
 	dc.w	$0000	;30cf2
@@ -93262,6 +93098,7 @@ lb_302fe:
 	dc.w	$03b8	;30d0e
 	dc.w	$0040	;30d10
 	dc.w	$0400	;30d12
+lb_30d14:
 	dc.w	$0201	;30d14
 	dc.w	$0000	;30d16
 	dc.w	$0000	;30d18
@@ -93281,6 +93118,7 @@ lb_302fe:
 	dc.w	$0400	;30d34
 	dc.w	$0000	;30d36
 	dc.w	$03c0	;30d38
+lb_30d3a:
 	dc.w	$0108	;30d3a
 	dc.w	$0000	;30d3c
 	dc.w	$0000	;30d3e
@@ -93302,6 +93140,7 @@ lb_302fe:
 	dc.w	$03e0	;30d5e
 	dc.w	$00a8	;30d60
 	dc.w	$03d8	;30d62
+lb_30d64:
 	dc.w	$0108	;30d64
 	dc.w	$0000	;30d66
 	dc.w	$0000	;30d68
@@ -93323,6 +93162,7 @@ lb_302fe:
 	dc.w	$03d8	;30d88
 	dc.w	$00a0	;30d8a
 	dc.w	$03e0	;30d8c
+lb_30d8e:
 	dc.w	$0201	;30d8e
 	dc.w	$0000	;30d90
 	dc.w	$0000	;30d92
@@ -93342,6 +93182,7 @@ lb_302fe:
 	dc.w	$03c0	;30dae
 	dc.w	$00c0	;30db0
 	dc.w	$03d0	;30db2
+lb_30db4:
 	dc.w	$0201	;30db4
 	dc.w	$0000	;30db6
 	dc.w	$0000	;30db8
@@ -93361,6 +93202,7 @@ lb_302fe:
 	dc.w	$03d0	;30dd4
 	dc.w	$0080	;30dd6
 	dc.w	$03c0	;30dd8
+lb_30dda:
 	dc.w	$010c	;30dda
 	dc.w	$0000	;30ddc
 	dc.w	$0000	;30dde
@@ -93380,6 +93222,7 @@ lb_302fe:
 	dc.w	$03b0	;30dfa
 	dc.w	$0110	;30dfc
 	dc.w	$03f0	;30dfe
+lb_30e00:
 	dc.w	$010c	;30e00
 	dc.w	$0000	;30e02
 	dc.w	$0000	;30e04
@@ -93399,6 +93242,7 @@ lb_302fe:
 	dc.w	$03f0	;30e20
 	dc.w	$00c0	;30e22
 	dc.w	$03a0	;30e24
+lb_30e26:
 	dc.w	$010c	;30e26
 	dc.w	$0000	;30e28
 	dc.w	$0000	;30e2a
@@ -93418,6 +93262,7 @@ lb_302fe:
 	dc.w	$03a0	;30e46
 	dc.w	$0040	;30e48
 	dc.w	$03f0	;30e4a
+lb_30e4c:
 	dc.w	$010c	;30e4c
 	dc.w	$0000	;30e4e
 	dc.w	$0000	;30e50
@@ -93437,6 +93282,7 @@ lb_302fe:
 	dc.w	$03f0	;30e6c
 	dc.w	$0000	;30e6e
 	dc.w	$03b0	;30e70
+lb_30e72:
 	dc.w	$010c	;30e72
 	dc.w	$0000	;30e74
 	dc.w	$0000	;30e76
@@ -93458,6 +93304,7 @@ lb_302fe:
 	dc.w	$03c8	;30e96
 	dc.w	$00a8	;30e98
 	dc.w	$03c8	;30e9a
+lb_30e9c:
 	dc.w	$010c	;30e9c
 	dc.w	$0000	;30e9e
 	dc.w	$0000	;30ea0
@@ -93479,6 +93326,7 @@ lb_302fe:
 	dc.w	$03c8	;30ec0
 	dc.w	$0098	;30ec2
 	dc.w	$03c8	;30ec4
+lb_30ec6:
 	dc.w	$0108	;30ec6
 	dc.w	$1901	;30ec8
 	dc.w	$1901	;30eca
@@ -93496,6 +93344,7 @@ lb_302fe:
 	dc.w	$0390	;30ee2
 	dc.w	$0110	;30ee4
 	dc.w	$03d0	;30ee6
+lb_30ee8:
 	dc.w	$0108	;30ee8
 	dc.w	$e6ff	;30eea
 	dc.w	$1901	;30eec
@@ -93513,6 +93362,7 @@ lb_302fe:
 	dc.w	$0390	;30f04
 	dc.w	$0110	;30f06
 	dc.w	$03d0	;30f08
+lb_30f0a:
 	dc.w	$0108	;30f0a
 	dc.w	$1901	;30f0c
 	dc.w	$1901	;30f0e
@@ -93530,6 +93380,7 @@ lb_302fe:
 	dc.w	$0390	;30f26
 	dc.w	$0040	;30f28
 	dc.w	$03d0	;30f2a
+lb_30f2c:
 	dc.w	$0108	;30f2c
 	dc.w	$e6ff	;30f2e
 	dc.w	$1901	;30f30
@@ -93547,6 +93398,7 @@ lb_302fe:
 	dc.w	$03d0	;30f48
 	dc.w	$0000	;30f4a
 	dc.w	$0390	;30f4c
+lb_30f4e:
 	dc.w	$0108	;30f4e
 	dc.w	$1901	;30f50
 	dc.w	$1901	;30f52
@@ -93564,6 +93416,7 @@ lb_302fe:
 	dc.w	$0378	;30f6a
 	dc.w	$00a8	;30f6c
 	dc.w	$03b8	;30f6e
+lb_30f70:
 	dc.w	$0108	;30f70
 	dc.w	$e6ff	;30f72
 	dc.w	$1901	;30f74
@@ -93581,6 +93434,7 @@ lb_302fe:
 	dc.w	$0378	;30f8c
 	dc.w	$00a8	;30f8e
 	dc.w	$03b8	;30f90
+lb_30f92:
 	dc.w	$0108	;30f92
 	dc.w	$1901	;30f94
 	dc.w	$e6ff	;30f96
@@ -93598,6 +93452,7 @@ lb_302fe:
 	dc.w	$0390	;30fae
 	dc.w	$0110	;30fb0
 	dc.w	$0390	;30fb2
+lb_30fb4:
 	dc.w	$0108	;30fb4
 	dc.w	$e6ff	;30fb6
 	dc.w	$e6ff	;30fb8
@@ -93615,6 +93470,7 @@ lb_302fe:
 	dc.w	$0350	;30fd0
 	dc.w	$0110	;30fd2
 	dc.w	$0390	;30fd4
+lb_30fd6:
 	dc.w	$0108	;30fd6
 	dc.w	$1901	;30fd8
 	dc.w	$e6ff	;30fda
@@ -93632,6 +93488,7 @@ lb_302fe:
 	dc.w	$0390	;30ff2
 	dc.w	$0040	;30ff4
 	dc.w	$0390	;30ff6
+lb_30ff8:
 	dc.w	$0108	;30ff8
 	dc.w	$e6ff	;30ffa
 	dc.w	$e6ff	;30ffc
@@ -93649,6 +93506,7 @@ lb_302fe:
 	dc.w	$0350	;31014
 	dc.w	$0040	;31016
 	dc.w	$0390	;31018
+lb_3101a:
 	dc.w	$0108	;3101a
 	dc.w	$0000	;3101c
 	dc.w	$0000	;3101e
@@ -93668,6 +93526,7 @@ lb_302fe:
 	dc.w	$0360	;3103a
 	dc.w	$0150	;3103c
 	dc.w	$0390	;3103e
+lb_31040:
 	dc.w	$0108	;31040
 	dc.w	$0000	;31042
 	dc.w	$0000	;31044
@@ -93687,6 +93546,7 @@ lb_302fe:
 	dc.w	$0390	;31060
 	dc.w	$0000	;31062
 	dc.w	$0360	;31064
+lb_31066:
 	dc.w	$0108	;31066
 	dc.w	$1901	;31068
 	dc.w	$1901	;3106a
@@ -93704,6 +93564,7 @@ lb_302fe:
 	dc.w	$0338	;31082
 	dc.w	$00e8	;31084
 	dc.w	$0378	;31086
+lb_31088:
 	dc.w	$0108	;31088
 	dc.w	$1901	;3108a
 	dc.w	$e6ff	;3108c
@@ -93721,6 +93582,7 @@ lb_302fe:
 	dc.w	$0378	;310a4
 	dc.w	$00a8	;310a6
 	dc.w	$0378	;310a8
+lb_310aa:
 	dc.w	$0108	;310aa
 	dc.w	$e6ff	;310ac
 	dc.w	$1901	;310ae
@@ -93738,6 +93600,7 @@ lb_302fe:
 	dc.w	$0338	;310c6
 	dc.w	$00e8	;310c8
 	dc.w	$0378	;310ca
+lb_310cc:
 	dc.w	$0108	;310cc
 	dc.w	$1901	;310ce
 	dc.w	$1901	;310d0
@@ -93755,6 +93618,7 @@ lb_302fe:
 	dc.w	$0338	;310e8
 	dc.w	$0068	;310ea
 	dc.w	$0378	;310ec
+lb_310ee:
 	dc.w	$0108	;310ee
 	dc.w	$e6ff	;310f0
 	dc.w	$e6ff	;310f2
@@ -93772,6 +93636,7 @@ lb_302fe:
 	dc.w	$0338	;3110a
 	dc.w	$00a8	;3110c
 	dc.w	$0378	;3110e
+lb_31110:
 	dc.w	$0108	;31110
 	dc.w	$e6ff	;31112
 	dc.w	$1901	;31114
@@ -93789,6 +93654,7 @@ lb_302fe:
 	dc.w	$0338	;3112c
 	dc.w	$0068	;3112e
 	dc.w	$0338	;31130
+lb_31132:
 	dc.w	$0108	;31132
 	dc.w	$e6ff	;31134
 	dc.w	$1901	;31136
@@ -93806,6 +93672,7 @@ lb_302fe:
 	dc.w	$0360	;3114e
 	dc.w	$0110	;31150
 	dc.w	$0320	;31152
+lb_31154:
 	dc.w	$0108	;31154
 	dc.w	$1901	;31156
 	dc.w	$1901	;31158
@@ -93823,6 +93690,7 @@ lb_302fe:
 	dc.w	$0320	;31170
 	dc.w	$0000	;31172
 	dc.w	$0360	;31174
+lb_31176:
 	dc.w	$0108	;31176
 	dc.w	$1901	;31178
 	dc.w	$e6ff	;3117a
@@ -93840,6 +93708,7 @@ lb_302fe:
 	dc.w	$0338	;31192
 	dc.w	$00e8	;31194
 	dc.w	$0338	;31196
+lb_31198:
 	dc.w	$0108	;31198
 	dc.w	$1901	;3119a
 	dc.w	$1901	;3119c
@@ -93857,6 +93726,7 @@ lb_302fe:
 	dc.w	$02f8	;311b4
 	dc.w	$00a8	;311b6
 	dc.w	$0338	;311b8
+lb_311ba:
 	dc.w	$0108	;311ba
 	dc.w	$e6ff	;311bc
 	dc.w	$e6ff	;311be
@@ -93874,6 +93744,7 @@ lb_302fe:
 	dc.w	$02f8	;311d6
 	dc.w	$00e8	;311d8
 	dc.w	$0338	;311da
+lb_311dc:
 	dc.w	$0108	;311dc
 	dc.w	$1901	;311de
 	dc.w	$e6ff	;311e0
@@ -93891,6 +93762,7 @@ lb_302fe:
 	dc.w	$0338	;311f8
 	dc.w	$0068	;311fa
 	dc.w	$0338	;311fc
+lb_311fe:
 	dc.w	$0108	;311fe
 	dc.w	$e6ff	;31200
 	dc.w	$1901	;31202
@@ -93908,6 +93780,7 @@ lb_302fe:
 	dc.w	$02f8	;3121a
 	dc.w	$00a8	;3121c
 	dc.w	$0338	;3121e
+lb_31220:
 	dc.w	$0108	;31220
 	dc.w	$e6ff	;31222
 	dc.w	$e6ff	;31224
@@ -93925,6 +93798,7 @@ lb_302fe:
 	dc.w	$0338	;3123c
 	dc.w	$0028	;3123e
 	dc.w	$0338	;31240
+lb_31242:
 	dc.w	$0108	;31242
 	dc.w	$1901	;31244
 	dc.w	$1901	;31246
@@ -93942,6 +93816,7 @@ lb_302fe:
 	dc.w	$02e0	;3125e
 	dc.w	$0110	;31260
 	dc.w	$0320	;31262
+lb_31264:
 	dc.w	$0108	;31264
 	dc.w	$e6ff	;31266
 	dc.w	$e6ff	;31268
@@ -93959,6 +93834,7 @@ lb_302fe:
 	dc.w	$0320	;31280
 	dc.w	$0150	;31282
 	dc.w	$02e0	;31284
+lb_31286:
 	dc.w	$0108	;31286
 	dc.w	$e6ff	;31288
 	dc.w	$1901	;3128a
@@ -93976,6 +93852,7 @@ lb_302fe:
 	dc.w	$02e0	;312a2
 	dc.w	$0110	;312a4
 	dc.w	$0320	;312a6
+lb_312a8:
 	dc.w	$0108	;312a8
 	dc.w	$1901	;312aa
 	dc.w	$1901	;312ac
@@ -93993,6 +93870,7 @@ lb_302fe:
 	dc.w	$02e0	;312c4
 	dc.w	$0040	;312c6
 	dc.w	$0320	;312c8
+lb_312ca:
 	dc.w	$0108	;312ca
 	dc.w	$e6ff	;312cc
 	dc.w	$1901	;312ce
@@ -94010,6 +93888,7 @@ lb_302fe:
 	dc.w	$02e0	;312e6
 	dc.w	$0040	;312e8
 	dc.w	$0320	;312ea
+lb_312ec:
 	dc.w	$0108	;312ec
 	dc.w	$1901	;312ee
 	dc.w	$e6ff	;312f0
@@ -94027,6 +93906,7 @@ lb_302fe:
 	dc.w	$02e0	;31308
 	dc.w	$0040	;3130a
 	dc.w	$0320	;3130c
+lb_3130e:
 	dc.w	$0108	;3130e
 	dc.w	$1901	;31310
 	dc.w	$e6ff	;31312
@@ -94044,6 +93924,7 @@ lb_302fe:
 	dc.w	$02f8	;3132a
 	dc.w	$00a8	;3132c
 	dc.w	$02f8	;3132e
+lb_31330:
 	dc.w	$0108	;31330
 	dc.w	$e6ff	;31332
 	dc.w	$e6ff	;31334
@@ -94061,6 +93942,7 @@ lb_302fe:
 	dc.w	$02b8	;3134c
 	dc.w	$00a8	;3134e
 	dc.w	$02f8	;31350
+lb_31352:
 	dc.w	$0108	;31352
 	dc.w	$0000	;31354
 	dc.w	$0000	;31356
@@ -94080,6 +93962,7 @@ lb_302fe:
 	dc.w	$02d8	;31372
 	dc.w	$00d0	;31374
 	dc.w	$02e0	;31376
+lb_31378:
 	dc.w	$0108	;31378
 	dc.w	$0000	;3137a
 	dc.w	$0000	;3137c
@@ -94099,6 +93982,7 @@ lb_302fe:
 	dc.w	$02b8	;31398
 	dc.w	$0080	;3139a
 	dc.w	$02e0	;3139c
+lb_3139e:
 	dc.w	$0108	;3139e
 	dc.w	$1901	;313a0
 	dc.w	$e6ff	;313a2
@@ -94116,6 +94000,7 @@ lb_302fe:
 	dc.w	$02e0	;313ba
 	dc.w	$0110	;313bc
 	dc.w	$02e0	;313be
+lb_313c0:
 	dc.w	$0108	;313c0
 	dc.w	$e6ff	;313c2
 	dc.w	$e6ff	;313c4
@@ -94133,6 +94018,7 @@ lb_302fe:
 	dc.w	$02e0	;313dc
 	dc.w	$00d0	;313de
 	dc.w	$02e0	;313e0
+lb_313e2:
 	dc.w	$0108	;313e2
 	dc.w	$1901	;313e4
 	dc.w	$e6ff	;313e6
@@ -94150,6 +94036,7 @@ lb_302fe:
 	dc.w	$02e0	;313fe
 	dc.w	$0040	;31400
 	dc.w	$02e0	;31402
+lb_31404:
 	dc.w	$0108	;31404
 	dc.w	$e6ff	;31406
 	dc.w	$e6ff	;31408
@@ -94167,6 +94054,7 @@ lb_302fe:
 	dc.w	$02a0	;31420
 	dc.w	$0040	;31422
 	dc.w	$02e0	;31424
+lb_31426:
 	dc.w	$0108	;31426
 	dc.w	$0000	;31428
 	dc.w	$0000	;3142a
@@ -94186,6 +94074,7 @@ lb_302fe:
 	dc.w	$02b8	;31446
 	dc.w	$00d8	;31448
 	dc.w	$02d8	;3144a
+lb_3144c:
 	dc.w	$0108	;3144c
 	dc.w	$0000	;3144e
 	dc.w	$0000	;31450
@@ -94205,6 +94094,7 @@ lb_302fe:
 	dc.w	$02d8	;3146c
 	dc.w	$0058	;3146e
 	dc.w	$02b8	;31470
+lb_31472:
 	dc.w	$0108	;31472
 	dc.w	$0000	;31474
 	dc.w	$0000	;31476
@@ -94222,6 +94112,7 @@ lb_302fe:
 	dc.w	$0280	;3148e
 	dc.w	$0150	;31490
 	dc.w	$02e0	;31492
+lb_31494:
 	dc.w	$0108	;31494
 	dc.w	$0000	;31496
 	dc.w	$0000	;31498
@@ -94239,6 +94130,7 @@ lb_302fe:
 	dc.w	$02b0	;314b0
 	dc.w	$0000	;314b2
 	dc.w	$02e0	;314b4
+lb_314b6:
 	dc.w	$0108	;314b6
 	dc.w	$0000	;314b8
 	dc.w	$0000	;314ba
@@ -94258,6 +94150,7 @@ lb_302fe:
 	dc.w	$02a0	;314d6
 	dc.w	$00f8	;314d8
 	dc.w	$02b8	;314da
+lb_314dc:
 	dc.w	$0108	;314dc
 	dc.w	$0000	;314de
 	dc.w	$0000	;314e0
@@ -94277,6 +94170,7 @@ lb_302fe:
 	dc.w	$02b8	;314fc
 	dc.w	$0040	;314fe
 	dc.w	$02a0	;31500
+lb_31502:
 	dc.w	$0108	;31502
 	dc.w	$0000	;31504
 	dc.w	$0000	;31506
@@ -94296,6 +94190,7 @@ lb_302fe:
 	dc.w	$0298	;31522
 	dc.w	$0120	;31524
 	dc.w	$02b0	;31526
+lb_31528:
 	dc.w	$0100	;31528
 	dc.w	$0000	;3152a
 	dc.w	$0000	;3152c
@@ -94315,6 +94210,7 @@ lb_302fe:
 	dc.w	$0298	;31548
 	dc.w	$00f0	;3154a
 	dc.w	$02b0	;3154c
+lb_3154e:
 	dc.w	$0100	;3154e
 	dc.w	$0000	;31550
 	dc.w	$0000	;31552
@@ -94334,6 +94230,7 @@ lb_302fe:
 	dc.w	$0298	;3156e
 	dc.w	$0060	;31570
 	dc.w	$02b0	;31572
+lb_31574:
 	dc.w	$0108	;31574
 	dc.w	$0000	;31576
 	dc.w	$0000	;31578
@@ -94353,6 +94250,7 @@ lb_302fe:
 	dc.w	$0298	;31594
 	dc.w	$0030	;31596
 	dc.w	$02b0	;31598
+lb_3159a:
 	dc.w	$0100	;3159a
 	dc.w	$0000	;3159c
 	dc.w	$0000	;3159e
@@ -94374,6 +94272,7 @@ lb_302fe:
 	dc.w	$02b8	;315be
 	dc.w	$00a8	;315c0
 	dc.w	$02b8	;315c2
+lb_315c4:
 	dc.w	$0100	;315c4
 	dc.w	$0000	;315c6
 	dc.w	$0000	;315c8
@@ -94395,6 +94294,7 @@ lb_302fe:
 	dc.w	$02b8	;315e8
 	dc.w	$0098	;315ea
 	dc.w	$02b8	;315ec
+lb_315ee:
 	dc.w	$0100	;315ee
 	dc.w	$0000	;315f0
 	dc.w	$0000	;315f2
@@ -94414,6 +94314,7 @@ lb_302fe:
 	dc.w	$0280	;3160e
 	dc.w	$0138	;31610
 	dc.w	$0298	;31612
+lb_31614:
 	dc.w	$0100	;31614
 	dc.w	$0000	;31616
 	dc.w	$0000	;31618
@@ -94433,6 +94334,7 @@ lb_302fe:
 	dc.w	$0280	;31634
 	dc.w	$0108	;31636
 	dc.w	$0298	;31638
+lb_3163a:
 	dc.w	$0100	;3163a
 	dc.w	$0000	;3163c
 	dc.w	$0000	;3163e
@@ -94452,6 +94354,7 @@ lb_302fe:
 	dc.w	$0280	;3165a
 	dc.w	$00a8	;3165c
 	dc.w	$0298	;3165e
+lb_31660:
 	dc.w	$0100	;31660
 	dc.w	$0000	;31662
 	dc.w	$0000	;31664
@@ -94471,6 +94374,7 @@ lb_302fe:
 	dc.w	$0298	;31680
 	dc.w	$0030	;31682
 	dc.w	$0280	;31684
+lb_31686:
 	dc.w	$0100	;31686
 	dc.w	$0000	;31688
 	dc.w	$0000	;3168a
@@ -94490,6 +94394,7 @@ lb_302fe:
 	dc.w	$0298	;316a6
 	dc.w	$0000	;316a8
 	dc.w	$0280	;316aa
+lb_316ac:
 	dc.w	$0100	;316ac
 	dc.w	$0000	;316ae
 	dc.w	$0000	;316b0
@@ -94507,6 +94412,7 @@ lb_302fe:
 	dc.w	$0250	;316c8
 	dc.w	$0150	;316ca
 	dc.w	$0280	;316cc
+lb_316ce:
 	dc.w	$0100	;316ce
 	dc.w	$0000	;316d0
 	dc.w	$0000	;316d2
@@ -94526,6 +94432,7 @@ lb_302fe:
 	dc.w	$0268	;316ee
 	dc.w	$0120	;316f0
 	dc.w	$0280	;316f2
+lb_316f4:
 	dc.w	$0100	;316f4
 	dc.w	$0000	;316f6
 	dc.w	$0000	;316f8
@@ -94545,6 +94452,7 @@ lb_302fe:
 	dc.w	$0268	;31714
 	dc.w	$00c0	;31716
 	dc.w	$0280	;31718
+lb_3171a:
 	dc.w	$0100	;3171a
 	dc.w	$0000	;3171c
 	dc.w	$0000	;3171e
@@ -94564,6 +94472,7 @@ lb_302fe:
 	dc.w	$0268	;3173a
 	dc.w	$0090	;3173c
 	dc.w	$0280	;3173e
+lb_31740:
 	dc.w	$0100	;31740
 	dc.w	$0000	;31742
 	dc.w	$0000	;31744
@@ -94583,6 +94492,7 @@ lb_302fe:
 	dc.w	$0280	;31760
 	dc.w	$0018	;31762
 	dc.w	$0268	;31764
+lb_31766:
 	dc.w	$0100	;31766
 	dc.w	$0000	;31768
 	dc.w	$0000	;3176a
@@ -94600,6 +94510,7 @@ lb_302fe:
 	dc.w	$0268	;31782
 	dc.w	$0000	;31784
 	dc.w	$0280	;31786
+lb_31788:
 	dc.w	$0100	;31788
 	dc.w	$0000	;3178a
 	dc.w	$0000	;3178c
@@ -94619,6 +94530,7 @@ lb_302fe:
 	dc.w	$0280	;317a8
 	dc.w	$00d8	;317aa
 	dc.w	$0268	;317ac
+lb_317ae:
 	dc.w	$0100	;317ae
 	dc.w	$0000	;317b0
 	dc.w	$0000	;317b2
@@ -94638,6 +94550,7 @@ lb_302fe:
 	dc.w	$0268	;317ce
 	dc.w	$0060	;317d0
 	dc.w	$0280	;317d2
+lb_317d4:
 	dc.w	$0100	;317d4
 	dc.w	$0000	;317d6
 	dc.w	$0000	;317d8
@@ -94657,6 +94570,7 @@ lb_302fe:
 	dc.w	$0250	;317f4
 	dc.w	$0138	;317f6
 	dc.w	$0268	;317f8
+lb_317fa:
 	dc.w	$0100	;317fa
 	dc.w	$0000	;317fc
 	dc.w	$0000	;317fe
@@ -94676,6 +94590,7 @@ lb_302fe:
 	dc.w	$0250	;3181a
 	dc.w	$00d8	;3181c
 	dc.w	$0268	;3181e
+lb_31820:
 	dc.w	$0100	;31820
 	dc.w	$0000	;31822
 	dc.w	$0000	;31824
@@ -94695,6 +94610,7 @@ lb_302fe:
 	dc.w	$0268	;31840
 	dc.w	$0060	;31842
 	dc.w	$0250	;31844
+lb_31846:
 	dc.w	$0100	;31846
 	dc.w	$0000	;31848
 	dc.w	$0000	;3184a
@@ -94714,6 +94630,7 @@ lb_302fe:
 	dc.w	$0268	;31866
 	dc.w	$0000	;31868
 	dc.w	$0250	;3186a
+lb_3186c:
 	dc.w	$0100	;3186c
 	dc.w	$0000	;3186e
 	dc.w	$0000	;31870
@@ -94733,6 +94650,7 @@ lb_302fe:
 	dc.w	$0250	;3188c
 	dc.w	$0108	;3188e
 	dc.w	$0238	;31890
+lb_31892:
 	dc.w	$0100	;31892
 	dc.w	$0000	;31894
 	dc.w	$0000	;31896
@@ -94752,6 +94670,7 @@ lb_302fe:
 	dc.w	$0238	;318b2
 	dc.w	$00f0	;318b4
 	dc.w	$0250	;318b6
+lb_318b8:
 	dc.w	$0100	;318b8
 	dc.w	$0000	;318ba
 	dc.w	$0000	;318bc
@@ -94771,6 +94690,7 @@ lb_302fe:
 	dc.w	$0250	;318d8
 	dc.w	$0048	;318da
 	dc.w	$0238	;318dc
+lb_318de:
 	dc.w	$0100	;318de
 	dc.w	$0000	;318e0
 	dc.w	$0000	;318e2
@@ -94790,6 +94710,7 @@ lb_302fe:
 	dc.w	$0250	;318fe
 	dc.w	$0018	;31900
 	dc.w	$0238	;31902
+lb_31904:
 	dc.w	$0100	;31904
 	dc.w	$0000	;31906
 	dc.w	$0000	;31908
@@ -94809,6 +94730,7 @@ lb_302fe:
 	dc.w	$0200	;31924
 	dc.w	$00a8	;31926
 	dc.w	$0268	;31928
+lb_3192a:
 	dc.w	$0100	;3192a
 	dc.w	$0000	;3192c
 	dc.w	$0000	;3192e
@@ -94828,6 +94750,7 @@ lb_302fe:
 	dc.w	$0268	;3194a
 	dc.w	$0040	;3194c
 	dc.w	$0200	;3194e
+lb_31950:
 	dc.w	$0100	;31950
 	dc.w	$0000	;31952
 	dc.w	$0000	;31954
@@ -94845,6 +94768,7 @@ lb_302fe:
 	dc.w	$01f0	;3196c
 	dc.w	$0150	;3196e
 	dc.w	$0250	;31970
+lb_31972:
 	dc.w	$0100	;31972
 	dc.w	$0000	;31974
 	dc.w	$0000	;31976
@@ -94864,6 +94788,7 @@ lb_302fe:
 	dc.w	$0220	;31992
 	dc.w	$0108	;31994
 	dc.w	$0238	;31996
+lb_31998:
 	dc.w	$0100	;31998
 	dc.w	$0000	;3199a
 	dc.w	$0000	;3199c
@@ -94883,6 +94808,7 @@ lb_302fe:
 	dc.w	$0238	;319b8
 	dc.w	$0030	;319ba
 	dc.w	$0220	;319bc
+lb_319be:
 	dc.w	$0100	;319be
 	dc.w	$0000	;319c0
 	dc.w	$0000	;319c2
@@ -94900,6 +94826,7 @@ lb_302fe:
 	dc.w	$0220	;319da
 	dc.w	$0000	;319dc
 	dc.w	$0250	;319de
+lb_319e0:
 	dc.w	$0108	;319e0
 	dc.w	$1df8	;319e2
 	dc.w	$1df8	;319e4
@@ -94919,6 +94846,7 @@ lb_302fe:
 	dc.w	$01f0	;31a00
 	dc.w	$00a8	;31a02
 	dc.w	$0248	;31a04
+lb_31a06:
 	dc.w	$0108	;31a06
 	dc.w	$e208	;31a08
 	dc.w	$1df8	;31a0a
@@ -94938,6 +94866,7 @@ lb_302fe:
 	dc.w	$0248	;31a26
 	dc.w	$0050	;31a28
 	dc.w	$01f0	;31a2a
+lb_31a2c:
 	dc.w	$0108	;31a2c
 	dc.w	$0000	;31a2e
 	dc.w	$0000	;31a30
@@ -94957,6 +94886,7 @@ lb_302fe:
 	dc.w	$0228	;31a4c
 	dc.w	$00a8	;31a4e
 	dc.w	$0208	;31a50
+lb_31a52:
 	dc.w	$0108	;31a52
 	dc.w	$0000	;31a54
 	dc.w	$0000	;31a56
@@ -94976,6 +94906,7 @@ lb_302fe:
 	dc.w	$0208	;31a72
 	dc.w	$00a8	;31a74
 	dc.w	$0228	;31a76
+lb_31a78:
 	dc.w	$0100	;31a78
 	dc.w	$0000	;31a7a
 	dc.w	$0000	;31a7c
@@ -94995,6 +94926,7 @@ lb_302fe:
 	dc.w	$0208	;31a98
 	dc.w	$0120	;31a9a
 	dc.w	$0220	;31a9c
+lb_31a9e:
 	dc.w	$0100	;31a9e
 	dc.w	$0000	;31aa0
 	dc.w	$0000	;31aa2
@@ -95014,6 +94946,7 @@ lb_302fe:
 	dc.w	$0220	;31abe
 	dc.w	$0018	;31ac0
 	dc.w	$0208	;31ac2
+lb_31ac4:
 	dc.w	$0100	;31ac4
 	dc.w	$0000	;31ac6
 	dc.w	$0000	;31ac8
@@ -95033,6 +94966,7 @@ lb_302fe:
 	dc.w	$01f0	;31ae4
 	dc.w	$0138	;31ae6
 	dc.w	$0208	;31ae8
+lb_31aea:
 	dc.w	$0201	;31aea
 	dc.w	$0000	;31aec
 	dc.w	$0000	;31aee
@@ -95052,6 +94986,7 @@ lb_302fe:
 	dc.w	$01f0	;31b0a
 	dc.w	$00a8	;31b0c
 	dc.w	$0208	;31b0e
+lb_31b10:
 	dc.w	$0100	;31b10
 	dc.w	$0000	;31b12
 	dc.w	$0000	;31b14
@@ -95071,6 +95006,7 @@ lb_302fe:
 	dc.w	$0208	;31b30
 	dc.w	$0000	;31b32
 	dc.w	$01f0	;31b34
+lb_31b36:
 	dc.w	$0100	;31b36
 	dc.w	$1ad6	;31b38
 	dc.w	$e52a	;31b3a
@@ -95090,6 +95026,7 @@ lb_302fe:
 	dc.w	$01d0	;31b56
 	dc.w	$0110	;31b58
 	dc.w	$0200	;31b5a
+lb_31b5c:
 	dc.w	$0100	;31b5c
 	dc.w	$e52a	;31b5e
 	dc.w	$e52a	;31b60
@@ -95109,6 +95046,7 @@ lb_302fe:
 	dc.w	$01f0	;31b7c
 	dc.w	$0040	;31b7e
 	dc.w	$0200	;31b80
+lb_31b82:
 	dc.w	$0100	;31b82
 	dc.w	$0000	;31b84
 	dc.w	$0000	;31b86
@@ -95126,6 +95064,7 @@ lb_302fe:
 	dc.w	$01c0	;31b9e
 	dc.w	$0150	;31ba0
 	dc.w	$01f0	;31ba2
+lb_31ba4:
 	dc.w	$0100	;31ba4
 	dc.w	$0000	;31ba6
 	dc.w	$0000	;31ba8
@@ -95143,6 +95082,7 @@ lb_302fe:
 	dc.w	$01d8	;31bc0
 	dc.w	$0000	;31bc2
 	dc.w	$01f0	;31bc4
+lb_31bc6:
 	dc.w	$010c	;31bc6
 	dc.w	$0000	;31bc8
 	dc.w	$0000	;31bca
@@ -95162,6 +95102,7 @@ lb_302fe:
 	dc.w	$01f0	;31be6
 	dc.w	$00c0	;31be8
 	dc.w	$01f0	;31bea
+lb_31bec:
 	dc.w	$010c	;31bec
 	dc.w	$0000	;31bee
 	dc.w	$0000	;31bf0
@@ -95181,6 +95122,7 @@ lb_302fe:
 	dc.w	$01d8	;31c0c
 	dc.w	$0090	;31c0e
 	dc.w	$01f0	;31c10
+lb_31c12:
 	dc.w	$0100	;31c12
 	dc.w	$edb5	;31c14
 	dc.w	$124b	;31c16
@@ -95200,6 +95142,7 @@ lb_302fe:
 	dc.w	$01f0	;31c32
 	dc.w	$00a8	;31c34
 	dc.w	$01b8	;31c36
+lb_31c38:
 	dc.w	$0100	;31c38
 	dc.w	$124b	;31c3a
 	dc.w	$124b	;31c3c
@@ -95219,6 +95162,7 @@ lb_302fe:
 	dc.w	$01f0	;31c58
 	dc.w	$0050	;31c5a
 	dc.w	$01f0	;31c5c
+lb_31c5e:
 	dc.w	$0201	;31c5e
 	dc.w	$0000	;31c60
 	dc.w	$0000	;31c62
@@ -95238,6 +95182,7 @@ lb_302fe:
 	dc.w	$01a0	;31c7e
 	dc.w	$0100	;31c80
 	dc.w	$01f0	;31c82
+lb_31c84:
 	dc.w	$0201	;31c84
 	dc.w	$0000	;31c86
 	dc.w	$0000	;31c88
@@ -95257,6 +95202,7 @@ lb_302fe:
 	dc.w	$01e8	;31ca4
 	dc.w	$0050	;31ca6
 	dc.w	$01f0	;31ca8
+lb_31caa:
 	dc.w	$0100	;31caa
 	dc.w	$0000	;31cac
 	dc.w	$0000	;31cae
@@ -95276,6 +95222,7 @@ lb_302fe:
 	dc.w	$01c0	;31cca
 	dc.w	$0140	;31ccc
 	dc.w	$01d0	;31cce
+lb_31cd0:
 	dc.w	$0100	;31cd0
 	dc.w	$0000	;31cd2
 	dc.w	$0000	;31cd4
@@ -95284,6 +95231,7 @@ lb_302fe:
 	dc.w	$0000	;31cda
 	dc.w	$01a0	;31cdc
 	dc.w	$0000	;31cde
+lb_31ce0:
 	dc.w	$01d0	;31ce0
 	dc.w	$0020	;31ce2
 	dc.w	$0004	;31ce4
@@ -95295,6 +95243,7 @@ lb_302fe:
 	dc.w	$01c0	;31cf0
 	dc.w	$0010	;31cf2
 	dc.w	$01d0	;31cf4
+lb_31cf6:
 	dc.w	$010c	;31cf6
 	dc.w	$0000	;31cf8
 	dc.w	$0000	;31cfa
@@ -95314,6 +95263,7 @@ lb_302fe:
 	dc.w	$0190	;31d16
 	dc.w	$00f8	;31d18
 	dc.w	$01e8	;31d1a
+lb_31d1c:
 	dc.w	$010c	;31d1c
 	dc.w	$0000	;31d1e
 	dc.w	$0000	;31d20
@@ -95333,6 +95283,7 @@ lb_302fe:
 	dc.w	$01d8	;31d3c
 	dc.w	$0058	;31d3e
 	dc.w	$01e8	;31d40
+lb_31d42:
 	dc.w	$0108	;31d42
 	dc.w	$0000	;31d44
 	dc.w	$0000	;31d46
@@ -95354,6 +95305,7 @@ lb_302fe:
 	dc.w	$01b0	;31d66
 	dc.w	$00e8	;31d68
 	dc.w	$01d8	;31d6a
+lb_31d6c:
 	dc.w	$0108	;31d6c
 	dc.w	$0000	;31d6e
 	dc.w	$0000	;31d70
@@ -95375,6 +95327,7 @@ lb_302fe:
 	dc.w	$0198	;31d90
 	dc.w	$0068	;31d92
 	dc.w	$01d8	;31d94
+lb_31d96:
 	dc.w	$0108	;31d96
 	dc.w	$124b	;31d98
 	dc.w	$124b	;31d9a
@@ -95394,6 +95347,7 @@ lb_302fe:
 	dc.w	$01b0	;31db6
 	dc.w	$0110	;31db8
 	dc.w	$0190	;31dba
+lb_31dbc:
 	dc.w	$0108	;31dbc
 	dc.w	$edb5	;31dbe
 	dc.w	$124b	;31dc0
@@ -95413,6 +95367,7 @@ lb_302fe:
 	dc.w	$0190	;31ddc
 	dc.w	$0110	;31dde
 	dc.w	$01b0	;31de0
+lb_31de2:
 	dc.w	$0108	;31de2
 	dc.w	$124b	;31de4
 	dc.w	$124b	;31de6
@@ -95432,6 +95387,7 @@ lb_302fe:
 	dc.w	$0170	;31e02
 	dc.w	$0040	;31e04
 	dc.w	$01b0	;31e06
+lb_31e08:
 	dc.w	$0108	;31e08
 	dc.w	$edb5	;31e0a
 	dc.w	$124b	;31e0c
@@ -95451,6 +95407,7 @@ lb_302fe:
 	dc.w	$0190	;31e28
 	dc.w	$0040	;31e2a
 	dc.w	$01b0	;31e2c
+lb_31e2e:
 	dc.w	$0101	;31e2e
 	dc.w	$0000	;31e30
 	dc.w	$0000	;31e32
@@ -95470,6 +95427,7 @@ lb_302fe:
 	dc.w	$0178	;31e4e
 	dc.w	$00a8	;31e50
 	dc.w	$0198	;31e52
+lb_31e54:
 	dc.w	$0201	;31e54
 	dc.w	$0000	;31e56
 	dc.w	$0000	;31e58
@@ -95489,6 +95447,7 @@ lb_302fe:
 	dc.w	$0170	;31e74
 	dc.w	$0110	;31e76
 	dc.w	$0190	;31e78
+lb_31e7a:
 	dc.w	$0201	;31e7a
 	dc.w	$0000	;31e7c
 	dc.w	$0000	;31e7e
@@ -95508,6 +95467,7 @@ lb_302fe:
 	dc.w	$0170	;31e9a
 	dc.w	$0040	;31e9c
 	dc.w	$0190	;31e9e
+lb_31ea0:
 	dc.w	$010c	;31ea0
 	dc.w	$0000	;31ea2
 	dc.w	$0000	;31ea4
@@ -95527,6 +95487,7 @@ lb_302fe:
 	dc.w	$0178	;31ec0
 	dc.w	$00c8	;31ec2
 	dc.w	$0178	;31ec4
+lb_31ec6:
 	dc.w	$010c	;31ec6
 	dc.w	$0000	;31ec8
 	dc.w	$0000	;31eca
@@ -95546,6 +95507,7 @@ lb_302fe:
 	dc.w	$0168	;31ee6
 	dc.w	$0088	;31ee8
 	dc.w	$0178	;31eea
+lb_31eec:
 	dc.w	$0100	;31eec
 	dc.w	$0000	;31eee
 	dc.w	$0000	;31ef0
@@ -95565,6 +95527,7 @@ lb_302fe:
 	dc.w	$0168	;31f0c
 	dc.w	$00b0	;31f0e
 	dc.w	$0160	;31f10
+lb_31f12:
 	dc.w	$0100	;31f12
 	dc.w	$0000	;31f14
 	dc.w	$0000	;31f16
@@ -95584,6 +95547,7 @@ lb_302fe:
 	dc.w	$0168	;31f32
 	dc.w	$0080	;31f34
 	dc.w	$0150	;31f36
+lb_31f38:
 	dc.w	$010c	;31f38
 	dc.w	$124b	;31f3a
 	dc.w	$edb5	;31f3c
@@ -95603,6 +95567,7 @@ lb_302fe:
 	dc.w	$0170	;31f58
 	dc.w	$0110	;31f5a
 	dc.w	$0150	;31f5c
+lb_31f5e:
 	dc.w	$010c	;31f5e
 	dc.w	$edb5	;31f60
 	dc.w	$edb5	;31f62
@@ -95622,6 +95587,7 @@ lb_302fe:
 	dc.w	$0150	;31f7e
 	dc.w	$00f0	;31f80
 	dc.w	$0170	;31f82
+lb_31f84:
 	dc.w	$0101	;31f84
 	dc.w	$0000	;31f86
 	dc.w	$0000	;31f88
@@ -95641,6 +95607,7 @@ lb_302fe:
 	dc.w	$0160	;31fa4
 	dc.w	$00a8	;31fa6
 	dc.w	$0158	;31fa8
+lb_31faa:
 	dc.w	$0101	;31faa
 	dc.w	$0000	;31fac
 	dc.w	$0000	;31fae
@@ -95660,6 +95627,7 @@ lb_302fe:
 	dc.w	$0160	;31fca
 	dc.w	$0088	;31fcc
 	dc.w	$0148	;31fce
+lb_31fd0:
 	dc.w	$010c	;31fd0
 	dc.w	$124b	;31fd2
 	dc.w	$edb5	;31fd4
@@ -95679,6 +95647,7 @@ lb_302fe:
 	dc.w	$0170	;31ff0
 	dc.w	$0040	;31ff2
 	dc.w	$0150	;31ff4
+lb_31ff6:
 	dc.w	$010c	;31ff6
 	dc.w	$edb5	;31ff8
 	dc.w	$edb5	;31ffa
@@ -95698,6 +95667,7 @@ lb_302fe:
 	dc.w	$0150	;32016
 	dc.w	$0020	;32018
 	dc.w	$0170	;3201a
+lb_3201c:
 	dc.w	$010c	;3201c
 	dc.w	$0000	;3201e
 	dc.w	$0000	;32020
@@ -95717,6 +95687,7 @@ lb_302fe:
 	dc.w	$0130	;3203c
 	dc.w	$00d0	;3203e
 	dc.w	$0170	;32040
+lb_32042:
 	dc.w	$010c	;32042
 	dc.w	$0000	;32044
 	dc.w	$0000	;32046
@@ -95736,6 +95707,7 @@ lb_302fe:
 	dc.w	$0160	;32062
 	dc.w	$0080	;32064
 	dc.w	$0170	;32066
+lb_32068:
 	dc.w	$010c	;32068
 	dc.w	$0000	;3206a
 	dc.w	$0000	;3206c
@@ -95755,6 +95727,7 @@ lb_302fe:
 	dc.w	$0130	;32088
 	dc.w	$0150	;3208a
 	dc.w	$0170	;3208c
+lb_3208e:
 	dc.w	$010c	;3208e
 	dc.w	$0000	;32090
 	dc.w	$0000	;32092
@@ -95774,6 +95747,7 @@ lb_302fe:
 	dc.w	$0130	;320ae
 	dc.w	$0000	;320b0
 	dc.w	$0170	;320b2
+lb_320b4:
 	dc.w	$0101	;320b4
 	dc.w	$0000	;320b6
 	dc.w	$0000	;320b8
@@ -95793,6 +95767,7 @@ lb_302fe:
 	dc.w	$0118	;320d4
 	dc.w	$00a8	;320d6
 	dc.w	$0158	;320d8
+lb_320da:
 	dc.w	$0101	;320da
 	dc.w	$0000	;320dc
 	dc.w	$0000	;320de
@@ -95810,6 +95785,7 @@ lb_302fe:
 	dc.w	$0128	;320f6
 	dc.w	$00a8	;320f8
 	dc.w	$0138	;320fa
+lb_320fc:
 	dc.w	$0101	;320fc
 	dc.w	$0000	;320fe
 	dc.w	$0000	;32100
@@ -95829,6 +95805,7 @@ lb_302fe:
 	dc.w	$0138	;3211c
 	dc.w	$00a8	;3211e
 	dc.w	$0158	;32120
+lb_32122:
 	dc.w	$0100	;32122
 	dc.w	$17cf	;32124
 	dc.w	$e831	;32126
@@ -95848,6 +95825,7 @@ lb_302fe:
 	dc.w	$0100	;32142
 	dc.w	$00d0	;32144
 	dc.w	$0150	;32146
+lb_32148:
 	dc.w	$0100	;32148
 	dc.w	$e831	;3214a
 	dc.w	$e831	;3214c
@@ -95867,6 +95845,7 @@ lb_302fe:
 	dc.w	$00f0	;32168
 	dc.w	$0090	;3216a
 	dc.w	$0140	;3216c
+lb_3216e:
 	dc.w	$0104	;3216e
 	dc.w	$e6ff	;32170
 	dc.w	$1901	;32172
@@ -95886,6 +95865,7 @@ lb_302fe:
 	dc.w	$0130	;3218e
 	dc.w	$0100	;32190
 	dc.w	$0120	;32192
+lb_32194:
 	dc.w	$0104	;32194
 	dc.w	$1901	;32196
 	dc.w	$1901	;32198
@@ -95905,6 +95885,7 @@ lb_302fe:
 	dc.w	$0120	;321b4
 	dc.w	$0040	;321b6
 	dc.w	$0130	;321b8
+lb_321ba:
 	dc.w	$030c	;321ba
 	dc.w	$0000	;321bc
 	dc.w	$cbbe	;321be
@@ -95928,6 +95909,7 @@ lb_302fe:
 	dc.w	$0128	;321e2
 	dc.w	$0098	;321e4
 	dc.w	$0128	;321e6
+lb_321e8:
 	dc.w	$0100	;321e8
 	dc.w	$e907	;321ea
 	dc.w	$16f9	;321ec
@@ -95947,6 +95929,7 @@ lb_302fe:
 	dc.w	$0118	;32208
 	dc.w	$00c0	;3220a
 	dc.w	$00f0	;3220c
+lb_3220e:
 	dc.w	$0100	;3220e
 	dc.w	$16f9	;32210
 	dc.w	$16f9	;32212
@@ -95966,6 +95949,7 @@ lb_302fe:
 	dc.w	$00f0	;3222e
 	dc.w	$0068	;32230
 	dc.w	$0118	;32232
+lb_32234:
 	dc.w	$0100	;32234
 	dc.w	$0000	;32236
 	dc.w	$0000	;32238
@@ -95983,6 +95967,7 @@ lb_302fe:
 	dc.w	$00b0	;32250
 	dc.w	$0150	;32252
 	dc.w	$0130	;32254
+lb_32256:
 	dc.w	$0100	;32256
 	dc.w	$0000	;32258
 	dc.w	$0000	;3225a
@@ -96000,6 +95985,7 @@ lb_302fe:
 	dc.w	$00b0	;32272
 	dc.w	$0040	;32274
 	dc.w	$00f0	;32276
+lb_32278:
 	dc.w	$0100	;32278
 	dc.w	$0000	;3227a
 	dc.w	$28f8	;3227c
@@ -96019,6 +96005,7 @@ lb_302fe:
 	dc.w	$00f0	;32298
 	dc.w	$0090	;3229a
 	dc.w	$00f0	;3229c
+lb_3229e:
 	dc.w	$0100	;3229e
 	dc.w	$0000	;322a0
 	dc.w	$0000	;322a2
@@ -96038,6 +96025,7 @@ lb_302fe:
 	dc.w	$0100	;322be
 	dc.w	$00d8	;322c0
 	dc.w	$00d8	;322c2
+lb_322c4:
 	dc.w	$0100	;322c4
 	dc.w	$0000	;322c6
 	dc.w	$0000	;322c8
@@ -96057,6 +96045,7 @@ lb_302fe:
 	dc.w	$00d8	;322e4
 	dc.w	$0050	;322e6
 	dc.w	$0100	;322e8
+lb_322ea:
 	dc.w	$0100	;322ea
 	dc.w	$e907	;322ec
 	dc.w	$16f9	;322ee
@@ -96076,6 +96065,7 @@ lb_302fe:
 	dc.w	$00d8	;3230a
 	dc.w	$0110	;3230c
 	dc.w	$00f0	;3230e
+lb_32310:
 	dc.w	$0108	;32310
 	dc.w	$0000	;32312
 	dc.w	$0000	;32314
@@ -96095,6 +96085,7 @@ lb_302fe:
 	dc.w	$00d8	;32330
 	dc.w	$0078	;32332
 	dc.w	$00d8	;32334
+lb_32336:
 	dc.w	$0100	;32336
 	dc.w	$16f9	;32338
 	dc.w	$16f9	;3233a
@@ -96114,6 +96105,7 @@ lb_302fe:
 	dc.w	$00f0	;32356
 	dc.w	$0028	;32358
 	dc.w	$00d8	;3235a
+lb_3235c:
 	dc.w	$0100	;3235c
 	dc.w	$0000	;3235e
 	dc.w	$0000	;32360
@@ -96133,6 +96125,7 @@ lb_302fe:
 	dc.w	$00d8	;3237c
 	dc.w	$00f0	;3237e
 	dc.w	$00a0	;32380
+lb_32382:
 	dc.w	$0108	;32382
 	dc.w	$0000	;32384
 	dc.w	$28f8	;32386
@@ -96152,6 +96145,7 @@ lb_302fe:
 	dc.w	$00b8	;323a2
 	dc.w	$0078	;323a4
 	dc.w	$00b8	;323a6
+lb_323a8:
 	dc.w	$0100	;323a8
 	dc.w	$0000	;323aa
 	dc.w	$0000	;323ac
@@ -96171,6 +96165,7 @@ lb_302fe:
 	dc.w	$00a0	;323c8
 	dc.w	$0028	;323ca
 	dc.w	$00d8	;323cc
+lb_323ce:
 	dc.w	$0100	;323ce
 	dc.w	$e907	;323d0
 	dc.w	$16f9	;323d2
@@ -96190,6 +96185,7 @@ lb_302fe:
 	dc.w	$00c8	;323ee
 	dc.w	$00f0	;323f0
 	dc.w	$0080	;323f2
+lb_323f4:
 	dc.w	$0100	;323f4
 	dc.w	$16f9	;323f6
 	dc.w	$16f9	;323f8
@@ -96209,6 +96205,7 @@ lb_302fe:
 	dc.w	$0080	;32414
 	dc.w	$0018	;32416
 	dc.w	$00c8	;32418
+lb_3241a:
 	dc.w	$0108	;3241a
 	dc.w	$0000	;3241c
 	dc.w	$0000	;3241e
@@ -96228,6 +96225,7 @@ lb_302fe:
 	dc.w	$00a0	;3243a
 	dc.w	$0060	;3243c
 	dc.w	$00a0	;3243e
+lb_32440:
 	dc.w	$0108	;32440
 	dc.w	$0000	;32442
 	dc.w	$28f8	;32444
@@ -96247,6 +96245,7 @@ lb_302fe:
 	dc.w	$0080	;32460
 	dc.w	$0060	;32462
 	dc.w	$0080	;32464
+lb_32466:
 	dc.w	$0108	;32466
 	dc.w	$0000	;32468
 	dc.w	$0000	;3246a
@@ -96266,6 +96265,7 @@ lb_302fe:
 	dc.w	$0040	;32486
 	dc.w	$0150	;32488
 	dc.w	$00b0	;3248a
+lb_3248c:
 	dc.w	$0108	;3248c
 	dc.w	$0000	;3248e
 	dc.w	$0000	;32490
@@ -96285,6 +96285,7 @@ lb_302fe:
 	dc.w	$0068	;324ac
 	dc.w	$0000	;324ae
 	dc.w	$00b0	;324b0
+lb_324b2:
 	dc.w	$0100	;324b2
 	dc.w	$0000	;324b4
 	dc.w	$0000	;324b6
@@ -96302,6 +96303,7 @@ lb_302fe:
 	dc.w	$0038	;324ce
 	dc.w	$0108	;324d0
 	dc.w	$0068	;324d2
+lb_324d4:
 	dc.w	$0100	;324d4
 	dc.w	$0000	;324d6
 	dc.w	$0000	;324d8
@@ -96319,6 +96321,7 @@ lb_302fe:
 	dc.w	$0038	;324f0
 	dc.w	$00a8	;324f2
 	dc.w	$0068	;324f4
+lb_324f6:
 	dc.w	$0100	;324f6
 	dc.w	$0000	;324f8
 	dc.w	$0000	;324fa
@@ -96338,6 +96341,7 @@ lb_302fe:
 	dc.w	$0030	;32516
 	dc.w	$0108	;32518
 	dc.w	$0068	;3251a
+lb_3251c:
 	dc.w	$0100	;3251c
 	dc.w	$0000	;3251e
 	dc.w	$0000	;32520
@@ -96359,6 +96363,7 @@ lb_302fe:
 	dc.w	$0048	;32540
 	dc.w	$0108	;32542
 	dc.w	$0068	;32544
+lb_32546:
 	dc.w	$0100	;32546
 	dc.w	$0000	;32548
 	dc.w	$0000	;3254a
@@ -96380,6 +96385,7 @@ lb_302fe:
 	dc.w	$0038	;3256a
 	dc.w	$00a8	;3256c
 	dc.w	$0068	;3256e
+lb_32570:
 	dc.w	$0100	;32570
 	dc.w	$0000	;32572
 	dc.w	$0000	;32574
@@ -96401,6 +96407,7 @@ lb_302fe:
 	dc.w	$0048	;32594
 	dc.w	$00a8	;32596
 	dc.w	$0068	;32598
+lb_3259a:
 	dc.w	$0100	;3259a
 	dc.w	$0000	;3259c
 	dc.w	$0000	;3259e
@@ -96422,6 +96429,7 @@ lb_302fe:
 	dc.w	$0038	;325be
 	dc.w	$0048	;325c0
 	dc.w	$0068	;325c2
+lb_325c4:
 	dc.w	$0100	;325c4
 	dc.w	$0000	;325c6
 	dc.w	$0000	;325c8
@@ -96441,6 +96449,7 @@ lb_302fe:
 	dc.w	$0048	;325e4
 	dc.w	$0048	;325e6
 	dc.w	$0068	;325e8
+lb_325ea:
 	dc.w	$0100	;325ea
 	dc.w	$0000	;325ec
 	dc.w	$0000	;325ee
@@ -96458,6 +96467,7 @@ lb_302fe:
 	dc.w	$0030	;32606
 	dc.w	$0150	;32608
 	dc.w	$0040	;3260a
+lb_3260c:
 	dc.w	$0100	;3260c
 	dc.w	$0000	;3260e
 	dc.w	$0000	;32610
@@ -96475,6 +96485,7 @@ lb_302fe:
 	dc.w	$0030	;32628
 	dc.w	$0010	;3262a
 	dc.w	$0030	;3262c
+lb_3262e:
 	dc.w	$0100	;3262e
 	dc.w	$0000	;32630
 	dc.w	$0000	;32632
@@ -96496,6 +96507,7 @@ lb_302fe:
 	dc.w	$0048	;32652
 	dc.w	$00f0	;32654
 	dc.w	$0030	;32656
+lb_32658:
 	dc.w	$0100	;32658
 	dc.w	$0000	;3265a
 	dc.w	$0000	;3265c
@@ -96513,6 +96525,7 @@ lb_302fe:
 	dc.w	$0030	;32674
 	dc.w	$00d8	;32676
 	dc.w	$0038	;32678
+lb_3267a:
 	dc.w	$0100	;3267a
 	dc.w	$0000	;3267c
 	dc.w	$0000	;3267e
@@ -96534,6 +96547,7 @@ lb_302fe:
 	dc.w	$0030	;3269e
 	dc.w	$00a8	;326a0
 	dc.w	$0048	;326a2
+lb_326a4:
 	dc.w	$0100	;326a4
 	dc.w	$0000	;326a6
 	dc.w	$0000	;326a8
@@ -96551,6 +96565,7 @@ lb_302fe:
 	dc.w	$0030	;326c0
 	dc.w	$0078	;326c2
 	dc.w	$0038	;326c4
+lb_326c6:
 	dc.w	$0100	;326c6
 	dc.w	$0000	;326c8
 	dc.w	$0000	;326ca
@@ -96572,6 +96587,7 @@ lb_302fe:
 	dc.w	$0030	;326ea
 	dc.w	$0048	;326ec
 	dc.w	$0048	;326ee
+lb_326f0:
 	dc.w	$0100	;326f0
 	dc.w	$0000	;326f2
 	dc.w	$0000	;326f4
@@ -96591,6 +96607,7 @@ lb_302fe:
 	dc.w	$0030	;32710
 	dc.w	$0120	;32712
 	dc.w	$0030	;32714
+lb_32716:
 	dc.w	$0100	;32716
 	dc.w	$0000	;32718
 	dc.w	$0000	;3271a
@@ -96610,6 +96627,7 @@ lb_302fe:
 	dc.w	$0030	;32736
 	dc.w	$00c0	;32738
 	dc.w	$0030	;3273a
+lb_3273c:
 	dc.w	$0100	;3273c
 	dc.w	$0000	;3273e
 	dc.w	$0000	;32740
@@ -96629,6 +96647,7 @@ lb_302fe:
 	dc.w	$0030	;3275c
 	dc.w	$0060	;3275e
 	dc.w	$0030	;32760
+lb_32762:
 	dc.w	$0100	;32762
 	dc.w	$0000	;32764
 	dc.w	$0000	;32766
@@ -96648,6 +96667,7 @@ lb_302fe:
 	dc.w	$0030	;32782
 	dc.w	$0000	;32784
 	dc.w	$0030	;32786
+lb_32788:
 	dc.w	$0200	;32788
 	dc.w	$0000	;3278a
 	dc.w	$0000	;3278c
@@ -96667,341 +96687,176 @@ lb_302fe:
 	dc.w	$0000	;327a8
 	dc.w	$0150	;327aa
 	dc.w	$0020	;327ac
+lb_327ae:
 	dc.w	$00a7	;327ae
-	dc.w	$0003	;327b0
-	dc.w	$2a4c	;327b2
-	dc.w	$0003	;327b4
-	dc.w	$2a72	;327b6
-	dc.w	$0003	;327b8
-	dc.w	$2a98	;327ba
-	dc.w	$0003	;327bc
-	dc.w	$2abe	;327be
-	dc.w	$0003	;327c0
-	dc.w	$2ae4	;327c2
-	dc.w	$0003	;327c4
-	dc.w	$2b0a	;327c6
-	dc.w	$0003	;327c8
-	dc.w	$2b30	;327ca
-	dc.w	$0003	;327cc
-	dc.w	$2b52	;327ce
-	dc.w	$0003	;327d0
-	dc.w	$2b78	;327d2
-	dc.w	$0003	;327d4
-	dc.w	$2b9e	;327d6
-	dc.w	$0003	;327d8
-	dc.w	$2bc4	;327da
-	dc.w	$0003	;327dc
-	dc.w	$2bee	;327de
-	dc.w	$0003	;327e0
-	dc.w	$2c14	;327e2
-	dc.w	$0003	;327e4
-	dc.w	$2c3a	;327e6
-	dc.w	$0003	;327e8
-	dc.w	$2c60	;327ea
-	dc.w	$0003	;327ec
-	dc.w	$2c86	;327ee
-	dc.w	$0003	;327f0
-	dc.w	$2cac	;327f2
-	dc.w	$0003	;327f4
-	dc.w	$2cd2	;327f6
-	dc.w	$0003	;327f8
-	dc.w	$2cf8	;327fa
-	dc.w	$0003	;327fc
-	dc.w	$2d1e	;327fe
-	dc.w	$0003	;32800
-	dc.w	$2d48	;32802
-	dc.w	$0003	;32804
-	dc.w	$2d6e	;32806
-	dc.w	$0003	;32808
-	dc.w	$2d94	;3280a
-	dc.w	$0003	;3280c
-	dc.w	$2db6	;3280e
-	dc.w	$0003	;32810
-	dc.w	$2ddc	;32812
-	dc.w	$0003	;32814
-	dc.w	$2dfe	;32816
-	dc.w	$0003	;32818
-	dc.w	$2e24	;3281a
-	dc.w	$0003	;3281c
-	dc.w	$2e4a	;3281e
-	dc.w	$0003	;32820
-	dc.w	$2e70	;32822
-	dc.w	$0003	;32824
-	dc.w	$2e96	;32826
-	dc.w	$0003	;32828
-	dc.w	$2ebc	;3282a
-	dc.w	$0003	;3282c
-	dc.w	$2ee2	;3282e
-	dc.w	$0003	;32830
-	dc.w	$2f08	;32832
-	dc.w	$0003	;32834
-	dc.w	$2f2e	;32836
-	dc.w	$0003	;32838
-	dc.w	$2f54	;3283a
-	dc.w	$0003	;3283c
-	dc.w	$2f7a	;3283e
-	dc.w	$0003	;32840
-	dc.w	$2fa0	;32842
-	dc.w	$0003	;32844
-	dc.w	$2fc6	;32846
-	dc.w	$0003	;32848
-	dc.w	$2fec	;3284a
-	dc.w	$0003	;3284c
-	dc.w	$3016	;3284e
-	dc.w	$0003	;32850
-	dc.w	$303c	;32852
-	dc.w	$0003	;32854
-	dc.w	$3062	;32856
-	dc.w	$0003	;32858
-	dc.w	$3088	;3285a
-	dc.w	$0003	;3285c
-	dc.w	$30ae	;3285e
-	dc.w	$0003	;32860
-	dc.w	$30d4	;32862
-	dc.w	$0003	;32864
-	dc.w	$30fa	;32866
-	dc.w	$0003	;32868
-	dc.w	$3128	;3286a
-	dc.w	$0003	;3286c
-	dc.w	$314e	;3286e
-	dc.w	$0003	;32870
-	dc.w	$3170	;32872
-	dc.w	$0003	;32874
-	dc.w	$3196	;32876
-	dc.w	$0003	;32878
-	dc.w	$31bc	;3287a
-	dc.w	$0003	;3287c
-	dc.w	$31e2	;3287e
-	dc.w	$0003	;32880
-	dc.w	$3208	;32882
-	dc.w	$0003	;32884
-	dc.w	$3232	;32886
-	dc.w	$0003	;32888
-	dc.w	$3258	;3288a
-	dc.w	$0003	;3288c
-	dc.w	$327e	;3288e
-	dc.w	$0003	;32890
-	dc.w	$32a4	;32892
-	dc.w	$0003	;32894
-	dc.w	$32ca	;32896
-	dc.w	$0003	;32898
-	dc.w	$32f0	;3289a
-	dc.w	$0003	;3289c
-	dc.w	$3316	;3289e
-	dc.w	$0003	;328a0
-	dc.w	$333c	;328a2
-	dc.w	$0003	;328a4
-	dc.w	$3362	;328a6
-	dc.w	$0003	;328a8
-	dc.w	$3388	;328aa
-	dc.w	$0003	;328ac
-	dc.w	$33ae	;328ae
-	dc.w	$0003	;328b0
-	dc.w	$33d4	;328b2
-	dc.w	$0003	;328b4
-	dc.w	$33fa	;328b6
-	dc.w	$0003	;328b8
-	dc.w	$3420	;328ba
-	dc.w	$0003	;328bc
-	dc.w	$3446	;328be
-	dc.w	$0003	;328c0
-	dc.w	$346c	;328c2
-	dc.w	$0003	;328c4
-	dc.w	$3492	;328c6
-	dc.w	$0003	;328c8
-	dc.w	$34b8	;328ca
-	dc.w	$0003	;328cc
-	dc.w	$34de	;328ce
-	dc.w	$0003	;328d0
-	dc.w	$3504	;328d2
-	dc.w	$0003	;328d4
-	dc.w	$3526	;328d6
-	dc.w	$0003	;328d8
-	dc.w	$354c	;328da
-	dc.w	$0003	;328dc
-	dc.w	$3572	;328de
-	dc.w	$0003	;328e0
-	dc.w	$3594	;328e2
-	dc.w	$0003	;328e4
-	dc.w	$35ba	;328e6
-	dc.w	$0003	;328e8
-	dc.w	$35e0	;328ea
-	dc.w	$0003	;328ec
-	dc.w	$3606	;328ee
-	dc.w	$0003	;328f0
-	dc.w	$362c	;328f2
-	dc.w	$0003	;328f4
-	dc.w	$3652	;328f6
-	dc.w	$0003	;328f8
-	dc.w	$3678	;328fa
-	dc.w	$0003	;328fc
-	dc.w	$369e	;328fe
-	dc.w	$0003	;32900
-	dc.w	$36c4	;32902
-	dc.w	$0003	;32904
-	dc.w	$36f2	;32906
-	dc.w	$0003	;32908
-	dc.w	$3718	;3290a
-	dc.w	$0003	;3290c
-	dc.w	$373e	;3290e
-	dc.w	$0003	;32910
-	dc.w	$3764	;32912
-	dc.w	$0003	;32914
-	dc.w	$378a	;32916
-	dc.w	$0003	;32918
-	dc.w	$37b0	;3291a
-	dc.w	$0003	;3291c
-	dc.w	$37d6	;3291e
-	dc.w	$0003	;32920
-	dc.w	$37fc	;32922
-	dc.w	$0003	;32924
-	dc.w	$3822	;32926
-	dc.w	$0003	;32928
-	dc.w	$384c	;3292a
-	dc.w	$0003	;3292c
-	dc.w	$3872	;3292e
-	dc.w	$0003	;32930
-	dc.w	$3898	;32932
-	dc.w	$0003	;32934
-	dc.w	$38be	;32936
-	dc.w	$0003	;32938
-	dc.w	$38e4	;3293a
-	dc.w	$0003	;3293c
-	dc.w	$390a	;3293e
-	dc.w	$0003	;32940
-	dc.w	$3930	;32942
-	dc.w	$0003	;32944
-	dc.w	$3956	;32946
-	dc.w	$0003	;32948
-	dc.w	$397c	;3294a
-	dc.w	$0003	;3294c
-	dc.w	$39a2	;3294e
-	dc.w	$0003	;32950
-	dc.w	$39c8	;32952
-	dc.w	$0003	;32954
-	dc.w	$39f2	;32956
-	dc.w	$0003	;32958
-	dc.w	$3a18	;3295a
-	dc.w	$0003	;3295c
-	dc.w	$3a3e	;3295e
-	dc.w	$0003	;32960
-	dc.w	$3a64	;32962
-	dc.w	$0003	;32964
-	dc.w	$3a86	;32966
-	dc.w	$0003	;32968
-	dc.w	$3aa8	;3296a
-	dc.w	$0003	;3296c
-	dc.w	$3ace	;3296e
-	dc.w	$0003	;32970
-	dc.w	$3af4	;32972
-	dc.w	$0003	;32974
-	dc.w	$3b1a	;32976
-	dc.w	$0003	;32978
-	dc.w	$3b40	;3297a
-	dc.w	$0003	;3297c
-	dc.w	$3b62	;3297e
-	dc.w	$0003	;32980
-	dc.w	$3b8c	;32982
-	dc.w	$0003	;32984
-	dc.w	$3bb2	;32986
-	dc.w	$0003	;32988
-	dc.w	$3bd8	;3298a
-	dc.w	$0003	;3298c
-	dc.w	$3bfe	;3298e
-	dc.w	$0003	;32990
-	dc.w	$3c24	;32992
-	dc.w	$0003	;32994
-	dc.w	$3c46	;32996
-	dc.w	$0003	;32998
-	dc.w	$3c6c	;3299a
-	dc.w	$0003	;3299c
-	dc.w	$3c92	;3299e
-	dc.w	$0003	;329a0
-	dc.w	$3cb8	;329a2
-	dc.w	$0003	;329a4
-	dc.w	$3ce2	;329a6
-	dc.w	$0003	;329a8
-	dc.w	$3d0c	;329aa
-	dc.w	$0003	;329ac
-	dc.w	$3d36	;329ae
-	dc.w	$0003	;329b0
-	dc.w	$3d58	;329b2
-	dc.w	$0003	;329b4
-	dc.w	$3d7e	;329b6
-	dc.w	$0003	;329b8
-	dc.w	$3da4	;329ba
-	dc.w	$0003	;329bc
-	dc.w	$3dce	;329be
-	dc.w	$0003	;329c0
-	dc.w	$3df0	;329c2
-	dc.w	$0003	;329c4
-	dc.w	$3e1e	;329c6
-	dc.w	$0003	;329c8
-	dc.w	$3e44	;329ca
-	dc.w	$0003	;329cc
-	dc.w	$3e6a	;329ce
-	dc.w	$0003	;329d0
-	dc.w	$3e90	;329d2
-	dc.w	$0003	;329d4
-	dc.w	$3eb6	;329d6
-	dc.w	$0003	;329d8
-	dc.w	$3edc	;329da
-	dc.w	$0003	;329dc
-	dc.w	$3f02	;329de
-	dc.w	$0003	;329e0
-	dc.w	$3f28	;329e2
-	dc.w	$0003	;329e4
-	dc.w	$3f56	;329e6
-	dc.w	$0003	;329e8
-	dc.w	$3f7c	;329ea
-	dc.w	$0003	;329ec
-	dc.w	$3fa2	;329ee
-	dc.w	$0003	;329f0
-	dc.w	$3fc8	;329f2
-	dc.w	$0003	;329f4
-	dc.w	$3fee	;329f6
-	dc.w	$0003	;329f8
-	dc.w	$4014	;329fa
-	dc.w	$0003	;329fc
-	dc.w	$403a	;329fe
-	dc.w	$0003	;32a00
-	dc.w	$4060	;32a02
-	dc.w	$0003	;32a04
-	dc.w	$4086	;32a06
-	dc.w	$0003	;32a08
-	dc.w	$40ac	;32a0a
-	dc.w	$0003	;32a0c
-	dc.w	$40d2	;32a0e
-	dc.w	$0003	;32a10
-	dc.w	$40f8	;32a12
-	dc.w	$0003	;32a14
-	dc.w	$411e	;32a16
-	dc.w	$0003	;32a18
-	dc.w	$4144	;32a1a
-	dc.w	$0003	;32a1c
-	dc.w	$416a	;32a1e
-	dc.w	$0003	;32a20
-	dc.w	$4190	;32a22
-	dc.w	$0003	;32a24
-	dc.w	$41b6	;32a26
-	dc.w	$0003	;32a28
-	dc.w	$41dc	;32a2a
-	dc.w	$0003	;32a2c
-	dc.w	$41fe	;32a2e
-	dc.w	$0003	;32a30
-	dc.w	$4224	;32a32
-	dc.w	$0003	;32a34
-	dc.w	$424a	;32a36
-	dc.w	$0003	;32a38
-	dc.w	$4278	;32a3a
-	dc.w	$0003	;32a3c
-	dc.w	$42a2	;32a3e
-	dc.w	$0003	;32a40
-	dc.w	$42d0	;32a42
-	dc.w	$0003	;32a44
-	dc.w	$42f2	;32a46
-	dc.w	$0003	;32a48
-	dc.w	$4314	;32a4a
+	dc.l	lb_32a4c	;327b0
+	dc.l	lb_32a72	;327b4
+	dc.l	lb_32a98	;327b8
+	dc.l	lb_32abe	;327bc
+	dc.l	lb_32ae4	;327c0
+	dc.l	lb_32b0a	;327c4
+	dc.l	lb_32b30	;327c8
+	dc.l	lb_32b52	;327cc
+	dc.l	lb_32b78	;327d0
+	dc.l	lb_32b9e	;327d4
+	dc.l	lb_32bc4	;327d8
+	dc.l	lb_32bee	;327dc
+	dc.l	lb_32c14	;327e0
+	dc.l	lb_32c3a	;327e4
+	dc.l	lb_32c60	;327e8
+	dc.l	lb_32c86	;327ec
+	dc.l	lb_32cac	;327f0
+	dc.l	lb_32cd2	;327f4
+	dc.l	lb_32cf8	;327f8
+	dc.l	lb_32d1e	;327fc
+	dc.l	lb_32d48	;32800
+	dc.l	lb_32d6e	;32804
+	dc.l	lb_32d94	;32808
+	dc.l	lb_32db6	;3280c
+	dc.l	lb_32ddc	;32810
+	dc.l	lb_32dfe	;32814
+	dc.l	lb_32e24	;32818
+	dc.l	lb_32e4a	;3281c
+	dc.l	lb_32e70	;32820
+	dc.l	lb_32e96	;32824
+	dc.l	lb_32ebc	;32828
+	dc.l	lb_32ee2	;3282c
+	dc.l	lb_32f08	;32830
+	dc.l	lb_32f2e	;32834
+	dc.l	lb_32f54	;32838
+	dc.l	lb_32f7a	;3283c
+	dc.l	lb_32fa0	;32840
+	dc.l	lb_32fc6	;32844
+	dc.l	lb_32fec	;32848
+	dc.l	lb_33016	;3284c
+	dc.l	lb_3303c	;32850
+	dc.l	lb_33062	;32854
+	dc.l	lb_33088	;32858
+	dc.l	lb_330ae	;3285c
+	dc.l	lb_330d4	;32860
+	dc.l	lb_330fa	;32864
+	dc.l	lb_33128	;32868
+	dc.l	lb_3314e	;3286c
+	dc.l	lb_33170	;32870
+	dc.l	lb_33196	;32874
+	dc.l	lb_331bc	;32878
+	dc.l	lb_331e2	;3287c
+	dc.l	lb_33208	;32880
+	dc.l	lb_33232	;32884
+	dc.l	lb_33258	;32888
+	dc.l	lb_3327e	;3288c
+	dc.l	lb_332a4	;32890
+	dc.l	lb_332ca	;32894
+	dc.l	lb_332f0	;32898
+	dc.l	lb_33316	;3289c
+	dc.l	lb_3333c	;328a0
+	dc.l	lb_33362	;328a4
+	dc.l	lb_33388	;328a8
+	dc.l	lb_333ae	;328ac
+	dc.l	lb_333d4	;328b0
+	dc.l	lb_333fa	;328b4
+	dc.l	lb_33420	;328b8
+	dc.l	lb_33446	;328bc
+	dc.l	lb_3346c	;328c0
+	dc.l	lb_33492	;328c4
+	dc.l	lb_334b8	;328c8
+	dc.l	lb_334de	;328cc
+	dc.l	lb_33504	;328d0
+	dc.l	lb_33526	;328d4
+	dc.l	lb_3354c	;328d8
+	dc.l	lb_33572	;328dc
+	dc.l	lb_33594	;328e0
+	dc.l	lb_335ba	;328e4
+	dc.l	lb_335e0	;328e8
+	dc.l	lb_33606	;328ec
+	dc.l	lb_3362c	;328f0
+	dc.l	lb_33652	;328f4
+	dc.l	lb_33678	;328f8
+	dc.l	lb_3369e	;328fc
+	dc.l	lb_336c4	;32900
+	dc.l	lb_336f2	;32904
+	dc.l	lb_33718	;32908
+	dc.l	lb_3373e	;3290c
+	dc.l	lb_33764	;32910
+	dc.l	lb_3378a	;32914
+	dc.l	lb_337b0	;32918
+	dc.l	lb_337d6	;3291c
+	dc.l	lb_337fc	;32920
+	dc.l	lb_33822	;32924
+	dc.l	lb_3384c	;32928
+	dc.l	lb_33872	;3292c
+	dc.l	lb_33898	;32930
+	dc.l	lb_338be	;32934
+	dc.l	lb_338e4	;32938
+	dc.l	lb_3390a	;3293c
+	dc.l	lb_33930	;32940
+	dc.l	lb_33956	;32944
+	dc.l	lb_3397c	;32948
+	dc.l	lb_339a2	;3294c
+	dc.l	lb_339c8	;32950
+	dc.l	lb_339f2	;32954
+	dc.l	lb_33a18	;32958
+	dc.l	lb_33a3e	;3295c
+	dc.l	lb_33a64	;32960
+	dc.l	lb_33a86	;32964
+	dc.l	lb_33aa8	;32968
+	dc.l	lb_33ace	;3296c
+	dc.l	lb_33af4	;32970
+	dc.l	lb_33b1a	;32974
+	dc.l	lb_33b40	;32978
+	dc.l	lb_33b62	;3297c
+	dc.l	lb_33b8c	;32980
+	dc.l	lb_33bb2	;32984
+	dc.l	lb_33bd8	;32988
+	dc.l	lb_33bfe	;3298c
+	dc.l	lb_33c24	;32990
+	dc.l	lb_33c46	;32994
+	dc.l	lb_33c6c	;32998
+	dc.l	lb_33c92	;3299c
+	dc.l	lb_33cb8	;329a0
+	dc.l	lb_33ce2	;329a4
+	dc.l	lb_33d0c	;329a8
+	dc.l	lb_33d36	;329ac
+	dc.l	lb_33d58	;329b0
+	dc.l	lb_33d7e	;329b4
+	dc.l	lb_33da4	;329b8
+	dc.l	lb_33dce	;329bc
+	dc.l	lb_33df0	;329c0
+	dc.l	lb_33e1e	;329c4
+	dc.l	lb_33e44	;329c8
+	dc.l	lb_33e6a	;329cc
+	dc.l	lb_33e90	;329d0
+	dc.l	lb_33eb6	;329d4
+	dc.l	lb_33edc	;329d8
+	dc.l	lb_33f02	;329dc
+	dc.l	lb_33f28	;329e0
+	dc.l	lb_33f56	;329e4
+	dc.l	lb_33f7c	;329e8
+	dc.l	lb_33fa2	;329ec
+	dc.l	lb_33fc8	;329f0
+	dc.l	lb_33fee	;329f4
+	dc.l	lb_34014	;329f8
+	dc.l	lb_3403a	;329fc
+	dc.l	lb_34060	;32a00
+	dc.l	lb_34086	;32a04
+	dc.l	lb_340ac	;32a08
+	dc.l	lb_340d2	;32a0c
+	dc.l	lb_340f8	;32a10
+	dc.l	lb_3411e	;32a14
+	dc.l	lb_34144	;32a18
+	dc.l	lb_3416a	;32a1c
+	dc.l	lb_34190	;32a20
+	dc.l	lb_341b6	;32a24
+	dc.l	lb_341dc	;32a28
+	dc.l	lb_341fe	;32a2c
+	dc.l	lb_34224	;32a30
+	dc.l	lb_3424a	;32a34
+	dc.l	lb_34278	;32a38
+	dc.l	lb_342a2	;32a3c
+	dc.l	lb_342d0	;32a40
+	dc.l	lb_342f2	;32a44
+	dc.l	lb_34314	;32a48
+lb_32a4c:
 	dc.w	$0308	;32a4c
 	dc.w	$0000	;32a4e
 	dc.w	$0000	;32a50
@@ -97021,6 +96876,7 @@ lb_302fe:
 	dc.w	$0490	;32a6c
 	dc.w	$0040	;32a6e
 	dc.w	$0490	;32a70
+lb_32a72:
 	dc.w	$0308	;32a72
 	dc.w	$0000	;32a74
 	dc.w	$0000	;32a76
@@ -97040,6 +96896,7 @@ lb_302fe:
 	dc.w	$0490	;32a92
 	dc.w	$0080	;32a94
 	dc.w	$0490	;32a96
+lb_32a98:
 	dc.w	$0100	;32a98
 	dc.w	$0000	;32a9a
 	dc.w	$0000	;32a9c
@@ -97059,6 +96916,7 @@ lb_302fe:
 	dc.w	$0430	;32ab8
 	dc.w	$0150	;32aba
 	dc.w	$0470	;32abc
+lb_32abe:
 	dc.w	$0901	;32abe
 	dc.w	$0000	;32ac0
 	dc.w	$0000	;32ac2
@@ -97078,6 +96936,7 @@ lb_302fe:
 	dc.w	$0458	;32ade
 	dc.w	$0098	;32ae0
 	dc.w	$0438	;32ae2
+lb_32ae4:
 	dc.w	$0100	;32ae4
 	dc.w	$e6ff	;32ae6
 	dc.w	$e6ff	;32ae8
@@ -97097,6 +96956,7 @@ lb_302fe:
 	dc.w	$0418	;32b04
 	dc.w	$0118	;32b06
 	dc.w	$0438	;32b08
+lb_32b0a:
 	dc.w	$0100	;32b0a
 	dc.w	$0000	;32b0c
 	dc.w	$0000	;32b0e
@@ -97116,6 +96976,7 @@ lb_302fe:
 	dc.w	$0418	;32b2a
 	dc.w	$00d8	;32b2c
 	dc.w	$03f8	;32b2e
+lb_32b30:
 	dc.w	$0101	;32b30
 	dc.w	$0000	;32b32
 	dc.w	$0000	;32b34
@@ -97133,6 +96994,7 @@ lb_302fe:
 	dc.w	$03a0	;32b4c
 	dc.w	$0150	;32b4e
 	dc.w	$0430	;32b50
+lb_32b52:
 	dc.w	$030c	;32b52
 	dc.w	$0000	;32b54
 	dc.w	$0000	;32b56
@@ -97152,6 +97014,7 @@ lb_302fe:
 	dc.w	$0490	;32b72
 	dc.w	$0000	;32b74
 	dc.w	$0490	;32b76
+lb_32b78:
 	dc.w	$010c	;32b78
 	dc.w	$edb5	;32b7a
 	dc.w	$124b	;32b7c
@@ -97171,6 +97034,7 @@ lb_302fe:
 	dc.w	$03e8	;32b98
 	dc.w	$00f8	;32b9a
 	dc.w	$03d8	;32b9c
+lb_32b9e:
 	dc.w	$0100	;32b9e
 	dc.w	$124b	;32ba0
 	dc.w	$124b	;32ba2
@@ -97190,6 +97054,7 @@ lb_302fe:
 	dc.w	$03f8	;32bbe
 	dc.w	$0098	;32bc0
 	dc.w	$03b8	;32bc2
+lb_32bc4:
 	dc.w	$0100	;32bc4
 	dc.w	$0000	;32bc6
 	dc.w	$0000	;32bc8
@@ -97211,6 +97076,7 @@ lb_302fe:
 	dc.w	$0388	;32be8
 	dc.w	$00c0	;32bea
 	dc.w	$0370	;32bec
+lb_32bee:
 	dc.w	$0108	;32bee
 	dc.w	$0000	;32bf0
 	dc.w	$0000	;32bf2
@@ -97230,6 +97096,7 @@ lb_302fe:
 	dc.w	$03a0	;32c0e
 	dc.w	$0138	;32c10
 	dc.w	$03b8	;32c12
+lb_32c14:
 	dc.w	$0100	;32c14
 	dc.w	$0000	;32c16
 	dc.w	$0000	;32c18
@@ -97249,6 +97116,7 @@ lb_302fe:
 	dc.w	$0398	;32c34
 	dc.w	$0098	;32c36
 	dc.w	$03b8	;32c38
+lb_32c3a:
 	dc.w	$0100	;32c3a
 	dc.w	$eb99	;32c3c
 	dc.w	$1467	;32c3e
@@ -97268,6 +97136,7 @@ lb_302fe:
 	dc.w	$0380	;32c5a
 	dc.w	$0118	;32c5c
 	dc.w	$03b8	;32c5e
+lb_32c60:
 	dc.w	$0100	;32c60
 	dc.w	$0000	;32c62
 	dc.w	$0000	;32c64
@@ -97287,6 +97156,7 @@ lb_302fe:
 	dc.w	$0370	;32c80
 	dc.w	$00a8	;32c82
 	dc.w	$0388	;32c84
+lb_32c86:
 	dc.w	$0101	;32c86
 	dc.w	$eb99	;32c88
 	dc.w	$1467	;32c8a
@@ -97306,6 +97176,7 @@ lb_302fe:
 	dc.w	$0388	;32ca6
 	dc.w	$00d0	;32ca8
 	dc.w	$0370	;32caa
+lb_32cac:
 	dc.w	$0201	;32cac
 	dc.w	$134b	;32cae
 	dc.w	$134b	;32cb0
@@ -97325,6 +97196,7 @@ lb_302fe:
 	dc.w	$0398	;32ccc
 	dc.w	$0000	;32cce
 	dc.w	$0320	;32cd0
+lb_32cd2:
 	dc.w	$0108	;32cd2
 	dc.w	$0000	;32cd4
 	dc.w	$0000	;32cd6
@@ -97344,6 +97216,7 @@ lb_302fe:
 	dc.w	$0348	;32cf2
 	dc.w	$00d8	;32cf4
 	dc.w	$0348	;32cf6
+lb_32cf8:
 	dc.w	$010c	;32cf8
 	dc.w	$134b	;32cfa
 	dc.w	$134b	;32cfc
@@ -97363,6 +97236,7 @@ lb_302fe:
 	dc.w	$0388	;32d18
 	dc.w	$0080	;32d1a
 	dc.w	$0390	;32d1c
+lb_32d1e:
 	dc.w	$010c	;32d1e
 	dc.w	$0000	;32d20
 	dc.w	$0000	;32d22
@@ -97384,6 +97258,7 @@ lb_302fe:
 	dc.w	$0328	;32d42
 	dc.w	$0108	;32d44
 	dc.w	$0338	;32d46
+lb_32d48:
 	dc.w	$0108	;32d48
 	dc.w	$134b	;32d4a
 	dc.w	$134b	;32d4c
@@ -97403,6 +97278,7 @@ lb_302fe:
 	dc.w	$0378	;32d68
 	dc.w	$0088	;32d6a
 	dc.w	$0388	;32d6c
+lb_32d6e:
 	dc.w	$0201	;32d6e
 	dc.w	$0000	;32d70
 	dc.w	$0000	;32d72
@@ -97422,6 +97298,7 @@ lb_302fe:
 	dc.w	$0348	;32d8e
 	dc.w	$0098	;32d90
 	dc.w	$0378	;32d92
+lb_32d94:
 	dc.w	$0108	;32d94
 	dc.w	$0000	;32d96
 	dc.w	$0000	;32d98
@@ -97439,6 +97316,7 @@ lb_302fe:
 	dc.w	$02f0	;32db0
 	dc.w	$0150	;32db2
 	dc.w	$0380	;32db4
+lb_32db6:
 	dc.w	$010c	;32db6
 	dc.w	$0000	;32db8
 	dc.w	$0000	;32dba
@@ -97458,6 +97336,7 @@ lb_302fe:
 	dc.w	$0348	;32dd6
 	dc.w	$0088	;32dd8
 	dc.w	$0308	;32dda
+lb_32ddc:
 	dc.w	$0209	;32ddc
 	dc.w	$0000	;32dde
 	dc.w	$0000	;32de0
@@ -97475,6 +97354,7 @@ lb_302fe:
 	dc.w	$0318	;32df8
 	dc.w	$0000	;32dfa
 	dc.w	$0320	;32dfc
+lb_32dfe:
 	dc.w	$0100	;32dfe
 	dc.w	$0000	;32e00
 	dc.w	$0000	;32e02
@@ -97494,6 +97374,7 @@ lb_302fe:
 	dc.w	$0338	;32e1e
 	dc.w	$00d8	;32e20
 	dc.w	$0308	;32e22
+lb_32e24:
 	dc.w	$010c	;32e24
 	dc.w	$0000	;32e26
 	dc.w	$0000	;32e28
@@ -97513,6 +97394,7 @@ lb_302fe:
 	dc.w	$0308	;32e44
 	dc.w	$0060	;32e46
 	dc.w	$0330	;32e48
+lb_32e4a:
 	dc.w	$0201	;32e4a
 	dc.w	$0000	;32e4c
 	dc.w	$0000	;32e4e
@@ -97532,6 +97414,7 @@ lb_302fe:
 	dc.w	$0300	;32e6a
 	dc.w	$0020	;32e6c
 	dc.w	$02f0	;32e6e
+lb_32e70:
 	dc.w	$0108	;32e70
 	dc.w	$0000	;32e72
 	dc.w	$0000	;32e74
@@ -97551,6 +97434,7 @@ lb_302fe:
 	dc.w	$0328	;32e90
 	dc.w	$00d8	;32e92
 	dc.w	$0348	;32e94
+lb_32e96:
 	dc.w	$010c	;32e96
 	dc.w	$0000	;32e98
 	dc.w	$0000	;32e9a
@@ -97570,6 +97454,7 @@ lb_302fe:
 	dc.w	$0320	;32eb6
 	dc.w	$0058	;32eb8
 	dc.w	$0328	;32eba
+lb_32ebc:
 	dc.w	$0101	;32ebc
 	dc.w	$124b	;32ebe
 	dc.w	$124b	;32ec0
@@ -97589,6 +97474,7 @@ lb_302fe:
 	dc.w	$0320	;32edc
 	dc.w	$0120	;32ede
 	dc.w	$0300	;32ee0
+lb_32ee2:
 	dc.w	$0101	;32ee2
 	dc.w	$edb5	;32ee4
 	dc.w	$124b	;32ee6
@@ -97608,6 +97494,7 @@ lb_302fe:
 	dc.w	$0300	;32f02
 	dc.w	$0120	;32f04
 	dc.w	$0320	;32f06
+lb_32f08:
 	dc.w	$0108	;32f08
 	dc.w	$0000	;32f0a
 	dc.w	$0000	;32f0c
@@ -97627,6 +97514,7 @@ lb_302fe:
 	dc.w	$0300	;32f28
 	dc.w	$0050	;32f2a
 	dc.w	$0310	;32f2c
+lb_32f2e:
 	dc.w	$0108	;32f2e
 	dc.w	$0000	;32f30
 	dc.w	$0000	;32f32
@@ -97646,6 +97534,7 @@ lb_302fe:
 	dc.w	$02d8	;32f4e
 	dc.w	$0060	;32f50
 	dc.w	$0320	;32f52
+lb_32f54:
 	dc.w	$0b0c	;32f54
 	dc.w	$0000	;32f56
 	dc.w	$cbc0	;32f58
@@ -97665,6 +97554,7 @@ lb_302fe:
 	dc.w	$02f0	;32f74
 	dc.w	$0120	;32f76
 	dc.w	$0300	;32f78
+lb_32f7a:
 	dc.w	$0100	;32f7a
 	dc.w	$0000	;32f7c
 	dc.w	$0000	;32f7e
@@ -97684,6 +97574,7 @@ lb_302fe:
 	dc.w	$02f8	;32f9a
 	dc.w	$00b0	;32f9c
 	dc.w	$02e0	;32f9e
+lb_32fa0:
 	dc.w	$0201	;32fa0
 	dc.w	$0000	;32fa2
 	dc.w	$0000	;32fa4
@@ -97703,6 +97594,7 @@ lb_302fe:
 	dc.w	$02c8	;32fc0
 	dc.w	$0060	;32fc2
 	dc.w	$0300	;32fc4
+lb_32fc6:
 	dc.w	$0100	;32fc6
 	dc.w	$0000	;32fc8
 	dc.w	$0000	;32fca
@@ -97722,6 +97614,7 @@ lb_302fe:
 	dc.w	$02c0	;32fe6
 	dc.w	$00d8	;32fe8
 	dc.w	$0308	;32fea
+lb_32fec:
 	dc.w	$0108	;32fec
 	dc.w	$0000	;32fee
 	dc.w	$0000	;32ff0
@@ -97743,6 +97636,7 @@ lb_302fe:
 	dc.w	$02f8	;33010
 	dc.w	$0038	;33012
 	dc.w	$02f8	;33014
+lb_33016:
 	dc.w	$0100	;33016
 	dc.w	$124b	;33018
 	dc.w	$edb5	;3301a
@@ -97762,6 +97656,7 @@ lb_302fe:
 	dc.w	$02f0	;33036
 	dc.w	$0120	;33038
 	dc.w	$02e0	;3303a
+lb_3303c:
 	dc.w	$0100	;3303c
 	dc.w	$edb5	;3303e
 	dc.w	$edb5	;33040
@@ -97781,6 +97676,7 @@ lb_302fe:
 	dc.w	$02f0	;3305c
 	dc.w	$00f0	;3305e
 	dc.w	$02f0	;33060
+lb_33062:
 	dc.w	$010c	;33062
 	dc.w	$0000	;33064
 	dc.w	$0000	;33066
@@ -97800,6 +97696,7 @@ lb_302fe:
 	dc.w	$02c0	;33082
 	dc.w	$0058	;33084
 	dc.w	$02f8	;33086
+lb_33088:
 	dc.w	$0200	;33088
 	dc.w	$0000	;3308a
 	dc.w	$0000	;3308c
@@ -97819,6 +97716,7 @@ lb_302fe:
 	dc.w	$02e0	;330a8
 	dc.w	$00a0	;330aa
 	dc.w	$02d0	;330ac
+lb_330ae:
 	dc.w	$0200	;330ae
 	dc.w	$0000	;330b0
 	dc.w	$0000	;330b2
@@ -97838,6 +97736,7 @@ lb_302fe:
 	dc.w	$02f8	;330ce
 	dc.w	$0020	;330d0
 	dc.w	$02f0	;330d2
+lb_330d4:
 	dc.w	$0100	;330d4
 	dc.w	$16f9	;330d6
 	dc.w	$16f9	;330d8
@@ -97857,6 +97756,7 @@ lb_302fe:
 	dc.w	$02d0	;330f4
 	dc.w	$0088	;330f6
 	dc.w	$02b8	;330f8
+lb_330fa:
 	dc.w	$010c	;330fa
 	dc.w	$0000	;330fc
 	dc.w	$0000	;330fe
@@ -97880,6 +97780,7 @@ lb_302fe:
 	dc.w	$0318	;33122
 	dc.w	$0000	;33124
 	dc.w	$0310	;33126
+lb_33128:
 	dc.w	$0100	;33128
 	dc.w	$0000	;3312a
 	dc.w	$0000	;3312c
@@ -97899,6 +97800,7 @@ lb_302fe:
 	dc.w	$02e8	;33148
 	dc.w	$00a8	;3314a
 	dc.w	$02b8	;3314c
+lb_3314e:
 	dc.w	$0108	;3314e
 	dc.w	$0000	;33150
 	dc.w	$0000	;33152
@@ -97916,6 +97818,7 @@ lb_302fe:
 	dc.w	$0270	;3316a
 	dc.w	$0150	;3316c
 	dc.w	$02f0	;3316e
+lb_33170:
 	dc.w	$0200	;33170
 	dc.w	$0000	;33172
 	dc.w	$0000	;33174
@@ -97935,6 +97838,7 @@ lb_302fe:
 	dc.w	$02b8	;33190
 	dc.w	$0078	;33192
 	dc.w	$02a8	;33194
+lb_33196:
 	dc.w	$0201	;33196
 	dc.w	$0000	;33198
 	dc.w	$0000	;3319a
@@ -97954,6 +97858,7 @@ lb_302fe:
 	dc.w	$02d0	;331b6
 	dc.w	$0020	;331b8
 	dc.w	$02a0	;331ba
+lb_331bc:
 	dc.w	$010c	;331bc
 	dc.w	$0000	;331be
 	dc.w	$0000	;331c0
@@ -97973,6 +97878,7 @@ lb_302fe:
 	dc.w	$02c0	;331dc
 	dc.w	$0060	;331de
 	dc.w	$02c0	;331e0
+lb_331e2:
 	dc.w	$0100	;331e2
 	dc.w	$16f9	;331e4
 	dc.w	$16f9	;331e6
@@ -97992,6 +97898,7 @@ lb_302fe:
 	dc.w	$02a8	;33202
 	dc.w	$0060	;33204
 	dc.w	$0290	;33206
+lb_33208:
 	dc.w	$0108	;33208
 	dc.w	$0000	;3320a
 	dc.w	$0000	;3320c
@@ -98013,6 +97920,7 @@ lb_302fe:
 	dc.w	$0260	;3322c
 	dc.w	$0020	;3322e
 	dc.w	$0250	;33230
+lb_33232:
 	dc.w	$0100	;33232
 	dc.w	$ef75	;33234
 	dc.w	$108b	;33236
@@ -98032,6 +97940,7 @@ lb_302fe:
 	dc.w	$02b8	;33252
 	dc.w	$00e8	;33254
 	dc.w	$0298	;33256
+lb_33258:
 	dc.w	$0200	;33258
 	dc.w	$0000	;3325a
 	dc.w	$0000	;3325c
@@ -98051,6 +97960,7 @@ lb_302fe:
 	dc.w	$0290	;33278
 	dc.w	$0050	;3327a
 	dc.w	$0280	;3327c
+lb_3327e:
 	dc.w	$0101	;3327e
 	dc.w	$0000	;33280
 	dc.w	$0000	;33282
@@ -98070,6 +97980,7 @@ lb_302fe:
 	dc.w	$0298	;3329e
 	dc.w	$00b0	;332a0
 	dc.w	$0260	;332a2
+lb_332a4:
 	dc.w	$0100	;332a4
 	dc.w	$f0eb	;332a6
 	dc.w	$f0eb	;332a8
@@ -98089,6 +98000,7 @@ lb_302fe:
 	dc.w	$0240	;332c4
 	dc.w	$0050	;332c6
 	dc.w	$0220	;332c8
+lb_332ca:
 	dc.w	$0100	;332ca
 	dc.w	$1ad6	;332cc
 	dc.w	$1ad6	;332ce
@@ -98108,6 +98020,7 @@ lb_302fe:
 	dc.w	$0298	;332ea
 	dc.w	$0068	;332ec
 	dc.w	$0238	;332ee
+lb_332f0:
 	dc.w	$0100	;332f0
 	dc.w	$16f9	;332f2
 	dc.w	$16f9	;332f4
@@ -98127,6 +98040,7 @@ lb_302fe:
 	dc.w	$0270	;33310
 	dc.w	$0050	;33312
 	dc.w	$0280	;33314
+lb_33316:
 	dc.w	$0100	;33316
 	dc.w	$1ad6	;33318
 	dc.w	$e52a	;3331a
@@ -98146,6 +98060,7 @@ lb_302fe:
 	dc.w	$0250	;33336
 	dc.w	$0100	;33338
 	dc.w	$0280	;3333a
+lb_3333c:
 	dc.w	$0108	;3333c
 	dc.w	$0000	;3333e
 	dc.w	$0000	;33340
@@ -98165,6 +98080,7 @@ lb_302fe:
 	dc.w	$0210	;3335c
 	dc.w	$0150	;3335e
 	dc.w	$0270	;33360
+lb_33362:
 	dc.w	$0100	;33362
 	dc.w	$0000	;33364
 	dc.w	$0000	;33366
@@ -98184,6 +98100,7 @@ lb_302fe:
 	dc.w	$0220	;33382
 	dc.w	$0000	;33384
 	dc.w	$0270	;33386
+lb_33388:
 	dc.w	$0200	;33388
 	dc.w	$0000	;3338a
 	dc.w	$0000	;3338c
@@ -98203,6 +98120,7 @@ lb_302fe:
 	dc.w	$0228	;333a8
 	dc.w	$0068	;333aa
 	dc.w	$0238	;333ac
+lb_333ae:
 	dc.w	$0101	;333ae
 	dc.w	$eb43	;333b0
 	dc.w	$14bd	;333b2
@@ -98222,6 +98140,7 @@ lb_302fe:
 	dc.w	$0260	;333ce
 	dc.w	$00c8	;333d0
 	dc.w	$0248	;333d2
+lb_333d4:
 	dc.w	$0101	;333d4
 	dc.w	$1372	;333d6
 	dc.w	$1372	;333d8
@@ -98241,6 +98160,7 @@ lb_302fe:
 	dc.w	$0260	;333f4
 	dc.w	$0048	;333f6
 	dc.w	$01f8	;333f8
+lb_333fa:
 	dc.w	$0201	;333fa
 	dc.w	$0000	;333fc
 	dc.w	$0000	;333fe
@@ -98260,6 +98180,7 @@ lb_302fe:
 	dc.w	$0248	;3341a
 	dc.w	$00c0	;3341c
 	dc.w	$0240	;3341e
+lb_33420:
 	dc.w	$0100	;33420
 	dc.w	$0000	;33422
 	dc.w	$0000	;33424
@@ -98279,6 +98200,7 @@ lb_302fe:
 	dc.w	$0230	;33440
 	dc.w	$0000	;33442
 	dc.w	$0210	;33444
+lb_33446:
 	dc.w	$0201	;33446
 	dc.w	$0000	;33448
 	dc.w	$0000	;3344a
@@ -98298,6 +98220,7 @@ lb_302fe:
 	dc.w	$0240	;33466
 	dc.w	$0078	;33468
 	dc.w	$01f8	;3346a
+lb_3346c:
 	dc.w	$0100	;3346c
 	dc.w	$1533	;3346e
 	dc.w	$1533	;33470
@@ -98317,6 +98240,7 @@ lb_302fe:
 	dc.w	$0218	;3348c
 	dc.w	$0058	;3348e
 	dc.w	$0228	;33490
+lb_33492:
 	dc.w	$0100	;33492
 	dc.w	$1df8	;33494
 	dc.w	$e208	;33496
@@ -98336,6 +98260,7 @@ lb_302fe:
 	dc.w	$0200	;334b2
 	dc.w	$0018	;334b4
 	dc.w	$0218	;334b6
+lb_334b8:
 	dc.w	$030c	;334b8
 	dc.w	$0000	;334ba
 	dc.w	$c6a6	;334bc
@@ -98355,6 +98280,7 @@ lb_302fe:
 	dc.w	$01f0	;334d8
 	dc.w	$00c8	;334da
 	dc.w	$0238	;334dc
+lb_334de:
 	dc.w	$0108	;334de
 	dc.w	$0000	;334e0
 	dc.w	$0000	;334e2
@@ -98374,6 +98300,7 @@ lb_302fe:
 	dc.w	$01f0	;334fe
 	dc.w	$0030	;33500
 	dc.w	$0200	;33502
+lb_33504:
 	dc.w	$0100	;33504
 	dc.w	$0000	;33506
 	dc.w	$0000	;33508
@@ -98391,6 +98318,7 @@ lb_302fe:
 	dc.w	$01c0	;33520
 	dc.w	$0150	;33522
 	dc.w	$0210	;33524
+lb_33526:
 	dc.w	$0100	;33526
 	dc.w	$0000	;33528
 	dc.w	$0000	;3352a
@@ -98410,6 +98338,7 @@ lb_302fe:
 	dc.w	$01d0	;33546
 	dc.w	$0118	;33548
 	dc.w	$01f8	;3354a
+lb_3354c:
 	dc.w	$0100	;3354c
 	dc.w	$0000	;3354e
 	dc.w	$0000	;33550
@@ -98429,6 +98358,7 @@ lb_302fe:
 	dc.w	$01e8	;3356c
 	dc.w	$0078	;3356e
 	dc.w	$01f8	;33570
+lb_33572:
 	dc.w	$0100	;33572
 	dc.w	$0000	;33574
 	dc.w	$0000	;33576
@@ -98446,6 +98376,7 @@ lb_302fe:
 	dc.w	$0210	;3358e
 	dc.w	$0000	;33590
 	dc.w	$01b0	;33592
+lb_33594:
 	dc.w	$0100	;33594
 	dc.w	$0000	;33596
 	dc.w	$0000	;33598
@@ -98465,6 +98396,7 @@ lb_302fe:
 	dc.w	$01f8	;335b4
 	dc.w	$0020	;335b6
 	dc.w	$01d0	;335b8
+lb_335ba:
 	dc.w	$0108	;335ba
 	dc.w	$0000	;335bc
 	dc.w	$0000	;335be
@@ -98484,6 +98416,7 @@ lb_302fe:
 	dc.w	$01d0	;335da
 	dc.w	$0058	;335dc
 	dc.w	$01e8	;335de
+lb_335e0:
 	dc.w	$0101	;335e0
 	dc.w	$0000	;335e2
 	dc.w	$0000	;335e4
@@ -98503,6 +98436,7 @@ lb_302fe:
 	dc.w	$01c0	;33600
 	dc.w	$0048	;33602
 	dc.w	$01d8	;33604
+lb_33606:
 	dc.w	$0100	;33606
 	dc.w	$15e2	;33608
 	dc.w	$15e2	;3360a
@@ -98522,6 +98456,7 @@ lb_302fe:
 	dc.w	$01a8	;33626
 	dc.w	$00e0	;33628
 	dc.w	$0190	;3362a
+lb_3362c:
 	dc.w	$0100	;3362c
 	dc.w	$ea1e	;3362e
 	dc.w	$15e2	;33630
@@ -98541,6 +98476,7 @@ lb_302fe:
 	dc.w	$01a8	;3364c
 	dc.w	$0088	;3364e
 	dc.w	$01e8	;33650
+lb_33652:
 	dc.w	$0101	;33652
 	dc.w	$1ad6	;33654
 	dc.w	$e52a	;33656
@@ -98560,6 +98496,7 @@ lb_302fe:
 	dc.w	$01b8	;33672
 	dc.w	$0070	;33674
 	dc.w	$01d0	;33676
+lb_33678:
 	dc.w	$0101	;33678
 	dc.w	$1901	;3367a
 	dc.w	$1901	;3367c
@@ -98579,6 +98516,7 @@ lb_302fe:
 	dc.w	$01a8	;33698
 	dc.w	$0020	;3369a
 	dc.w	$01d0	;3369c
+lb_3369e:
 	dc.w	$0101	;3369e
 	dc.w	$1ad6	;336a0
 	dc.w	$e52a	;336a2
@@ -98598,6 +98536,7 @@ lb_302fe:
 	dc.w	$01a0	;336be
 	dc.w	$0088	;336c0
 	dc.w	$01b8	;336c2
+lb_336c4:
 	dc.w	$0100	;336c4
 	dc.w	$0000	;336c6
 	dc.w	$0000	;336c8
@@ -98621,6 +98560,7 @@ lb_302fe:
 	dc.w	$01d0	;336ec
 	dc.w	$00f8	;336ee
 	dc.w	$01a8	;336f0
+lb_336f2:
 	dc.w	$0108	;336f2
 	dc.w	$0000	;336f4
 	dc.w	$0000	;336f6
@@ -98640,6 +98580,7 @@ lb_302fe:
 	dc.w	$0190	;33712
 	dc.w	$00c8	;33714
 	dc.w	$01a8	;33716
+lb_33718:
 	dc.w	$030c	;33718
 	dc.w	$daee	;3371a
 	dc.w	$daee	;3371c
@@ -98659,6 +98600,7 @@ lb_302fe:
 	dc.w	$0190	;33738
 	dc.w	$0048	;3373a
 	dc.w	$01a8	;3373c
+lb_3373e:
 	dc.w	$0101	;3373e
 	dc.w	$0000	;33740
 	dc.w	$0000	;33742
@@ -98678,6 +98620,7 @@ lb_302fe:
 	dc.w	$0178	;3375e
 	dc.w	$00a0	;33760
 	dc.w	$01a0	;33762
+lb_33764:
 	dc.w	$0100	;33764
 	dc.w	$0000	;33766
 	dc.w	$0000	;33768
@@ -98697,6 +98640,7 @@ lb_302fe:
 	dc.w	$01b0	;33784
 	dc.w	$0000	;33786
 	dc.w	$0160	;33788
+lb_3378a:
 	dc.w	$0100	;3378a
 	dc.w	$e40b	;3378c
 	dc.w	$e40b	;3378e
@@ -98716,6 +98660,7 @@ lb_302fe:
 	dc.w	$01a8	;337aa
 	dc.w	$00b0	;337ac
 	dc.w	$0160	;337ae
+lb_337b0:
 	dc.w	$030c	;337b0
 	dc.w	$daee	;337b2
 	dc.w	$daee	;337b4
@@ -98735,6 +98680,7 @@ lb_302fe:
 	dc.w	$0170	;337d0
 	dc.w	$0070	;337d2
 	dc.w	$01a0	;337d4
+lb_337d6:
 	dc.w	$0100	;337d6
 	dc.w	$124b	;337d8
 	dc.w	$124b	;337da
@@ -98754,6 +98700,7 @@ lb_302fe:
 	dc.w	$0180	;337f6
 	dc.w	$0100	;337f8
 	dc.w	$0160	;337fa
+lb_337fc:
 	dc.w	$0200	;337fc
 	dc.w	$0000	;337fe
 	dc.w	$0000	;33800
@@ -98773,6 +98720,7 @@ lb_302fe:
 	dc.w	$0160	;3381c
 	dc.w	$00a0	;3381e
 	dc.w	$0170	;33820
+lb_33822:
 	dc.w	$0100	;33822
 	dc.w	$0000	;33824
 	dc.w	$0000	;33826
@@ -98794,6 +98742,7 @@ lb_302fe:
 	dc.w	$0160	;33846
 	dc.w	$00e0	;33848
 	dc.w	$0140	;3384a
+lb_3384c:
 	dc.w	$0101	;3384c
 	dc.w	$124b	;3384e
 	dc.w	$124b	;33850
@@ -98813,6 +98762,7 @@ lb_302fe:
 	dc.w	$0160	;3386c
 	dc.w	$00a0	;3386e
 	dc.w	$0150	;33870
+lb_33872:
 	dc.w	$0100	;33872
 	dc.w	$dbdf	;33874
 	dc.w	$2421	;33876
@@ -98832,6 +98782,7 @@ lb_302fe:
 	dc.w	$0150	;33892
 	dc.w	$0150	;33894
 	dc.w	$0170	;33896
+lb_33898:
 	dc.w	$0100	;33898
 	dc.w	$0000	;3389a
 	dc.w	$0000	;3389c
@@ -98851,6 +98802,7 @@ lb_302fe:
 	dc.w	$0140	;338b8
 	dc.w	$00d8	;338ba
 	dc.w	$0138	;338bc
+lb_338be:
 	dc.w	$030c	;338be
 	dc.w	$0000	;338c0
 	dc.w	$0000	;338c2
@@ -98870,6 +98822,7 @@ lb_302fe:
 	dc.w	$0128	;338de
 	dc.w	$0090	;338e0
 	dc.w	$0160	;338e2
+lb_338e4:
 	dc.w	$0100	;338e4
 	dc.w	$edb5	;338e6
 	dc.w	$124b	;338e8
@@ -98889,6 +98842,7 @@ lb_302fe:
 	dc.w	$0160	;33904
 	dc.w	$0028	;33906
 	dc.w	$0138	;33908
+lb_3390a:
 	dc.w	$0100	;3390a
 	dc.w	$0000	;3390c
 	dc.w	$0000	;3390e
@@ -98908,6 +98862,7 @@ lb_302fe:
 	dc.w	$0128	;3392a
 	dc.w	$0000	;3392c
 	dc.w	$0160	;3392e
+lb_33930:
 	dc.w	$0200	;33930
 	dc.w	$0000	;33932
 	dc.w	$0000	;33934
@@ -98927,6 +98882,7 @@ lb_302fe:
 	dc.w	$0128	;33950
 	dc.w	$00d8	;33952
 	dc.w	$0138	;33954
+lb_33956:
 	dc.w	$0100	;33956
 	dc.w	$0000	;33958
 	dc.w	$0000	;3395a
@@ -98946,6 +98902,7 @@ lb_302fe:
 	dc.w	$0130	;33976
 	dc.w	$00f0	;33978
 	dc.w	$0130	;3397a
+lb_3397c:
 	dc.w	$0108	;3397c
 	dc.w	$0000	;3397e
 	dc.w	$0000	;33980
@@ -98965,6 +98922,7 @@ lb_302fe:
 	dc.w	$0150	;3399c
 	dc.w	$00f8	;3399e
 	dc.w	$00f8	;339a0
+lb_339a2:
 	dc.w	$0100	;339a2
 	dc.w	$0000	;339a4
 	dc.w	$0000	;339a6
@@ -98984,6 +98942,7 @@ lb_302fe:
 	dc.w	$0128	;339c2
 	dc.w	$00b8	;339c4
 	dc.w	$0118	;339c6
+lb_339c8:
 	dc.w	$0100	;339c8
 	dc.w	$0000	;339ca
 	dc.w	$0000	;339cc
@@ -99005,6 +98964,7 @@ lb_302fe:
 	dc.w	$0108	;339ec
 	dc.w	$0080	;339ee
 	dc.w	$0130	;339f0
+lb_339f2:
 	dc.w	$0200	;339f2
 	dc.w	$0000	;339f4
 	dc.w	$0000	;339f6
@@ -99024,6 +98984,7 @@ lb_302fe:
 	dc.w	$0108	;33a12
 	dc.w	$00b8	;33a14
 	dc.w	$0118	;33a16
+lb_33a18:
 	dc.w	$0100	;33a18
 	dc.w	$1df8	;33a1a
 	dc.w	$e208	;33a1c
@@ -99043,6 +99004,7 @@ lb_302fe:
 	dc.w	$0108	;33a38
 	dc.w	$0038	;33a3a
 	dc.w	$0128	;33a3c
+lb_33a3e:
 	dc.w	$0100	;33a3e
 	dc.w	$eacd	;33a40
 	dc.w	$eacd	;33a42
@@ -99062,6 +99024,7 @@ lb_302fe:
 	dc.w	$0110	;33a5e
 	dc.w	$00e0	;33a60
 	dc.w	$0120	;33a62
+lb_33a64:
 	dc.w	$0108	;33a64
 	dc.w	$0000	;33a66
 	dc.w	$0000	;33a68
@@ -99079,6 +99042,7 @@ lb_302fe:
 	dc.w	$00e0	;33a80
 	dc.w	$0150	;33a82
 	dc.w	$0120	;33a84
+lb_33a86:
 	dc.w	$0100	;33a86
 	dc.w	$0000	;33a88
 	dc.w	$0000	;33a8a
@@ -99096,6 +99060,7 @@ lb_302fe:
 	dc.w	$0108	;33aa2
 	dc.w	$0048	;33aa4
 	dc.w	$00f8	;33aa6
+lb_33aa8:
 	dc.w	$0100	;33aa8
 	dc.w	$0000	;33aaa
 	dc.w	$0000	;33aac
@@ -99115,6 +99080,7 @@ lb_302fe:
 	dc.w	$00f8	;33ac8
 	dc.w	$00a8	;33aca
 	dc.w	$0108	;33acc
+lb_33ace:
 	dc.w	$0100	;33ace
 	dc.w	$0000	;33ad0
 	dc.w	$0000	;33ad2
@@ -99134,6 +99100,7 @@ lb_302fe:
 	dc.w	$0120	;33aee
 	dc.w	$0000	;33af0
 	dc.w	$00e0	;33af2
+lb_33af4:
 	dc.w	$0100	;33af4
 	dc.w	$0000	;33af6
 	dc.w	$0000	;33af8
@@ -99153,6 +99120,7 @@ lb_302fe:
 	dc.w	$0110	;33b14
 	dc.w	$00b0	;33b16
 	dc.w	$00d0	;33b18
+lb_33b1a:
 	dc.w	$0200	;33b1a
 	dc.w	$0000	;33b1c
 	dc.w	$0000	;33b1e
@@ -99172,6 +99140,7 @@ lb_302fe:
 	dc.w	$00e8	;33b3a
 	dc.w	$00b8	;33b3c
 	dc.w	$00f8	;33b3e
+lb_33b40:
 	dc.w	$0101	;33b40
 	dc.w	$0000	;33b42
 	dc.w	$0000	;33b44
@@ -99189,6 +99158,7 @@ lb_302fe:
 	dc.w	$0100	;33b5c
 	dc.w	$0110	;33b5e
 	dc.w	$00e0	;33b60
+lb_33b62:
 	dc.w	$0100	;33b62
 	dc.w	$0000	;33b64
 	dc.w	$0000	;33b66
@@ -99210,6 +99180,7 @@ lb_302fe:
 	dc.w	$00f8	;33b86
 	dc.w	$0048	;33b88
 	dc.w	$00f8	;33b8a
+lb_33b8c:
 	dc.w	$0100	;33b8c
 	dc.w	$ec37	;33b8e
 	dc.w	$ec37	;33b90
@@ -99229,6 +99200,7 @@ lb_302fe:
 	dc.w	$00b8	;33bac
 	dc.w	$00b8	;33bae
 	dc.w	$00d8	;33bb0
+lb_33bb2:
 	dc.w	$0100	;33bb2
 	dc.w	$dd7f	;33bb4
 	dc.w	$2281	;33bb6
@@ -99248,6 +99220,7 @@ lb_302fe:
 	dc.w	$00e8	;33bd2
 	dc.w	$0018	;33bd4
 	dc.w	$00c8	;33bd6
+lb_33bd8:
 	dc.w	$0100	;33bd8
 	dc.w	$0000	;33bda
 	dc.w	$0000	;33bdc
@@ -99267,6 +99240,7 @@ lb_302fe:
 	dc.w	$00e0	;33bf8
 	dc.w	$0130	;33bfa
 	dc.w	$0100	;33bfc
+lb_33bfe:
 	dc.w	$0201	;33bfe
 	dc.w	$0000	;33c00
 	dc.w	$0000	;33c02
@@ -99286,6 +99260,7 @@ lb_302fe:
 	dc.w	$00e0	;33c1e
 	dc.w	$00d8	;33c20
 	dc.w	$00a8	;33c22
+lb_33c24:
 	dc.w	$0100	;33c24
 	dc.w	$0000	;33c26
 	dc.w	$0000	;33c28
@@ -99303,6 +99278,7 @@ lb_302fe:
 	dc.w	$00b8	;33c40
 	dc.w	$0088	;33c42
 	dc.w	$00c8	;33c44
+lb_33c46:
 	dc.w	$0100	;33c46
 	dc.w	$1f0b	;33c48
 	dc.w	$1f0b	;33c4a
@@ -99322,6 +99298,7 @@ lb_302fe:
 	dc.w	$00f8	;33c66
 	dc.w	$0098	;33c68
 	dc.w	$0098	;33c6a
+lb_33c6c:
 	dc.w	$0101	;33c6c
 	dc.w	$0000	;33c6e
 	dc.w	$0000	;33c70
@@ -99341,6 +99318,7 @@ lb_302fe:
 	dc.w	$00c0	;33c8c
 	dc.w	$00b0	;33c8e
 	dc.w	$00d0	;33c90
+lb_33c92:
 	dc.w	$0100	;33c92
 	dc.w	$0000	;33c94
 	dc.w	$0000	;33c96
@@ -99360,6 +99338,7 @@ lb_302fe:
 	dc.w	$00d0	;33cb2
 	dc.w	$0030	;33cb4
 	dc.w	$00b0	;33cb6
+lb_33cb8:
 	dc.w	$0100	;33cb8
 	dc.w	$0000	;33cba
 	dc.w	$0000	;33cbc
@@ -99381,6 +99360,7 @@ lb_302fe:
 	dc.w	$00e0	;33cdc
 	dc.w	$0000	;33cde
 	dc.w	$0090	;33ce0
+lb_33ce2:
 	dc.w	$030c	;33ce2
 	dc.w	$0000	;33ce4
 	dc.w	$0000	;33ce6
@@ -99402,6 +99382,7 @@ lb_302fe:
 	dc.w	$00c0	;33d06
 	dc.w	$0118	;33d08
 	dc.w	$00d8	;33d0a
+lb_33d0c:
 	dc.w	$0104	;33d0c
 	dc.w	$0000	;33d0e
 	dc.w	$0000	;33d10
@@ -99423,6 +99404,7 @@ lb_302fe:
 	dc.w	$0090	;33d30
 	dc.w	$00a8	;33d32
 	dc.w	$00a8	;33d34
+lb_33d36:
 	dc.w	$0201	;33d36
 	dc.w	$0000	;33d38
 	dc.w	$0000	;33d3a
@@ -99440,6 +99422,7 @@ lb_302fe:
 	dc.w	$0098	;33d52
 	dc.w	$00d8	;33d54
 	dc.w	$00a8	;33d56
+lb_33d58:
 	dc.w	$0104	;33d58
 	dc.w	$0000	;33d5a
 	dc.w	$0000	;33d5c
@@ -99459,6 +99442,7 @@ lb_302fe:
 	dc.w	$0088	;33d78
 	dc.w	$00e8	;33d7a
 	dc.w	$0098	;33d7c
+lb_33d7e:
 	dc.w	$0100	;33d7e
 	dc.w	$0000	;33d80
 	dc.w	$0000	;33d82
@@ -99478,6 +99462,7 @@ lb_302fe:
 	dc.w	$0090	;33d9e
 	dc.w	$0070	;33da0
 	dc.w	$00b0	;33da2
+lb_33da4:
 	dc.w	$0100	;33da4
 	dc.w	$0000	;33da6
 	dc.w	$0000	;33da8
@@ -99499,6 +99484,7 @@ lb_302fe:
 	dc.w	$00b0	;33dc8
 	dc.w	$0100	;33dca
 	dc.w	$0060	;33dcc
+lb_33dce:
 	dc.w	$0201	;33dce
 	dc.w	$0000	;33dd0
 	dc.w	$0000	;33dd2
@@ -99516,6 +99502,7 @@ lb_302fe:
 	dc.w	$0078	;33dea
 	dc.w	$0088	;33dec
 	dc.w	$0088	;33dee
+lb_33df0:
 	dc.w	$0100	;33df0
 	dc.w	$0000	;33df2
 	dc.w	$0000	;33df4
@@ -99539,6 +99526,7 @@ lb_302fe:
 	dc.w	$0088	;33e18
 	dc.w	$00b0	;33e1a
 	dc.w	$0080	;33e1c
+lb_33e1e:
 	dc.w	$0100	;33e1e
 	dc.w	$0000	;33e20
 	dc.w	$0000	;33e22
@@ -99558,6 +99546,7 @@ lb_302fe:
 	dc.w	$0070	;33e3e
 	dc.w	$0098	;33e40
 	dc.w	$0098	;33e42
+lb_33e44:
 	dc.w	$0200	;33e44
 	dc.w	$0000	;33e46
 	dc.w	$0000	;33e48
@@ -99577,6 +99566,7 @@ lb_302fe:
 	dc.w	$0070	;33e64
 	dc.w	$0100	;33e66
 	dc.w	$0080	;33e68
+lb_33e6a:
 	dc.w	$0104	;33e6a
 	dc.w	$0000	;33e6c
 	dc.w	$0000	;33e6e
@@ -99596,6 +99586,7 @@ lb_302fe:
 	dc.w	$0068	;33e8a
 	dc.w	$0098	;33e8c
 	dc.w	$0078	;33e8e
+lb_33e90:
 	dc.w	$0200	;33e90
 	dc.w	$0000	;33e92
 	dc.w	$0000	;33e94
@@ -99615,6 +99606,7 @@ lb_302fe:
 	dc.w	$0070	;33eb0
 	dc.w	$0060	;33eb2
 	dc.w	$0080	;33eb4
+lb_33eb6:
 	dc.w	$0200	;33eb6
 	dc.w	$0000	;33eb8
 	dc.w	$0000	;33eba
@@ -99634,6 +99626,7 @@ lb_302fe:
 	dc.w	$0070	;33ed6
 	dc.w	$0000	;33ed8
 	dc.w	$0090	;33eda
+lb_33edc:
 	dc.w	$0201	;33edc
 	dc.w	$0000	;33ede
 	dc.w	$0000	;33ee0
@@ -99653,6 +99646,7 @@ lb_302fe:
 	dc.w	$0070	;33efc
 	dc.w	$00c0	;33efe
 	dc.w	$0070	;33f00
+lb_33f02:
 	dc.w	$0108	;33f02
 	dc.w	$0000	;33f04
 	dc.w	$2bc5	;33f06
@@ -99672,6 +99666,7 @@ lb_302fe:
 	dc.w	$0070	;33f22
 	dc.w	$0020	;33f24
 	dc.w	$0070	;33f26
+lb_33f28:
 	dc.w	$0100	;33f28
 	dc.w	$0000	;33f2a
 	dc.w	$0000	;33f2c
@@ -99695,6 +99690,7 @@ lb_302fe:
 	dc.w	$0060	;33f50
 	dc.w	$00a8	;33f52
 	dc.w	$0068	;33f54
+lb_33f56:
 	dc.w	$0201	;33f56
 	dc.w	$0000	;33f58
 	dc.w	$0000	;33f5a
@@ -99714,6 +99710,7 @@ lb_302fe:
 	dc.w	$0050	;33f76
 	dc.w	$00f0	;33f78
 	dc.w	$0070	;33f7a
+lb_33f7c:
 	dc.w	$010c	;33f7c
 	dc.w	$0000	;33f7e
 	dc.w	$0000	;33f80
@@ -99733,6 +99730,7 @@ lb_302fe:
 	dc.w	$0060	;33f9c
 	dc.w	$00c0	;33f9e
 	dc.w	$0060	;33fa0
+lb_33fa2:
 	dc.w	$0201	;33fa2
 	dc.w	$0000	;33fa4
 	dc.w	$0000	;33fa6
@@ -99752,6 +99750,7 @@ lb_302fe:
 	dc.w	$0070	;33fc2
 	dc.w	$00a0	;33fc4
 	dc.w	$0050	;33fc6
+lb_33fc8:
 	dc.w	$0201	;33fc8
 	dc.w	$0000	;33fca
 	dc.w	$0000	;33fcc
@@ -99771,6 +99770,7 @@ lb_302fe:
 	dc.w	$0050	;33fe8
 	dc.w	$0050	;33fea
 	dc.w	$0070	;33fec
+lb_33fee:
 	dc.w	$0200	;33fee
 	dc.w	$0000	;33ff0
 	dc.w	$0000	;33ff2
@@ -99790,6 +99790,7 @@ lb_302fe:
 	dc.w	$0040	;3400e
 	dc.w	$0150	;34010
 	dc.w	$0060	;34012
+lb_34014:
 	dc.w	$0104	;34014
 	dc.w	$0000	;34016
 	dc.w	$0000	;34018
@@ -99809,6 +99810,7 @@ lb_302fe:
 	dc.w	$0040	;34034
 	dc.w	$00f0	;34036
 	dc.w	$0060	;34038
+lb_3403a:
 	dc.w	$010c	;3403a
 	dc.w	$0000	;3403c
 	dc.w	$0000	;3403e
@@ -99828,6 +99830,7 @@ lb_302fe:
 	dc.w	$0060	;3405a
 	dc.w	$00a0	;3405c
 	dc.w	$0040	;3405e
+lb_34060:
 	dc.w	$0201	;34060
 	dc.w	$0000	;34062
 	dc.w	$0000	;34064
@@ -99847,6 +99850,7 @@ lb_302fe:
 	dc.w	$0050	;34080
 	dc.w	$0070	;34082
 	dc.w	$0050	;34084
+lb_34086:
 	dc.w	$010c	;34086
 	dc.w	$0000	;34088
 	dc.w	$0000	;3408a
@@ -99866,6 +99870,7 @@ lb_302fe:
 	dc.w	$0040	;340a6
 	dc.w	$0050	;340a8
 	dc.w	$0060	;340aa
+lb_340ac:
 	dc.w	$0108	;340ac
 	dc.w	$0000	;340ae
 	dc.w	$2bc5	;340b0
@@ -99885,6 +99890,7 @@ lb_302fe:
 	dc.w	$0050	;340cc
 	dc.w	$0110	;340ce
 	dc.w	$0050	;340d0
+lb_340d2:
 	dc.w	$0108	;340d2
 	dc.w	$0000	;340d4
 	dc.w	$0000	;340d6
@@ -99904,6 +99910,7 @@ lb_302fe:
 	dc.w	$0050	;340f2
 	dc.w	$00c0	;340f4
 	dc.w	$0050	;340f6
+lb_340f8:
 	dc.w	$0108	;340f8
 	dc.w	$0000	;340fa
 	dc.w	$0000	;340fc
@@ -99923,6 +99930,7 @@ lb_302fe:
 	dc.w	$0050	;34118
 	dc.w	$0020	;3411a
 	dc.w	$0050	;3411c
+lb_3411e:
 	dc.w	$010c	;3411e
 	dc.w	$0000	;34120
 	dc.w	$0000	;34122
@@ -99942,6 +99950,7 @@ lb_302fe:
 	dc.w	$0040	;3413e
 	dc.w	$0070	;34140
 	dc.w	$0040	;34142
+lb_34144:
 	dc.w	$0200	;34144
 	dc.w	$0000	;34146
 	dc.w	$0000	;34148
@@ -99961,6 +99970,7 @@ lb_302fe:
 	dc.w	$0030	;34164
 	dc.w	$0000	;34166
 	dc.w	$0070	;34168
+lb_3416a:
 	dc.w	$0108	;3416a
 	dc.w	$0000	;3416c
 	dc.w	$0000	;3416e
@@ -99980,6 +99990,7 @@ lb_302fe:
 	dc.w	$0030	;3418a
 	dc.w	$00f0	;3418c
 	dc.w	$0050	;3418e
+lb_34190:
 	dc.w	$0108	;34190
 	dc.w	$0000	;34192
 	dc.w	$0000	;34194
@@ -99999,6 +100010,7 @@ lb_302fe:
 	dc.w	$0050	;341b0
 	dc.w	$00a0	;341b2
 	dc.w	$0030	;341b4
+lb_341b6:
 	dc.w	$0108	;341b6
 	dc.w	$0000	;341b8
 	dc.w	$0000	;341ba
@@ -100018,6 +100030,7 @@ lb_302fe:
 	dc.w	$0030	;341d6
 	dc.w	$0050	;341d8
 	dc.w	$0050	;341da
+lb_341dc:
 	dc.w	$0200	;341dc
 	dc.w	$0000	;341de
 	dc.w	$0000	;341e0
@@ -100035,6 +100048,7 @@ lb_302fe:
 	dc.w	$0000	;341f8
 	dc.w	$0150	;341fa
 	dc.w	$0040	;341fc
+lb_341fe:
 	dc.w	$0108	;341fe
 	dc.w	$0000	;34200
 	dc.w	$0000	;34202
@@ -100054,6 +100068,7 @@ lb_302fe:
 	dc.w	$0030	;3421e
 	dc.w	$0070	;34220
 	dc.w	$0030	;34222
+lb_34224:
 	dc.w	$0108	;34224
 	dc.w	$0000	;34226
 	dc.w	$0000	;34228
@@ -100073,6 +100088,7 @@ lb_302fe:
 	dc.w	$0030	;34244
 	dc.w	$0110	;34246
 	dc.w	$0030	;34248
+lb_3424a:
 	dc.w	$0200	;3424a
 	dc.w	$0000	;3424c
 	dc.w	$0000	;3424e
@@ -100096,6 +100112,7 @@ lb_302fe:
 	dc.w	$0030	;34272
 	dc.w	$00e0	;34274
 	dc.w	$0030	;34276
+lb_34278:
 	dc.w	$0200	;34278
 	dc.w	$0000	;3427a
 	dc.w	$0000	;3427c
@@ -100117,6 +100134,7 @@ lb_302fe:
 	dc.w	$0030	;3429c
 	dc.w	$00a0	;3429e
 	dc.w	$0010	;342a0
+lb_342a2:
 	dc.w	$0200	;342a2
 	dc.w	$0000	;342a4
 	dc.w	$0000	;342a6
@@ -100140,6 +100158,7 @@ lb_302fe:
 	dc.w	$0030	;342ca
 	dc.w	$0040	;342cc
 	dc.w	$0030	;342ce
+lb_342d0:
 	dc.w	$0308	;342d0
 	dc.w	$0000	;342d2
 	dc.w	$cbbf	;342d4
@@ -100157,6 +100176,7 @@ lb_302fe:
 	dc.w	$0000	;342ec
 	dc.w	$00d8	;342ee
 	dc.w	$0028	;342f0
+lb_342f2:
 	dc.w	$0308	;342f2
 	dc.w	$0000	;342f4
 	dc.w	$cbbf	;342f6
@@ -100174,6 +100194,7 @@ lb_302fe:
 	dc.w	$0000	;3430e
 	dc.w	$0038	;34310
 	dc.w	$0028	;34312
+lb_34314:
 	dc.w	$0200	;34314
 	dc.w	$0000	;34316
 	dc.w	$0000	;34318
@@ -100193,573 +100214,292 @@ lb_302fe:
 	dc.w	$0010	;34334
 	dc.w	$0070	;34336
 	dc.w	$0010	;34338
+lb_3433a:
 	dc.w	$011b	;3433a
-	dc.w	$0003	;3433c
-	dc.w	$47a8	;3433e
-	dc.w	$0003	;34340
-	dc.w	$47ce	;34342
-	dc.w	$0003	;34344
-	dc.w	$47f4	;34346
-	dc.w	$0003	;34348
-	dc.w	$4816	;3434a
-	dc.w	$0003	;3434c
-	dc.w	$483c	;3434e
-	dc.w	$0003	;34350
-	dc.w	$485e	;34352
-	dc.w	$0003	;34354
-	dc.w	$4884	;34356
-	dc.w	$0003	;34358
-	dc.w	$48aa	;3435a
-	dc.w	$0003	;3435c
-	dc.w	$48d0	;3435e
-	dc.w	$0003	;34360
-	dc.w	$48f6	;34362
-	dc.w	$0003	;34364
-	dc.w	$491c	;34366
-	dc.w	$0003	;34368
-	dc.w	$4942	;3436a
-	dc.w	$0003	;3436c
-	dc.w	$496c	;3436e
-	dc.w	$0003	;34370
-	dc.w	$498e	;34372
-	dc.w	$0003	;34374
-	dc.w	$49b0	;34376
-	dc.w	$0003	;34378
-	dc.w	$49d6	;3437a
-	dc.w	$0003	;3437c
-	dc.w	$49fc	;3437e
-	dc.w	$0003	;34380
-	dc.w	$4a22	;34382
-	dc.w	$0003	;34384
-	dc.w	$4a48	;34386
-	dc.w	$0003	;34388
-	dc.w	$4a6e	;3438a
-	dc.w	$0003	;3438c
-	dc.w	$4a94	;3438e
-	dc.w	$0003	;34390
-	dc.w	$4aba	;34392
-	dc.w	$0003	;34394
-	dc.w	$4ae0	;34396
-	dc.w	$0003	;34398
-	dc.w	$4b06	;3439a
-	dc.w	$0003	;3439c
-	dc.w	$4b2c	;3439e
-	dc.w	$0003	;343a0
-	dc.w	$4b52	;343a2
-	dc.w	$0003	;343a4
-	dc.w	$4b78	;343a6
-	dc.w	$0003	;343a8
-	dc.w	$4b9e	;343aa
-	dc.w	$0003	;343ac
-	dc.w	$4bc4	;343ae
-	dc.w	$0003	;343b0
-	dc.w	$4bea	;343b2
-	dc.w	$0003	;343b4
-	dc.w	$4c10	;343b6
-	dc.w	$0003	;343b8
-	dc.w	$4c36	;343ba
-	dc.w	$0003	;343bc
-	dc.w	$4c60	;343be
-	dc.w	$0003	;343c0
-	dc.w	$4c86	;343c2
-	dc.w	$0003	;343c4
-	dc.w	$4cac	;343c6
-	dc.w	$0003	;343c8
-	dc.w	$4cd2	;343ca
-	dc.w	$0003	;343cc
-	dc.w	$4cfc	;343ce
-	dc.w	$0003	;343d0
-	dc.w	$4d22	;343d2
-	dc.w	$0003	;343d4
-	dc.w	$4d48	;343d6
-	dc.w	$0003	;343d8
-	dc.w	$4d6e	;343da
-	dc.w	$0003	;343dc
-	dc.w	$4d94	;343de
-	dc.w	$0003	;343e0
-	dc.w	$4dba	;343e2
-	dc.w	$0003	;343e4
-	dc.w	$4de0	;343e6
-	dc.w	$0003	;343e8
-	dc.w	$4e06	;343ea
-	dc.w	$0003	;343ec
-	dc.w	$4e2c	;343ee
-	dc.w	$0003	;343f0
-	dc.w	$4e52	;343f2
-	dc.w	$0003	;343f4
-	dc.w	$4e78	;343f6
-	dc.w	$0003	;343f8
-	dc.w	$4e9e	;343fa
-	dc.w	$0003	;343fc
-	dc.w	$4ec4	;343fe
-	dc.w	$0003	;34400
-	dc.w	$4ee6	;34402
-	dc.w	$0003	;34404
-	dc.w	$4f10	;34406
-	dc.w	$0003	;34408
-	dc.w	$4f3a	;3440a
-	dc.w	$0003	;3440c
-	dc.w	$4f60	;3440e
-	dc.w	$0003	;34410
-	dc.w	$4f86	;34412
-	dc.w	$0003	;34414
-	dc.w	$4fac	;34416
-	dc.w	$0003	;34418
-	dc.w	$4fd6	;3441a
-	dc.w	$0003	;3441c
-	dc.w	$5000	;3441e
-	dc.w	$0003	;34420
-	dc.w	$502a	;34422
-	dc.w	$0003	;34424
-	dc.w	$5050	;34426
-	dc.w	$0003	;34428
-	dc.w	$5076	;3442a
-	dc.w	$0003	;3442c
-	dc.w	$509c	;3442e
-	dc.w	$0003	;34430
-	dc.w	$50c2	;34432
-	dc.w	$0003	;34434
-	dc.w	$50e8	;34436
-	dc.w	$0003	;34438
-	dc.w	$5112	;3443a
-	dc.w	$0003	;3443c
-	dc.w	$5138	;3443e
-	dc.w	$0003	;34440
-	dc.w	$5162	;34442
-	dc.w	$0003	;34444
-	dc.w	$5188	;34446
-	dc.w	$0003	;34448
-	dc.w	$51ae	;3444a
-	dc.w	$0003	;3444c
-	dc.w	$51d4	;3444e
-	dc.w	$0003	;34450
-	dc.w	$51fa	;34452
-	dc.w	$0003	;34454
-	dc.w	$5220	;34456
-	dc.w	$0003	;34458
-	dc.w	$5242	;3445a
-	dc.w	$0003	;3445c
-	dc.w	$5268	;3445e
-	dc.w	$0003	;34460
-	dc.w	$5292	;34462
-	dc.w	$0003	;34464
-	dc.w	$52b8	;34466
-	dc.w	$0003	;34468
-	dc.w	$52de	;3446a
-	dc.w	$0003	;3446c
-	dc.w	$5308	;3446e
-	dc.w	$0003	;34470
-	dc.w	$532e	;34472
-	dc.w	$0003	;34474
-	dc.w	$5354	;34476
-	dc.w	$0003	;34478
-	dc.w	$537a	;3447a
-	dc.w	$0003	;3447c
-	dc.w	$53a0	;3447e
-	dc.w	$0003	;34480
-	dc.w	$53c6	;34482
-	dc.w	$0003	;34484
-	dc.w	$53ec	;34486
-	dc.w	$0003	;34488
-	dc.w	$5412	;3448a
-	dc.w	$0003	;3448c
-	dc.w	$5438	;3448e
-	dc.w	$0003	;34490
-	dc.w	$5462	;34492
-	dc.w	$0003	;34494
-	dc.w	$5490	;34496
-	dc.w	$0003	;34498
-	dc.w	$54b6	;3449a
-	dc.w	$0003	;3449c
-	dc.w	$54dc	;3449e
-	dc.w	$0003	;344a0
-	dc.w	$5502	;344a2
-	dc.w	$0003	;344a4
-	dc.w	$5528	;344a6
-	dc.w	$0003	;344a8
-	dc.w	$554e	;344aa
-	dc.w	$0003	;344ac
-	dc.w	$5574	;344ae
-	dc.w	$0003	;344b0
-	dc.w	$559e	;344b2
-	dc.w	$0003	;344b4
-	dc.w	$55c4	;344b6
-	dc.w	$0003	;344b8
-	dc.w	$55ea	;344ba
-	dc.w	$0003	;344bc
-	dc.w	$5610	;344be
-	dc.w	$0003	;344c0
-	dc.w	$5636	;344c2
-	dc.w	$0003	;344c4
-	dc.w	$565c	;344c6
-	dc.w	$0003	;344c8
-	dc.w	$5682	;344ca
-	dc.w	$0003	;344cc
-	dc.w	$56a8	;344ce
-	dc.w	$0003	;344d0
-	dc.w	$56ce	;344d2
-	dc.w	$0003	;344d4
-	dc.w	$56f8	;344d6
-	dc.w	$0003	;344d8
-	dc.w	$571e	;344da
-	dc.w	$0003	;344dc
-	dc.w	$5744	;344de
-	dc.w	$0003	;344e0
-	dc.w	$576a	;344e2
-	dc.w	$0003	;344e4
-	dc.w	$5794	;344e6
-	dc.w	$0003	;344e8
-	dc.w	$57ba	;344ea
-	dc.w	$0003	;344ec
-	dc.w	$57e4	;344ee
-	dc.w	$0003	;344f0
-	dc.w	$580a	;344f2
-	dc.w	$0003	;344f4
-	dc.w	$582c	;344f6
-	dc.w	$0003	;344f8
-	dc.w	$5852	;344fa
-	dc.w	$0003	;344fc
-	dc.w	$5878	;344fe
-	dc.w	$0003	;34500
-	dc.w	$58a2	;34502
-	dc.w	$0003	;34504
-	dc.w	$58c8	;34506
-	dc.w	$0003	;34508
-	dc.w	$58f2	;3450a
-	dc.w	$0003	;3450c
-	dc.w	$5918	;3450e
-	dc.w	$0003	;34510
-	dc.w	$593e	;34512
-	dc.w	$0003	;34514
-	dc.w	$5964	;34516
-	dc.w	$0003	;34518
-	dc.w	$598a	;3451a
-	dc.w	$0003	;3451c
-	dc.w	$59b0	;3451e
-	dc.w	$0003	;34520
-	dc.w	$59d6	;34522
-	dc.w	$0003	;34524
-	dc.w	$59fc	;34526
-	dc.w	$0003	;34528
-	dc.w	$5a22	;3452a
-	dc.w	$0003	;3452c
-	dc.w	$5a48	;3452e
-	dc.w	$0003	;34530
-	dc.w	$5a6e	;34532
-	dc.w	$0003	;34534
-	dc.w	$5a90	;34536
-	dc.w	$0003	;34538
-	dc.w	$5ab6	;3453a
-	dc.w	$0003	;3453c
-	dc.w	$5adc	;3453e
-	dc.w	$0003	;34540
-	dc.w	$5b02	;34542
-	dc.w	$0003	;34544
-	dc.w	$5b28	;34546
-	dc.w	$0003	;34548
-	dc.w	$5b4e	;3454a
-	dc.w	$0003	;3454c
-	dc.w	$5b74	;3454e
-	dc.w	$0003	;34550
-	dc.w	$5b9a	;34552
-	dc.w	$0003	;34554
-	dc.w	$5bc0	;34556
-	dc.w	$0003	;34558
-	dc.w	$5be6	;3455a
-	dc.w	$0003	;3455c
-	dc.w	$5c0c	;3455e
-	dc.w	$0003	;34560
-	dc.w	$5c32	;34562
-	dc.w	$0003	;34564
-	dc.w	$5c58	;34566
-	dc.w	$0003	;34568
-	dc.w	$5c7e	;3456a
-	dc.w	$0003	;3456c
-	dc.w	$5ca4	;3456e
-	dc.w	$0003	;34570
-	dc.w	$5cca	;34572
-	dc.w	$0003	;34574
-	dc.w	$5cf0	;34576
-	dc.w	$0003	;34578
-	dc.w	$5d12	;3457a
-	dc.w	$0003	;3457c
-	dc.w	$5d38	;3457e
-	dc.w	$0003	;34580
-	dc.w	$5d5e	;34582
-	dc.w	$0003	;34584
-	dc.w	$5d84	;34586
-	dc.w	$0003	;34588
-	dc.w	$5daa	;3458a
-	dc.w	$0003	;3458c
-	dc.w	$5dd0	;3458e
-	dc.w	$0003	;34590
-	dc.w	$5df6	;34592
-	dc.w	$0003	;34594
-	dc.w	$5e1c	;34596
-	dc.w	$0003	;34598
-	dc.w	$5e42	;3459a
-	dc.w	$0003	;3459c
-	dc.w	$5e68	;3459e
-	dc.w	$0003	;345a0
-	dc.w	$5e8e	;345a2
-	dc.w	$0003	;345a4
-	dc.w	$5eb4	;345a6
-	dc.w	$0003	;345a8
-	dc.w	$5eda	;345aa
-	dc.w	$0003	;345ac
-	dc.w	$5f00	;345ae
-	dc.w	$0003	;345b0
-	dc.w	$5f26	;345b2
-	dc.w	$0003	;345b4
-	dc.w	$5f4c	;345b6
-	dc.w	$0003	;345b8
-	dc.w	$5f72	;345ba
-	dc.w	$0003	;345bc
-	dc.w	$5f9c	;345be
-	dc.w	$0003	;345c0
-	dc.w	$5fc2	;345c2
-	dc.w	$0003	;345c4
-	dc.w	$5fe8	;345c6
-	dc.w	$0003	;345c8
-	dc.w	$6012	;345ca
-	dc.w	$0003	;345cc
-	dc.w	$6038	;345ce
-	dc.w	$0003	;345d0
-	dc.w	$605e	;345d2
-	dc.w	$0003	;345d4
-	dc.w	$6084	;345d6
-	dc.w	$0003	;345d8
-	dc.w	$60aa	;345da
-	dc.w	$0003	;345dc
-	dc.w	$60d0	;345de
-	dc.w	$0003	;345e0
-	dc.w	$60f6	;345e2
-	dc.w	$0003	;345e4
-	dc.w	$611c	;345e6
-	dc.w	$0003	;345e8
-	dc.w	$6142	;345ea
-	dc.w	$0003	;345ec
-	dc.w	$6168	;345ee
-	dc.w	$0003	;345f0
-	dc.w	$618e	;345f2
-	dc.w	$0003	;345f4
-	dc.w	$61b4	;345f6
-	dc.w	$0003	;345f8
-	dc.w	$61da	;345fa
-	dc.w	$0003	;345fc
-	dc.w	$6204	;345fe
-	dc.w	$0003	;34600
-	dc.w	$6226	;34602
-	dc.w	$0003	;34604
-	dc.w	$624c	;34606
-	dc.w	$0003	;34608
-	dc.w	$6276	;3460a
-	dc.w	$0003	;3460c
-	dc.w	$629c	;3460e
-	dc.w	$0003	;34610
-	dc.w	$62c2	;34612
-	dc.w	$0003	;34614
-	dc.w	$62e8	;34616
-	dc.w	$0003	;34618
-	dc.w	$630e	;3461a
-	dc.w	$0003	;3461c
-	dc.w	$6334	;3461e
-	dc.w	$0003	;34620
-	dc.w	$635e	;34622
-	dc.w	$0003	;34624
-	dc.w	$6384	;34626
-	dc.w	$0003	;34628
-	dc.w	$63aa	;3462a
-	dc.w	$0003	;3462c
-	dc.w	$63d0	;3462e
-	dc.w	$0003	;34630
-	dc.w	$63f6	;34632
-	dc.w	$0003	;34634
-	dc.w	$641c	;34636
-	dc.w	$0003	;34638
-	dc.w	$6442	;3463a
-	dc.w	$0003	;3463c
-	dc.w	$6468	;3463e
-	dc.w	$0003	;34640
-	dc.w	$648e	;34642
-	dc.w	$0003	;34644
-	dc.w	$64b4	;34646
-	dc.w	$0003	;34648
-	dc.w	$64da	;3464a
-	dc.w	$0003	;3464c
-	dc.w	$6500	;3464e
-	dc.w	$0003	;34650
-	dc.w	$6522	;34652
-	dc.w	$0003	;34654
-	dc.w	$6548	;34656
-	dc.w	$0003	;34658
-	dc.w	$6572	;3465a
-	dc.w	$0003	;3465c
-	dc.w	$6598	;3465e
-	dc.w	$0003	;34660
-	dc.w	$65be	;34662
-	dc.w	$0003	;34664
-	dc.w	$65e4	;34666
-	dc.w	$0003	;34668
-	dc.w	$660a	;3466a
-	dc.w	$0003	;3466c
-	dc.w	$6630	;3466e
-	dc.w	$0003	;34670
-	dc.w	$6656	;34672
-	dc.w	$0003	;34674
-	dc.w	$667c	;34676
-	dc.w	$0003	;34678
-	dc.w	$66a2	;3467a
-	dc.w	$0003	;3467c
-	dc.w	$66c8	;3467e
-	dc.w	$0003	;34680
-	dc.w	$66f2	;34682
-	dc.w	$0003	;34684
-	dc.w	$6718	;34686
-	dc.w	$0003	;34688
-	dc.w	$673e	;3468a
-	dc.w	$0003	;3468c
-	dc.w	$6764	;3468e
-	dc.w	$0003	;34690
-	dc.w	$678a	;34692
-	dc.w	$0003	;34694
-	dc.w	$67b4	;34696
-	dc.w	$0003	;34698
-	dc.w	$67da	;3469a
-	dc.w	$0003	;3469c
-	dc.w	$6800	;3469e
-	dc.w	$0003	;346a0
-	dc.w	$6826	;346a2
-	dc.w	$0003	;346a4
-	dc.w	$684c	;346a6
-	dc.w	$0003	;346a8
-	dc.w	$6872	;346aa
-	dc.w	$0003	;346ac
-	dc.w	$6898	;346ae
-	dc.w	$0003	;346b0
-	dc.w	$68be	;346b2
-	dc.w	$0003	;346b4
-	dc.w	$68e4	;346b6
-	dc.w	$0003	;346b8
-	dc.w	$690a	;346ba
-	dc.w	$0003	;346bc
-	dc.w	$6930	;346be
-	dc.w	$0003	;346c0
-	dc.w	$6956	;346c2
-	dc.w	$0003	;346c4
-	dc.w	$697c	;346c6
-	dc.w	$0003	;346c8
-	dc.w	$69a2	;346ca
-	dc.w	$0003	;346cc
-	dc.w	$69cc	;346ce
-	dc.w	$0003	;346d0
-	dc.w	$69f2	;346d2
-	dc.w	$0003	;346d4
-	dc.w	$6a18	;346d6
-	dc.w	$0003	;346d8
-	dc.w	$6a3e	;346da
-	dc.w	$0003	;346dc
-	dc.w	$6a60	;346de
-	dc.w	$0003	;346e0
-	dc.w	$6a86	;346e2
-	dc.w	$0003	;346e4
-	dc.w	$6aac	;346e6
-	dc.w	$0003	;346e8
-	dc.w	$6ad2	;346ea
-	dc.w	$0003	;346ec
-	dc.w	$6af8	;346ee
-	dc.w	$0003	;346f0
-	dc.w	$6b1e	;346f2
-	dc.w	$0003	;346f4
-	dc.w	$6b48	;346f6
-	dc.w	$0003	;346f8
-	dc.w	$6b6e	;346fa
-	dc.w	$0003	;346fc
-	dc.w	$6b94	;346fe
-	dc.w	$0003	;34700
-	dc.w	$6bba	;34702
-	dc.w	$0003	;34704
-	dc.w	$6be0	;34706
-	dc.w	$0003	;34708
-	dc.w	$6c06	;3470a
-	dc.w	$0003	;3470c
-	dc.w	$6c2c	;3470e
-	dc.w	$0003	;34710
-	dc.w	$6c52	;34712
-	dc.w	$0003	;34714
-	dc.w	$6c7c	;34716
-	dc.w	$0003	;34718
-	dc.w	$6ca2	;3471a
-	dc.w	$0003	;3471c
-	dc.w	$6cc8	;3471e
-	dc.w	$0003	;34720
-	dc.w	$6cee	;34722
-	dc.w	$0003	;34724
-	dc.w	$6d14	;34726
-	dc.w	$0003	;34728
-	dc.w	$6d3a	;3472a
-	dc.w	$0003	;3472c
-	dc.w	$6d64	;3472e
-	dc.w	$0003	;34730
-	dc.w	$6d8a	;34732
-	dc.w	$0003	;34734
-	dc.w	$6db0	;34736
-	dc.w	$0003	;34738
-	dc.w	$6dd6	;3473a
-	dc.w	$0003	;3473c
-	dc.w	$6e00	;3473e
-	dc.w	$0003	;34740
-	dc.w	$6e26	;34742
-	dc.w	$0003	;34744
-	dc.w	$6e54	;34746
-	dc.w	$0003	;34748
-	dc.w	$6e7a	;3474a
-	dc.w	$0003	;3474c
-	dc.w	$6ea0	;3474e
-	dc.w	$0003	;34750
-	dc.w	$6ec6	;34752
-	dc.w	$0003	;34754
-	dc.w	$6eec	;34756
-	dc.w	$0003	;34758
-	dc.w	$6f16	;3475a
-	dc.w	$0003	;3475c
-	dc.w	$6f3c	;3475e
-	dc.w	$0003	;34760
-	dc.w	$6f62	;34762
-	dc.w	$0003	;34764
-	dc.w	$6f88	;34766
-	dc.w	$0003	;34768
-	dc.w	$6fae	;3476a
-	dc.w	$0003	;3476c
-	dc.w	$6fd4	;3476e
-	dc.w	$0003	;34770
-	dc.w	$6ffa	;34772
-	dc.w	$0003	;34774
-	dc.w	$7020	;34776
-	dc.w	$0003	;34778
-	dc.w	$7046	;3477a
-	dc.w	$0003	;3477c
-	dc.w	$706c	;3477e
-	dc.w	$0003	;34780
-	dc.w	$7092	;34782
-	dc.w	$0003	;34784
-	dc.w	$70b8	;34786
-	dc.w	$0003	;34788
-	dc.w	$70de	;3478a
-	dc.w	$0003	;3478c
-	dc.w	$7104	;3478e
-	dc.w	$0003	;34790
-	dc.w	$712a	;34792
-	dc.w	$0003	;34794
-	dc.w	$7150	;34796
-	dc.w	$0003	;34798
-	dc.w	$7176	;3479a
-	dc.w	$0003	;3479c
-	dc.w	$719c	;3479e
-	dc.w	$0003	;347a0
-	dc.w	$71c2	;347a2
-	dc.w	$0003	;347a4
-	dc.w	$71e8	;347a6
+	dc.l	lb_347a8	;3433c
+	dc.l	lb_347ce	;34340
+	dc.l	lb_347f4	;34344
+	dc.l	lb_34816	;34348
+	dc.l	lb_3483c	;3434c
+	dc.l	lb_3485e	;34350
+	dc.l	lb_34884	;34354
+	dc.l	lb_348aa	;34358
+	dc.l	lb_348d0	;3435c
+	dc.l	lb_348f6	;34360
+	dc.l	lb_3491c	;34364
+	dc.l	lb_34942	;34368
+	dc.l	lb_3496c	;3436c
+	dc.l	lb_3498e	;34370
+	dc.l	lb_349b0	;34374
+	dc.l	lb_349d6	;34378
+	dc.l	lb_349fc	;3437c
+	dc.l	lb_34a22	;34380
+	dc.l	lb_34a48	;34384
+	dc.l	lb_34a6e	;34388
+	dc.l	lb_34a94	;3438c
+	dc.l	lb_34aba	;34390
+	dc.l	lb_34ae0	;34394
+	dc.l	lb_34b06	;34398
+	dc.l	lb_34b2c	;3439c
+	dc.l	lb_34b52	;343a0
+	dc.l	lb_34b78	;343a4
+	dc.l	lb_34b9e	;343a8
+	dc.l	lb_34bc4	;343ac
+	dc.l	lb_34bea	;343b0
+	dc.l	lb_34c10	;343b4
+	dc.l	lb_34c36	;343b8
+	dc.l	lb_34c60	;343bc
+	dc.l	lb_34c86	;343c0
+	dc.l	lb_34cac	;343c4
+	dc.l	lb_34cd2	;343c8
+	dc.l	lb_34cfc	;343cc
+	dc.l	lb_34d22	;343d0
+	dc.l	lb_34d48	;343d4
+	dc.l	lb_34d6e	;343d8
+	dc.l	lb_34d94	;343dc
+	dc.l	lb_34dba	;343e0
+	dc.l	lb_34de0	;343e4
+	dc.l	lb_34e06	;343e8
+	dc.l	lb_34e2c	;343ec
+	dc.l	lb_34e52	;343f0
+	dc.l	lb_34e78	;343f4
+	dc.l	lb_34e9e	;343f8
+	dc.l	lb_34ec4	;343fc
+	dc.l	lb_34ee6	;34400
+	dc.l	lb_34f10	;34404
+	dc.l	lb_34f3a	;34408
+	dc.l	lb_34f60	;3440c
+	dc.l	lb_34f86	;34410
+	dc.l	lb_34fac	;34414
+	dc.l	lb_34fd6	;34418
+	dc.l	lb_35000	;3441c
+	dc.l	lb_3502a	;34420
+	dc.l	lb_35050	;34424
+	dc.l	lb_35076	;34428
+	dc.l	lb_3509c	;3442c
+	dc.l	lb_350c2	;34430
+	dc.l	lb_350e8	;34434
+	dc.l	lb_35112	;34438
+	dc.l	lb_35138	;3443c
+	dc.l	lb_35162	;34440
+	dc.l	lb_35188	;34444
+	dc.l	lb_351ae	;34448
+	dc.l	lb_351d4	;3444c
+	dc.l	lb_351fa	;34450
+	dc.l	lb_35220	;34454
+	dc.l	lb_35242	;34458
+	dc.l	lb_35268	;3445c
+	dc.l	lb_35292	;34460
+	dc.l	lb_352b8	;34464
+	dc.l	lb_352de	;34468
+	dc.l	lb_35308	;3446c
+	dc.l	lb_3532e	;34470
+	dc.l	lb_35354	;34474
+	dc.l	lb_3537a	;34478
+	dc.l	lb_353a0	;3447c
+	dc.l	lb_353c6	;34480
+	dc.l	lb_353ec	;34484
+	dc.l	lb_35412	;34488
+	dc.l	lb_35438	;3448c
+	dc.l	lb_35462	;34490
+	dc.l	lb_35490	;34494
+	dc.l	lb_354b6	;34498
+	dc.l	lb_354dc	;3449c
+	dc.l	lb_35502	;344a0
+	dc.l	lb_35528	;344a4
+	dc.l	lb_3554e	;344a8
+	dc.l	lb_35574	;344ac
+	dc.l	lb_3559e	;344b0
+	dc.l	lb_355c4	;344b4
+	dc.l	lb_355ea	;344b8
+	dc.l	lb_35610	;344bc
+	dc.l	lb_35636	;344c0
+	dc.l	lb_3565c	;344c4
+	dc.l	lb_35682	;344c8
+	dc.l	lb_356a8	;344cc
+	dc.l	lb_356ce	;344d0
+	dc.l	lb_356f8	;344d4
+	dc.l	lb_3571e	;344d8
+	dc.l	lb_35744	;344dc
+	dc.l	lb_3576a	;344e0
+	dc.l	lb_35794	;344e4
+	dc.l	lb_357ba	;344e8
+	dc.l	lb_357e4	;344ec
+	dc.l	lb_3580a	;344f0
+	dc.l	lb_3582c	;344f4
+	dc.l	lb_35852	;344f8
+	dc.l	lb_35878	;344fc
+	dc.l	lb_358a2	;34500
+	dc.l	lb_358c8	;34504
+	dc.l	lb_358f2	;34508
+	dc.l	lb_35918	;3450c
+	dc.l	lb_3593e	;34510
+	dc.l	lb_35964	;34514
+	dc.l	lb_3598a	;34518
+	dc.l	lb_359b0	;3451c
+	dc.l	lb_359d6	;34520
+	dc.l	lb_359fc	;34524
+	dc.l	lb_35a22	;34528
+	dc.l	lb_35a48	;3452c
+	dc.l	lb_35a6e	;34530
+	dc.l	lb_35a90	;34534
+	dc.l	lb_35ab6	;34538
+	dc.l	lb_35adc	;3453c
+	dc.l	lb_35b02	;34540
+	dc.l	lb_35b28	;34544
+	dc.l	lb_35b4e	;34548
+	dc.l	lb_35b74	;3454c
+	dc.l	lb_35b9a	;34550
+	dc.l	lb_35bc0	;34554
+	dc.l	lb_35be6	;34558
+	dc.l	lb_35c0c	;3455c
+	dc.l	lb_35c32	;34560
+	dc.l	lb_35c58	;34564
+	dc.l	lb_35c7e	;34568
+	dc.l	lb_35ca4	;3456c
+	dc.l	lb_35cca	;34570
+	dc.l	lb_35cf0	;34574
+	dc.l	lb_35d12	;34578
+	dc.l	lb_35d38	;3457c
+	dc.l	lb_35d5e	;34580
+	dc.l	lb_35d84	;34584
+	dc.l	lb_35daa	;34588
+	dc.l	lb_35dd0	;3458c
+	dc.l	lb_35df6	;34590
+	dc.l	lb_35e1c	;34594
+	dc.l	lb_35e42	;34598
+	dc.l	lb_35e68	;3459c
+	dc.l	lb_35e8e	;345a0
+	dc.l	lb_35eb4	;345a4
+	dc.l	lb_35eda	;345a8
+	dc.l	lb_35f00	;345ac
+	dc.l	lb_35f26	;345b0
+	dc.l	lb_35f4c	;345b4
+	dc.l	lb_35f72	;345b8
+	dc.l	lb_35f9c	;345bc
+	dc.l	lb_35fc2	;345c0
+	dc.l	lb_35fe8	;345c4
+	dc.l	lb_36012	;345c8
+	dc.l	lb_36038	;345cc
+	dc.l	lb_3605e	;345d0
+	dc.l	lb_36084	;345d4
+	dc.l	lb_360aa	;345d8
+	dc.l	lb_360d0	;345dc
+	dc.l	lb_360f6	;345e0
+	dc.l	lb_3611c	;345e4
+	dc.l	lb_36142	;345e8
+	dc.l	lb_36168	;345ec
+	dc.l	lb_3618e	;345f0
+	dc.l	lb_361b4	;345f4
+	dc.l	lb_361da	;345f8
+	dc.l	lb_36204	;345fc
+	dc.l	lb_36226	;34600
+	dc.l	lb_3624c	;34604
+	dc.l	lb_36276	;34608
+	dc.l	lb_3629c	;3460c
+	dc.l	lb_362c2	;34610
+	dc.l	lb_362e8	;34614
+	dc.l	lb_3630e	;34618
+	dc.l	lb_36334	;3461c
+	dc.l	lb_3635e	;34620
+	dc.l	lb_36384	;34624
+	dc.l	lb_363aa	;34628
+	dc.l	lb_363d0	;3462c
+	dc.l	lb_363f6	;34630
+	dc.l	lb_3641c	;34634
+	dc.l	lb_36442	;34638
+	dc.l	lb_36468	;3463c
+	dc.l	lb_3648e	;34640
+	dc.l	lb_364b4	;34644
+	dc.l	lb_364da	;34648
+	dc.l	lb_36500	;3464c
+	dc.l	lb_36522	;34650
+	dc.l	lb_36548	;34654
+	dc.l	lb_36572	;34658
+	dc.l	lb_36598	;3465c
+	dc.l	lb_365be	;34660
+	dc.l	lb_365e4	;34664
+	dc.l	lb_3660a	;34668
+	dc.l	lb_36630	;3466c
+	dc.l	lb_36656	;34670
+	dc.l	lb_3667c	;34674
+	dc.l	lb_366a2	;34678
+	dc.l	lb_366c8	;3467c
+	dc.l	lb_366f2	;34680
+	dc.l	lb_36718	;34684
+	dc.l	lb_3673e	;34688
+	dc.l	lb_36764	;3468c
+	dc.l	lb_3678a	;34690
+	dc.l	lb_367b4	;34694
+	dc.l	lb_367da	;34698
+	dc.l	lb_36800	;3469c
+	dc.l	lb_36826	;346a0
+	dc.l	lb_3684c	;346a4
+	dc.l	lb_36872	;346a8
+	dc.l	lb_36898	;346ac
+	dc.l	lb_368be	;346b0
+	dc.l	lb_368e4	;346b4
+	dc.l	lb_3690a	;346b8
+	dc.l	lb_36930	;346bc
+	dc.l	lb_36956	;346c0
+	dc.l	lb_3697c	;346c4
+	dc.l	lb_369a2	;346c8
+	dc.l	lb_369cc	;346cc
+	dc.l	lb_369f2	;346d0
+	dc.l	lb_36a18	;346d4
+	dc.l	lb_36a3e	;346d8
+	dc.l	lb_36a60	;346dc
+	dc.l	lb_36a86	;346e0
+	dc.l	lb_36aac	;346e4
+	dc.l	lb_36ad2	;346e8
+	dc.l	lb_36af8	;346ec
+	dc.l	lb_36b1e	;346f0
+	dc.l	lb_36b48	;346f4
+	dc.l	lb_36b6e	;346f8
+	dc.l	lb_36b94	;346fc
+	dc.l	lb_36bba	;34700
+	dc.l	lb_36be0	;34704
+	dc.l	lb_36c06	;34708
+	dc.l	lb_36c2c	;3470c
+	dc.l	lb_36c52	;34710
+	dc.l	lb_36c7c	;34714
+	dc.l	lb_36ca2	;34718
+	dc.l	lb_36cc8	;3471c
+	dc.l	lb_36cee	;34720
+	dc.l	lb_36d14	;34724
+	dc.l	lb_36d3a	;34728
+	dc.l	lb_36d64	;3472c
+	dc.l	lb_36d8a	;34730
+	dc.l	lb_36db0	;34734
+	dc.l	lb_36dd6	;34738
+	dc.l	lb_36e00	;3473c
+	dc.l	lb_36e26	;34740
+	dc.l	lb_36e54	;34744
+	dc.l	lb_36e7a	;34748
+	dc.l	lb_36ea0	;3474c
+	dc.l	lb_36ec6	;34750
+	dc.l	lb_36eec	;34754
+	dc.l	lb_36f16	;34758
+	dc.l	lb_36f3c	;3475c
+	dc.l	lb_36f62	;34760
+	dc.l	lb_36f88	;34764
+	dc.l	lb_36fae	;34768
+	dc.l	lb_36fd4	;3476c
+	dc.l	lb_36ffa	;34770
+	dc.l	lb_37020	;34774
+	dc.l	lb_37046	;34778
+	dc.l	lb_3706c	;3477c
+	dc.l	lb_37092	;34780
+	dc.l	lb_370b8	;34784
+	dc.l	lb_370de	;34788
+	dc.l	lb_37104	;3478c
+	dc.l	lb_3712a	;34790
+	dc.l	lb_37150	;34794
+	dc.l	lb_37176	;34798
+	dc.l	lb_3719c	;3479c
+	dc.l	lb_371c2	;347a0
+	dc.l	lb_371e8	;347a4
+lb_347a8:
 	dc.w	$0308	;347a8
 	dc.w	$0000	;347aa
 	dc.w	$0000	;347ac
@@ -100779,11 +100519,13 @@ lb_302fe:
 	dc.w	$05c0	;347c8
 	dc.w	$00c0	;347ca
 	dc.w	$05f0	;347cc
+lb_347ce:
 	dc.w	$0308	;347ce
 	dc.w	$0000	;347d0
 	dc.w	$0000	;347d2
 	dc.w	$4000	;347d4
 	dc.w	$0000	;347d6
+lb_347d8:
 	dc.w	$0000	;347d8
 	dc.w	$05a0	;347da
 	dc.w	$0090	;347dc
@@ -100798,6 +100540,7 @@ lb_302fe:
 	dc.w	$05b0	;347ee
 	dc.w	$00c0	;347f0
 	dc.w	$05f0	;347f2
+lb_347f4:
 	dc.w	$0308	;347f4
 	dc.w	$0000	;347f6
 	dc.w	$0000	;347f8
@@ -100815,6 +100558,7 @@ lb_302fe:
 	dc.w	$05f0	;34810
 	dc.w	$00c0	;34812
 	dc.w	$05f0	;34814
+lb_34816:
 	dc.w	$0908	;34816
 	dc.w	$0000	;34818
 	dc.w	$0000	;3481a
@@ -100834,6 +100578,7 @@ lb_302fe:
 	dc.w	$0580	;34836
 	dc.w	$00f0	;34838
 	dc.w	$05c0	;3483a
+lb_3483c:
 	dc.w	$0308	;3483c
 	dc.w	$0000	;3483e
 	dc.w	$0000	;34840
@@ -100851,6 +100596,7 @@ lb_302fe:
 	dc.w	$05f0	;34858
 	dc.w	$0000	;3485a
 	dc.w	$0530	;3485c
+lb_3485e:
 	dc.w	$0908	;3485e
 	dc.w	$0000	;34860
 	dc.w	$0000	;34862
@@ -100870,6 +100616,7 @@ lb_302fe:
 	dc.w	$0580	;3487e
 	dc.w	$0070	;34880
 	dc.w	$0560	;34882
+lb_34884:
 	dc.w	$0201	;34884
 	dc.w	$0000	;34886
 	dc.w	$0000	;34888
@@ -100889,6 +100636,7 @@ lb_302fe:
 	dc.w	$0540	;348a4
 	dc.w	$00c8	;348a6
 	dc.w	$05a8	;348a8
+lb_348aa:
 	dc.w	$010c	;348aa
 	dc.w	$0000	;348ac
 	dc.w	$0000	;348ae
@@ -100908,6 +100656,7 @@ lb_302fe:
 	dc.w	$0548	;348ca
 	dc.w	$00c8	;348cc
 	dc.w	$0598	;348ce
+lb_348d0:
 	dc.w	$0201	;348d0
 	dc.w	$0000	;348d2
 	dc.w	$0000	;348d4
@@ -100927,6 +100676,7 @@ lb_302fe:
 	dc.w	$0530	;348f0
 	dc.w	$0048	;348f2
 	dc.w	$0528	;348f4
+lb_348f6:
 	dc.w	$0100	;348f6
 	dc.w	$de73	;348f8
 	dc.w	$218d	;348fa
@@ -100946,6 +100696,7 @@ lb_302fe:
 	dc.w	$0560	;34916
 	dc.w	$0130	;34918
 	dc.w	$0580	;3491a
+lb_3491c:
 	dc.w	$0100	;3491c
 	dc.w	$1ad6	;3491e
 	dc.w	$1ad6	;34920
@@ -100965,6 +100716,7 @@ lb_302fe:
 	dc.w	$0580	;3493c
 	dc.w	$0020	;3493e
 	dc.w	$0550	;34940
+lb_34942:
 	dc.w	$0108	;34942
 	dc.w	$0000	;34944
 	dc.w	$0000	;34946
@@ -100986,6 +100738,7 @@ lb_302fe:
 	dc.w	$0580	;34966
 	dc.w	$00a0	;34968
 	dc.w	$0550	;3496a
+lb_3496c:
 	dc.w	$0100	;3496c
 	dc.w	$0000	;3496e
 	dc.w	$0000	;34970
@@ -101003,6 +100756,7 @@ lb_302fe:
 	dc.w	$0540	;34988
 	dc.w	$0150	;3498a
 	dc.w	$0560	;3498c
+lb_3498e:
 	dc.w	$0100	;3498e
 	dc.w	$0000	;34990
 	dc.w	$0000	;34992
@@ -101020,6 +100774,7 @@ lb_302fe:
 	dc.w	$0530	;349aa
 	dc.w	$0020	;349ac
 	dc.w	$0550	;349ae
+lb_349b0:
 	dc.w	$010c	;349b0
 	dc.w	$0000	;349b2
 	dc.w	$0000	;349b4
@@ -101039,6 +100794,7 @@ lb_302fe:
 	dc.w	$0540	;349d0
 	dc.w	$0128	;349d2
 	dc.w	$0538	;349d4
+lb_349d6:
 	dc.w	$010c	;349d6
 	dc.w	$0000	;349d8
 	dc.w	$0000	;349da
@@ -101058,6 +100814,7 @@ lb_302fe:
 	dc.w	$05a0	;349f6
 	dc.w	$0000	;349f8
 	dc.w	$04e0	;349fa
+lb_349fc:
 	dc.w	$0108	;349fc
 	dc.w	$0000	;349fe
 	dc.w	$0000	;34a00
@@ -101077,6 +100834,7 @@ lb_302fe:
 	dc.w	$0530	;34a1c
 	dc.w	$0140	;34a1e
 	dc.w	$0540	;34a20
+lb_34a22:
 	dc.w	$0201	;34a22
 	dc.w	$0000	;34a24
 	dc.w	$0000	;34a26
@@ -101096,6 +100854,7 @@ lb_302fe:
 	dc.w	$0540	;34a42
 	dc.w	$0118	;34a44
 	dc.w	$0548	;34a46
+lb_34a48:
 	dc.w	$0108	;34a48
 	dc.w	$0000	;34a4a
 	dc.w	$0000	;34a4c
@@ -101115,6 +100874,7 @@ lb_302fe:
 	dc.w	$0520	;34a68
 	dc.w	$0150	;34a6a
 	dc.w	$0540	;34a6c
+lb_34a6e:
 	dc.w	$0108	;34a6e
 	dc.w	$0000	;34a70
 	dc.w	$0000	;34a72
@@ -101134,6 +100894,7 @@ lb_302fe:
 	dc.w	$0550	;34a8e
 	dc.w	$0080	;34a90
 	dc.w	$0530	;34a92
+lb_34a94:
 	dc.w	$010c	;34a94
 	dc.w	$0000	;34a96
 	dc.w	$0000	;34a98
@@ -101153,6 +100914,7 @@ lb_302fe:
 	dc.w	$0540	;34ab4
 	dc.w	$0100	;34ab6
 	dc.w	$0520	;34ab8
+lb_34aba:
 	dc.w	$010c	;34aba
 	dc.w	$0000	;34abc
 	dc.w	$0000	;34abe
@@ -101172,6 +100934,7 @@ lb_302fe:
 	dc.w	$0520	;34ada
 	dc.w	$0048	;34adc
 	dc.w	$0528	;34ade
+lb_34ae0:
 	dc.w	$0108	;34ae0
 	dc.w	$0000	;34ae2
 	dc.w	$0000	;34ae4
@@ -101191,6 +100954,7 @@ lb_302fe:
 	dc.w	$0518	;34b00
 	dc.w	$0040	;34b02
 	dc.w	$0520	;34b04
+lb_34b06:
 	dc.w	$0201	;34b06
 	dc.w	$0000	;34b08
 	dc.w	$0000	;34b0a
@@ -101210,6 +100974,7 @@ lb_302fe:
 	dc.w	$0520	;34b26
 	dc.w	$0140	;34b28
 	dc.w	$0530	;34b2a
+lb_34b2c:
 	dc.w	$0108	;34b2c
 	dc.w	$0000	;34b2e
 	dc.w	$0000	;34b30
@@ -101229,6 +100994,7 @@ lb_302fe:
 	dc.w	$0580	;34b4c
 	dc.w	$00c0	;34b4e
 	dc.w	$0590	;34b50
+lb_34b52:
 	dc.w	$010c	;34b52
 	dc.w	$0000	;34b54
 	dc.w	$0000	;34b56
@@ -101248,6 +101014,7 @@ lb_302fe:
 	dc.w	$0510	;34b72
 	dc.w	$0128	;34b74
 	dc.w	$0538	;34b76
+lb_34b78:
 	dc.w	$010c	;34b78
 	dc.w	$0000	;34b7a
 	dc.w	$0000	;34b7c
@@ -101267,6 +101034,7 @@ lb_302fe:
 	dc.w	$0510	;34b98
 	dc.w	$0108	;34b9a
 	dc.w	$0518	;34b9c
+lb_34b9e:
 	dc.w	$0108	;34b9e
 	dc.w	$0000	;34ba0
 	dc.w	$0000	;34ba2
@@ -101286,6 +101054,7 @@ lb_302fe:
 	dc.w	$0528	;34bbe
 	dc.w	$00c8	;34bc0
 	dc.w	$0528	;34bc2
+lb_34bc4:
 	dc.w	$0100	;34bc4
 	dc.w	$0000	;34bc6
 	dc.w	$0000	;34bc8
@@ -101305,6 +101074,7 @@ lb_302fe:
 	dc.w	$0510	;34be4
 	dc.w	$00c0	;34be6
 	dc.w	$0530	;34be8
+lb_34bea:
 	dc.w	$0100	;34bea
 	dc.w	$0000	;34bec
 	dc.w	$0000	;34bee
@@ -101324,6 +101094,7 @@ lb_302fe:
 	dc.w	$0530	;34c0a
 	dc.w	$0000	;34c0c
 	dc.w	$0530	;34c0e
+lb_34c10:
 	dc.w	$0201	;34c10
 	dc.w	$0000	;34c12
 	dc.w	$0000	;34c14
@@ -101343,6 +101114,7 @@ lb_302fe:
 	dc.w	$0520	;34c30
 	dc.w	$0000	;34c32
 	dc.w	$04f0	;34c34
+lb_34c36:
 	dc.w	$0108	;34c36
 	dc.w	$0000	;34c38
 	dc.w	$0000	;34c3a
@@ -101364,6 +101136,7 @@ lb_302fe:
 	dc.w	$0530	;34c5a
 	dc.w	$00f0	;34c5c
 	dc.w	$0500	;34c5e
+lb_34c60:
 	dc.w	$0100	;34c60
 	dc.w	$e7d8	;34c62
 	dc.w	$1828	;34c64
@@ -101383,6 +101156,7 @@ lb_302fe:
 	dc.w	$0510	;34c80
 	dc.w	$00c0	;34c82
 	dc.w	$04f0	;34c84
+lb_34c86:
 	dc.w	$0100	;34c86
 	dc.w	$15e2	;34c88
 	dc.w	$15e2	;34c8a
@@ -101402,6 +101176,7 @@ lb_302fe:
 	dc.w	$0530	;34ca6
 	dc.w	$0000	;34ca8
 	dc.w	$04b0	;34caa
+lb_34cac:
 	dc.w	$0201	;34cac
 	dc.w	$0000	;34cae
 	dc.w	$0000	;34cb0
@@ -101421,6 +101196,7 @@ lb_302fe:
 	dc.w	$04b0	;34ccc
 	dc.w	$00c0	;34cce
 	dc.w	$04f0	;34cd0
+lb_34cd2:
 	dc.w	$0100	;34cd2
 	dc.w	$0000	;34cd4
 	dc.w	$0000	;34cd6
@@ -101442,6 +101218,7 @@ lb_302fe:
 	dc.w	$04c8	;34cf6
 	dc.w	$0118	;34cf8
 	dc.w	$04d8	;34cfa
+lb_34cfc:
 	dc.w	$0100	;34cfc
 	dc.w	$ea1e	;34cfe
 	dc.w	$ea1e	;34d00
@@ -101461,6 +101238,7 @@ lb_302fe:
 	dc.w	$04f0	;34d1c
 	dc.w	$00a0	;34d1e
 	dc.w	$0510	;34d20
+lb_34d22:
 	dc.w	$0100	;34d22
 	dc.w	$0000	;34d24
 	dc.w	$0000	;34d26
@@ -101480,6 +101258,7 @@ lb_302fe:
 	dc.w	$04b8	;34d42
 	dc.w	$0128	;34d44
 	dc.w	$04c8	;34d46
+lb_34d48:
 	dc.w	$010c	;34d48
 	dc.w	$0000	;34d4a
 	dc.w	$0000	;34d4c
@@ -101499,6 +101278,7 @@ lb_302fe:
 	dc.w	$04b0	;34d68
 	dc.w	$0100	;34d6a
 	dc.w	$04b0	;34d6c
+lb_34d6e:
 	dc.w	$0200	;34d6e
 	dc.w	$0000	;34d70
 	dc.w	$0000	;34d72
@@ -101518,6 +101298,7 @@ lb_302fe:
 	dc.w	$0490	;34d8e
 	dc.w	$0150	;34d90
 	dc.w	$04d0	;34d92
+lb_34d94:
 	dc.w	$010c	;34d94
 	dc.w	$0000	;34d96
 	dc.w	$0000	;34d98
@@ -101537,6 +101318,7 @@ lb_302fe:
 	dc.w	$0470	;34db4
 	dc.w	$00c8	;34db6
 	dc.w	$04d8	;34db8
+lb_34dba:
 	dc.w	$0108	;34dba
 	dc.w	$0000	;34dbc
 	dc.w	$0000	;34dbe
@@ -101556,6 +101338,7 @@ lb_302fe:
 	dc.w	$04a0	;34dda
 	dc.w	$0108	;34ddc
 	dc.w	$04a8	;34dde
+lb_34de0:
 	dc.w	$0108	;34de0
 	dc.w	$0000	;34de2
 	dc.w	$0000	;34de4
@@ -101575,6 +101358,7 @@ lb_302fe:
 	dc.w	$0468	;34e00
 	dc.w	$00c0	;34e02
 	dc.w	$04d0	;34e04
+lb_34e06:
 	dc.w	$0201	;34e06
 	dc.w	$0000	;34e08
 	dc.w	$0000	;34e0a
@@ -101594,6 +101378,7 @@ lb_302fe:
 	dc.w	$0478	;34e26
 	dc.w	$0110	;34e28
 	dc.w	$04a0	;34e2a
+lb_34e2c:
 	dc.w	$0201	;34e2c
 	dc.w	$0000	;34e2e
 	dc.w	$0000	;34e30
@@ -101613,6 +101398,7 @@ lb_302fe:
 	dc.w	$04e8	;34e4c
 	dc.w	$0000	;34e4e
 	dc.w	$0430	;34e50
+lb_34e52:
 	dc.w	$0201	;34e52
 	dc.w	$0000	;34e54
 	dc.w	$0000	;34e56
@@ -101632,6 +101418,7 @@ lb_302fe:
 	dc.w	$04b0	;34e72
 	dc.w	$00b8	;34e74
 	dc.w	$04a8	;34e76
+lb_34e78:
 	dc.w	$010c	;34e78
 	dc.w	$0000	;34e7a
 	dc.w	$0000	;34e7c
@@ -101651,6 +101438,7 @@ lb_302fe:
 	dc.w	$04e0	;34e98
 	dc.w	$0000	;34e9a
 	dc.w	$0420	;34e9c
+lb_34e9e:
 	dc.w	$010c	;34e9e
 	dc.w	$0000	;34ea0
 	dc.w	$0000	;34ea2
@@ -101670,6 +101458,7 @@ lb_302fe:
 	dc.w	$0450	;34ebe
 	dc.w	$00c0	;34ec0
 	dc.w	$04a0	;34ec2
+lb_34ec4:
 	dc.w	$0108	;34ec4
 	dc.w	$0000	;34ec6
 	dc.w	$0000	;34ec8
@@ -101687,6 +101476,7 @@ lb_302fe:
 	dc.w	$0430	;34ee0
 	dc.w	$0040	;34ee2
 	dc.w	$0470	;34ee4
+lb_34ee6:
 	dc.w	$0108	;34ee6
 	dc.w	$0000	;34ee8
 	dc.w	$0000	;34eea
@@ -101708,6 +101498,7 @@ lb_302fe:
 	dc.w	$04b0	;34f0a
 	dc.w	$00b0	;34f0c
 	dc.w	$04c0	;34f0e
+lb_34f10:
 	dc.w	$0108	;34f10
 	dc.w	$0000	;34f12
 	dc.w	$0000	;34f14
@@ -101729,6 +101520,7 @@ lb_302fe:
 	dc.w	$0448	;34f34
 	dc.w	$00c0	;34f36
 	dc.w	$0490	;34f38
+lb_34f3a:
 	dc.w	$0201	;34f3a
 	dc.w	$0000	;34f3c
 	dc.w	$0000	;34f3e
@@ -101748,6 +101540,7 @@ lb_302fe:
 	dc.w	$0490	;34f5a
 	dc.w	$00f0	;34f5c
 	dc.w	$0430	;34f5e
+lb_34f60:
 	dc.w	$0201	;34f60
 	dc.w	$0000	;34f62
 	dc.w	$0000	;34f64
@@ -101767,6 +101560,7 @@ lb_302fe:
 	dc.w	$04a0	;34f80
 	dc.w	$00b8	;34f82
 	dc.w	$04a8	;34f84
+lb_34f86:
 	dc.w	$010c	;34f86
 	dc.w	$0000	;34f88
 	dc.w	$0000	;34f8a
@@ -101786,6 +101580,7 @@ lb_302fe:
 	dc.w	$0498	;34fa6
 	dc.w	$0038	;34fa8
 	dc.w	$0418	;34faa
+lb_34fac:
 	dc.w	$0108	;34fac
 	dc.w	$0000	;34fae
 	dc.w	$0000	;34fb0
@@ -101807,6 +101602,7 @@ lb_302fe:
 	dc.w	$0438	;34fd0
 	dc.w	$0078	;34fd2
 	dc.w	$0448	;34fd4
+lb_34fd6:
 	dc.w	$0108	;34fd6
 	dc.w	$0000	;34fd8
 	dc.w	$0000	;34fda
@@ -101828,6 +101624,7 @@ lb_302fe:
 	dc.w	$0420	;34ffa
 	dc.w	$0150	;34ffc
 	dc.w	$0470	;34ffe
+lb_35000:
 	dc.w	$0108	;35000
 	dc.w	$0000	;35002
 	dc.w	$0000	;35004
@@ -101849,6 +101646,7 @@ lb_302fe:
 	dc.w	$0430	;35024
 	dc.w	$00a0	;35026
 	dc.w	$0470	;35028
+lb_3502a:
 	dc.w	$010c	;3502a
 	dc.w	$0000	;3502c
 	dc.w	$0000	;3502e
@@ -101868,6 +101666,7 @@ lb_302fe:
 	dc.w	$0430	;3504a
 	dc.w	$00e0	;3504c
 	dc.w	$0430	;3504e
+lb_35050:
 	dc.w	$0108	;35050
 	dc.w	$0000	;35052
 	dc.w	$0000	;35054
@@ -101887,6 +101686,7 @@ lb_302fe:
 	dc.w	$0418	;35070
 	dc.w	$00f0	;35072
 	dc.w	$0420	;35074
+lb_35076:
 	dc.w	$0201	;35076
 	dc.w	$0000	;35078
 	dc.w	$0000	;3507a
@@ -101906,6 +101706,7 @@ lb_302fe:
 	dc.w	$0430	;35096
 	dc.w	$00b8	;35098
 	dc.w	$03f8	;3509a
+lb_3509c:
 	dc.w	$010c	;3509c
 	dc.w	$0000	;3509e
 	dc.w	$0000	;350a0
@@ -101925,6 +101726,7 @@ lb_302fe:
 	dc.w	$03f0	;350bc
 	dc.w	$00b8	;350be
 	dc.w	$03f8	;350c0
+lb_350c2:
 	dc.w	$0201	;350c2
 	dc.w	$0000	;350c4
 	dc.w	$0000	;350c6
@@ -101944,6 +101746,7 @@ lb_302fe:
 	dc.w	$0410	;350e2
 	dc.w	$0150	;350e4
 	dc.w	$0420	;350e6
+lb_350e8:
 	dc.w	$0108	;350e8
 	dc.w	$0000	;350ea
 	dc.w	$0000	;350ec
@@ -101965,6 +101768,7 @@ lb_302fe:
 	dc.w	$03f0	;3510c
 	dc.w	$0068	;3510e
 	dc.w	$0438	;35110
+lb_35112:
 	dc.w	$0108	;35112
 	dc.w	$0000	;35114
 	dc.w	$0000	;35116
@@ -101984,6 +101788,7 @@ lb_302fe:
 	dc.w	$03e0	;35132
 	dc.w	$0010	;35134
 	dc.w	$0420	;35136
+lb_35138:
 	dc.w	$0108	;35138
 	dc.w	$0000	;3513a
 	dc.w	$0000	;3513c
@@ -102005,6 +101810,7 @@ lb_302fe:
 	dc.w	$0420	;3515c
 	dc.w	$00e0	;3515e
 	dc.w	$0400	;35160
+lb_35162:
 	dc.w	$010c	;35162
 	dc.w	$0000	;35164
 	dc.w	$0000	;35166
@@ -102024,6 +101830,7 @@ lb_302fe:
 	dc.w	$0470	;35182
 	dc.w	$0150	;35184
 	dc.w	$0480	;35186
+lb_35188:
 	dc.w	$010c	;35188
 	dc.w	$0000	;3518a
 	dc.w	$0000	;3518c
@@ -102043,6 +101850,7 @@ lb_302fe:
 	dc.w	$03f0	;351a8
 	dc.w	$0138	;351aa
 	dc.w	$03f8	;351ac
+lb_351ae:
 	dc.w	$010c	;351ae
 	dc.w	$0000	;351b0
 	dc.w	$0000	;351b2
@@ -102062,6 +101870,7 @@ lb_302fe:
 	dc.w	$03d8	;351ce
 	dc.w	$0060	;351d0
 	dc.w	$03e0	;351d2
+lb_351d4:
 	dc.w	$0108	;351d4
 	dc.w	$0000	;351d6
 	dc.w	$0000	;351d8
@@ -102081,6 +101890,7 @@ lb_302fe:
 	dc.w	$03e8	;351f4
 	dc.w	$0130	;351f6
 	dc.w	$03f0	;351f8
+lb_351fa:
 	dc.w	$0201	;351fa
 	dc.w	$0000	;351fc
 	dc.w	$0000	;351fe
@@ -102100,6 +101910,7 @@ lb_302fe:
 	dc.w	$03d0	;3521a
 	dc.w	$0078	;3521c
 	dc.w	$03d8	;3521e
+lb_35220:
 	dc.w	$0200	;35220
 	dc.w	$0000	;35222
 	dc.w	$0000	;35224
@@ -102117,6 +101928,7 @@ lb_302fe:
 	dc.w	$03f0	;3523c
 	dc.w	$0000	;3523e
 	dc.w	$0410	;35240
+lb_35242:
 	dc.w	$010c	;35242
 	dc.w	$0000	;35244
 	dc.w	$0000	;35246
@@ -102136,6 +101948,7 @@ lb_302fe:
 	dc.w	$0400	;35262
 	dc.w	$0150	;35264
 	dc.w	$0410	;35266
+lb_35268:
 	dc.w	$0108	;35268
 	dc.w	$0000	;3526a
 	dc.w	$0000	;3526c
@@ -102157,6 +101970,7 @@ lb_302fe:
 	dc.w	$03e0	;3528c
 	dc.w	$0150	;3528e
 	dc.w	$0400	;35290
+lb_35292:
 	dc.w	$0201	;35292
 	dc.w	$0000	;35294
 	dc.w	$0000	;35296
@@ -102176,6 +101990,7 @@ lb_302fe:
 	dc.w	$03f0	;352b2
 	dc.w	$0108	;352b4
 	dc.w	$03d8	;352b6
+lb_352b8:
 	dc.w	$0201	;352b8
 	dc.w	$0000	;352ba
 	dc.w	$0000	;352bc
@@ -102195,6 +102010,7 @@ lb_302fe:
 	dc.w	$03c0	;352d8
 	dc.w	$00f0	;352da
 	dc.w	$03f0	;352dc
+lb_352de:
 	dc.w	$0108	;352de
 	dc.w	$0000	;352e0
 	dc.w	$0000	;352e2
@@ -102216,6 +102032,7 @@ lb_302fe:
 	dc.w	$03f0	;35302
 	dc.w	$00e0	;35304
 	dc.w	$0400	;35306
+lb_35308:
 	dc.w	$0201	;35308
 	dc.w	$0000	;3530a
 	dc.w	$0000	;3530c
@@ -102235,6 +102052,7 @@ lb_302fe:
 	dc.w	$03f0	;35328
 	dc.w	$0000	;3532a
 	dc.w	$03d0	;3532c
+lb_3532e:
 	dc.w	$010c	;3532e
 	dc.w	$0000	;35330
 	dc.w	$0000	;35332
@@ -102254,6 +102072,7 @@ lb_302fe:
 	dc.w	$03e0	;3534e
 	dc.w	$00d0	;35350
 	dc.w	$03c0	;35352
+lb_35354:
 	dc.w	$0201	;35354
 	dc.w	$0000	;35356
 	dc.w	$0000	;35358
@@ -102273,6 +102092,7 @@ lb_302fe:
 	dc.w	$0420	;35374
 	dc.w	$0040	;35376
 	dc.w	$0380	;35378
+lb_3537a:
 	dc.w	$010c	;3537a
 	dc.w	$0000	;3537c
 	dc.w	$0000	;3537e
@@ -102292,6 +102112,7 @@ lb_302fe:
 	dc.w	$03d8	;3539a
 	dc.w	$0078	;3539c
 	dc.w	$03d8	;3539e
+lb_353a0:
 	dc.w	$0108	;353a0
 	dc.w	$0000	;353a2
 	dc.w	$0000	;353a4
@@ -102311,6 +102132,7 @@ lb_302fe:
 	dc.w	$03d8	;353c0
 	dc.w	$0088	;353c2
 	dc.w	$03d8	;353c4
+lb_353c6:
 	dc.w	$010c	;353c6
 	dc.w	$0000	;353c8
 	dc.w	$0000	;353ca
@@ -102330,6 +102152,7 @@ lb_302fe:
 	dc.w	$03b8	;353e6
 	dc.w	$00f8	;353e8
 	dc.w	$03d8	;353ea
+lb_353ec:
 	dc.w	$0201	;353ec
 	dc.w	$0000	;353ee
 	dc.w	$0000	;353f0
@@ -102349,6 +102172,7 @@ lb_302fe:
 	dc.w	$03e8	;3540c
 	dc.w	$00a0	;3540e
 	dc.w	$03a0	;35410
+lb_35412:
 	dc.w	$010c	;35412
 	dc.w	$0000	;35414
 	dc.w	$0000	;35416
@@ -102368,6 +102192,7 @@ lb_302fe:
 	dc.w	$03e0	;35432
 	dc.w	$0000	;35434
 	dc.w	$03b0	;35436
+lb_35438:
 	dc.w	$0108	;35438
 	dc.w	$0000	;3543a
 	dc.w	$0000	;3543c
@@ -102389,6 +102214,7 @@ lb_302fe:
 	dc.w	$03b8	;3545c
 	dc.w	$00f0	;3545e
 	dc.w	$03d0	;35460
+lb_35462:
 	dc.w	$0108	;35462
 	dc.w	$0000	;35464
 	dc.w	$0000	;35466
@@ -102412,6 +102238,7 @@ lb_302fe:
 	dc.w	$03e0	;3548a
 	dc.w	$0040	;3548c
 	dc.w	$03e0	;3548e
+lb_35490:
 	dc.w	$0108	;35490
 	dc.w	$0000	;35492
 	dc.w	$0000	;35494
@@ -102431,6 +102258,7 @@ lb_302fe:
 	dc.w	$0390	;354b0
 	dc.w	$0150	;354b2
 	dc.w	$03e0	;354b4
+lb_354b6:
 	dc.w	$0201	;354b6
 	dc.w	$0000	;354b8
 	dc.w	$0000	;354ba
@@ -102450,6 +102278,7 @@ lb_302fe:
 	dc.w	$0390	;354d6
 	dc.w	$0068	;354d8
 	dc.w	$03d8	;354da
+lb_354dc:
 	dc.w	$010c	;354dc
 	dc.w	$0000	;354de
 	dc.w	$0000	;354e0
@@ -102469,6 +102298,7 @@ lb_302fe:
 	dc.w	$03c0	;354fc
 	dc.w	$0120	;354fe
 	dc.w	$03c0	;35500
+lb_35502:
 	dc.w	$0108	;35502
 	dc.w	$0000	;35504
 	dc.w	$0000	;35506
@@ -102488,6 +102318,7 @@ lb_302fe:
 	dc.w	$03b0	;35522
 	dc.w	$0130	;35524
 	dc.w	$03c0	;35526
+lb_35528:
 	dc.w	$0201	;35528
 	dc.w	$0000	;3552a
 	dc.w	$0000	;3552c
@@ -102507,6 +102338,7 @@ lb_302fe:
 	dc.w	$03a8	;35548
 	dc.w	$00d0	;3554a
 	dc.w	$03c0	;3554c
+lb_3554e:
 	dc.w	$010c	;3554e
 	dc.w	$0000	;35550
 	dc.w	$0000	;35552
@@ -102526,6 +102358,7 @@ lb_302fe:
 	dc.w	$03d8	;3556e
 	dc.w	$0020	;35570
 	dc.w	$0390	;35572
+lb_35574:
 	dc.w	$0108	;35574
 	dc.w	$0000	;35576
 	dc.w	$0000	;35578
@@ -102547,6 +102380,7 @@ lb_302fe:
 	dc.w	$03b8	;35598
 	dc.w	$00f8	;3559a
 	dc.w	$03a8	;3559c
+lb_3559e:
 	dc.w	$010c	;3559e
 	dc.w	$0000	;355a0
 	dc.w	$0000	;355a2
@@ -102566,6 +102400,7 @@ lb_302fe:
 	dc.w	$03a8	;355be
 	dc.w	$00e0	;355c0
 	dc.w	$03a0	;355c2
+lb_355c4:
 	dc.w	$010c	;355c4
 	dc.w	$0000	;355c6
 	dc.w	$0000	;355c8
@@ -102585,6 +102420,7 @@ lb_302fe:
 	dc.w	$03a8	;355e4
 	dc.w	$00c0	;355e6
 	dc.w	$03b0	;355e8
+lb_355ea:
 	dc.w	$0108	;355ea
 	dc.w	$0000	;355ec
 	dc.w	$0000	;355ee
@@ -102604,6 +102440,7 @@ lb_302fe:
 	dc.w	$0398	;3560a
 	dc.w	$00f8	;3560c
 	dc.w	$03a8	;3560e
+lb_35610:
 	dc.w	$0108	;35610
 	dc.w	$0000	;35612
 	dc.w	$0000	;35614
@@ -102623,6 +102460,7 @@ lb_302fe:
 	dc.w	$03b8	;35630
 	dc.w	$0068	;35632
 	dc.w	$03c8	;35634
+lb_35636:
 	dc.w	$010c	;35636
 	dc.w	$0000	;35638
 	dc.w	$0000	;3563a
@@ -102642,6 +102480,7 @@ lb_302fe:
 	dc.w	$0380	;35656
 	dc.w	$00c8	;35658
 	dc.w	$03b8	;3565a
+lb_3565c:
 	dc.w	$0201	;3565c
 	dc.w	$0000	;3565e
 	dc.w	$0000	;35660
@@ -102661,6 +102500,7 @@ lb_302fe:
 	dc.w	$0390	;3567c
 	dc.w	$0138	;3567e
 	dc.w	$03a8	;35680
+lb_35682:
 	dc.w	$010c	;35682
 	dc.w	$0000	;35684
 	dc.w	$0000	;35686
@@ -102680,6 +102520,7 @@ lb_302fe:
 	dc.w	$03a0	;356a2
 	dc.w	$0090	;356a4
 	dc.w	$03a0	;356a6
+lb_356a8:
 	dc.w	$0108	;356a8
 	dc.w	$0000	;356aa
 	dc.w	$0000	;356ac
@@ -102699,6 +102540,7 @@ lb_302fe:
 	dc.w	$0388	;356c8
 	dc.w	$00a8	;356ca
 	dc.w	$0388	;356cc
+lb_356ce:
 	dc.w	$0108	;356ce
 	dc.w	$0000	;356d0
 	dc.w	$0000	;356d2
@@ -102720,6 +102562,7 @@ lb_302fe:
 	dc.w	$0388	;356f2
 	dc.w	$00c8	;356f4
 	dc.w	$03a8	;356f6
+lb_356f8:
 	dc.w	$0201	;356f8
 	dc.w	$0000	;356fa
 	dc.w	$0000	;356fc
@@ -102739,6 +102582,7 @@ lb_302fe:
 	dc.w	$0388	;35718
 	dc.w	$00f8	;3571a
 	dc.w	$0398	;3571c
+lb_3571e:
 	dc.w	$010c	;3571e
 	dc.w	$0000	;35720
 	dc.w	$0000	;35722
@@ -102758,6 +102602,7 @@ lb_302fe:
 	dc.w	$0380	;3573e
 	dc.w	$0028	;35740
 	dc.w	$0388	;35742
+lb_35744:
 	dc.w	$010c	;35744
 	dc.w	$0000	;35746
 	dc.w	$0000	;35748
@@ -102777,6 +102622,7 @@ lb_302fe:
 	dc.w	$0380	;35764
 	dc.w	$0138	;35766
 	dc.w	$0398	;35768
+lb_3576a:
 	dc.w	$0108	;3576a
 	dc.w	$0000	;3576c
 	dc.w	$0000	;3576e
@@ -102798,6 +102644,7 @@ lb_302fe:
 	dc.w	$03a8	;3578e
 	dc.w	$0050	;35790
 	dc.w	$0370	;35792
+lb_35794:
 	dc.w	$0201	;35794
 	dc.w	$0000	;35796
 	dc.w	$0000	;35798
@@ -102817,6 +102664,7 @@ lb_302fe:
 	dc.w	$0348	;357b4
 	dc.w	$00d0	;357b6
 	dc.w	$0340	;357b8
+lb_357ba:
 	dc.w	$0108	;357ba
 	dc.w	$0000	;357bc
 	dc.w	$0000	;357be
@@ -102838,6 +102686,7 @@ lb_302fe:
 	dc.w	$0380	;357de
 	dc.w	$00b0	;357e0
 	dc.w	$0390	;357e2
+lb_357e4:
 	dc.w	$0201	;357e4
 	dc.w	$0000	;357e6
 	dc.w	$0000	;357e8
@@ -102857,6 +102706,7 @@ lb_302fe:
 	dc.w	$0390	;35804
 	dc.w	$0060	;35806
 	dc.w	$0360	;35808
+lb_3580a:
 	dc.w	$0108	;3580a
 	dc.w	$0000	;3580c
 	dc.w	$0000	;3580e
@@ -102874,6 +102724,7 @@ lb_302fe:
 	dc.w	$0370	;35826
 	dc.w	$0000	;35828
 	dc.w	$03a0	;3582a
+lb_3582c:
 	dc.w	$010c	;3582c
 	dc.w	$0000	;3582e
 	dc.w	$0000	;35830
@@ -102893,6 +102744,7 @@ lb_302fe:
 	dc.w	$03a0	;3584c
 	dc.w	$00d0	;3584e
 	dc.w	$0340	;35850
+lb_35852:
 	dc.w	$010c	;35852
 	dc.w	$0000	;35854
 	dc.w	$0000	;35856
@@ -102912,6 +102764,7 @@ lb_302fe:
 	dc.w	$0388	;35872
 	dc.w	$0098	;35874
 	dc.w	$0388	;35876
+lb_35878:
 	dc.w	$0108	;35878
 	dc.w	$0000	;3587a
 	dc.w	$0000	;3587c
@@ -102933,6 +102786,7 @@ lb_302fe:
 	dc.w	$0378	;3589c
 	dc.w	$00e8	;3589e
 	dc.w	$0388	;358a0
+lb_358a2:
 	dc.w	$0201	;358a2
 	dc.w	$0000	;358a4
 	dc.w	$0000	;358a6
@@ -102952,6 +102806,7 @@ lb_302fe:
 	dc.w	$0380	;358c2
 	dc.w	$0098	;358c4
 	dc.w	$0358	;358c6
+lb_358c8:
 	dc.w	$0108	;358c8
 	dc.w	$0000	;358ca
 	dc.w	$0000	;358cc
@@ -102973,6 +102828,7 @@ lb_302fe:
 	dc.w	$0370	;358ec
 	dc.w	$0130	;358ee
 	dc.w	$0390	;358f0
+lb_358f2:
 	dc.w	$010c	;358f2
 	dc.w	$0000	;358f4
 	dc.w	$0000	;358f6
@@ -102992,6 +102848,7 @@ lb_302fe:
 	dc.w	$0378	;35912
 	dc.w	$00a0	;35914
 	dc.w	$0350	;35916
+lb_35918:
 	dc.w	$0100	;35918
 	dc.w	$0000	;3591a
 	dc.w	$0000	;3591c
@@ -103011,6 +102868,7 @@ lb_302fe:
 	dc.w	$0360	;35938
 	dc.w	$0040	;3593a
 	dc.w	$0380	;3593c
+lb_3593e:
 	dc.w	$010c	;3593e
 	dc.w	$0000	;35940
 	dc.w	$0000	;35942
@@ -103030,6 +102888,7 @@ lb_302fe:
 	dc.w	$0340	;3595e
 	dc.w	$00a8	;35960
 	dc.w	$0348	;35962
+lb_35964:
 	dc.w	$0108	;35964
 	dc.w	$0000	;35966
 	dc.w	$0000	;35968
@@ -103049,6 +102908,7 @@ lb_302fe:
 	dc.w	$0360	;35984
 	dc.w	$0070	;35986
 	dc.w	$0350	;35988
+lb_3598a:
 	dc.w	$010c	;3598a
 	dc.w	$0000	;3598c
 	dc.w	$0000	;3598e
@@ -103068,6 +102928,7 @@ lb_302fe:
 	dc.w	$0330	;359aa
 	dc.w	$00d8	;359ac
 	dc.w	$0338	;359ae
+lb_359b0:
 	dc.w	$0108	;359b0
 	dc.w	$0000	;359b2
 	dc.w	$0000	;359b4
@@ -103087,6 +102948,7 @@ lb_302fe:
 	dc.w	$0358	;359d0
 	dc.w	$0108	;359d2
 	dc.w	$0368	;359d4
+lb_359d6:
 	dc.w	$0108	;359d6
 	dc.w	$0000	;359d8
 	dc.w	$0000	;359da
@@ -103106,6 +102968,7 @@ lb_302fe:
 	dc.w	$0350	;359f6
 	dc.w	$0090	;359f8
 	dc.w	$0330	;359fa
+lb_359fc:
 	dc.w	$0100	;359fc
 	dc.w	$1ad6	;359fe
 	dc.w	$e52a	;35a00
@@ -103125,6 +102988,7 @@ lb_302fe:
 	dc.w	$0300	;35a1c
 	dc.w	$0060	;35a1e
 	dc.w	$0360	;35a20
+lb_35a22:
 	dc.w	$0100	;35a22
 	dc.w	$1c58	;35a24
 	dc.w	$1c58	;35a26
@@ -103144,6 +103008,7 @@ lb_302fe:
 	dc.w	$0358	;35a42
 	dc.w	$00c0	;35a44
 	dc.w	$0300	;35a46
+lb_35a48:
 	dc.w	$0100	;35a48
 	dc.w	$f3f4	;35a4a
 	dc.w	$0c0c	;35a4c
@@ -103163,6 +103028,7 @@ lb_302fe:
 	dc.w	$0340	;35a68
 	dc.w	$0020	;35a6a
 	dc.w	$0320	;35a6c
+lb_35a6e:
 	dc.w	$0201	;35a6e
 	dc.w	$0000	;35a70
 	dc.w	$0000	;35a72
@@ -103180,6 +103046,7 @@ lb_302fe:
 	dc.w	$0280	;35a8a
 	dc.w	$0150	;35a8c
 	dc.w	$0350	;35a8e
+lb_35a90:
 	dc.w	$0108	;35a90
 	dc.w	$0000	;35a92
 	dc.w	$0000	;35a94
@@ -103199,6 +103066,7 @@ lb_302fe:
 	dc.w	$0300	;35ab0
 	dc.w	$00a0	;35ab2
 	dc.w	$02e0	;35ab4
+lb_35ab6:
 	dc.w	$0104	;35ab6
 	dc.w	$0000	;35ab8
 	dc.w	$0000	;35aba
@@ -103218,6 +103086,7 @@ lb_302fe:
 	dc.w	$02c8	;35ad6
 	dc.w	$00e8	;35ad8
 	dc.w	$02e8	;35ada
+lb_35adc:
 	dc.w	$0201	;35adc
 	dc.w	$0000	;35ade
 	dc.w	$0000	;35ae0
@@ -103237,6 +103106,7 @@ lb_302fe:
 	dc.w	$02c8	;35afc
 	dc.w	$0000	;35afe
 	dc.w	$0340	;35b00
+lb_35b02:
 	dc.w	$0100	;35b02
 	dc.w	$0000	;35b04
 	dc.w	$0000	;35b06
@@ -103256,6 +103126,7 @@ lb_302fe:
 	dc.w	$02d8	;35b22
 	dc.w	$00a0	;35b24
 	dc.w	$02a0	;35b26
+lb_35b28:
 	dc.w	$0104	;35b28
 	dc.w	$0000	;35b2a
 	dc.w	$0000	;35b2c
@@ -103275,6 +103146,7 @@ lb_302fe:
 	dc.w	$02c8	;35b48
 	dc.w	$0058	;35b4a
 	dc.w	$02a8	;35b4c
+lb_35b4e:
 	dc.w	$0104	;35b4e
 	dc.w	$e52a	;35b50
 	dc.w	$1ad6	;35b52
@@ -103294,6 +103166,7 @@ lb_302fe:
 	dc.w	$02c8	;35b6e
 	dc.w	$00f8	;35b70
 	dc.w	$02b8	;35b72
+lb_35b74:
 	dc.w	$0100	;35b74
 	dc.w	$0000	;35b76
 	dc.w	$0000	;35b78
@@ -103313,6 +103186,7 @@ lb_302fe:
 	dc.w	$02b0	;35b94
 	dc.w	$0070	;35b96
 	dc.w	$0290	;35b98
+lb_35b9a:
 	dc.w	$0108	;35b9a
 	dc.w	$e52a	;35b9c
 	dc.w	$1ad6	;35b9e
@@ -103332,6 +103206,7 @@ lb_302fe:
 	dc.w	$02b8	;35bba
 	dc.w	$00e8	;35bbc
 	dc.w	$02a8	;35bbe
+lb_35bc0:
 	dc.w	$0100	;35bc0
 	dc.w	$124b	;35bc2
 	dc.w	$edb5	;35bc4
@@ -103351,6 +103226,7 @@ lb_302fe:
 	dc.w	$0280	;35be0
 	dc.w	$0098	;35be2
 	dc.w	$02a8	;35be4
+lb_35be6:
 	dc.w	$010c	;35be6
 	dc.w	$0fa3	;35be8
 	dc.w	$0fa3	;35bea
@@ -103370,6 +103246,7 @@ lb_302fe:
 	dc.w	$0290	;35c06
 	dc.w	$0058	;35c08
 	dc.w	$02a8	;35c0a
+lb_35c0c:
 	dc.w	$0100	;35c0c
 	dc.w	$0000	;35c0e
 	dc.w	$0000	;35c10
@@ -103389,6 +103266,7 @@ lb_302fe:
 	dc.w	$02a8	;35c2c
 	dc.w	$00a0	;35c2e
 	dc.w	$0260	;35c30
+lb_35c32:
 	dc.w	$0108	;35c32
 	dc.w	$0fa3	;35c34
 	dc.w	$0fa3	;35c36
@@ -103408,6 +103286,7 @@ lb_302fe:
 	dc.w	$0290	;35c52
 	dc.w	$0040	;35c54
 	dc.w	$0260	;35c56
+lb_35c58:
 	dc.w	$0201	;35c58
 	dc.w	$0000	;35c5a
 	dc.w	$0000	;35c5c
@@ -103427,6 +103306,7 @@ lb_302fe:
 	dc.w	$0288	;35c78
 	dc.w	$0048	;35c7a
 	dc.w	$0258	;35c7c
+lb_35c7e:
 	dc.w	$010c	;35c7e
 	dc.w	$0000	;35c80
 	dc.w	$0000	;35c82
@@ -103446,6 +103326,7 @@ lb_302fe:
 	dc.w	$0270	;35c9e
 	dc.w	$0028	;35ca0
 	dc.w	$0278	;35ca2
+lb_35ca4:
 	dc.w	$0100	;35ca4
 	dc.w	$124b	;35ca6
 	dc.w	$edb5	;35ca8
@@ -103465,6 +103346,7 @@ lb_302fe:
 	dc.w	$0260	;35cc4
 	dc.w	$0108	;35cc6
 	dc.w	$0288	;35cc8
+lb_35cca:
 	dc.w	$0108	;35cca
 	dc.w	$0000	;35ccc
 	dc.w	$0000	;35cce
@@ -103484,6 +103366,7 @@ lb_302fe:
 	dc.w	$0258	;35cea
 	dc.w	$0030	;35cec
 	dc.w	$0270	;35cee
+lb_35cf0:
 	dc.w	$0200	;35cf0
 	dc.w	$0000	;35cf2
 	dc.w	$0000	;35cf4
@@ -103501,6 +103384,7 @@ lb_302fe:
 	dc.w	$0250	;35d0c
 	dc.w	$0000	;35d0e
 	dc.w	$0270	;35d10
+lb_35d12:
 	dc.w	$0201	;35d12
 	dc.w	$0000	;35d14
 	dc.w	$0000	;35d16
@@ -103520,6 +103404,7 @@ lb_302fe:
 	dc.w	$0240	;35d32
 	dc.w	$0080	;35d34
 	dc.w	$0280	;35d36
+lb_35d38:
 	dc.w	$010c	;35d38
 	dc.w	$0000	;35d3a
 	dc.w	$0000	;35d3c
@@ -103539,6 +103424,7 @@ lb_302fe:
 	dc.w	$0268	;35d58
 	dc.w	$0070	;35d5a
 	dc.w	$0270	;35d5c
+lb_35d5e:
 	dc.w	$010c	;35d5e
 	dc.w	$0000	;35d60
 	dc.w	$0000	;35d62
@@ -103558,6 +103444,7 @@ lb_302fe:
 	dc.w	$0238	;35d7e
 	dc.w	$0078	;35d80
 	dc.w	$0278	;35d82
+lb_35d84:
 	dc.w	$0108	;35d84
 	dc.w	$0000	;35d86
 	dc.w	$0000	;35d88
@@ -103577,6 +103464,7 @@ lb_302fe:
 	dc.w	$0240	;35da4
 	dc.w	$0078	;35da6
 	dc.w	$0268	;35da8
+lb_35daa:
 	dc.w	$010c	;35daa
 	dc.w	$0000	;35dac
 	dc.w	$0000	;35dae
@@ -103596,6 +103484,7 @@ lb_302fe:
 	dc.w	$0258	;35dca
 	dc.w	$0048	;35dcc
 	dc.w	$0248	;35dce
+lb_35dd0:
 	dc.w	$0108	;35dd0
 	dc.w	$0000	;35dd2
 	dc.w	$0000	;35dd4
@@ -103615,6 +103504,7 @@ lb_302fe:
 	dc.w	$0240	;35df0
 	dc.w	$0028	;35df2
 	dc.w	$0268	;35df4
+lb_35df6:
 	dc.w	$0108	;35df6
 	dc.w	$0000	;35df8
 	dc.w	$0000	;35dfa
@@ -103634,6 +103524,7 @@ lb_302fe:
 	dc.w	$0210	;35e16
 	dc.w	$0150	;35e18
 	dc.w	$0280	;35e1a
+lb_35e1c:
 	dc.w	$0108	;35e1c
 	dc.w	$0000	;35e1e
 	dc.w	$0000	;35e20
@@ -103653,6 +103544,7 @@ lb_302fe:
 	dc.w	$0248	;35e3c
 	dc.w	$0070	;35e3e
 	dc.w	$0260	;35e40
+lb_35e42:
 	dc.w	$0201	;35e42
 	dc.w	$0000	;35e44
 	dc.w	$0000	;35e46
@@ -103672,6 +103564,7 @@ lb_302fe:
 	dc.w	$0260	;35e62
 	dc.w	$0140	;35e64
 	dc.w	$0200	;35e66
+lb_35e68:
 	dc.w	$0201	;35e68
 	dc.w	$0000	;35e6a
 	dc.w	$0000	;35e6c
@@ -103691,6 +103584,7 @@ lb_302fe:
 	dc.w	$0260	;35e88
 	dc.w	$0088	;35e8a
 	dc.w	$0208	;35e8c
+lb_35e8e:
 	dc.w	$0201	;35e8e
 	dc.w	$0000	;35e90
 	dc.w	$0000	;35e92
@@ -103710,6 +103604,7 @@ lb_302fe:
 	dc.w	$0248	;35eae
 	dc.w	$0058	;35eb0
 	dc.w	$0218	;35eb2
+lb_35eb4:
 	dc.w	$010c	;35eb4
 	dc.w	$0000	;35eb6
 	dc.w	$0000	;35eb8
@@ -103729,6 +103624,7 @@ lb_302fe:
 	dc.w	$0258	;35ed4
 	dc.w	$00e0	;35ed6
 	dc.w	$0250	;35ed8
+lb_35eda:
 	dc.w	$0201	;35eda
 	dc.w	$0000	;35edc
 	dc.w	$0000	;35ede
@@ -103748,6 +103644,7 @@ lb_302fe:
 	dc.w	$0250	;35efa
 	dc.w	$0000	;35efc
 	dc.w	$0250	;35efe
+lb_35f00:
 	dc.w	$010c	;35f00
 	dc.w	$0000	;35f02
 	dc.w	$0000	;35f04
@@ -103767,6 +103664,7 @@ lb_302fe:
 	dc.w	$0248	;35f20
 	dc.w	$00e0	;35f22
 	dc.w	$0250	;35f24
+lb_35f26:
 	dc.w	$0108	;35f26
 	dc.w	$0000	;35f28
 	dc.w	$0000	;35f2a
@@ -103786,6 +103684,7 @@ lb_302fe:
 	dc.w	$0230	;35f46
 	dc.w	$00a0	;35f48
 	dc.w	$0240	;35f4a
+lb_35f4c:
 	dc.w	$010c	;35f4c
 	dc.w	$0000	;35f4e
 	dc.w	$0000	;35f50
@@ -103805,6 +103704,7 @@ lb_302fe:
 	dc.w	$0240	;35f6c
 	dc.w	$0060	;35f6e
 	dc.w	$0210	;35f70
+lb_35f72:
 	dc.w	$0108	;35f72
 	dc.w	$0000	;35f74
 	dc.w	$0000	;35f76
@@ -103826,6 +103726,7 @@ lb_302fe:
 	dc.w	$0220	;35f96
 	dc.w	$00e8	;35f98
 	dc.w	$0248	;35f9a
+lb_35f9c:
 	dc.w	$0108	;35f9c
 	dc.w	$0000	;35f9e
 	dc.w	$0000	;35fa0
@@ -103845,6 +103746,7 @@ lb_302fe:
 	dc.w	$0208	;35fbc
 	dc.w	$0110	;35fbe
 	dc.w	$0220	;35fc0
+lb_35fc2:
 	dc.w	$010c	;35fc2
 	dc.w	$0000	;35fc4
 	dc.w	$0000	;35fc6
@@ -103864,6 +103766,7 @@ lb_302fe:
 	dc.w	$0230	;35fe2
 	dc.w	$0000	;35fe4
 	dc.w	$0200	;35fe6
+lb_35fe8:
 	dc.w	$0108	;35fe8
 	dc.w	$0000	;35fea
 	dc.w	$0000	;35fec
@@ -103885,6 +103788,7 @@ lb_302fe:
 	dc.w	$0210	;3600c
 	dc.w	$0030	;3600e
 	dc.w	$0220	;36010
+lb_36012:
 	dc.w	$0201	;36012
 	dc.w	$0000	;36014
 	dc.w	$0000	;36016
@@ -103904,6 +103808,7 @@ lb_302fe:
 	dc.w	$0210	;36032
 	dc.w	$00f0	;36034
 	dc.w	$01f0	;36036
+lb_36038:
 	dc.w	$0108	;36038
 	dc.w	$0000	;3603a
 	dc.w	$0000	;3603c
@@ -103923,6 +103828,7 @@ lb_302fe:
 	dc.w	$0210	;36058
 	dc.w	$00c0	;3605a
 	dc.w	$0220	;3605c
+lb_3605e:
 	dc.w	$010c	;3605e
 	dc.w	$0000	;36060
 	dc.w	$0000	;36062
@@ -103942,6 +103848,7 @@ lb_302fe:
 	dc.w	$01f0	;3607e
 	dc.w	$0098	;36080
 	dc.w	$01f8	;36082
+lb_36084:
 	dc.w	$0201	;36084
 	dc.w	$0000	;36086
 	dc.w	$0000	;36088
@@ -103961,6 +103868,7 @@ lb_302fe:
 	dc.w	$0238	;360a4
 	dc.w	$0030	;360a6
 	dc.w	$0230	;360a8
+lb_360aa:
 	dc.w	$0108	;360aa
 	dc.w	$0000	;360ac
 	dc.w	$0000	;360ae
@@ -103980,6 +103888,7 @@ lb_302fe:
 	dc.w	$01e8	;360ca
 	dc.w	$0090	;360cc
 	dc.w	$01f0	;360ce
+lb_360d0:
 	dc.w	$0201	;360d0
 	dc.w	$0000	;360d2
 	dc.w	$0000	;360d4
@@ -103999,6 +103908,7 @@ lb_302fe:
 	dc.w	$0200	;360f0
 	dc.w	$0150	;360f2
 	dc.w	$0210	;360f4
+lb_360f6:
 	dc.w	$0108	;360f6
 	dc.w	$0000	;360f8
 	dc.w	$0000	;360fa
@@ -104018,6 +103928,7 @@ lb_302fe:
 	dc.w	$01f8	;36116
 	dc.w	$0128	;36118
 	dc.w	$0208	;3611a
+lb_3611c:
 	dc.w	$010c	;3611c
 	dc.w	$0000	;3611e
 	dc.w	$0000	;36120
@@ -104037,6 +103948,7 @@ lb_302fe:
 	dc.w	$0208	;3613c
 	dc.w	$00f8	;3613e
 	dc.w	$01e8	;36140
+lb_36142:
 	dc.w	$0201	;36142
 	dc.w	$0000	;36144
 	dc.w	$0000	;36146
@@ -104056,6 +103968,7 @@ lb_302fe:
 	dc.w	$0208	;36162
 	dc.w	$0098	;36164
 	dc.w	$01d8	;36166
+lb_36168:
 	dc.w	$010c	;36168
 	dc.w	$0000	;3616a
 	dc.w	$0000	;3616c
@@ -104075,6 +103988,7 @@ lb_302fe:
 	dc.w	$01b8	;36188
 	dc.w	$0038	;3618a
 	dc.w	$0228	;3618c
+lb_3618e:
 	dc.w	$010c	;3618e
 	dc.w	$0000	;36190
 	dc.w	$0000	;36192
@@ -104094,6 +104008,7 @@ lb_302fe:
 	dc.w	$0200	;361ae
 	dc.w	$0128	;361b0
 	dc.w	$01d8	;361b2
+lb_361b4:
 	dc.w	$010c	;361b4
 	dc.w	$0000	;361b6
 	dc.w	$0000	;361b8
@@ -104113,6 +104028,7 @@ lb_302fe:
 	dc.w	$0200	;361d4
 	dc.w	$00a0	;361d6
 	dc.w	$01d0	;361d8
+lb_361da:
 	dc.w	$0108	;361da
 	dc.w	$0000	;361dc
 	dc.w	$0000	;361de
@@ -104134,6 +104050,7 @@ lb_302fe:
 	dc.w	$01c8	;361fe
 	dc.w	$0010	;36200
 	dc.w	$0200	;36202
+lb_36204:
 	dc.w	$0200	;36204
 	dc.w	$0000	;36206
 	dc.w	$0000	;36208
@@ -104151,6 +104068,7 @@ lb_302fe:
 	dc.w	$01d0	;36220
 	dc.w	$0000	;36222
 	dc.w	$01f0	;36224
+lb_36226:
 	dc.w	$0201	;36226
 	dc.w	$0000	;36228
 	dc.w	$0000	;3622a
@@ -104170,6 +104088,7 @@ lb_302fe:
 	dc.w	$01a8	;36246
 	dc.w	$00d0	;36248
 	dc.w	$0210	;3624a
+lb_3624c:
 	dc.w	$0108	;3624c
 	dc.w	$0000	;3624e
 	dc.w	$0000	;36250
@@ -104191,6 +104110,7 @@ lb_302fe:
 	dc.w	$01d8	;36270
 	dc.w	$00d0	;36272
 	dc.w	$01f0	;36274
+lb_36276:
 	dc.w	$010c	;36276
 	dc.w	$0000	;36278
 	dc.w	$0000	;3627a
@@ -104210,6 +104130,7 @@ lb_302fe:
 	dc.w	$01b8	;36296
 	dc.w	$0060	;36298
 	dc.w	$01c0	;3629a
+lb_3629c:
 	dc.w	$010c	;3629c
 	dc.w	$0000	;3629e
 	dc.w	$0000	;362a0
@@ -104229,6 +104150,7 @@ lb_302fe:
 	dc.w	$01c8	;362bc
 	dc.w	$0130	;362be
 	dc.w	$01d0	;362c0
+lb_362c2:
 	dc.w	$010c	;362c2
 	dc.w	$0000	;362c4
 	dc.w	$0000	;362c6
@@ -104248,6 +104170,7 @@ lb_302fe:
 	dc.w	$01b8	;362e2
 	dc.w	$00d8	;362e4
 	dc.w	$01f8	;362e6
+lb_362e8:
 	dc.w	$0108	;362e8
 	dc.w	$0000	;362ea
 	dc.w	$0000	;362ec
@@ -104267,6 +104190,7 @@ lb_302fe:
 	dc.w	$01c8	;36308
 	dc.w	$0110	;3630a
 	dc.w	$01e0	;3630c
+lb_3630e:
 	dc.w	$0108	;3630e
 	dc.w	$0000	;36310
 	dc.w	$0000	;36312
@@ -104286,6 +104210,7 @@ lb_302fe:
 	dc.w	$01a0	;3632e
 	dc.w	$0040	;36330
 	dc.w	$0210	;36332
+lb_36334:
 	dc.w	$0108	;36334
 	dc.w	$0000	;36336
 	dc.w	$0000	;36338
@@ -104307,6 +104232,7 @@ lb_302fe:
 	dc.w	$01b0	;36358
 	dc.w	$0150	;3635a
 	dc.w	$01f0	;3635c
+lb_3635e:
 	dc.w	$0108	;3635e
 	dc.w	$0000	;36360
 	dc.w	$0000	;36362
@@ -104326,6 +104252,7 @@ lb_302fe:
 	dc.w	$01c0	;3637e
 	dc.w	$00f0	;36380
 	dc.w	$01d0	;36382
+lb_36384:
 	dc.w	$0108	;36384
 	dc.w	$0000	;36386
 	dc.w	$0000	;36388
@@ -104345,6 +104272,7 @@ lb_302fe:
 	dc.w	$01d0	;363a4
 	dc.w	$00e8	;363a6
 	dc.w	$01d8	;363a8
+lb_363aa:
 	dc.w	$0201	;363aa
 	dc.w	$0000	;363ac
 	dc.w	$0000	;363ae
@@ -104364,6 +104292,7 @@ lb_302fe:
 	dc.w	$0200	;363ca
 	dc.w	$0028	;363cc
 	dc.w	$01f8	;363ce
+lb_363d0:
 	dc.w	$0201	;363d0
 	dc.w	$0000	;363d2
 	dc.w	$0000	;363d4
@@ -104383,6 +104312,7 @@ lb_302fe:
 	dc.w	$01c0	;363f0
 	dc.w	$00e8	;363f2
 	dc.w	$01c8	;363f4
+lb_363f6:
 	dc.w	$0108	;363f6
 	dc.w	$0000	;363f8
 	dc.w	$0000	;363fa
@@ -104402,6 +104332,7 @@ lb_302fe:
 	dc.w	$01b0	;36416
 	dc.w	$0100	;36418
 	dc.w	$01c0	;3641a
+lb_3641c:
 	dc.w	$010c	;3641c
 	dc.w	$0000	;3641e
 	dc.w	$0000	;36420
@@ -104421,6 +104352,7 @@ lb_302fe:
 	dc.w	$01c0	;3643c
 	dc.w	$00e0	;3643e
 	dc.w	$01b0	;36440
+lb_36442:
 	dc.w	$010c	;36442
 	dc.w	$0000	;36444
 	dc.w	$0000	;36446
@@ -104440,6 +104372,7 @@ lb_302fe:
 	dc.w	$01c0	;36462
 	dc.w	$00a0	;36464
 	dc.w	$01b0	;36466
+lb_36468:
 	dc.w	$0108	;36468
 	dc.w	$0000	;3646a
 	dc.w	$0000	;3646c
@@ -104459,6 +104392,7 @@ lb_302fe:
 	dc.w	$01c0	;36488
 	dc.w	$00c0	;3648a
 	dc.w	$01c0	;3648c
+lb_3648e:
 	dc.w	$0201	;3648e
 	dc.w	$0000	;36490
 	dc.w	$0000	;36492
@@ -104478,6 +104412,7 @@ lb_302fe:
 	dc.w	$01d0	;364ae
 	dc.w	$0000	;364b0
 	dc.w	$01d0	;364b2
+lb_364b4:
 	dc.w	$0201	;364b4
 	dc.w	$0000	;364b6
 	dc.w	$0000	;364b8
@@ -104497,6 +104432,7 @@ lb_302fe:
 	dc.w	$01a0	;364d4
 	dc.w	$0120	;364d6
 	dc.w	$01b0	;364d8
+lb_364da:
 	dc.w	$010c	;364da
 	dc.w	$0000	;364dc
 	dc.w	$0000	;364de
@@ -104516,6 +104452,7 @@ lb_302fe:
 	dc.w	$01b0	;364fa
 	dc.w	$0110	;364fc
 	dc.w	$01a0	;364fe
+lb_36500:
 	dc.w	$0108	;36500
 	dc.w	$0000	;36502
 	dc.w	$0000	;36504
@@ -104533,6 +104470,7 @@ lb_302fe:
 	dc.w	$0190	;3651c
 	dc.w	$0150	;3651e
 	dc.w	$01b0	;36520
+lb_36522:
 	dc.w	$010c	;36522
 	dc.w	$0000	;36524
 	dc.w	$0000	;36526
@@ -104552,6 +104490,7 @@ lb_302fe:
 	dc.w	$01a8	;36542
 	dc.w	$0130	;36544
 	dc.w	$01a0	;36546
+lb_36548:
 	dc.w	$0108	;36548
 	dc.w	$0000	;3654a
 	dc.w	$0000	;3654c
@@ -104573,6 +104512,7 @@ lb_302fe:
 	dc.w	$01b8	;3656c
 	dc.w	$0048	;3656e
 	dc.w	$01c8	;36570
+lb_36572:
 	dc.w	$010c	;36572
 	dc.w	$0000	;36574
 	dc.w	$0000	;36576
@@ -104592,6 +104532,7 @@ lb_302fe:
 	dc.w	$01c0	;36592
 	dc.w	$0000	;36594
 	dc.w	$0190	;36596
+lb_36598:
 	dc.w	$010c	;36598
 	dc.w	$0000	;3659a
 	dc.w	$0000	;3659c
@@ -104611,6 +104552,7 @@ lb_302fe:
 	dc.w	$0190	;365b8
 	dc.w	$0118	;365ba
 	dc.w	$0198	;365bc
+lb_365be:
 	dc.w	$010c	;365be
 	dc.w	$0000	;365c0
 	dc.w	$0000	;365c2
@@ -104630,6 +104572,7 @@ lb_302fe:
 	dc.w	$01b8	;365de
 	dc.w	$0060	;365e0
 	dc.w	$01b0	;365e2
+lb_365e4:
 	dc.w	$0108	;365e4
 	dc.w	$0000	;365e6
 	dc.w	$0000	;365e8
@@ -104649,6 +104592,7 @@ lb_302fe:
 	dc.w	$0198	;36604
 	dc.w	$0140	;36606
 	dc.w	$01a0	;36608
+lb_3660a:
 	dc.w	$0108	;3660a
 	dc.w	$0000	;3660c
 	dc.w	$0000	;3660e
@@ -104668,6 +104612,7 @@ lb_302fe:
 	dc.w	$0190	;3662a
 	dc.w	$00f8	;3662c
 	dc.w	$01a8	;3662e
+lb_36630:
 	dc.w	$0201	;36630
 	dc.w	$0000	;36632
 	dc.w	$0000	;36634
@@ -104687,6 +104632,7 @@ lb_302fe:
 	dc.w	$0178	;36650
 	dc.w	$0020	;36652
 	dc.w	$0170	;36654
+lb_36656:
 	dc.w	$0201	;36656
 	dc.w	$0000	;36658
 	dc.w	$0000	;3665a
@@ -104706,6 +104652,7 @@ lb_302fe:
 	dc.w	$0170	;36676
 	dc.w	$0088	;36678
 	dc.w	$0168	;3667a
+lb_3667c:
 	dc.w	$010c	;3667c
 	dc.w	$0000	;3667e
 	dc.w	$0000	;36680
@@ -104725,6 +104672,7 @@ lb_302fe:
 	dc.w	$0180	;3669c
 	dc.w	$0128	;3669e
 	dc.w	$01a8	;366a0
+lb_366a2:
 	dc.w	$0201	;366a2
 	dc.w	$0000	;366a4
 	dc.w	$0000	;366a6
@@ -104744,6 +104692,7 @@ lb_302fe:
 	dc.w	$0190	;366c2
 	dc.w	$0148	;366c4
 	dc.w	$0198	;366c6
+lb_366c8:
 	dc.w	$0108	;366c8
 	dc.w	$0000	;366ca
 	dc.w	$0000	;366cc
@@ -104765,6 +104714,7 @@ lb_302fe:
 	dc.w	$0180	;366ec
 	dc.w	$0068	;366ee
 	dc.w	$01a8	;366f0
+lb_366f2:
 	dc.w	$010c	;366f2
 	dc.w	$0000	;366f4
 	dc.w	$0000	;366f6
@@ -104784,6 +104734,7 @@ lb_302fe:
 	dc.w	$01a8	;36712
 	dc.w	$0060	;36714
 	dc.w	$01b0	;36716
+lb_36718:
 	dc.w	$010c	;36718
 	dc.w	$0000	;3671a
 	dc.w	$0000	;3671c
@@ -104803,6 +104754,7 @@ lb_302fe:
 	dc.w	$01a0	;36738
 	dc.w	$00c8	;3673a
 	dc.w	$01a8	;3673c
+lb_3673e:
 	dc.w	$0201	;3673e
 	dc.w	$0000	;36740
 	dc.w	$0000	;36742
@@ -104822,6 +104774,7 @@ lb_302fe:
 	dc.w	$01b8	;3675e
 	dc.w	$00d0	;36760
 	dc.w	$01b0	;36762
+lb_36764:
 	dc.w	$0108	;36764
 	dc.w	$0000	;36766
 	dc.w	$0000	;36768
@@ -104841,6 +104794,7 @@ lb_302fe:
 	dc.w	$0170	;36784
 	dc.w	$0120	;36786
 	dc.w	$01a0	;36788
+lb_3678a:
 	dc.w	$0108	;3678a
 	dc.w	$0000	;3678c
 	dc.w	$0000	;3678e
@@ -104862,6 +104816,7 @@ lb_302fe:
 	dc.w	$01a0	;367ae
 	dc.w	$00c0	;367b0
 	dc.w	$0190	;367b2
+lb_367b4:
 	dc.w	$010c	;367b4
 	dc.w	$0000	;367b6
 	dc.w	$0000	;367b8
@@ -104881,6 +104836,7 @@ lb_302fe:
 	dc.w	$0168	;367d4
 	dc.w	$0018	;367d6
 	dc.w	$0178	;367d8
+lb_367da:
 	dc.w	$010c	;367da
 	dc.w	$0000	;367dc
 	dc.w	$0000	;367de
@@ -104900,6 +104856,7 @@ lb_302fe:
 	dc.w	$0130	;367fa
 	dc.w	$00d0	;367fc
 	dc.w	$01b0	;367fe
+lb_36800:
 	dc.w	$0108	;36800
 	dc.w	$0000	;36802
 	dc.w	$0000	;36804
@@ -104919,6 +104876,7 @@ lb_302fe:
 	dc.w	$0190	;36820
 	dc.w	$0080	;36822
 	dc.w	$0150	;36824
+lb_36826:
 	dc.w	$010c	;36826
 	dc.w	$0000	;36828
 	dc.w	$0000	;3682a
@@ -104938,6 +104896,7 @@ lb_302fe:
 	dc.w	$0170	;36846
 	dc.w	$0070	;36848
 	dc.w	$0170	;3684a
+lb_3684c:
 	dc.w	$0108	;3684c
 	dc.w	$0000	;3684e
 	dc.w	$0000	;36850
@@ -104957,6 +104916,7 @@ lb_302fe:
 	dc.w	$0180	;3686c
 	dc.w	$0000	;3686e
 	dc.w	$0150	;36870
+lb_36872:
 	dc.w	$0108	;36872
 	dc.w	$0000	;36874
 	dc.w	$0000	;36876
@@ -104976,6 +104936,7 @@ lb_302fe:
 	dc.w	$0158	;36892
 	dc.w	$0070	;36894
 	dc.w	$0170	;36896
+lb_36898:
 	dc.w	$0108	;36898
 	dc.w	$0000	;3689a
 	dc.w	$0000	;3689c
@@ -104995,6 +104956,7 @@ lb_302fe:
 	dc.w	$0178	;368b8
 	dc.w	$0048	;368ba
 	dc.w	$0188	;368bc
+lb_368be:
 	dc.w	$0201	;368be
 	dc.w	$0000	;368c0
 	dc.w	$0000	;368c2
@@ -105014,6 +104976,7 @@ lb_302fe:
 	dc.w	$0138	;368de
 	dc.w	$00d0	;368e0
 	dc.w	$0180	;368e2
+lb_368e4:
 	dc.w	$0201	;368e4
 	dc.w	$0000	;368e6
 	dc.w	$0000	;368e8
@@ -105033,6 +104996,7 @@ lb_302fe:
 	dc.w	$0178	;36904
 	dc.w	$0090	;36906
 	dc.w	$0140	;36908
+lb_3690a:
 	dc.w	$0201	;3690a
 	dc.w	$0000	;3690c
 	dc.w	$0000	;3690e
@@ -105052,6 +105016,7 @@ lb_302fe:
 	dc.w	$0178	;3692a
 	dc.w	$0018	;3692c
 	dc.w	$0138	;3692e
+lb_36930:
 	dc.w	$0201	;36930
 	dc.w	$0000	;36932
 	dc.w	$0000	;36934
@@ -105071,6 +105036,7 @@ lb_302fe:
 	dc.w	$0138	;36950
 	dc.w	$0060	;36952
 	dc.w	$0170	;36954
+lb_36956:
 	dc.w	$010c	;36956
 	dc.w	$0000	;36958
 	dc.w	$0000	;3695a
@@ -105090,6 +105056,7 @@ lb_302fe:
 	dc.w	$0170	;36976
 	dc.w	$0090	;36978
 	dc.w	$0130	;3697a
+lb_3697c:
 	dc.w	$010c	;3697c
 	dc.w	$0000	;3697e
 	dc.w	$0000	;36980
@@ -105109,6 +105076,7 @@ lb_302fe:
 	dc.w	$0168	;3699c
 	dc.w	$0020	;3699e
 	dc.w	$0130	;369a0
+lb_369a2:
 	dc.w	$0108	;369a2
 	dc.w	$0000	;369a4
 	dc.w	$0000	;369a6
@@ -105130,6 +105098,7 @@ lb_302fe:
 	dc.w	$0148	;369c6
 	dc.w	$0058	;369c8
 	dc.w	$0158	;369ca
+lb_369cc:
 	dc.w	$010c	;369cc
 	dc.w	$0000	;369ce
 	dc.w	$0000	;369d0
@@ -105149,6 +105118,7 @@ lb_302fe:
 	dc.w	$0128	;369ec
 	dc.w	$0060	;369ee
 	dc.w	$0160	;369f0
+lb_369f2:
 	dc.w	$0108	;369f2
 	dc.w	$0000	;369f4
 	dc.w	$0000	;369f6
@@ -105168,6 +105138,7 @@ lb_302fe:
 	dc.w	$0160	;36a12
 	dc.w	$0090	;36a14
 	dc.w	$0120	;36a16
+lb_36a18:
 	dc.w	$010c	;36a18
 	dc.w	$0000	;36a1a
 	dc.w	$0000	;36a1c
@@ -105187,6 +105158,7 @@ lb_302fe:
 	dc.w	$0138	;36a38
 	dc.w	$0110	;36a3a
 	dc.w	$0130	;36a3c
+lb_36a3e:
 	dc.w	$0200	;36a3e
 	dc.w	$0000	;36a40
 	dc.w	$0000	;36a42
@@ -105204,6 +105176,7 @@ lb_302fe:
 	dc.w	$0110	;36a5a
 	dc.w	$0000	;36a5c
 	dc.w	$0150	;36a5e
+lb_36a60:
 	dc.w	$0108	;36a60
 	dc.w	$0000	;36a62
 	dc.w	$0000	;36a64
@@ -105223,6 +105196,7 @@ lb_302fe:
 	dc.w	$0138	;36a80
 	dc.w	$0118	;36a82
 	dc.w	$0128	;36a84
+lb_36a86:
 	dc.w	$010c	;36a86
 	dc.w	$0000	;36a88
 	dc.w	$0000	;36a8a
@@ -105242,6 +105216,7 @@ lb_302fe:
 	dc.w	$0168	;36aa6
 	dc.w	$00d0	;36aa8
 	dc.w	$0160	;36aaa
+lb_36aac:
 	dc.w	$0108	;36aac
 	dc.w	$0000	;36aae
 	dc.w	$0000	;36ab0
@@ -105261,6 +105236,7 @@ lb_302fe:
 	dc.w	$0120	;36acc
 	dc.w	$0128	;36ace
 	dc.w	$0148	;36ad0
+lb_36ad2:
 	dc.w	$0108	;36ad2
 	dc.w	$0000	;36ad4
 	dc.w	$0000	;36ad6
@@ -105280,6 +105256,7 @@ lb_302fe:
 	dc.w	$0110	;36af2
 	dc.w	$0068	;36af4
 	dc.w	$0148	;36af6
+lb_36af8:
 	dc.w	$0201	;36af8
 	dc.w	$0000	;36afa
 	dc.w	$0000	;36afc
@@ -105299,6 +105276,7 @@ lb_302fe:
 	dc.w	$0100	;36b18
 	dc.w	$0058	;36b1a
 	dc.w	$0138	;36b1c
+lb_36b1e:
 	dc.w	$0108	;36b1e
 	dc.w	$0000	;36b20
 	dc.w	$0000	;36b22
@@ -105320,6 +105298,7 @@ lb_302fe:
 	dc.w	$0100	;36b42
 	dc.w	$0038	;36b44
 	dc.w	$0138	;36b46
+lb_36b48:
 	dc.w	$010c	;36b48
 	dc.w	$0000	;36b4a
 	dc.w	$0000	;36b4c
@@ -105339,6 +105318,7 @@ lb_302fe:
 	dc.w	$0130	;36b68
 	dc.w	$0040	;36b6a
 	dc.w	$0130	;36b6c
+lb_36b6e:
 	dc.w	$0201	;36b6e
 	dc.w	$0000	;36b70
 	dc.w	$0000	;36b72
@@ -105358,6 +105338,7 @@ lb_302fe:
 	dc.w	$0100	;36b8e
 	dc.w	$0128	;36b90
 	dc.w	$0128	;36b92
+lb_36b94:
 	dc.w	$0108	;36b94
 	dc.w	$0000	;36b96
 	dc.w	$0000	;36b98
@@ -105377,6 +105358,7 @@ lb_302fe:
 	dc.w	$0150	;36bb4
 	dc.w	$00d0	;36bb6
 	dc.w	$0140	;36bb8
+lb_36bba:
 	dc.w	$010c	;36bba
 	dc.w	$edb5	;36bbc
 	dc.w	$edb5	;36bbe
@@ -105396,6 +105378,7 @@ lb_302fe:
 	dc.w	$00c8	;36bda
 	dc.w	$00d0	;36bdc
 	dc.w	$0130	;36bde
+lb_36be0:
 	dc.w	$0201	;36be0
 	dc.w	$0000	;36be2
 	dc.w	$0000	;36be4
@@ -105415,6 +105398,7 @@ lb_302fe:
 	dc.w	$0138	;36c00
 	dc.w	$0058	;36c02
 	dc.w	$00c8	;36c04
+lb_36c06:
 	dc.w	$010c	;36c06
 	dc.w	$124b	;36c08
 	dc.w	$edb5	;36c0a
@@ -105434,6 +105418,7 @@ lb_302fe:
 	dc.w	$00e0	;36c26
 	dc.w	$00d0	;36c28
 	dc.w	$0130	;36c2a
+lb_36c2c:
 	dc.w	$0201	;36c2c
 	dc.w	$0000	;36c2e
 	dc.w	$0000	;36c30
@@ -105453,6 +105438,7 @@ lb_302fe:
 	dc.w	$00c0	;36c4c
 	dc.w	$00d0	;36c4e
 	dc.w	$0140	;36c50
+lb_36c52:
 	dc.w	$0108	;36c52
 	dc.w	$0000	;36c54
 	dc.w	$0000	;36c56
@@ -105474,6 +105460,7 @@ lb_302fe:
 	dc.w	$00f0	;36c76
 	dc.w	$0070	;36c78
 	dc.w	$0100	;36c7a
+lb_36c7c:
 	dc.w	$0201	;36c7c
 	dc.w	$0000	;36c7e
 	dc.w	$0000	;36c80
@@ -105493,6 +105480,7 @@ lb_302fe:
 	dc.w	$0110	;36c9c
 	dc.w	$0000	;36c9e
 	dc.w	$0110	;36ca0
+lb_36ca2:
 	dc.w	$0108	;36ca2
 	dc.w	$0000	;36ca4
 	dc.w	$0000	;36ca6
@@ -105512,6 +105500,7 @@ lb_302fe:
 	dc.w	$00c8	;36cc2
 	dc.w	$00d0	;36cc4
 	dc.w	$00e0	;36cc6
+lb_36cc8:
 	dc.w	$010c	;36cc8
 	dc.w	$0000	;36cca
 	dc.w	$0000	;36ccc
@@ -105531,6 +105520,7 @@ lb_302fe:
 	dc.w	$00f8	;36ce8
 	dc.w	$0000	;36cea
 	dc.w	$00a0	;36cec
+lb_36cee:
 	dc.w	$010c	;36cee
 	dc.w	$0000	;36cf0
 	dc.w	$0000	;36cf2
@@ -105550,6 +105540,7 @@ lb_302fe:
 	dc.w	$00a8	;36d0e
 	dc.w	$0070	;36d10
 	dc.w	$00b0	;36d12
+lb_36d14:
 	dc.w	$010c	;36d14
 	dc.w	$0000	;36d16
 	dc.w	$0000	;36d18
@@ -105569,6 +105560,7 @@ lb_302fe:
 	dc.w	$00b0	;36d34
 	dc.w	$0138	;36d36
 	dc.w	$00c8	;36d38
+lb_36d3a:
 	dc.w	$0108	;36d3a
 	dc.w	$0000	;36d3c
 	dc.w	$0000	;36d3e
@@ -105590,6 +105582,7 @@ lb_302fe:
 	dc.w	$00d0	;36d5e
 	dc.w	$0000	;36d60
 	dc.w	$0090	;36d62
+lb_36d64:
 	dc.w	$0108	;36d64
 	dc.w	$edb5	;36d66
 	dc.w	$124b	;36d68
@@ -105609,6 +105602,7 @@ lb_302fe:
 	dc.w	$00c8	;36d84
 	dc.w	$00e8	;36d86
 	dc.w	$00c8	;36d88
+lb_36d8a:
 	dc.w	$0108	;36d8a
 	dc.w	$124b	;36d8c
 	dc.w	$124b	;36d8e
@@ -105628,6 +105622,7 @@ lb_302fe:
 	dc.w	$00b0	;36daa
 	dc.w	$00b8	;36dac
 	dc.w	$00c8	;36dae
+lb_36db0:
 	dc.w	$010c	;36db0
 	dc.w	$0000	;36db2
 	dc.w	$0000	;36db4
@@ -105647,6 +105642,7 @@ lb_302fe:
 	dc.w	$0068	;36dd0
 	dc.w	$0078	;36dd2
 	dc.w	$00a8	;36dd4
+lb_36dd6:
 	dc.w	$0108	;36dd6
 	dc.w	$0000	;36dd8
 	dc.w	$0000	;36dda
@@ -105668,6 +105664,7 @@ lb_302fe:
 	dc.w	$0078	;36dfa
 	dc.w	$0078	;36dfc
 	dc.w	$0098	;36dfe
+lb_36e00:
 	dc.w	$0201	;36e00
 	dc.w	$0000	;36e02
 	dc.w	$0000	;36e04
@@ -105687,6 +105684,7 @@ lb_302fe:
 	dc.w	$00b0	;36e20
 	dc.w	$0020	;36e22
 	dc.w	$0060	;36e24
+lb_36e26:
 	dc.w	$0108	;36e26
 	dc.w	$0000	;36e28
 	dc.w	$0000	;36e2a
@@ -105710,6 +105708,7 @@ lb_302fe:
 	dc.w	$00a0	;36e4e
 	dc.w	$0130	;36e50
 	dc.w	$00c0	;36e52
+lb_36e54:
 	dc.w	$0201	;36e54
 	dc.w	$0000	;36e56
 	dc.w	$0000	;36e58
@@ -105729,6 +105728,7 @@ lb_302fe:
 	dc.w	$0040	;36e74
 	dc.w	$0068	;36e76
 	dc.w	$00c8	;36e78
+lb_36e7a:
 	dc.w	$010c	;36e7a
 	dc.w	$0000	;36e7c
 	dc.w	$0000	;36e7e
@@ -105748,6 +105748,7 @@ lb_302fe:
 	dc.w	$00a0	;36e9a
 	dc.w	$0028	;36e9c
 	dc.w	$0058	;36e9e
+lb_36ea0:
 	dc.w	$0201	;36ea0
 	dc.w	$0000	;36ea2
 	dc.w	$0000	;36ea4
@@ -105767,6 +105768,7 @@ lb_302fe:
 	dc.w	$0078	;36ec0
 	dc.w	$0050	;36ec2
 	dc.w	$0050	;36ec4
+lb_36ec6:
 	dc.w	$0108	;36ec6
 	dc.w	$0000	;36ec8
 	dc.w	$0000	;36eca
@@ -105786,6 +105788,7 @@ lb_302fe:
 	dc.w	$0078	;36ee6
 	dc.w	$0068	;36ee8
 	dc.w	$0088	;36eea
+lb_36eec:
 	dc.w	$0108	;36eec
 	dc.w	$0000	;36eee
 	dc.w	$0000	;36ef0
@@ -105807,6 +105810,7 @@ lb_302fe:
 	dc.w	$0060	;36f10
 	dc.w	$0098	;36f12
 	dc.w	$0078	;36f14
+lb_36f16:
 	dc.w	$010c	;36f16
 	dc.w	$0000	;36f18
 	dc.w	$0000	;36f1a
@@ -105826,6 +105830,7 @@ lb_302fe:
 	dc.w	$0040	;36f36
 	dc.w	$0090	;36f38
 	dc.w	$0070	;36f3a
+lb_36f3c:
 	dc.w	$010c	;36f3c
 	dc.w	$0000	;36f3e
 	dc.w	$0000	;36f40
@@ -105845,6 +105850,7 @@ lb_302fe:
 	dc.w	$0048	;36f5c
 	dc.w	$0030	;36f5e
 	dc.w	$0050	;36f60
+lb_36f62:
 	dc.w	$0108	;36f62
 	dc.w	$0000	;36f64
 	dc.w	$0000	;36f66
@@ -105864,6 +105870,7 @@ lb_302fe:
 	dc.w	$0048	;36f82
 	dc.w	$0010	;36f84
 	dc.w	$0060	;36f86
+lb_36f88:
 	dc.w	$0201	;36f88
 	dc.w	$0000	;36f8a
 	dc.w	$0000	;36f8c
@@ -105883,6 +105890,7 @@ lb_302fe:
 	dc.w	$0038	;36fa8
 	dc.w	$0090	;36faa
 	dc.w	$0030	;36fac
+lb_36fae:
 	dc.w	$010c	;36fae
 	dc.w	$0000	;36fb0
 	dc.w	$0000	;36fb2
@@ -105902,6 +105910,7 @@ lb_302fe:
 	dc.w	$0058	;36fce
 	dc.w	$0090	;36fd0
 	dc.w	$0030	;36fd2
+lb_36fd4:
 	dc.w	$010c	;36fd4
 	dc.w	$0000	;36fd6
 	dc.w	$0000	;36fd8
@@ -105921,6 +105930,7 @@ lb_302fe:
 	dc.w	$0020	;36ff4
 	dc.w	$00c0	;36ff6
 	dc.w	$0060	;36ff8
+lb_36ffa:
 	dc.w	$010c	;36ffa
 	dc.w	$0000	;36ffc
 	dc.w	$0000	;36ffe
@@ -105940,6 +105950,7 @@ lb_302fe:
 	dc.w	$0040	;3701a
 	dc.w	$00f0	;3701c
 	dc.w	$0040	;3701e
+lb_37020:
 	dc.w	$0108	;37020
 	dc.w	$0000	;37022
 	dc.w	$0000	;37024
@@ -105959,6 +105970,7 @@ lb_302fe:
 	dc.w	$0030	;37040
 	dc.w	$0100	;37042
 	dc.w	$0040	;37044
+lb_37046:
 	dc.w	$0108	;37046
 	dc.w	$0000	;37048
 	dc.w	$0000	;3704a
@@ -105978,6 +105990,7 @@ lb_302fe:
 	dc.w	$0020	;37066
 	dc.w	$0068	;37068
 	dc.w	$0048	;3706a
+lb_3706c:
 	dc.w	$0200	;3706c
 	dc.w	$0000	;3706e
 	dc.w	$0000	;37070
@@ -105997,6 +106010,7 @@ lb_302fe:
 	dc.w	$0000	;3708c
 	dc.w	$0058	;3708e
 	dc.w	$0008	;37090
+lb_37092:
 	dc.w	$0108	;37092
 	dc.w	$0000	;37094
 	dc.w	$0000	;37096
@@ -106016,6 +106030,7 @@ lb_302fe:
 	dc.w	$0040	;370b2
 	dc.w	$0100	;370b4
 	dc.w	$0040	;370b6
+lb_370b8:
 	dc.w	$0108	;370b8
 	dc.w	$0000	;370ba
 	dc.w	$0000	;370bc
@@ -106035,6 +106050,7 @@ lb_302fe:
 	dc.w	$0018	;370d8
 	dc.w	$00c0	;370da
 	dc.w	$0050	;370dc
+lb_370de:
 	dc.w	$010c	;370de
 	dc.w	$0000	;370e0
 	dc.w	$0000	;370e2
@@ -106054,6 +106070,7 @@ lb_302fe:
 	dc.w	$0020	;370fe
 	dc.w	$0098	;37100
 	dc.w	$0028	;37102
+lb_37104:
 	dc.w	$0200	;37104
 	dc.w	$0000	;37106
 	dc.w	$0000	;37108
@@ -106073,6 +106090,7 @@ lb_302fe:
 	dc.w	$0030	;37124
 	dc.w	$0058	;37126
 	dc.w	$0008	;37128
+lb_3712a:
 	dc.w	$0200	;3712a
 	dc.w	$0000	;3712c
 	dc.w	$0000	;3712e
@@ -106092,6 +106110,7 @@ lb_302fe:
 	dc.w	$0000	;3714a
 	dc.w	$0150	;3714c
 	dc.w	$0050	;3714e
+lb_37150:
 	dc.w	$0108	;37150
 	dc.w	$0000	;37152
 	dc.w	$0000	;37154
@@ -106111,6 +106130,7 @@ lb_302fe:
 	dc.w	$0030	;37170
 	dc.w	$00b0	;37172
 	dc.w	$0040	;37174
+lb_37176:
 	dc.w	$0201	;37176
 	dc.w	$0000	;37178
 	dc.w	$0000	;3717a
@@ -106130,6 +106150,7 @@ lb_302fe:
 	dc.w	$0000	;37196
 	dc.w	$0100	;37198
 	dc.w	$0030	;3719a
+lb_3719c:
 	dc.w	$0200	;3719c
 	dc.w	$0000	;3719e
 	dc.w	$0000	;371a0
@@ -106149,6 +106170,7 @@ lb_302fe:
 	dc.w	$0000	;371bc
 	dc.w	$00e0	;371be
 	dc.w	$0000	;371c0
+lb_371c2:
 	dc.w	$0200	;371c2
 	dc.w	$0000	;371c4
 	dc.w	$0000	;371c6
@@ -106168,6 +106190,7 @@ lb_302fe:
 	dc.w	$0000	;371e2
 	dc.w	$0090	;371e4
 	dc.w	$0000	;371e6
+lb_371e8:
 	dc.w	$0200	;371e8
 	dc.w	$0000	;371ea
 	dc.w	$0000	;371ec
@@ -106185,555 +106208,283 @@ lb_302fe:
 	dc.w	$0000	;37204
 	dc.w	$0100	;37206
 	dc.w	$0020	;37208
+lb_3720a:
 	dc.w	$0112	;3720a
-	dc.w	$0003	;3720c
-	dc.w	$7654	;3720e
-	dc.w	$0003	;37210
-	dc.w	$7676	;37212
-	dc.w	$0003	;37214
-	dc.w	$769c	;37216
-	dc.w	$0003	;37218
-	dc.w	$76c2	;3721a
-	dc.w	$0003	;3721c
-	dc.w	$76e8	;3721e
-	dc.w	$0003	;37220
-	dc.w	$770e	;37222
-	dc.w	$0003	;37224
-	dc.w	$7734	;37226
-	dc.w	$0003	;37228
-	dc.w	$775a	;3722a
-	dc.w	$0003	;3722c
-	dc.w	$7780	;3722e
-	dc.w	$0003	;37230
-	dc.w	$77a2	;37232
-	dc.w	$0003	;37234
-	dc.w	$77c8	;37236
-	dc.w	$0003	;37238
-	dc.w	$77ee	;3723a
-	dc.w	$0003	;3723c
-	dc.w	$7814	;3723e
-	dc.w	$0003	;37240
-	dc.w	$783a	;37242
-	dc.w	$0003	;37244
-	dc.w	$7860	;37246
-	dc.w	$0003	;37248
-	dc.w	$7886	;3724a
-	dc.w	$0003	;3724c
-	dc.w	$78ac	;3724e
-	dc.w	$0003	;37250
-	dc.w	$78d2	;37252
-	dc.w	$0003	;37254
-	dc.w	$78fc	;37256
-	dc.w	$0003	;37258
-	dc.w	$7922	;3725a
-	dc.w	$0003	;3725c
-	dc.w	$7948	;3725e
-	dc.w	$0003	;37260
-	dc.w	$796e	;37262
-	dc.w	$0003	;37264
-	dc.w	$7998	;37266
-	dc.w	$0003	;37268
-	dc.w	$79c2	;3726a
-	dc.w	$0003	;3726c
-	dc.w	$79e8	;3726e
-	dc.w	$0003	;37270
-	dc.w	$7a0e	;37272
-	dc.w	$0003	;37274
-	dc.w	$7a34	;37276
-	dc.w	$0003	;37278
-	dc.w	$7a5a	;3727a
-	dc.w	$0003	;3727c
-	dc.w	$7a88	;3727e
-	dc.w	$0003	;37280
-	dc.w	$7ab2	;37282
-	dc.w	$0003	;37284
-	dc.w	$7ad8	;37286
-	dc.w	$0003	;37288
-	dc.w	$7afe	;3728a
-	dc.w	$0003	;3728c
-	dc.w	$7b24	;3728e
-	dc.w	$0003	;37290
-	dc.w	$7b4a	;37292
-	dc.w	$0003	;37294
-	dc.w	$7b70	;37296
-	dc.w	$0003	;37298
-	dc.w	$7b96	;3729a
-	dc.w	$0003	;3729c
-	dc.w	$7bbc	;3729e
-	dc.w	$0003	;372a0
-	dc.w	$7be6	;372a2
-	dc.w	$0003	;372a4
-	dc.w	$7c0c	;372a6
-	dc.w	$0003	;372a8
-	dc.w	$7c32	;372aa
-	dc.w	$0003	;372ac
-	dc.w	$7c5c	;372ae
-	dc.w	$0003	;372b0
-	dc.w	$7c82	;372b2
-	dc.w	$0003	;372b4
-	dc.w	$7cac	;372b6
-	dc.w	$0003	;372b8
-	dc.w	$7cd2	;372ba
-	dc.w	$0003	;372bc
-	dc.w	$7cf8	;372be
-	dc.w	$0003	;372c0
-	dc.w	$7d1e	;372c2
-	dc.w	$0003	;372c4
-	dc.w	$7d44	;372c6
-	dc.w	$0003	;372c8
-	dc.w	$7d6a	;372ca
-	dc.w	$0003	;372cc
-	dc.w	$7d90	;372ce
-	dc.w	$0003	;372d0
-	dc.w	$7db2	;372d2
-	dc.w	$0003	;372d4
-	dc.w	$7de0	;372d6
-	dc.w	$0003	;372d8
-	dc.w	$7e06	;372da
-	dc.w	$0003	;372dc
-	dc.w	$7e2c	;372de
-	dc.w	$0003	;372e0
-	dc.w	$7e52	;372e2
-	dc.w	$0003	;372e4
-	dc.w	$7e78	;372e6
-	dc.w	$0003	;372e8
-	dc.w	$7e9e	;372ea
-	dc.w	$0003	;372ec
-	dc.w	$7ec0	;372ee
-	dc.w	$0003	;372f0
-	dc.w	$7ee6	;372f2
-	dc.w	$0003	;372f4
-	dc.w	$7f0c	;372f6
-	dc.w	$0003	;372f8
-	dc.w	$7f32	;372fa
-	dc.w	$0003	;372fc
-	dc.w	$7f54	;372fe
-	dc.w	$0003	;37300
-	dc.w	$7f7a	;37302
-	dc.w	$0003	;37304
-	dc.w	$7fa0	;37306
-	dc.w	$0003	;37308
-	dc.w	$7fc6	;3730a
-	dc.w	$0003	;3730c
-	dc.w	$7fec	;3730e
-	dc.w	$0003	;37310
-	dc.w	$8012	;37312
-	dc.w	$0003	;37314
-	dc.w	$8038	;37316
-	dc.w	$0003	;37318
-	dc.w	$805e	;3731a
-	dc.w	$0003	;3731c
-	dc.w	$8088	;3731e
-	dc.w	$0003	;37320
-	dc.w	$80aa	;37322
-	dc.w	$0003	;37324
-	dc.w	$80d0	;37326
-	dc.w	$0003	;37328
-	dc.w	$80f6	;3732a
-	dc.w	$0003	;3732c
-	dc.w	$811c	;3732e
-	dc.w	$0003	;37330
-	dc.w	$8142	;37332
-	dc.w	$0003	;37334
-	dc.w	$8168	;37336
-	dc.w	$0003	;37338
-	dc.w	$818a	;3733a
-	dc.w	$0003	;3733c
-	dc.w	$81b0	;3733e
-	dc.w	$0003	;37340
-	dc.w	$81d2	;37342
-	dc.w	$0003	;37344
-	dc.w	$81f8	;37346
-	dc.w	$0003	;37348
-	dc.w	$821e	;3734a
-	dc.w	$0003	;3734c
-	dc.w	$8244	;3734e
-	dc.w	$0003	;37350
-	dc.w	$8266	;37352
-	dc.w	$0003	;37354
-	dc.w	$828c	;37356
-	dc.w	$0003	;37358
-	dc.w	$82b2	;3735a
-	dc.w	$0003	;3735c
-	dc.w	$82dc	;3735e
-	dc.w	$0003	;37360
-	dc.w	$8302	;37362
-	dc.w	$0003	;37364
-	dc.w	$8328	;37366
-	dc.w	$0003	;37368
-	dc.w	$834e	;3736a
-	dc.w	$0003	;3736c
-	dc.w	$8374	;3736e
-	dc.w	$0003	;37370
-	dc.w	$839a	;37372
-	dc.w	$0003	;37374
-	dc.w	$83c0	;37376
-	dc.w	$0003	;37378
-	dc.w	$83e6	;3737a
-	dc.w	$0003	;3737c
-	dc.w	$840c	;3737e
-	dc.w	$0003	;37380
-	dc.w	$8436	;37382
-	dc.w	$0003	;37384
-	dc.w	$845c	;37386
-	dc.w	$0003	;37388
-	dc.w	$8482	;3738a
-	dc.w	$0003	;3738c
-	dc.w	$84a8	;3738e
-	dc.w	$0003	;37390
-	dc.w	$84ce	;37392
-	dc.w	$0003	;37394
-	dc.w	$84f4	;37396
-	dc.w	$0003	;37398
-	dc.w	$851a	;3739a
-	dc.w	$0003	;3739c
-	dc.w	$8540	;3739e
-	dc.w	$0003	;373a0
-	dc.w	$8566	;373a2
-	dc.w	$0003	;373a4
-	dc.w	$858c	;373a6
-	dc.w	$0003	;373a8
-	dc.w	$85b2	;373aa
-	dc.w	$0003	;373ac
-	dc.w	$85d8	;373ae
-	dc.w	$0003	;373b0
-	dc.w	$85fe	;373b2
-	dc.w	$0003	;373b4
-	dc.w	$8624	;373b6
-	dc.w	$0003	;373b8
-	dc.w	$864a	;373ba
-	dc.w	$0003	;373bc
-	dc.w	$8670	;373be
-	dc.w	$0003	;373c0
-	dc.w	$8696	;373c2
-	dc.w	$0003	;373c4
-	dc.w	$86bc	;373c6
-	dc.w	$0003	;373c8
-	dc.w	$86e2	;373ca
-	dc.w	$0003	;373cc
-	dc.w	$8708	;373ce
-	dc.w	$0003	;373d0
-	dc.w	$872e	;373d2
-	dc.w	$0003	;373d4
-	dc.w	$8754	;373d6
-	dc.w	$0003	;373d8
-	dc.w	$877a	;373da
-	dc.w	$0003	;373dc
-	dc.w	$87a0	;373de
-	dc.w	$0003	;373e0
-	dc.w	$87c6	;373e2
-	dc.w	$0003	;373e4
-	dc.w	$87ec	;373e6
-	dc.w	$0003	;373e8
-	dc.w	$8812	;373ea
-	dc.w	$0003	;373ec
-	dc.w	$8838	;373ee
-	dc.w	$0003	;373f0
-	dc.w	$885e	;373f2
-	dc.w	$0003	;373f4
-	dc.w	$8888	;373f6
-	dc.w	$0003	;373f8
-	dc.w	$88ae	;373fa
-	dc.w	$0003	;373fc
-	dc.w	$88d4	;373fe
-	dc.w	$0003	;37400
-	dc.w	$88fa	;37402
-	dc.w	$0003	;37404
-	dc.w	$8920	;37406
-	dc.w	$0003	;37408
-	dc.w	$8946	;3740a
-	dc.w	$0003	;3740c
-	dc.w	$896c	;3740e
-	dc.w	$0003	;37410
-	dc.w	$8992	;37412
-	dc.w	$0003	;37414
-	dc.w	$89b8	;37416
-	dc.w	$0003	;37418
-	dc.w	$89de	;3741a
-	dc.w	$0003	;3741c
-	dc.w	$8a04	;3741e
-	dc.w	$0003	;37420
-	dc.w	$8a2a	;37422
-	dc.w	$0003	;37424
-	dc.w	$8a50	;37426
-	dc.w	$0003	;37428
-	dc.w	$8a76	;3742a
-	dc.w	$0003	;3742c
-	dc.w	$8a9c	;3742e
-	dc.w	$0003	;37430
-	dc.w	$8ac2	;37432
-	dc.w	$0003	;37434
-	dc.w	$8ae8	;37436
-	dc.w	$0003	;37438
-	dc.w	$8b0e	;3743a
-	dc.w	$0003	;3743c
-	dc.w	$8b34	;3743e
-	dc.w	$0003	;37440
-	dc.w	$8b5a	;37442
-	dc.w	$0003	;37444
-	dc.w	$8b80	;37446
-	dc.w	$0003	;37448
-	dc.w	$8ba6	;3744a
-	dc.w	$0003	;3744c
-	dc.w	$8bcc	;3744e
-	dc.w	$0003	;37450
-	dc.w	$8bf2	;37452
-	dc.w	$0003	;37454
-	dc.w	$8c18	;37456
-	dc.w	$0003	;37458
-	dc.w	$8c3e	;3745a
-	dc.w	$0003	;3745c
-	dc.w	$8c60	;3745e
-	dc.w	$0003	;37460
-	dc.w	$8c86	;37462
-	dc.w	$0003	;37464
-	dc.w	$8cac	;37466
-	dc.w	$0003	;37468
-	dc.w	$8cd2	;3746a
-	dc.w	$0003	;3746c
-	dc.w	$8cf8	;3746e
-	dc.w	$0003	;37470
-	dc.w	$8d1e	;37472
-	dc.w	$0003	;37474
-	dc.w	$8d48	;37476
-	dc.w	$0003	;37478
-	dc.w	$8d6e	;3747a
-	dc.w	$0003	;3747c
-	dc.w	$8d94	;3747e
-	dc.w	$0003	;37480
-	dc.w	$8dba	;37482
-	dc.w	$0003	;37484
-	dc.w	$8de0	;37486
-	dc.w	$0003	;37488
-	dc.w	$8e06	;3748a
-	dc.w	$0003	;3748c
-	dc.w	$8e2c	;3748e
-	dc.w	$0003	;37490
-	dc.w	$8e52	;37492
-	dc.w	$0003	;37494
-	dc.w	$8e78	;37496
-	dc.w	$0003	;37498
-	dc.w	$8e9e	;3749a
-	dc.w	$0003	;3749c
-	dc.w	$8ec0	;3749e
-	dc.w	$0003	;374a0
-	dc.w	$8ee6	;374a2
-	dc.w	$0003	;374a4
-	dc.w	$8f10	;374a6
-	dc.w	$0003	;374a8
-	dc.w	$8f36	;374aa
-	dc.w	$0003	;374ac
-	dc.w	$8f5c	;374ae
-	dc.w	$0003	;374b0
-	dc.w	$8f82	;374b2
-	dc.w	$0003	;374b4
-	dc.w	$8fa8	;374b6
-	dc.w	$0003	;374b8
-	dc.w	$8fce	;374ba
-	dc.w	$0003	;374bc
-	dc.w	$8ff4	;374be
-	dc.w	$0003	;374c0
-	dc.w	$901a	;374c2
-	dc.w	$0003	;374c4
-	dc.w	$9040	;374c6
-	dc.w	$0003	;374c8
-	dc.w	$9066	;374ca
-	dc.w	$0003	;374cc
-	dc.w	$908c	;374ce
-	dc.w	$0003	;374d0
-	dc.w	$90b2	;374d2
-	dc.w	$0003	;374d4
-	dc.w	$90d8	;374d6
-	dc.w	$0003	;374d8
-	dc.w	$90fe	;374da
-	dc.w	$0003	;374dc
-	dc.w	$9124	;374de
-	dc.w	$0003	;374e0
-	dc.w	$914a	;374e2
-	dc.w	$0003	;374e4
-	dc.w	$9170	;374e6
-	dc.w	$0003	;374e8
-	dc.w	$9196	;374ea
-	dc.w	$0003	;374ec
-	dc.w	$91b8	;374ee
-	dc.w	$0003	;374f0
-	dc.w	$91de	;374f2
-	dc.w	$0003	;374f4
-	dc.w	$9204	;374f6
-	dc.w	$0003	;374f8
-	dc.w	$922a	;374fa
-	dc.w	$0003	;374fc
-	dc.w	$9250	;374fe
-	dc.w	$0003	;37500
-	dc.w	$9276	;37502
-	dc.w	$0003	;37504
-	dc.w	$929c	;37506
-	dc.w	$0003	;37508
-	dc.w	$92c6	;3750a
-	dc.w	$0003	;3750c
-	dc.w	$92ec	;3750e
-	dc.w	$0003	;37510
-	dc.w	$9312	;37512
-	dc.w	$0003	;37514
-	dc.w	$9338	;37516
-	dc.w	$0003	;37518
-	dc.w	$935e	;3751a
-	dc.w	$0003	;3751c
-	dc.w	$9384	;3751e
-	dc.w	$0003	;37520
-	dc.w	$93aa	;37522
-	dc.w	$0003	;37524
-	dc.w	$93d0	;37526
-	dc.w	$0003	;37528
-	dc.w	$93f6	;3752a
-	dc.w	$0003	;3752c
-	dc.w	$941c	;3752e
-	dc.w	$0003	;37530
-	dc.w	$9442	;37532
-	dc.w	$0003	;37534
-	dc.w	$9468	;37536
-	dc.w	$0003	;37538
-	dc.w	$948e	;3753a
-	dc.w	$0003	;3753c
-	dc.w	$94b4	;3753e
-	dc.w	$0003	;37540
-	dc.w	$94da	;37542
-	dc.w	$0003	;37544
-	dc.w	$9500	;37546
-	dc.w	$0003	;37548
-	dc.w	$9522	;3754a
-	dc.w	$0003	;3754c
-	dc.w	$9548	;3754e
-	dc.w	$0003	;37550
-	dc.w	$956e	;37552
-	dc.w	$0003	;37554
-	dc.w	$9590	;37556
-	dc.w	$0003	;37558
-	dc.w	$95b6	;3755a
-	dc.w	$0003	;3755c
-	dc.w	$95dc	;3755e
-	dc.w	$0003	;37560
-	dc.w	$9602	;37562
-	dc.w	$0003	;37564
-	dc.w	$9628	;37566
-	dc.w	$0003	;37568
-	dc.w	$964e	;3756a
-	dc.w	$0003	;3756c
-	dc.w	$9674	;3756e
-	dc.w	$0003	;37570
-	dc.w	$969a	;37572
-	dc.w	$0003	;37574
-	dc.w	$96c0	;37576
-	dc.w	$0003	;37578
-	dc.w	$96e6	;3757a
-	dc.w	$0003	;3757c
-	dc.w	$970c	;3757e
-	dc.w	$0003	;37580
-	dc.w	$9732	;37582
-	dc.w	$0003	;37584
-	dc.w	$9758	;37586
-	dc.w	$0003	;37588
-	dc.w	$977e	;3758a
-	dc.w	$0003	;3758c
-	dc.w	$97a4	;3758e
-	dc.w	$0003	;37590
-	dc.w	$97ca	;37592
-	dc.w	$0003	;37594
-	dc.w	$97f0	;37596
-	dc.w	$0003	;37598
-	dc.w	$9816	;3759a
-	dc.w	$0003	;3759c
-	dc.w	$983c	;3759e
-	dc.w	$0003	;375a0
-	dc.w	$9862	;375a2
-	dc.w	$0003	;375a4
-	dc.w	$9888	;375a6
-	dc.w	$0003	;375a8
-	dc.w	$98ae	;375aa
-	dc.w	$0003	;375ac
-	dc.w	$98d4	;375ae
-	dc.w	$0003	;375b0
-	dc.w	$98fa	;375b2
-	dc.w	$0003	;375b4
-	dc.w	$9920	;375b6
-	dc.w	$0003	;375b8
-	dc.w	$9946	;375ba
-	dc.w	$0003	;375bc
-	dc.w	$996c	;375be
-	dc.w	$0003	;375c0
-	dc.w	$9992	;375c2
-	dc.w	$0003	;375c4
-	dc.w	$99b8	;375c6
-	dc.w	$0003	;375c8
-	dc.w	$99de	;375ca
-	dc.w	$0003	;375cc
-	dc.w	$9a04	;375ce
-	dc.w	$0003	;375d0
-	dc.w	$9a2a	;375d2
-	dc.w	$0003	;375d4
-	dc.w	$9a50	;375d6
-	dc.w	$0003	;375d8
-	dc.w	$9a76	;375da
-	dc.w	$0003	;375dc
-	dc.w	$9a9c	;375de
-	dc.w	$0003	;375e0
-	dc.w	$9ac2	;375e2
-	dc.w	$0003	;375e4
-	dc.w	$9ae8	;375e6
-	dc.w	$0003	;375e8
-	dc.w	$9b0e	;375ea
-	dc.w	$0003	;375ec
-	dc.w	$9b34	;375ee
-	dc.w	$0003	;375f0
-	dc.w	$9b5a	;375f2
-	dc.w	$0003	;375f4
-	dc.w	$9b80	;375f6
-	dc.w	$0003	;375f8
-	dc.w	$9ba6	;375fa
-	dc.w	$0003	;375fc
-	dc.w	$9bc8	;375fe
-	dc.w	$0003	;37600
-	dc.w	$9bee	;37602
-	dc.w	$0003	;37604
-	dc.w	$9c10	;37606
-	dc.w	$0003	;37608
-	dc.w	$9c36	;3760a
-	dc.w	$0003	;3760c
-	dc.w	$9c5c	;3760e
-	dc.w	$0003	;37610
-	dc.w	$9c82	;37612
-	dc.w	$0003	;37614
-	dc.w	$9ca8	;37616
-	dc.w	$0003	;37618
-	dc.w	$9cce	;3761a
-	dc.w	$0003	;3761c
-	dc.w	$9cf4	;3761e
-	dc.w	$0003	;37620
-	dc.w	$9d1a	;37622
-	dc.w	$0003	;37624
-	dc.w	$9d40	;37626
-	dc.w	$0003	;37628
-	dc.w	$9d66	;3762a
-	dc.w	$0003	;3762c
-	dc.w	$9d8c	;3762e
-	dc.w	$0003	;37630
-	dc.w	$9db2	;37632
-	dc.w	$0003	;37634
-	dc.w	$9dd8	;37636
-	dc.w	$0003	;37638
-	dc.w	$9dfe	;3763a
-	dc.w	$0003	;3763c
-	dc.w	$9e24	;3763e
-	dc.w	$0003	;37640
-	dc.w	$9e4a	;37642
-	dc.w	$0003	;37644
-	dc.w	$9e70	;37646
-	dc.w	$0003	;37648
-	dc.w	$9e96	;3764a
-	dc.w	$0003	;3764c
-	dc.w	$9ec0	;3764e
-	dc.w	$0003	;37650
-	dc.w	$9ee2	;37652
+	dc.l	lb_37654	;3720c
+	dc.l	lb_37676	;37210
+	dc.l	lb_3769c	;37214
+	dc.l	lb_376c2	;37218
+	dc.l	lb_376e8	;3721c
+	dc.l	lb_3770e	;37220
+	dc.l	lb_37734	;37224
+	dc.l	lb_3775a	;37228
+	dc.l	lb_37780	;3722c
+	dc.l	lb_377a2	;37230
+	dc.l	lb_377c8	;37234
+	dc.l	lb_377ee	;37238
+	dc.l	lb_37814	;3723c
+	dc.l	lb_3783a	;37240
+	dc.l	lb_37860	;37244
+	dc.l	lb_37886	;37248
+	dc.l	lb_378ac	;3724c
+	dc.l	lb_378d2	;37250
+	dc.l	lb_378fc	;37254
+	dc.l	lb_37922	;37258
+	dc.l	lb_37948	;3725c
+	dc.l	lb_3796e	;37260
+	dc.l	lb_37998	;37264
+	dc.l	lb_379c2	;37268
+	dc.l	lb_379e8	;3726c
+	dc.l	lb_37a0e	;37270
+	dc.l	lb_37a34	;37274
+	dc.l	lb_37a5a	;37278
+	dc.l	lb_37a88	;3727c
+	dc.l	lb_37ab2	;37280
+	dc.l	lb_37ad8	;37284
+	dc.l	lb_37afe	;37288
+	dc.l	lb_37b24	;3728c
+	dc.l	lb_37b4a	;37290
+	dc.l	lb_37b70	;37294
+	dc.l	lb_37b96	;37298
+	dc.l	lb_37bbc	;3729c
+	dc.l	lb_37be6	;372a0
+	dc.l	lb_37c0c	;372a4
+	dc.l	lb_37c32	;372a8
+	dc.l	lb_37c5c	;372ac
+	dc.l	lb_37c82	;372b0
+	dc.l	lb_37cac	;372b4
+	dc.l	lb_37cd2	;372b8
+	dc.l	lb_37cf8	;372bc
+	dc.l	lb_37d1e	;372c0
+	dc.l	lb_37d44	;372c4
+	dc.l	lb_37d6a	;372c8
+	dc.l	lb_37d90	;372cc
+	dc.l	lb_37db2	;372d0
+	dc.l	lb_37de0	;372d4
+	dc.l	lb_37e06	;372d8
+	dc.l	lb_37e2c	;372dc
+	dc.l	lb_37e52	;372e0
+	dc.l	lb_37e78	;372e4
+	dc.l	lb_37e9e	;372e8
+	dc.l	lb_37ec0	;372ec
+	dc.l	lb_37ee6	;372f0
+	dc.l	lb_37f0c	;372f4
+	dc.l	lb_37f32	;372f8
+	dc.l	lb_37f54	;372fc
+	dc.l	lb_37f7a	;37300
+	dc.l	lb_37fa0	;37304
+	dc.l	lb_37fc6	;37308
+	dc.l	lb_37fec	;3730c
+	dc.l	lb_38012	;37310
+	dc.l	lb_38038	;37314
+	dc.l	lb_3805e	;37318
+	dc.l	lb_38088	;3731c
+	dc.l	lb_380aa	;37320
+	dc.l	lb_380d0	;37324
+	dc.l	lb_380f6	;37328
+	dc.l	lb_3811c	;3732c
+	dc.l	lb_38142	;37330
+	dc.l	lb_38168	;37334
+	dc.l	lb_3818a	;37338
+	dc.l	lb_381b0	;3733c
+	dc.l	lb_381d2	;37340
+	dc.l	lb_381f8	;37344
+	dc.l	lb_3821e	;37348
+	dc.l	lb_38244	;3734c
+	dc.l	lb_38266	;37350
+	dc.l	lb_3828c	;37354
+	dc.l	lb_382b2	;37358
+	dc.l	lb_382dc	;3735c
+	dc.l	lb_38302	;37360
+	dc.l	lb_38328	;37364
+	dc.l	lb_3834e	;37368
+	dc.l	lb_38374	;3736c
+	dc.l	lb_3839a	;37370
+	dc.l	lb_383c0	;37374
+	dc.l	lb_383e6	;37378
+	dc.l	lb_3840c	;3737c
+	dc.l	lb_38436	;37380
+	dc.l	lb_3845c	;37384
+	dc.l	lb_38482	;37388
+	dc.l	lb_384a8	;3738c
+	dc.l	lb_384ce	;37390
+	dc.l	lb_384f4	;37394
+	dc.l	lb_3851a	;37398
+	dc.l	lb_38540	;3739c
+	dc.l	lb_38566	;373a0
+	dc.l	lb_3858c	;373a4
+	dc.l	lb_385b2	;373a8
+	dc.l	lb_385d8	;373ac
+	dc.l	lb_385fe	;373b0
+	dc.l	lb_38624	;373b4
+	dc.l	lb_3864a	;373b8
+	dc.l	lb_38670	;373bc
+	dc.l	lb_38696	;373c0
+	dc.l	lb_386bc	;373c4
+	dc.l	lb_386e2	;373c8
+	dc.l	lb_38708	;373cc
+	dc.l	lb_3872e	;373d0
+	dc.l	lb_38754	;373d4
+	dc.l	lb_3877a	;373d8
+	dc.l	lb_387a0	;373dc
+	dc.l	lb_387c6	;373e0
+	dc.l	lb_387ec	;373e4
+	dc.l	lb_38812	;373e8
+	dc.l	lb_38838	;373ec
+	dc.l	lb_3885e	;373f0
+	dc.l	lb_38888	;373f4
+	dc.l	lb_388ae	;373f8
+	dc.l	lb_388d4	;373fc
+	dc.l	lb_388fa	;37400
+	dc.l	lb_38920	;37404
+	dc.l	lb_38946	;37408
+	dc.l	lb_3896c	;3740c
+	dc.l	lb_38992	;37410
+	dc.l	lb_389b8	;37414
+	dc.l	lb_389de	;37418
+	dc.l	lb_38a04	;3741c
+	dc.l	lb_38a2a	;37420
+	dc.l	lb_38a50	;37424
+	dc.l	lb_38a76	;37428
+	dc.l	lb_38a9c	;3742c
+	dc.l	lb_38ac2	;37430
+	dc.l	lb_38ae8	;37434
+	dc.l	lb_38b0e	;37438
+	dc.l	lb_38b34	;3743c
+	dc.l	lb_38b5a	;37440
+	dc.l	lb_38b80	;37444
+	dc.l	lb_38ba6	;37448
+	dc.l	lb_38bcc	;3744c
+	dc.l	lb_38bf2	;37450
+	dc.l	lb_38c18	;37454
+	dc.l	lb_38c3e	;37458
+	dc.l	lb_38c60	;3745c
+	dc.l	lb_38c86	;37460
+	dc.l	lb_38cac	;37464
+	dc.l	lb_38cd2	;37468
+	dc.l	lb_38cf8	;3746c
+	dc.l	lb_38d1e	;37470
+	dc.l	lb_38d48	;37474
+	dc.l	lb_38d6e	;37478
+	dc.l	lb_38d94	;3747c
+	dc.l	lb_38dba	;37480
+	dc.l	lb_38de0	;37484
+	dc.l	lb_38e06	;37488
+	dc.l	lb_38e2c	;3748c
+	dc.l	lb_38e52	;37490
+	dc.l	lb_38e78	;37494
+	dc.l	lb_38e9e	;37498
+	dc.l	lb_38ec0	;3749c
+	dc.l	lb_38ee6	;374a0
+	dc.l	lb_38f10	;374a4
+	dc.l	lb_38f36	;374a8
+	dc.l	lb_38f5c	;374ac
+	dc.l	lb_38f82	;374b0
+	dc.l	lb_38fa8	;374b4
+	dc.l	lb_38fce	;374b8
+	dc.l	lb_38ff4	;374bc
+	dc.l	lb_3901a	;374c0
+	dc.l	lb_39040	;374c4
+	dc.l	lb_39066	;374c8
+	dc.l	lb_3908c	;374cc
+	dc.l	lb_390b2	;374d0
+	dc.l	lb_390d8	;374d4
+	dc.l	lb_390fe	;374d8
+	dc.l	lb_39124	;374dc
+	dc.l	lb_3914a	;374e0
+	dc.l	lb_39170	;374e4
+	dc.l	lb_39196	;374e8
+	dc.l	lb_391b8	;374ec
+	dc.l	lb_391de	;374f0
+	dc.l	lb_39204	;374f4
+	dc.l	lb_3922a	;374f8
+	dc.l	lb_39250	;374fc
+	dc.l	lb_39276	;37500
+	dc.l	lb_3929c	;37504
+	dc.l	lb_392c6	;37508
+	dc.l	lb_392ec	;3750c
+	dc.l	lb_39312	;37510
+	dc.l	lb_39338	;37514
+	dc.l	lb_3935e	;37518
+	dc.l	lb_39384	;3751c
+	dc.l	lb_393aa	;37520
+	dc.l	lb_393d0	;37524
+	dc.l	lb_393f6	;37528
+	dc.l	lb_3941c	;3752c
+	dc.l	lb_39442	;37530
+	dc.l	lb_39468	;37534
+	dc.l	lb_3948e	;37538
+	dc.l	lb_394b4	;3753c
+	dc.l	lb_394da	;37540
+	dc.l	lb_39500	;37544
+	dc.l	lb_39522	;37548
+	dc.l	lb_39548	;3754c
+	dc.l	lb_3956e	;37550
+	dc.l	lb_39590	;37554
+	dc.l	lb_395b6	;37558
+	dc.l	lb_395dc	;3755c
+	dc.l	lb_39602	;37560
+	dc.l	lb_39628	;37564
+	dc.l	lb_3964e	;37568
+	dc.l	lb_39674	;3756c
+	dc.l	lb_3969a	;37570
+	dc.l	lb_396c0	;37574
+	dc.l	lb_396e6	;37578
+	dc.l	lb_3970c	;3757c
+	dc.l	lb_39732	;37580
+	dc.l	lb_39758	;37584
+	dc.l	lb_3977e	;37588
+	dc.l	lb_397a4	;3758c
+	dc.l	lb_397ca	;37590
+	dc.l	lb_397f0	;37594
+	dc.l	lb_39816	;37598
+	dc.l	lb_3983c	;3759c
+	dc.l	lb_39862	;375a0
+	dc.l	lb_39888	;375a4
+	dc.l	lb_398ae	;375a8
+	dc.l	lb_398d4	;375ac
+	dc.l	lb_398fa	;375b0
+	dc.l	lb_39920	;375b4
+	dc.l	lb_39946	;375b8
+	dc.l	lb_3996c	;375bc
+	dc.l	lb_39992	;375c0
+	dc.l	lb_399b8	;375c4
+	dc.l	lb_399de	;375c8
+	dc.l	lb_39a04	;375cc
+	dc.l	lb_39a2a	;375d0
+	dc.l	lb_39a50	;375d4
+	dc.l	lb_39a76	;375d8
+	dc.l	lb_39a9c	;375dc
+	dc.l	lb_39ac2	;375e0
+	dc.l	lb_39ae8	;375e4
+	dc.l	lb_39b0e	;375e8
+	dc.l	lb_39b34	;375ec
+	dc.l	lb_39b5a	;375f0
+	dc.l	lb_39b80	;375f4
+	dc.l	lb_39ba6	;375f8
+	dc.l	lb_39bc8	;375fc
+	dc.l	lb_39bee	;37600
+	dc.l	lb_39c10	;37604
+	dc.l	lb_39c36	;37608
+	dc.l	lb_39c5c	;3760c
+	dc.l	lb_39c82	;37610
+	dc.l	lb_39ca8	;37614
+	dc.l	lb_39cce	;37618
+	dc.l	lb_39cf4	;3761c
+	dc.l	lb_39d1a	;37620
+	dc.l	lb_39d40	;37624
+	dc.l	lb_39d66	;37628
+	dc.l	lb_39d8c	;3762c
+	dc.l	lb_39db2	;37630
+	dc.l	lb_39dd8	;37634
+	dc.l	lb_39dfe	;37638
+	dc.l	lb_39e24	;3763c
+	dc.l	lb_39e4a	;37640
+	dc.l	lb_39e70	;37644
+	dc.l	lb_39e96	;37648
+	dc.l	lb_39ec0	;3764c
+	dc.l	lb_39ee2	;37650
+lb_37654:
 	dc.w	$0308	;37654
 	dc.w	$0000	;37656
 	dc.w	$0000	;37658
@@ -106751,6 +106502,7 @@ lb_302fe:
 	dc.w	$0780	;37670
 	dc.w	$00b0	;37672
 	dc.w	$0780	;37674
+lb_37676:
 	dc.w	$0308	;37676
 	dc.w	$0000	;37678
 	dc.w	$0000	;3767a
@@ -106770,6 +106522,7 @@ lb_302fe:
 	dc.w	$0780	;37696
 	dc.w	$0140	;37698
 	dc.w	$0780	;3769a
+lb_3769c:
 	dc.w	$0201	;3769c
 	dc.w	$0000	;3769e
 	dc.w	$0000	;376a0
@@ -106789,6 +106542,7 @@ lb_302fe:
 	dc.w	$0750	;376bc
 	dc.w	$0118	;376be
 	dc.w	$0758	;376c0
+lb_376c2:
 	dc.w	$0201	;376c2
 	dc.w	$0000	;376c4
 	dc.w	$0000	;376c6
@@ -106808,6 +106562,7 @@ lb_302fe:
 	dc.w	$0720	;376e2
 	dc.w	$0120	;376e4
 	dc.w	$0750	;376e6
+lb_376e8:
 	dc.w	$010c	;376e8
 	dc.w	$0000	;376ea
 	dc.w	$0000	;376ec
@@ -106827,6 +106582,7 @@ lb_302fe:
 	dc.w	$0718	;37708
 	dc.w	$0118	;3770a
 	dc.w	$0748	;3770c
+lb_3770e:
 	dc.w	$010c	;3770e
 	dc.w	$e208	;37710
 	dc.w	$e208	;37712
@@ -106846,6 +106602,7 @@ lb_302fe:
 	dc.w	$0700	;3772e
 	dc.w	$0100	;37730
 	dc.w	$0730	;37732
+lb_37734:
 	dc.w	$0108	;37734
 	dc.w	$0000	;37736
 	dc.w	$0000	;37738
@@ -106865,6 +106622,7 @@ lb_302fe:
 	dc.w	$06e8	;37754
 	dc.w	$00e8	;37756
 	dc.w	$0718	;37758
+lb_3775a:
 	dc.w	$0308	;3775a
 	dc.w	$0000	;3775c
 	dc.w	$0000	;3775e
@@ -106884,6 +106642,7 @@ lb_302fe:
 	dc.w	$0780	;3777a
 	dc.w	$0000	;3777c
 	dc.w	$0780	;3777e
+lb_37780:
 	dc.w	$0100	;37780
 	dc.w	$0000	;37782
 	dc.w	$0000	;37784
@@ -106901,6 +106660,7 @@ lb_302fe:
 	dc.w	$0670	;3779c
 	dc.w	$0150	;3779e
 	dc.w	$0720	;377a0
+lb_377a2:
 	dc.w	$0108	;377a2
 	dc.w	$eb99	;377a4
 	dc.w	$eb99	;377a6
@@ -106920,6 +106680,7 @@ lb_302fe:
 	dc.w	$06f8	;377c2
 	dc.w	$0090	;377c4
 	dc.w	$06c0	;377c6
+lb_377c8:
 	dc.w	$0108	;377c8
 	dc.w	$0000	;377ca
 	dc.w	$0000	;377cc
@@ -106939,6 +106700,7 @@ lb_302fe:
 	dc.w	$0698	;377e8
 	dc.w	$0108	;377ea
 	dc.w	$06b8	;377ec
+lb_377ee:
 	dc.w	$0100	;377ee
 	dc.w	$0000	;377f0
 	dc.w	$0000	;377f2
@@ -106958,6 +106720,7 @@ lb_302fe:
 	dc.w	$06a8	;3780e
 	dc.w	$0108	;37810
 	dc.w	$06b8	;37812
+lb_37814:
 	dc.w	$0100	;37814
 	dc.w	$e7d8	;37816
 	dc.w	$e7d8	;37818
@@ -106977,6 +106740,7 @@ lb_302fe:
 	dc.w	$06b8	;37834
 	dc.w	$00f8	;37836
 	dc.w	$06c8	;37838
+lb_3783a:
 	dc.w	$0108	;3783a
 	dc.w	$0000	;3783c
 	dc.w	$0000	;3783e
@@ -106996,6 +106760,7 @@ lb_302fe:
 	dc.w	$0690	;3785a
 	dc.w	$0090	;3785c
 	dc.w	$06c0	;3785e
+lb_37860:
 	dc.w	$0201	;37860
 	dc.w	$0000	;37862
 	dc.w	$0000	;37864
@@ -107015,6 +106780,7 @@ lb_302fe:
 	dc.w	$0698	;37880
 	dc.w	$0108	;37882
 	dc.w	$06a8	;37884
+lb_37886:
 	dc.w	$010c	;37886
 	dc.w	$0000	;37888
 	dc.w	$0000	;3788a
@@ -107034,6 +106800,7 @@ lb_302fe:
 	dc.w	$0698	;378a6
 	dc.w	$0108	;378a8
 	dc.w	$0688	;378aa
+lb_378ac:
 	dc.w	$010c	;378ac
 	dc.w	$0000	;378ae
 	dc.w	$0000	;378b0
@@ -107053,6 +106820,7 @@ lb_302fe:
 	dc.w	$0678	;378cc
 	dc.w	$0108	;378ce
 	dc.w	$0688	;378d0
+lb_378d2:
 	dc.w	$0108	;378d2
 	dc.w	$0000	;378d4
 	dc.w	$0000	;378d6
@@ -107074,6 +106842,7 @@ lb_302fe:
 	dc.w	$0680	;378f6
 	dc.w	$0128	;378f8
 	dc.w	$0698	;378fa
+lb_378fc:
 	dc.w	$0100	;378fc
 	dc.w	$0000	;378fe
 	dc.w	$0000	;37900
@@ -107093,6 +106862,7 @@ lb_302fe:
 	dc.w	$0690	;3791c
 	dc.w	$00b0	;3791e
 	dc.w	$0680	;37920
+lb_37922:
 	dc.w	$0108	;37922
 	dc.w	$1467	;37924
 	dc.w	$1467	;37926
@@ -107112,6 +106882,7 @@ lb_302fe:
 	dc.w	$06b0	;37942
 	dc.w	$0048	;37944
 	dc.w	$0678	;37946
+lb_37948:
 	dc.w	$0201	;37948
 	dc.w	$0000	;3794a
 	dc.w	$0000	;3794c
@@ -107131,6 +106902,7 @@ lb_302fe:
 	dc.w	$0680	;37968
 	dc.w	$0130	;3796a
 	dc.w	$0670	;3796c
+lb_3796e:
 	dc.w	$0100	;3796e
 	dc.w	$0000	;37970
 	dc.w	$0000	;37972
@@ -107152,6 +106924,7 @@ lb_302fe:
 	dc.w	$0688	;37992
 	dc.w	$00e8	;37994
 	dc.w	$0698	;37996
+lb_37998:
 	dc.w	$0108	;37998
 	dc.w	$0000	;3799a
 	dc.w	$0000	;3799c
@@ -107173,6 +106946,7 @@ lb_302fe:
 	dc.w	$0670	;379bc
 	dc.w	$00f8	;379be
 	dc.w	$0688	;379c0
+lb_379c2:
 	dc.w	$010c	;379c2
 	dc.w	$0000	;379c4
 	dc.w	$0000	;379c6
@@ -107192,6 +106966,7 @@ lb_302fe:
 	dc.w	$0670	;379e2
 	dc.w	$0140	;379e4
 	dc.w	$0660	;379e6
+lb_379e8:
 	dc.w	$010c	;379e8
 	dc.w	$0000	;379ea
 	dc.w	$0000	;379ec
@@ -107211,6 +106986,7 @@ lb_302fe:
 	dc.w	$0650	;37a08
 	dc.w	$0140	;37a0a
 	dc.w	$0660	;37a0c
+lb_37a0e:
 	dc.w	$0100	;37a0e
 	dc.w	$e7d8	;37a10
 	dc.w	$e7d8	;37a12
@@ -107230,6 +107006,7 @@ lb_302fe:
 	dc.w	$0680	;37a2e
 	dc.w	$0078	;37a30
 	dc.w	$0648	;37a32
+lb_37a34:
 	dc.w	$0108	;37a34
 	dc.w	$0000	;37a36
 	dc.w	$0000	;37a38
@@ -107249,6 +107026,7 @@ lb_302fe:
 	dc.w	$0648	;37a54
 	dc.w	$0048	;37a56
 	dc.w	$0678	;37a58
+lb_37a5a:
 	dc.w	$0108	;37a5a
 	dc.w	$0000	;37a5c
 	dc.w	$0000	;37a5e
@@ -107272,6 +107050,7 @@ lb_302fe:
 	dc.w	$0670	;37a82
 	dc.w	$0110	;37a84
 	dc.w	$0670	;37a86
+lb_37a88:
 	dc.w	$0108	;37a88
 	dc.w	$0000	;37a8a
 	dc.w	$0000	;37a8c
@@ -107293,6 +107072,7 @@ lb_302fe:
 	dc.w	$0648	;37aac
 	dc.w	$00f8	;37aae
 	dc.w	$0658	;37ab0
+lb_37ab2:
 	dc.w	$0201	;37ab2
 	dc.w	$0000	;37ab4
 	dc.w	$0000	;37ab6
@@ -107312,6 +107092,7 @@ lb_302fe:
 	dc.w	$0648	;37ad2
 	dc.w	$00c8	;37ad4
 	dc.w	$0658	;37ad6
+lb_37ad8:
 	dc.w	$0201	;37ad8
 	dc.w	$0000	;37ada
 	dc.w	$0000	;37adc
@@ -107331,6 +107112,7 @@ lb_302fe:
 	dc.w	$0638	;37af8
 	dc.w	$0108	;37afa
 	dc.w	$0648	;37afc
+lb_37afe:
 	dc.w	$010c	;37afe
 	dc.w	$0000	;37b00
 	dc.w	$0000	;37b02
@@ -107350,6 +107132,7 @@ lb_302fe:
 	dc.w	$0648	;37b1e
 	dc.w	$00c8	;37b20
 	dc.w	$0638	;37b22
+lb_37b24:
 	dc.w	$010c	;37b24
 	dc.w	$0000	;37b26
 	dc.w	$0000	;37b28
@@ -107369,6 +107152,7 @@ lb_302fe:
 	dc.w	$0628	;37b44
 	dc.w	$00c8	;37b46
 	dc.w	$0638	;37b48
+lb_37b4a:
 	dc.w	$0100	;37b4a
 	dc.w	$0000	;37b4c
 	dc.w	$0000	;37b4e
@@ -107388,6 +107172,7 @@ lb_302fe:
 	dc.w	$0648	;37b6a
 	dc.w	$0068	;37b6c
 	dc.w	$0638	;37b6e
+lb_37b70:
 	dc.w	$0108	;37b70
 	dc.w	$0000	;37b72
 	dc.w	$0000	;37b74
@@ -107407,6 +107192,7 @@ lb_302fe:
 	dc.w	$0608	;37b90
 	dc.w	$0150	;37b92
 	dc.w	$0620	;37b94
+lb_37b96:
 	dc.w	$0108	;37b96
 	dc.w	$1467	;37b98
 	dc.w	$1467	;37b9a
@@ -107426,6 +107212,7 @@ lb_302fe:
 	dc.w	$0638	;37bb6
 	dc.w	$0038	;37bb8
 	dc.w	$0668	;37bba
+lb_37bbc:
 	dc.w	$0100	;37bbc
 	dc.w	$0000	;37bbe
 	dc.w	$0000	;37bc0
@@ -107447,6 +107234,7 @@ lb_302fe:
 	dc.w	$0630	;37be0
 	dc.w	$00a0	;37be2
 	dc.w	$0650	;37be4
+lb_37be6:
 	dc.w	$010c	;37be6
 	dc.w	$0000	;37be8
 	dc.w	$0000	;37bea
@@ -107466,6 +107254,7 @@ lb_302fe:
 	dc.w	$0638	;37c06
 	dc.w	$0108	;37c08
 	dc.w	$0628	;37c0a
+lb_37c0c:
 	dc.w	$010c	;37c0c
 	dc.w	$0000	;37c0e
 	dc.w	$0000	;37c10
@@ -107485,6 +107274,7 @@ lb_302fe:
 	dc.w	$0618	;37c2c
 	dc.w	$0108	;37c2e
 	dc.w	$0628	;37c30
+lb_37c32:
 	dc.w	$0108	;37c32
 	dc.w	$0000	;37c34
 	dc.w	$0000	;37c36
@@ -107506,6 +107296,7 @@ lb_302fe:
 	dc.w	$0618	;37c56
 	dc.w	$00e0	;37c58
 	dc.w	$0640	;37c5a
+lb_37c5c:
 	dc.w	$0108	;37c5c
 	dc.w	$0000	;37c5e
 	dc.w	$0000	;37c60
@@ -107525,6 +107316,7 @@ lb_302fe:
 	dc.w	$0628	;37c7c
 	dc.w	$00c0	;37c7e
 	dc.w	$0630	;37c80
+lb_37c82:
 	dc.w	$0108	;37c82
 	dc.w	$0000	;37c84
 	dc.w	$0000	;37c86
@@ -107546,6 +107338,7 @@ lb_302fe:
 	dc.w	$0618	;37ca6
 	dc.w	$0118	;37ca8
 	dc.w	$0628	;37caa
+lb_37cac:
 	dc.w	$0100	;37cac
 	dc.w	$e7d8	;37cae
 	dc.w	$e7d8	;37cb0
@@ -107565,6 +107358,7 @@ lb_302fe:
 	dc.w	$0638	;37ccc
 	dc.w	$0030	;37cce
 	dc.w	$0600	;37cd0
+lb_37cd2:
 	dc.w	$0201	;37cd2
 	dc.w	$0000	;37cd4
 	dc.w	$0000	;37cd6
@@ -107584,6 +107378,7 @@ lb_302fe:
 	dc.w	$0618	;37cf2
 	dc.w	$0118	;37cf4
 	dc.w	$0608	;37cf6
+lb_37cf8:
 	dc.w	$0201	;37cf8
 	dc.w	$0000	;37cfa
 	dc.w	$0000	;37cfc
@@ -107603,6 +107398,7 @@ lb_302fe:
 	dc.w	$0608	;37d18
 	dc.w	$00a8	;37d1a
 	dc.w	$0618	;37d1c
+lb_37d1e:
 	dc.w	$0100	;37d1e
 	dc.w	$0000	;37d20
 	dc.w	$0000	;37d22
@@ -107622,6 +107418,7 @@ lb_302fe:
 	dc.w	$05f0	;37d3e
 	dc.w	$0000	;37d40
 	dc.w	$0630	;37d42
+lb_37d44:
 	dc.w	$010c	;37d44
 	dc.w	$0000	;37d46
 	dc.w	$0000	;37d48
@@ -107641,6 +107438,7 @@ lb_302fe:
 	dc.w	$05f0	;37d64
 	dc.w	$0128	;37d66
 	dc.w	$05f8	;37d68
+lb_37d6a:
 	dc.w	$0108	;37d6a
 	dc.w	$0000	;37d6c
 	dc.w	$0000	;37d6e
@@ -107660,6 +107458,7 @@ lb_302fe:
 	dc.w	$0600	;37d8a
 	dc.w	$0108	;37d8c
 	dc.w	$0608	;37d8e
+lb_37d90:
 	dc.w	$0108	;37d90
 	dc.w	$0000	;37d92
 	dc.w	$0000	;37d94
@@ -107677,6 +107476,7 @@ lb_302fe:
 	dc.w	$05f0	;37dac
 	dc.w	$0108	;37dae
 	dc.w	$0608	;37db0
+lb_37db2:
 	dc.w	$0108	;37db2
 	dc.w	$0000	;37db4
 	dc.w	$0000	;37db6
@@ -107700,6 +107500,7 @@ lb_302fe:
 	dc.w	$0600	;37dda
 	dc.w	$00d8	;37ddc
 	dc.w	$0608	;37dde
+lb_37de0:
 	dc.w	$010c	;37de0
 	dc.w	$0000	;37de2
 	dc.w	$0000	;37de4
@@ -107719,6 +107520,7 @@ lb_302fe:
 	dc.w	$0608	;37e00
 	dc.w	$00a8	;37e02
 	dc.w	$05f8	;37e04
+lb_37e06:
 	dc.w	$010c	;37e06
 	dc.w	$0000	;37e08
 	dc.w	$0000	;37e0a
@@ -107738,6 +107540,7 @@ lb_302fe:
 	dc.w	$05f8	;37e26
 	dc.w	$0098	;37e28
 	dc.w	$0608	;37e2a
+lb_37e2c:
 	dc.w	$0201	;37e2c
 	dc.w	$0000	;37e2e
 	dc.w	$0000	;37e30
@@ -107757,6 +107560,7 @@ lb_302fe:
 	dc.w	$05f0	;37e4c
 	dc.w	$00e0	;37e4e
 	dc.w	$0600	;37e50
+lb_37e52:
 	dc.w	$0100	;37e52
 	dc.w	$0000	;37e54
 	dc.w	$0000	;37e56
@@ -107776,6 +107580,7 @@ lb_302fe:
 	dc.w	$05d0	;37e72
 	dc.w	$0070	;37e74
 	dc.w	$0620	;37e76
+lb_37e78:
 	dc.w	$0101	;37e78
 	dc.w	$0000	;37e7a
 	dc.w	$0000	;37e7c
@@ -107795,6 +107600,7 @@ lb_302fe:
 	dc.w	$0610	;37e98
 	dc.w	$0040	;37e9a
 	dc.w	$05f0	;37e9c
+lb_37e9e:
 	dc.w	$0200	;37e9e
 	dc.w	$0000	;37ea0
 	dc.w	$0000	;37ea2
@@ -107812,6 +107618,7 @@ lb_302fe:
 	dc.w	$05b0	;37eba
 	dc.w	$0150	;37ebc
 	dc.w	$0620	;37ebe
+lb_37ec0:
 	dc.w	$0108	;37ec0
 	dc.w	$0000	;37ec2
 	dc.w	$0000	;37ec4
@@ -107831,6 +107638,7 @@ lb_302fe:
 	dc.w	$05f0	;37ee0
 	dc.w	$0110	;37ee2
 	dc.w	$0600	;37ee4
+lb_37ee6:
 	dc.w	$010c	;37ee6
 	dc.w	$0000	;37ee8
 	dc.w	$0000	;37eea
@@ -107850,6 +107658,7 @@ lb_302fe:
 	dc.w	$05f0	;37f06
 	dc.w	$00e0	;37f08
 	dc.w	$05e0	;37f0a
+lb_37f0c:
 	dc.w	$010c	;37f0c
 	dc.w	$0000	;37f0e
 	dc.w	$0000	;37f10
@@ -107869,6 +107678,7 @@ lb_302fe:
 	dc.w	$05e0	;37f2c
 	dc.w	$00d0	;37f2e
 	dc.w	$05f0	;37f30
+lb_37f32:
 	dc.w	$0200	;37f32
 	dc.w	$0000	;37f34
 	dc.w	$0000	;37f36
@@ -107886,6 +107696,7 @@ lb_302fe:
 	dc.w	$05e0	;37f4e
 	dc.w	$0000	;37f50
 	dc.w	$0610	;37f52
+lb_37f54:
 	dc.w	$0108	;37f54
 	dc.w	$0000	;37f56
 	dc.w	$0000	;37f58
@@ -107905,6 +107716,7 @@ lb_302fe:
 	dc.w	$05c0	;37f74
 	dc.w	$00b8	;37f76
 	dc.w	$05f8	;37f78
+lb_37f7a:
 	dc.w	$0101	;37f7a
 	dc.w	$16f9	;37f7c
 	dc.w	$e907	;37f7e
@@ -107924,6 +107736,7 @@ lb_302fe:
 	dc.w	$05c0	;37f9a
 	dc.w	$0080	;37f9c
 	dc.w	$05f0	;37f9e
+lb_37fa0:
 	dc.w	$0201	;37fa0
 	dc.w	$0000	;37fa2
 	dc.w	$0000	;37fa4
@@ -107943,6 +107756,7 @@ lb_302fe:
 	dc.w	$05b0	;37fc0
 	dc.w	$0118	;37fc2
 	dc.w	$05e8	;37fc4
+lb_37fc6:
 	dc.w	$0101	;37fc6
 	dc.w	$124b	;37fc8
 	dc.w	$124b	;37fca
@@ -107962,6 +107776,7 @@ lb_302fe:
 	dc.w	$05f0	;37fe6
 	dc.w	$0000	;37fe8
 	dc.w	$05b0	;37fea
+lb_37fec:
 	dc.w	$0104	;37fec
 	dc.w	$0000	;37fee
 	dc.w	$0000	;37ff0
@@ -107981,6 +107796,7 @@ lb_302fe:
 	dc.w	$05d8	;3800c
 	dc.w	$0100	;3800e
 	dc.w	$05d0	;38010
+lb_38012:
 	dc.w	$0100	;38012
 	dc.w	$124b	;38014
 	dc.w	$124b	;38016
@@ -108000,6 +107816,7 @@ lb_302fe:
 	dc.w	$05b0	;38032
 	dc.w	$00c0	;38034
 	dc.w	$05d0	;38036
+lb_38038:
 	dc.w	$0100	;38038
 	dc.w	$0000	;3803a
 	dc.w	$0000	;3803c
@@ -108019,6 +107836,7 @@ lb_302fe:
 	dc.w	$05d0	;38058
 	dc.w	$00f0	;3805a
 	dc.w	$05c0	;3805c
+lb_3805e:
 	dc.w	$010c	;3805e
 	dc.w	$0000	;38060
 	dc.w	$0000	;38062
@@ -108040,6 +107858,7 @@ lb_302fe:
 	dc.w	$0570	;38082
 	dc.w	$0060	;38084
 	dc.w	$0570	;38086
+lb_38088:
 	dc.w	$0100	;38088
 	dc.w	$0000	;3808a
 	dc.w	$0000	;3808c
@@ -108057,6 +107876,7 @@ lb_302fe:
 	dc.w	$0590	;380a4
 	dc.w	$0000	;380a6
 	dc.w	$05b0	;380a8
+lb_380aa:
 	dc.w	$0100	;380aa
 	dc.w	$e8a5	;380ac
 	dc.w	$e8a5	;380ae
@@ -108076,6 +107896,7 @@ lb_302fe:
 	dc.w	$05c0	;380ca
 	dc.w	$0098	;380cc
 	dc.w	$0568	;380ce
+lb_380d0:
 	dc.w	$0100	;380d0
 	dc.w	$11ac	;380d2
 	dc.w	$11ac	;380d4
@@ -108095,6 +107916,7 @@ lb_302fe:
 	dc.w	$05a0	;380f0
 	dc.w	$00e8	;380f2
 	dc.w	$0578	;380f4
+lb_380f6:
 	dc.w	$0108	;380f6
 	dc.w	$0000	;380f8
 	dc.w	$0000	;380fa
@@ -108114,6 +107936,7 @@ lb_302fe:
 	dc.w	$05a0	;38116
 	dc.w	$00b0	;38118
 	dc.w	$05c0	;3811a
+lb_3811c:
 	dc.w	$0201	;3811c
 	dc.w	$0000	;3811e
 	dc.w	$0000	;38120
@@ -108133,6 +107956,7 @@ lb_302fe:
 	dc.w	$0570	;3813c
 	dc.w	$00e8	;3813e
 	dc.w	$0578	;38140
+lb_38142:
 	dc.w	$0100	;38142
 	dc.w	$f0eb	;38144
 	dc.w	$0f15	;38146
@@ -108152,6 +107976,7 @@ lb_302fe:
 	dc.w	$0590	;38162
 	dc.w	$0000	;38164
 	dc.w	$0570	;38166
+lb_38168:
 	dc.w	$0200	;38168
 	dc.w	$0000	;3816a
 	dc.w	$0000	;3816c
@@ -108169,6 +107994,7 @@ lb_302fe:
 	dc.w	$0520	;38184
 	dc.w	$0150	;38186
 	dc.w	$05b0	;38188
+lb_3818a:
 	dc.w	$010c	;3818a
 	dc.w	$0000	;3818c
 	dc.w	$0000	;3818e
@@ -108188,6 +108014,7 @@ lb_302fe:
 	dc.w	$0568	;381aa
 	dc.w	$00f0	;381ac
 	dc.w	$0570	;381ae
+lb_381b0:
 	dc.w	$0108	;381b0
 	dc.w	$0000	;381b2
 	dc.w	$0000	;381b4
@@ -108205,6 +108032,7 @@ lb_302fe:
 	dc.w	$0560	;381cc
 	dc.w	$0060	;381ce
 	dc.w	$0570	;381d0
+lb_381d2:
 	dc.w	$0108	;381d2
 	dc.w	$0000	;381d4
 	dc.w	$0000	;381d6
@@ -108224,6 +108052,7 @@ lb_302fe:
 	dc.w	$0560	;381f2
 	dc.w	$00f8	;381f4
 	dc.w	$0568	;381f6
+lb_381f8:
 	dc.w	$0100	;381f8
 	dc.w	$0000	;381fa
 	dc.w	$0000	;381fc
@@ -108243,6 +108072,7 @@ lb_302fe:
 	dc.w	$0558	;38218
 	dc.w	$0048	;3821a
 	dc.w	$0568	;3821c
+lb_3821e:
 	dc.w	$0108	;3821e
 	dc.w	$0000	;38220
 	dc.w	$0000	;38222
@@ -108262,6 +108092,7 @@ lb_302fe:
 	dc.w	$0550	;3823e
 	dc.w	$0040	;38240
 	dc.w	$0560	;38242
+lb_38244:
 	dc.w	$0201	;38244
 	dc.w	$0000	;38246
 	dc.w	$0000	;38248
@@ -108279,6 +108110,7 @@ lb_302fe:
 	dc.w	$0548	;38260
 	dc.w	$0000	;38262
 	dc.w	$0570	;38264
+lb_38266:
 	dc.w	$0100	;38266
 	dc.w	$0000	;38268
 	dc.w	$0000	;3826a
@@ -108298,6 +108130,7 @@ lb_302fe:
 	dc.w	$0520	;38286
 	dc.w	$00b8	;38288
 	dc.w	$0548	;3828a
+lb_3828c:
 	dc.w	$0101	;3828c
 	dc.w	$0000	;3828e
 	dc.w	$0000	;38290
@@ -108317,6 +108150,7 @@ lb_302fe:
 	dc.w	$0548	;382ac
 	dc.w	$0058	;382ae
 	dc.w	$0558	;382b0
+lb_382b2:
 	dc.w	$0201	;382b2
 	dc.w	$0000	;382b4
 	dc.w	$0000	;382b6
@@ -108338,6 +108172,7 @@ lb_302fe:
 	dc.w	$0520	;382d6
 	dc.w	$0108	;382d8
 	dc.w	$0568	;382da
+lb_382dc:
 	dc.w	$0104	;382dc
 	dc.w	$0000	;382de
 	dc.w	$0000	;382e0
@@ -108357,6 +108192,7 @@ lb_302fe:
 	dc.w	$0508	;382fc
 	dc.w	$00e0	;382fe
 	dc.w	$0570	;38300
+lb_38302:
 	dc.w	$0108	;38302
 	dc.w	$0000	;38304
 	dc.w	$0000	;38306
@@ -108376,6 +108212,7 @@ lb_302fe:
 	dc.w	$0530	;38322
 	dc.w	$0040	;38324
 	dc.w	$0550	;38326
+lb_38328:
 	dc.w	$010c	;38328
 	dc.w	$0000	;3832a
 	dc.w	$0000	;3832c
@@ -108395,6 +108232,7 @@ lb_302fe:
 	dc.w	$0548	;38348
 	dc.w	$0000	;3834a
 	dc.w	$0520	;3834c
+lb_3834e:
 	dc.w	$0100	;3834e
 	dc.w	$0000	;38350
 	dc.w	$0000	;38352
@@ -108414,6 +108252,7 @@ lb_302fe:
 	dc.w	$0508	;3836e
 	dc.w	$00d0	;38370
 	dc.w	$0530	;38372
+lb_38374:
 	dc.w	$0100	;38374
 	dc.w	$0000	;38376
 	dc.w	$0000	;38378
@@ -108433,6 +108272,7 @@ lb_302fe:
 	dc.w	$0500	;38394
 	dc.w	$00d8	;38396
 	dc.w	$0568	;38398
+lb_3839a:
 	dc.w	$0201	;3839a
 	dc.w	$0000	;3839c
 	dc.w	$0000	;3839e
@@ -108452,6 +108292,7 @@ lb_302fe:
 	dc.w	$0540	;383ba
 	dc.w	$0068	;383bc
 	dc.w	$0548	;383be
+lb_383c0:
 	dc.w	$0109	;383c0
 	dc.w	$0000	;383c2
 	dc.w	$0000	;383c4
@@ -108471,6 +108312,7 @@ lb_302fe:
 	dc.w	$0520	;383e0
 	dc.w	$0040	;383e2
 	dc.w	$0530	;383e4
+lb_383e6:
 	dc.w	$010c	;383e6
 	dc.w	$1ad6	;383e8
 	dc.w	$1ad6	;383ea
@@ -108490,6 +108332,7 @@ lb_302fe:
 	dc.w	$0540	;38406
 	dc.w	$0028	;38408
 	dc.w	$04f8	;3840a
+lb_3840c:
 	dc.w	$0108	;3840c
 	dc.w	$0000	;3840e
 	dc.w	$0000	;38410
@@ -108511,6 +108354,7 @@ lb_302fe:
 	dc.w	$0520	;38430
 	dc.w	$0000	;38432
 	dc.w	$0510	;38434
+lb_38436:
 	dc.w	$0101	;38436
 	dc.w	$1533	;38438
 	dc.w	$1533	;3843a
@@ -108530,6 +108374,7 @@ lb_302fe:
 	dc.w	$0530	;38456
 	dc.w	$0088	;38458
 	dc.w	$04e8	;3845a
+lb_3845c:
 	dc.w	$0100	;3845c
 	dc.w	$1ad6	;3845e
 	dc.w	$1ad6	;38460
@@ -108549,6 +108394,7 @@ lb_302fe:
 	dc.w	$0528	;3847c
 	dc.w	$0040	;3847e
 	dc.w	$04e0	;38480
+lb_38482:
 	dc.w	$0200	;38482
 	dc.w	$0000	;38484
 	dc.w	$0000	;38486
@@ -108568,6 +108414,7 @@ lb_302fe:
 	dc.w	$0510	;384a2
 	dc.w	$0120	;384a4
 	dc.w	$04e0	;384a6
+lb_384a8:
 	dc.w	$010c	;384a8
 	dc.w	$0000	;384aa
 	dc.w	$0000	;384ac
@@ -108587,6 +108434,7 @@ lb_302fe:
 	dc.w	$04e8	;384c8
 	dc.w	$0030	;384ca
 	dc.w	$04f0	;384cc
+lb_384ce:
 	dc.w	$0101	;384ce
 	dc.w	$1533	;384d0
 	dc.w	$1533	;384d2
@@ -108606,6 +108454,7 @@ lb_302fe:
 	dc.w	$0508	;384ee
 	dc.w	$0090	;384f0
 	dc.w	$0520	;384f2
+lb_384f4:
 	dc.w	$0100	;384f4
 	dc.w	$1533	;384f6
 	dc.w	$1533	;384f8
@@ -108625,6 +108474,7 @@ lb_302fe:
 	dc.w	$04e0	;38514
 	dc.w	$00e8	;38516
 	dc.w	$0518	;38518
+lb_3851a:
 	dc.w	$0108	;3851a
 	dc.w	$0000	;3851c
 	dc.w	$0000	;3851e
@@ -108644,6 +108494,7 @@ lb_302fe:
 	dc.w	$04d8	;3853a
 	dc.w	$0030	;3853c
 	dc.w	$04f0	;3853e
+lb_38540:
 	dc.w	$010c	;38540
 	dc.w	$0000	;38542
 	dc.w	$0000	;38544
@@ -108663,6 +108514,7 @@ lb_302fe:
 	dc.w	$04e8	;38560
 	dc.w	$00c8	;38562
 	dc.w	$04f8	;38564
+lb_38566:
 	dc.w	$0200	;38566
 	dc.w	$0000	;38568
 	dc.w	$0000	;3856a
@@ -108682,6 +108534,7 @@ lb_302fe:
 	dc.w	$04e0	;38586
 	dc.w	$0100	;38588
 	dc.w	$04c0	;3858a
+lb_3858c:
 	dc.w	$010c	;3858c
 	dc.w	$0000	;3858e
 	dc.w	$0000	;38590
@@ -108701,6 +108554,7 @@ lb_302fe:
 	dc.w	$04d8	;385ac
 	dc.w	$0088	;385ae
 	dc.w	$04e8	;385b0
+lb_385b2:
 	dc.w	$0108	;385b2
 	dc.w	$0000	;385b4
 	dc.w	$0000	;385b6
@@ -108720,6 +108574,7 @@ lb_302fe:
 	dc.w	$0500	;385d2
 	dc.w	$0000	;385d4
 	dc.w	$0500	;385d6
+lb_385d8:
 	dc.w	$0100	;385d8
 	dc.w	$0000	;385da
 	dc.w	$0000	;385dc
@@ -108739,6 +108594,7 @@ lb_302fe:
 	dc.w	$04c0	;385f8
 	dc.w	$00d8	;385fa
 	dc.w	$04e8	;385fc
+lb_385fe:
 	dc.w	$0200	;385fe
 	dc.w	$0000	;38600
 	dc.w	$0000	;38602
@@ -108758,6 +108614,7 @@ lb_302fe:
 	dc.w	$04c0	;3861e
 	dc.w	$00d8	;38620
 	dc.w	$0498	;38622
+lb_38624:
 	dc.w	$0100	;38624
 	dc.w	$0000	;38626
 	dc.w	$0000	;38628
@@ -108777,6 +108634,7 @@ lb_302fe:
 	dc.w	$0498	;38644
 	dc.w	$0098	;38646
 	dc.w	$04d8	;38648
+lb_3864a:
 	dc.w	$0201	;3864a
 	dc.w	$0000	;3864c
 	dc.w	$0000	;3864e
@@ -108796,6 +108654,7 @@ lb_302fe:
 	dc.w	$0490	;3866a
 	dc.w	$0078	;3866c
 	dc.w	$04a8	;3866e
+lb_38670:
 	dc.w	$010c	;38670
 	dc.w	$eacd	;38672
 	dc.w	$1533	;38674
@@ -108815,6 +108674,7 @@ lb_302fe:
 	dc.w	$0498	;38690
 	dc.w	$0058	;38692
 	dc.w	$0488	;38694
+lb_38696:
 	dc.w	$0100	;38696
 	dc.w	$0000	;38698
 	dc.w	$0000	;3869a
@@ -108834,6 +108694,7 @@ lb_302fe:
 	dc.w	$04a8	;386b6
 	dc.w	$0048	;386b8
 	dc.w	$04d8	;386ba
+lb_386bc:
 	dc.w	$0200	;386bc
 	dc.w	$0000	;386be
 	dc.w	$0000	;386c0
@@ -108853,6 +108714,7 @@ lb_302fe:
 	dc.w	$0490	;386dc
 	dc.w	$00d8	;386de
 	dc.w	$0498	;386e0
+lb_386e2:
 	dc.w	$0108	;386e2
 	dc.w	$eacd	;386e4
 	dc.w	$1533	;386e6
@@ -108872,6 +108734,7 @@ lb_302fe:
 	dc.w	$0478	;38702
 	dc.w	$0058	;38704
 	dc.w	$0488	;38706
+lb_38708:
 	dc.w	$0308	;38708
 	dc.w	$0000	;3870a
 	dc.w	$0000	;3870c
@@ -108891,6 +108754,7 @@ lb_302fe:
 	dc.w	$0500	;38728
 	dc.w	$00b8	;3872a
 	dc.w	$0468	;3872c
+lb_3872e:
 	dc.w	$0101	;3872e
 	dc.w	$0000	;38730
 	dc.w	$0000	;38732
@@ -108910,6 +108774,7 @@ lb_302fe:
 	dc.w	$0440	;3874e
 	dc.w	$0090	;38750
 	dc.w	$0490	;38752
+lb_38754:
 	dc.w	$0101	;38754
 	dc.w	$eacd	;38756
 	dc.w	$1533	;38758
@@ -108929,6 +108794,7 @@ lb_302fe:
 	dc.w	$0460	;38774
 	dc.w	$0040	;38776
 	dc.w	$0470	;38778
+lb_3877a:
 	dc.w	$0201	;3877a
 	dc.w	$0000	;3877c
 	dc.w	$0000	;3877e
@@ -108948,6 +108814,7 @@ lb_302fe:
 	dc.w	$0438	;3879a
 	dc.w	$0088	;3879c
 	dc.w	$0488	;3879e
+lb_387a0:
 	dc.w	$010c	;387a0
 	dc.w	$0000	;387a2
 	dc.w	$0000	;387a4
@@ -108967,6 +108834,7 @@ lb_302fe:
 	dc.w	$0410	;387c0
 	dc.w	$0078	;387c2
 	dc.w	$0488	;387c4
+lb_387c6:
 	dc.w	$0108	;387c6
 	dc.w	$0000	;387c8
 	dc.w	$0000	;387ca
@@ -108986,6 +108854,7 @@ lb_302fe:
 	dc.w	$0478	;387e6
 	dc.w	$0050	;387e8
 	dc.w	$0460	;387ea
+lb_387ec:
 	dc.w	$0201	;387ec
 	dc.w	$0000	;387ee
 	dc.w	$0000	;387f0
@@ -109005,6 +108874,7 @@ lb_302fe:
 	dc.w	$0420	;3880c
 	dc.w	$00e0	;3880e
 	dc.w	$0440	;38810
+lb_38812:
 	dc.w	$010e	;38812
 	dc.w	$0000	;38814
 	dc.w	$0000	;38816
@@ -109024,6 +108894,7 @@ lb_302fe:
 	dc.w	$03f8	;38832
 	dc.w	$0030	;38834
 	dc.w	$0460	;38836
+lb_38838:
 	dc.w	$0101	;38838
 	dc.w	$0000	;3883a
 	dc.w	$0000	;3883c
@@ -109043,6 +108914,7 @@ lb_302fe:
 	dc.w	$0460	;38858
 	dc.w	$0040	;3885a
 	dc.w	$0450	;3885c
+lb_3885e:
 	dc.w	$010a	;3885e
 	dc.w	$0000	;38860
 	dc.w	$0000	;38862
@@ -109064,6 +108936,7 @@ lb_302fe:
 	dc.w	$03f0	;38882
 	dc.w	$0028	;38884
 	dc.w	$0458	;38886
+lb_38888:
 	dc.w	$0201	;38888
 	dc.w	$e6ff	;3888a
 	dc.w	$1901	;3888c
@@ -109083,6 +108956,7 @@ lb_302fe:
 	dc.w	$0420	;388a8
 	dc.w	$00f0	;388aa
 	dc.w	$0410	;388ac
+lb_388ae:
 	dc.w	$010c	;388ae
 	dc.w	$e6ff	;388b0
 	dc.w	$1901	;388b2
@@ -109102,6 +108976,7 @@ lb_302fe:
 	dc.w	$0410	;388ce
 	dc.w	$00e8	;388d0
 	dc.w	$0408	;388d2
+lb_388d4:
 	dc.w	$0100	;388d4
 	dc.w	$e6ff	;388d6
 	dc.w	$1901	;388d8
@@ -109121,6 +108996,7 @@ lb_302fe:
 	dc.w	$03c8	;388f4
 	dc.w	$00e8	;388f6
 	dc.w	$0408	;388f8
+lb_388fa:
 	dc.w	$0201	;388fa
 	dc.w	$0000	;388fc
 	dc.w	$0000	;388fe
@@ -109140,6 +109016,7 @@ lb_302fe:
 	dc.w	$03f0	;3891a
 	dc.w	$0128	;3891c
 	dc.w	$03c8	;3891e
+lb_38920:
 	dc.w	$0200	;38920
 	dc.w	$0000	;38922
 	dc.w	$0000	;38924
@@ -109159,6 +109036,7 @@ lb_302fe:
 	dc.w	$03b0	;38940
 	dc.w	$0000	;38942
 	dc.w	$0400	;38944
+lb_38946:
 	dc.w	$010c	;38946
 	dc.w	$0000	;38948
 	dc.w	$0000	;3894a
@@ -109178,6 +109056,7 @@ lb_302fe:
 	dc.w	$03c8	;38966
 	dc.w	$0120	;38968
 	dc.w	$03c0	;3896a
+lb_3896c:
 	dc.w	$0200	;3896c
 	dc.w	$0000	;3896e
 	dc.w	$0000	;38970
@@ -109197,6 +109076,7 @@ lb_302fe:
 	dc.w	$03b0	;3898c
 	dc.w	$00d0	;3898e
 	dc.w	$03f0	;38990
+lb_38992:
 	dc.w	$0108	;38992
 	dc.w	$0000	;38994
 	dc.w	$0000	;38996
@@ -109216,6 +109096,7 @@ lb_302fe:
 	dc.w	$03c0	;389b2
 	dc.w	$0118	;389b4
 	dc.w	$03b8	;389b6
+lb_389b8:
 	dc.w	$0100	;389b8
 	dc.w	$1533	;389ba
 	dc.w	$1533	;389bc
@@ -109235,6 +109116,7 @@ lb_302fe:
 	dc.w	$03d8	;389d8
 	dc.w	$0098	;389da
 	dc.w	$03f8	;389dc
+lb_389de:
 	dc.w	$0201	;389de
 	dc.w	$0000	;389e0
 	dc.w	$0000	;389e2
@@ -109254,6 +109136,7 @@ lb_302fe:
 	dc.w	$03b8	;389fe
 	dc.w	$0110	;38a00
 	dc.w	$03b0	;38a02
+lb_38a04:
 	dc.w	$0100	;38a04
 	dc.w	$0000	;38a06
 	dc.w	$0000	;38a08
@@ -109273,6 +109156,7 @@ lb_302fe:
 	dc.w	$03a8	;38a24
 	dc.w	$0110	;38a26
 	dc.w	$03b0	;38a28
+lb_38a2a:
 	dc.w	$0200	;38a2a
 	dc.w	$0000	;38a2c
 	dc.w	$0000	;38a2e
@@ -109292,6 +109176,7 @@ lb_302fe:
 	dc.w	$03b0	;38a4a
 	dc.w	$0098	;38a4c
 	dc.w	$03b8	;38a4e
+lb_38a50:
 	dc.w	$0201	;38a50
 	dc.w	$0000	;38a52
 	dc.w	$0000	;38a54
@@ -109311,6 +109196,7 @@ lb_302fe:
 	dc.w	$0378	;38a70
 	dc.w	$0000	;38a72
 	dc.w	$03a0	;38a74
+lb_38a76:
 	dc.w	$0201	;38a76
 	dc.w	$0000	;38a78
 	dc.w	$0000	;38a7a
@@ -109330,6 +109216,7 @@ lb_302fe:
 	dc.w	$0390	;38a96
 	dc.w	$0118	;38a98
 	dc.w	$03a8	;38a9a
+lb_38a9c:
 	dc.w	$010c	;38a9c
 	dc.w	$0000	;38a9e
 	dc.w	$0000	;38aa0
@@ -109349,6 +109236,7 @@ lb_302fe:
 	dc.w	$03a0	;38abc
 	dc.w	$0150	;38abe
 	dc.w	$03b0	;38ac0
+lb_38ac2:
 	dc.w	$0308	;38ac2
 	dc.w	$daef	;38ac4
 	dc.w	$daef	;38ac6
@@ -109368,6 +109256,7 @@ lb_302fe:
 	dc.w	$03b0	;38ae2
 	dc.w	$0048	;38ae4
 	dc.w	$0358	;38ae6
+lb_38ae8:
 	dc.w	$010c	;38ae8
 	dc.w	$0000	;38aea
 	dc.w	$0000	;38aec
@@ -109387,6 +109276,7 @@ lb_302fe:
 	dc.w	$0378	;38b08
 	dc.w	$0008	;38b0a
 	dc.w	$0358	;38b0c
+lb_38b0e:
 	dc.w	$0108	;38b0e
 	dc.w	$0000	;38b10
 	dc.w	$0000	;38b12
@@ -109406,6 +109296,7 @@ lb_302fe:
 	dc.w	$0370	;38b2e
 	dc.w	$0150	;38b30
 	dc.w	$03a0	;38b32
+lb_38b34:
 	dc.w	$0108	;38b34
 	dc.w	$0000	;38b36
 	dc.w	$0000	;38b38
@@ -109425,6 +109316,7 @@ lb_302fe:
 	dc.w	$0368	;38b54
 	dc.w	$0030	;38b56
 	dc.w	$0370	;38b58
+lb_38b5a:
 	dc.w	$0200	;38b5a
 	dc.w	$0000	;38b5c
 	dc.w	$0000	;38b5e
@@ -109444,6 +109336,7 @@ lb_302fe:
 	dc.w	$0350	;38b7a
 	dc.w	$0150	;38b7c
 	dc.w	$0370	;38b7e
+lb_38b80:
 	dc.w	$0201	;38b80
 	dc.w	$0000	;38b82
 	dc.w	$0000	;38b84
@@ -109463,6 +109356,7 @@ lb_302fe:
 	dc.w	$0348	;38ba0
 	dc.w	$00c8	;38ba2
 	dc.w	$0368	;38ba4
+lb_38ba6:
 	dc.w	$0201	;38ba6
 	dc.w	$0000	;38ba8
 	dc.w	$0000	;38baa
@@ -109482,6 +109376,7 @@ lb_302fe:
 	dc.w	$0360	;38bc6
 	dc.w	$0038	;38bc8
 	dc.w	$0368	;38bca
+lb_38bcc:
 	dc.w	$030c	;38bcc
 	dc.w	$0000	;38bce
 	dc.w	$0000	;38bd0
@@ -109501,6 +109396,7 @@ lb_302fe:
 	dc.w	$0340	;38bec
 	dc.w	$00b8	;38bee
 	dc.w	$0358	;38bf0
+lb_38bf2:
 	dc.w	$0100	;38bf2
 	dc.w	$0000	;38bf4
 	dc.w	$0000	;38bf6
@@ -109520,6 +109416,7 @@ lb_302fe:
 	dc.w	$0328	;38c12
 	dc.w	$0040	;38c14
 	dc.w	$0360	;38c16
+lb_38c18:
 	dc.w	$0201	;38c18
 	dc.w	$0000	;38c1a
 	dc.w	$0000	;38c1c
@@ -109539,6 +109436,7 @@ lb_302fe:
 	dc.w	$0320	;38c38
 	dc.w	$00c0	;38c3a
 	dc.w	$0360	;38c3c
+lb_38c3e:
 	dc.w	$0200	;38c3e
 	dc.w	$0000	;38c40
 	dc.w	$0000	;38c42
@@ -109556,6 +109454,7 @@ lb_302fe:
 	dc.w	$0320	;38c5a
 	dc.w	$0150	;38c5c
 	dc.w	$0350	;38c5e
+lb_38c60:
 	dc.w	$0201	;38c60
 	dc.w	$0000	;38c62
 	dc.w	$0000	;38c64
@@ -109575,6 +109474,7 @@ lb_302fe:
 	dc.w	$0358	;38c80
 	dc.w	$0020	;38c82
 	dc.w	$0340	;38c84
+lb_38c86:
 	dc.w	$010c	;38c86
 	dc.w	$0000	;38c88
 	dc.w	$0000	;38c8a
@@ -109594,6 +109494,7 @@ lb_302fe:
 	dc.w	$02f8	;38ca6
 	dc.w	$0000	;38ca8
 	dc.w	$0360	;38caa
+lb_38cac:
 	dc.w	$030c	;38cac
 	dc.w	$daef	;38cae
 	dc.w	$daef	;38cb0
@@ -109613,6 +109514,7 @@ lb_302fe:
 	dc.w	$0300	;38ccc
 	dc.w	$00f8	;38cce
 	dc.w	$0318	;38cd0
+lb_38cd2:
 	dc.w	$0201	;38cd2
 	dc.w	$0000	;38cd4
 	dc.w	$0000	;38cd6
@@ -109632,6 +109534,7 @@ lb_302fe:
 	dc.w	$0320	;38cf2
 	dc.w	$0128	;38cf4
 	dc.w	$0348	;38cf6
+lb_38cf8:
 	dc.w	$010c	;38cf8
 	dc.w	$0000	;38cfa
 	dc.w	$0000	;38cfc
@@ -109651,6 +109554,7 @@ lb_302fe:
 	dc.w	$0330	;38d18
 	dc.w	$0100	;38d1a
 	dc.w	$0320	;38d1c
+lb_38d1e:
 	dc.w	$0308	;38d1e
 	dc.w	$0000	;38d20
 	dc.w	$0000	;38d22
@@ -109672,6 +109576,7 @@ lb_302fe:
 	dc.w	$0300	;38d42
 	dc.w	$00a0	;38d44
 	dc.w	$0340	;38d46
+lb_38d48:
 	dc.w	$0201	;38d48
 	dc.w	$0000	;38d4a
 	dc.w	$0000	;38d4c
@@ -109691,6 +109596,7 @@ lb_302fe:
 	dc.w	$0318	;38d68
 	dc.w	$0078	;38d6a
 	dc.w	$0328	;38d6c
+lb_38d6e:
 	dc.w	$0108	;38d6e
 	dc.w	$0000	;38d70
 	dc.w	$0000	;38d72
@@ -109710,6 +109616,7 @@ lb_302fe:
 	dc.w	$02e0	;38d8e
 	dc.w	$0000	;38d90
 	dc.w	$0350	;38d92
+lb_38d94:
 	dc.w	$0104	;38d94
 	dc.w	$1df8	;38d96
 	dc.w	$1df8	;38d98
@@ -109729,6 +109636,7 @@ lb_302fe:
 	dc.w	$0320	;38db4
 	dc.w	$00e8	;38db6
 	dc.w	$0308	;38db8
+lb_38dba:
 	dc.w	$0104	;38dba
 	dc.w	$0000	;38dbc
 	dc.w	$0000	;38dbe
@@ -109748,6 +109656,7 @@ lb_302fe:
 	dc.w	$0318	;38dda
 	dc.w	$0060	;38ddc
 	dc.w	$02f0	;38dde
+lb_38de0:
 	dc.w	$0200	;38de0
 	dc.w	$0000	;38de2
 	dc.w	$0000	;38de4
@@ -109767,6 +109676,7 @@ lb_302fe:
 	dc.w	$0320	;38e00
 	dc.w	$0000	;38e02
 	dc.w	$0300	;38e04
+lb_38e06:
 	dc.w	$0100	;38e06
 	dc.w	$0000	;38e08
 	dc.w	$0000	;38e0a
@@ -109786,6 +109696,7 @@ lb_302fe:
 	dc.w	$0310	;38e26
 	dc.w	$0068	;38e28
 	dc.w	$02e8	;38e2a
+lb_38e2c:
 	dc.w	$0200	;38e2c
 	dc.w	$0000	;38e2e
 	dc.w	$0000	;38e30
@@ -109805,6 +109716,7 @@ lb_302fe:
 	dc.w	$02f8	;38e4c
 	dc.w	$0130	;38e4e
 	dc.w	$0310	;38e50
+lb_38e52:
 	dc.w	$0100	;38e52
 	dc.w	$0000	;38e54
 	dc.w	$0000	;38e56
@@ -109824,6 +109736,7 @@ lb_302fe:
 	dc.w	$0308	;38e72
 	dc.w	$00d0	;38e74
 	dc.w	$02f0	;38e76
+lb_38e78:
 	dc.w	$0100	;38e78
 	dc.w	$0000	;38e7a
 	dc.w	$0000	;38e7c
@@ -109843,6 +109756,7 @@ lb_302fe:
 	dc.w	$0308	;38e98
 	dc.w	$0078	;38e9a
 	dc.w	$02e8	;38e9c
+lb_38e9e:
 	dc.w	$0200	;38e9e
 	dc.w	$0000	;38ea0
 	dc.w	$0000	;38ea2
@@ -109860,6 +109774,7 @@ lb_302fe:
 	dc.w	$02e0	;38eba
 	dc.w	$0000	;38ebc
 	dc.w	$0300	;38ebe
+lb_38ec0:
 	dc.w	$0100	;38ec0
 	dc.w	$e907	;38ec2
 	dc.w	$16f9	;38ec4
@@ -109879,6 +109794,7 @@ lb_302fe:
 	dc.w	$02d0	;38ee0
 	dc.w	$0108	;38ee2
 	dc.w	$02e8	;38ee4
+lb_38ee6:
 	dc.w	$0100	;38ee6
 	dc.w	$0000	;38ee8
 	dc.w	$0000	;38eea
@@ -109900,6 +109816,7 @@ lb_302fe:
 	dc.w	$02f0	;38f0a
 	dc.w	$00b0	;38f0c
 	dc.w	$02f0	;38f0e
+lb_38f10:
 	dc.w	$0200	;38f10
 	dc.w	$0000	;38f12
 	dc.w	$0000	;38f14
@@ -109919,6 +109836,7 @@ lb_302fe:
 	dc.w	$02f0	;38f30
 	dc.w	$0000	;38f32
 	dc.w	$02c0	;38f34
+lb_38f36:
 	dc.w	$0201	;38f36
 	dc.w	$0000	;38f38
 	dc.w	$0000	;38f3a
@@ -109938,6 +109856,7 @@ lb_302fe:
 	dc.w	$02d0	;38f56
 	dc.w	$00e8	;38f58
 	dc.w	$02c8	;38f5a
+lb_38f5c:
 	dc.w	$0201	;38f5c
 	dc.w	$0000	;38f5e
 	dc.w	$0000	;38f60
@@ -109957,6 +109876,7 @@ lb_302fe:
 	dc.w	$02d8	;38f7c
 	dc.w	$00c0	;38f7e
 	dc.w	$02b0	;38f80
+lb_38f82:
 	dc.w	$0201	;38f82
 	dc.w	$0000	;38f84
 	dc.w	$0000	;38f86
@@ -109976,6 +109896,7 @@ lb_302fe:
 	dc.w	$02b0	;38fa2
 	dc.w	$0098	;38fa4
 	dc.w	$02d8	;38fa6
+lb_38fa8:
 	dc.w	$0100	;38fa8
 	dc.w	$0000	;38faa
 	dc.w	$0000	;38fac
@@ -109995,6 +109916,7 @@ lb_302fe:
 	dc.w	$02f0	;38fc8
 	dc.w	$0148	;38fca
 	dc.w	$02f8	;38fcc
+lb_38fce:
 	dc.w	$0100	;38fce
 	dc.w	$168b	;38fd0
 	dc.w	$168b	;38fd2
@@ -110014,6 +109936,7 @@ lb_302fe:
 	dc.w	$02d0	;38fee
 	dc.w	$0078	;38ff0
 	dc.w	$02e8	;38ff2
+lb_38ff4:
 	dc.w	$030c	;38ff4
 	dc.w	$daee	;38ff6
 	dc.w	$daee	;38ff8
@@ -110033,6 +109956,7 @@ lb_302fe:
 	dc.w	$02b0	;39014
 	dc.w	$00e8	;39016
 	dc.w	$02c8	;39018
+lb_3901a:
 	dc.w	$0201	;3901a
 	dc.w	$0000	;3901c
 	dc.w	$0000	;3901e
@@ -110052,6 +109976,7 @@ lb_302fe:
 	dc.w	$02c8	;3903a
 	dc.w	$0090	;3903c
 	dc.w	$02d0	;3903e
+lb_39040:
 	dc.w	$0104	;39040
 	dc.w	$17cf	;39042
 	dc.w	$17cf	;39044
@@ -110071,6 +109996,7 @@ lb_302fe:
 	dc.w	$02b8	;39060
 	dc.w	$00e0	;39062
 	dc.w	$0290	;39064
+lb_39066:
 	dc.w	$0108	;39066
 	dc.w	$17cf	;39068
 	dc.w	$17cf	;3906a
@@ -110090,6 +110016,7 @@ lb_302fe:
 	dc.w	$02b0	;39086
 	dc.w	$00e8	;39088
 	dc.w	$0288	;3908a
+lb_3908c:
 	dc.w	$0201	;3908c
 	dc.w	$0000	;3908e
 	dc.w	$0000	;39090
@@ -110109,6 +110036,7 @@ lb_302fe:
 	dc.w	$0298	;390ac
 	dc.w	$00f8	;390ae
 	dc.w	$0278	;390b0
+lb_390b2:
 	dc.w	$0201	;390b2
 	dc.w	$0000	;390b4
 	dc.w	$0000	;390b6
@@ -110128,6 +110056,7 @@ lb_302fe:
 	dc.w	$0270	;390d2
 	dc.w	$0120	;390d4
 	dc.w	$02a0	;390d6
+lb_390d8:
 	dc.w	$030c	;390d8
 	dc.w	$2512	;390da
 	dc.w	$daee	;390dc
@@ -110147,6 +110076,7 @@ lb_302fe:
 	dc.w	$0288	;390f8
 	dc.w	$0098	;390fa
 	dc.w	$02c8	;390fc
+lb_390fe:
 	dc.w	$0100	;390fe
 	dc.w	$0000	;39100
 	dc.w	$0000	;39102
@@ -110166,6 +110096,7 @@ lb_302fe:
 	dc.w	$0250	;3911e
 	dc.w	$0000	;39120
 	dc.w	$02c0	;39122
+lb_39124:
 	dc.w	$0100	;39124
 	dc.w	$0000	;39126
 	dc.w	$0000	;39128
@@ -110185,6 +110116,7 @@ lb_302fe:
 	dc.w	$0290	;39144
 	dc.w	$00c8	;39146
 	dc.w	$0278	;39148
+lb_3914a:
 	dc.w	$030c	;3914a
 	dc.w	$2512	;3914c
 	dc.w	$daef	;3914e
@@ -110204,6 +110136,7 @@ lb_302fe:
 	dc.w	$0260	;3916a
 	dc.w	$0120	;3916c
 	dc.w	$0290	;3916e
+lb_39170:
 	dc.w	$0100	;39170
 	dc.w	$14bd	;39172
 	dc.w	$14bd	;39174
@@ -110223,6 +110156,7 @@ lb_302fe:
 	dc.w	$0278	;39190
 	dc.w	$0098	;39192
 	dc.w	$0248	;39194
+lb_39196:
 	dc.w	$0108	;39196
 	dc.w	$0000	;39198
 	dc.w	$0000	;3919a
@@ -110240,6 +110174,7 @@ lb_302fe:
 	dc.w	$0250	;391b2
 	dc.w	$0000	;391b4
 	dc.w	$0290	;391b6
+lb_391b8:
 	dc.w	$0100	;391b8
 	dc.w	$efae	;391ba
 	dc.w	$1052	;391bc
@@ -110259,6 +110194,7 @@ lb_302fe:
 	dc.w	$0238	;391d8
 	dc.w	$00f8	;391da
 	dc.w	$0278	;391dc
+lb_391de:
 	dc.w	$0200	;391de
 	dc.w	$0000	;391e0
 	dc.w	$0000	;391e2
@@ -110278,6 +110214,7 @@ lb_302fe:
 	dc.w	$0258	;391fe
 	dc.w	$00c0	;39200
 	dc.w	$0240	;39202
+lb_39204:
 	dc.w	$0100	;39204
 	dc.w	$0000	;39206
 	dc.w	$0000	;39208
@@ -110297,6 +110234,7 @@ lb_302fe:
 	dc.w	$0230	;39224
 	dc.w	$0098	;39226
 	dc.w	$0248	;39228
+lb_3922a:
 	dc.w	$0100	;3922a
 	dc.w	$e52a	;3922c
 	dc.w	$1ad6	;3922e
@@ -110316,6 +110254,7 @@ lb_302fe:
 	dc.w	$0238	;3924a
 	dc.w	$0070	;3924c
 	dc.w	$0250	;3924e
+lb_39250:
 	dc.w	$0100	;39250
 	dc.w	$15e2	;39252
 	dc.w	$15e2	;39254
@@ -110335,6 +110274,7 @@ lb_302fe:
 	dc.w	$0250	;39270
 	dc.w	$0020	;39272
 	dc.w	$0230	;39274
+lb_39276:
 	dc.w	$0200	;39276
 	dc.w	$0000	;39278
 	dc.w	$0000	;3927a
@@ -110354,6 +110294,7 @@ lb_302fe:
 	dc.w	$0208	;39296
 	dc.w	$00e0	;39298
 	dc.w	$0260	;3929a
+lb_3929c:
 	dc.w	$0108	;3929c
 	dc.w	$0000	;3929e
 	dc.w	$0000	;392a0
@@ -110375,6 +110316,7 @@ lb_302fe:
 	dc.w	$0220	;392c0
 	dc.w	$0088	;392c2
 	dc.w	$0238	;392c4
+lb_392c6:
 	dc.w	$0200	;392c6
 	dc.w	$0000	;392c8
 	dc.w	$0000	;392ca
@@ -110394,6 +110336,7 @@ lb_302fe:
 	dc.w	$0230	;392e6
 	dc.w	$0058	;392e8
 	dc.w	$0228	;392ea
+lb_392ec:
 	dc.w	$0100	;392ec
 	dc.w	$0000	;392ee
 	dc.w	$0000	;392f0
@@ -110413,6 +110356,7 @@ lb_302fe:
 	dc.w	$0220	;3930c
 	dc.w	$0138	;3930e
 	dc.w	$0238	;39310
+lb_39312:
 	dc.w	$0308	;39312
 	dc.w	$0000	;39314
 	dc.w	$0000	;39316
@@ -110432,6 +110376,7 @@ lb_302fe:
 	dc.w	$01f8	;39332
 	dc.w	$00e0	;39334
 	dc.w	$0250	;39336
+lb_39338:
 	dc.w	$0100	;39338
 	dc.w	$0000	;3933a
 	dc.w	$0000	;3933c
@@ -110451,6 +110396,7 @@ lb_302fe:
 	dc.w	$0200	;39358
 	dc.w	$0038	;3935a
 	dc.w	$0218	;3935c
+lb_3935e:
 	dc.w	$0200	;3935e
 	dc.w	$0000	;39360
 	dc.w	$0000	;39362
@@ -110470,6 +110416,7 @@ lb_302fe:
 	dc.w	$0238	;3937e
 	dc.w	$0020	;39380
 	dc.w	$0200	;39382
+lb_39384:
 	dc.w	$0200	;39384
 	dc.w	$0000	;39386
 	dc.w	$0000	;39388
@@ -110489,6 +110436,7 @@ lb_302fe:
 	dc.w	$0220	;393a4
 	dc.w	$0138	;393a6
 	dc.w	$0208	;393a8
+lb_393aa:
 	dc.w	$0308	;393aa
 	dc.w	$0000	;393ac
 	dc.w	$0000	;393ae
@@ -110508,6 +110456,7 @@ lb_302fe:
 	dc.w	$0228	;393ca
 	dc.w	$0020	;393cc
 	dc.w	$01f0	;393ce
+lb_393d0:
 	dc.w	$0200	;393d0
 	dc.w	$0000	;393d2
 	dc.w	$0000	;393d4
@@ -110527,6 +110476,7 @@ lb_302fe:
 	dc.w	$0200	;393f0
 	dc.w	$0008	;393f2
 	dc.w	$0218	;393f4
+lb_393f6:
 	dc.w	$0201	;393f6
 	dc.w	$0000	;393f8
 	dc.w	$0000	;393fa
@@ -110546,6 +110496,7 @@ lb_302fe:
 	dc.w	$01e0	;39416
 	dc.w	$00a0	;39418
 	dc.w	$0220	;3941a
+lb_3941c:
 	dc.w	$0100	;3941c
 	dc.w	$0000	;3941e
 	dc.w	$0000	;39420
@@ -110565,6 +110516,7 @@ lb_302fe:
 	dc.w	$01a8	;3943c
 	dc.w	$0128	;3943e
 	dc.w	$01a8	;39440
+lb_39442:
 	dc.w	$010c	;39442
 	dc.w	$0000	;39444
 	dc.w	$0000	;39446
@@ -110584,6 +110536,7 @@ lb_302fe:
 	dc.w	$01d0	;39462
 	dc.w	$00d8	;39464
 	dc.w	$01d8	;39466
+lb_39468:
 	dc.w	$0108	;39468
 	dc.w	$0000	;3946a
 	dc.w	$0000	;3946c
@@ -110603,6 +110556,7 @@ lb_302fe:
 	dc.w	$01d8	;39488
 	dc.w	$0090	;3948a
 	dc.w	$0210	;3948c
+lb_3948e:
 	dc.w	$0101	;3948e
 	dc.w	$0000	;39490
 	dc.w	$0000	;39492
@@ -110622,6 +110576,7 @@ lb_302fe:
 	dc.w	$01b0	;394ae
 	dc.w	$00c0	;394b0
 	dc.w	$0240	;394b2
+lb_394b4:
 	dc.w	$0108	;394b4
 	dc.w	$0000	;394b6
 	dc.w	$0000	;394b8
@@ -110641,6 +110596,7 @@ lb_302fe:
 	dc.w	$01c0	;394d4
 	dc.w	$0040	;394d6
 	dc.w	$01c0	;394d8
+lb_394da:
 	dc.w	$0101	;394da
 	dc.w	$0000	;394dc
 	dc.w	$0000	;394de
@@ -110660,6 +110616,7 @@ lb_302fe:
 	dc.w	$0228	;394fa
 	dc.w	$0000	;394fc
 	dc.w	$01c0	;394fe
+lb_39500:
 	dc.w	$0308	;39500
 	dc.w	$0000	;39502
 	dc.w	$0000	;39504
@@ -110677,6 +110634,7 @@ lb_302fe:
 	dc.w	$01e8	;3951c
 	dc.w	$0000	;3951e
 	dc.w	$0210	;39520
+lb_39522:
 	dc.w	$0201	;39522
 	dc.w	$0000	;39524
 	dc.w	$0000	;39526
@@ -110696,6 +110654,7 @@ lb_302fe:
 	dc.w	$01a0	;39542
 	dc.w	$00b8	;39544
 	dc.w	$0238	;39546
+lb_39548:
 	dc.w	$0201	;39548
 	dc.w	$0000	;3954a
 	dc.w	$0000	;3954c
@@ -110715,6 +110674,7 @@ lb_302fe:
 	dc.w	$0218	;39568
 	dc.w	$0070	;3956a
 	dc.w	$0220	;3956c
+lb_3956e:
 	dc.w	$0308	;3956e
 	dc.w	$0000	;39570
 	dc.w	$0000	;39572
@@ -110732,6 +110692,7 @@ lb_302fe:
 	dc.w	$01b0	;3958a
 	dc.w	$0150	;3958c
 	dc.w	$0210	;3958e
+lb_39590:
 	dc.w	$010c	;39590
 	dc.w	$0000	;39592
 	dc.w	$0000	;39594
@@ -110751,6 +110712,7 @@ lb_302fe:
 	dc.w	$0188	;395b0
 	dc.w	$0150	;395b2
 	dc.w	$0190	;395b4
+lb_395b6:
 	dc.w	$0200	;395b6
 	dc.w	$0000	;395b8
 	dc.w	$0000	;395ba
@@ -110770,6 +110732,7 @@ lb_302fe:
 	dc.w	$01e8	;395d6
 	dc.w	$0088	;395d8
 	dc.w	$0208	;395da
+lb_395dc:
 	dc.w	$010c	;395dc
 	dc.w	$0000	;395de
 	dc.w	$0000	;395e0
@@ -110789,6 +110752,7 @@ lb_302fe:
 	dc.w	$01a0	;395fc
 	dc.w	$0088	;395fe
 	dc.w	$0218	;39600
+lb_39602:
 	dc.w	$0201	;39602
 	dc.w	$0000	;39604
 	dc.w	$0000	;39606
@@ -110808,6 +110772,7 @@ lb_302fe:
 	dc.w	$01d8	;39622
 	dc.w	$00a8	;39624
 	dc.w	$01e8	;39626
+lb_39628:
 	dc.w	$0108	;39628
 	dc.w	$0000	;3962a
 	dc.w	$0000	;3962c
@@ -110827,6 +110792,7 @@ lb_302fe:
 	dc.w	$01b8	;39648
 	dc.w	$0030	;3964a
 	dc.w	$01c0	;3964c
+lb_3964e:
 	dc.w	$010c	;3964e
 	dc.w	$0000	;39650
 	dc.w	$0000	;39652
@@ -110846,6 +110812,7 @@ lb_302fe:
 	dc.w	$01d8	;3966e
 	dc.w	$00b8	;39670
 	dc.w	$01d8	;39672
+lb_39674:
 	dc.w	$0201	;39674
 	dc.w	$0000	;39676
 	dc.w	$0000	;39678
@@ -110865,6 +110832,7 @@ lb_302fe:
 	dc.w	$01a0	;39694
 	dc.w	$0050	;39696
 	dc.w	$01d0	;39698
+lb_3969a:
 	dc.w	$0108	;3969a
 	dc.w	$0000	;3969c
 	dc.w	$0000	;3969e
@@ -110884,6 +110852,7 @@ lb_302fe:
 	dc.w	$01d0	;396ba
 	dc.w	$00c8	;396bc
 	dc.w	$01d8	;396be
+lb_396c0:
 	dc.w	$0200	;396c0
 	dc.w	$0000	;396c2
 	dc.w	$0000	;396c4
@@ -110903,6 +110872,7 @@ lb_302fe:
 	dc.w	$01b8	;396e0
 	dc.w	$00e0	;396e2
 	dc.w	$01e0	;396e4
+lb_396e6:
 	dc.w	$0108	;396e6
 	dc.w	$0000	;396e8
 	dc.w	$0000	;396ea
@@ -110922,6 +110892,7 @@ lb_302fe:
 	dc.w	$0198	;39706
 	dc.w	$0130	;39708
 	dc.w	$01a0	;3970a
+lb_3970c:
 	dc.w	$0201	;3970c
 	dc.w	$0000	;3970e
 	dc.w	$0000	;39710
@@ -110941,6 +110912,7 @@ lb_302fe:
 	dc.w	$0180	;3972c
 	dc.w	$0030	;3972e
 	dc.w	$01b0	;39730
+lb_39732:
 	dc.w	$0201	;39732
 	dc.w	$0000	;39734
 	dc.w	$0000	;39736
@@ -110960,6 +110932,7 @@ lb_302fe:
 	dc.w	$01a8	;39752
 	dc.w	$0108	;39754
 	dc.w	$01b8	;39756
+lb_39758:
 	dc.w	$010c	;39758
 	dc.w	$0000	;3975a
 	dc.w	$0000	;3975c
@@ -110979,6 +110952,7 @@ lb_302fe:
 	dc.w	$0160	;39778
 	dc.w	$0068	;3977a
 	dc.w	$0168	;3977c
+lb_3977e:
 	dc.w	$0108	;3977e
 	dc.w	$0000	;39780
 	dc.w	$0000	;39782
@@ -110998,6 +110972,7 @@ lb_302fe:
 	dc.w	$0160	;3979e
 	dc.w	$0018	;397a0
 	dc.w	$01a8	;397a2
+lb_397a4:
 	dc.w	$0200	;397a4
 	dc.w	$0000	;397a6
 	dc.w	$0000	;397a8
@@ -111017,6 +110992,7 @@ lb_302fe:
 	dc.w	$0158	;397c4
 	dc.w	$0000	;397c6
 	dc.w	$01b0	;397c8
+lb_397ca:
 	dc.w	$010c	;397ca
 	dc.w	$0000	;397cc
 	dc.w	$0000	;397ce
@@ -111036,6 +111012,7 @@ lb_302fe:
 	dc.w	$0140	;397ea
 	dc.w	$0040	;397ec
 	dc.w	$01c0	;397ee
+lb_397f0:
 	dc.w	$0108	;397f0
 	dc.w	$0000	;397f2
 	dc.w	$0000	;397f4
@@ -111055,6 +111032,7 @@ lb_302fe:
 	dc.w	$01b8	;39810
 	dc.w	$0030	;39812
 	dc.w	$01b0	;39814
+lb_39816:
 	dc.w	$010c	;39816
 	dc.w	$0000	;39818
 	dc.w	$0000	;3981a
@@ -111074,6 +111052,7 @@ lb_302fe:
 	dc.w	$0178	;39836
 	dc.w	$0060	;39838
 	dc.w	$0180	;3983a
+lb_3983c:
 	dc.w	$010c	;3983c
 	dc.w	$0000	;3983e
 	dc.w	$0000	;39840
@@ -111093,6 +111072,7 @@ lb_302fe:
 	dc.w	$01a8	;3985c
 	dc.w	$0118	;3985e
 	dc.w	$01a8	;39860
+lb_39862:
 	dc.w	$0108	;39862
 	dc.w	$0000	;39864
 	dc.w	$0000	;39866
@@ -111112,6 +111092,7 @@ lb_302fe:
 	dc.w	$0170	;39882
 	dc.w	$0068	;39884
 	dc.w	$0178	;39886
+lb_39888:
 	dc.w	$0201	;39888
 	dc.w	$0000	;3988a
 	dc.w	$0000	;3988c
@@ -111131,6 +111112,7 @@ lb_302fe:
 	dc.w	$0158	;398a8
 	dc.w	$0090	;398aa
 	dc.w	$0190	;398ac
+lb_398ae:
 	dc.w	$0200	;398ae
 	dc.w	$0000	;398b0
 	dc.w	$0000	;398b2
@@ -111150,6 +111132,7 @@ lb_302fe:
 	dc.w	$01a0	;398ce
 	dc.w	$0000	;398d0
 	dc.w	$0170	;398d2
+lb_398d4:
 	dc.w	$0201	;398d4
 	dc.w	$0000	;398d6
 	dc.w	$0000	;398d8
@@ -111169,6 +111152,7 @@ lb_302fe:
 	dc.w	$0190	;398f4
 	dc.w	$0128	;398f6
 	dc.w	$0198	;398f8
+lb_398fa:
 	dc.w	$0208	;398fa
 	dc.w	$0000	;398fc
 	dc.w	$0000	;398fe
@@ -111188,6 +111172,7 @@ lb_302fe:
 	dc.w	$0160	;3991a
 	dc.w	$0150	;3991c
 	dc.w	$0180	;3991e
+lb_39920:
 	dc.w	$010c	;39920
 	dc.w	$0000	;39922
 	dc.w	$0000	;39924
@@ -111207,6 +111192,7 @@ lb_302fe:
 	dc.w	$0190	;39940
 	dc.w	$0138	;39942
 	dc.w	$0198	;39944
+lb_39946:
 	dc.w	$0108	;39946
 	dc.w	$0000	;39948
 	dc.w	$0000	;3994a
@@ -111226,6 +111212,7 @@ lb_302fe:
 	dc.w	$01a0	;39966
 	dc.w	$0128	;39968
 	dc.w	$01a8	;3996a
+lb_3996c:
 	dc.w	$0108	;3996c
 	dc.w	$0000	;3996e
 	dc.w	$0000	;39970
@@ -111245,6 +111232,7 @@ lb_302fe:
 	dc.w	$0188	;3998c
 	dc.w	$0140	;3998e
 	dc.w	$0190	;39990
+lb_39992:
 	dc.w	$0200	;39992
 	dc.w	$0000	;39994
 	dc.w	$0000	;39996
@@ -111264,6 +111252,7 @@ lb_302fe:
 	dc.w	$0180	;399b2
 	dc.w	$0150	;399b4
 	dc.w	$0190	;399b6
+lb_399b8:
 	dc.w	$0200	;399b8
 	dc.w	$0000	;399ba
 	dc.w	$0000	;399bc
@@ -111283,6 +111272,7 @@ lb_302fe:
 	dc.w	$0160	;399d8
 	dc.w	$0120	;399da
 	dc.w	$0130	;399dc
+lb_399de:
 	dc.w	$0200	;399de
 	dc.w	$0000	;399e0
 	dc.w	$0000	;399e2
@@ -111302,6 +111292,7 @@ lb_302fe:
 	dc.w	$0148	;399fe
 	dc.w	$0070	;39a00
 	dc.w	$0170	;39a02
+lb_39a04:
 	dc.w	$010c	;39a04
 	dc.w	$0000	;39a06
 	dc.w	$0000	;39a08
@@ -111321,6 +111312,7 @@ lb_302fe:
 	dc.w	$0130	;39a24
 	dc.w	$00c8	;39a26
 	dc.w	$0138	;39a28
+lb_39a2a:
 	dc.w	$0108	;39a2a
 	dc.w	$0000	;39a2c
 	dc.w	$0000	;39a2e
@@ -111340,6 +111332,7 @@ lb_302fe:
 	dc.w	$0128	;39a4a
 	dc.w	$00c0	;39a4c
 	dc.w	$0130	;39a4e
+lb_39a50:
 	dc.w	$0201	;39a50
 	dc.w	$0000	;39a52
 	dc.w	$0000	;39a54
@@ -111359,6 +111352,7 @@ lb_302fe:
 	dc.w	$0138	;39a70
 	dc.w	$0098	;39a72
 	dc.w	$0148	;39a74
+lb_39a76:
 	dc.w	$0200	;39a76
 	dc.w	$0000	;39a78
 	dc.w	$0000	;39a7a
@@ -111378,6 +111372,7 @@ lb_302fe:
 	dc.w	$0108	;39a96
 	dc.w	$0040	;39a98
 	dc.w	$0140	;39a9a
+lb_39a9c:
 	dc.w	$010c	;39a9c
 	dc.w	$0000	;39a9e
 	dc.w	$0000	;39aa0
@@ -111397,6 +111392,7 @@ lb_302fe:
 	dc.w	$0138	;39abc
 	dc.w	$0078	;39abe
 	dc.w	$0108	;39ac0
+lb_39ac2:
 	dc.w	$0200	;39ac2
 	dc.w	$0000	;39ac4
 	dc.w	$0000	;39ac6
@@ -111416,6 +111412,7 @@ lb_302fe:
 	dc.w	$0128	;39ae2
 	dc.w	$0110	;39ae4
 	dc.w	$0140	;39ae6
+lb_39ae8:
 	dc.w	$0200	;39ae8
 	dc.w	$0000	;39aea
 	dc.w	$0000	;39aec
@@ -111435,6 +111432,7 @@ lb_302fe:
 	dc.w	$0110	;39b08
 	dc.w	$00b8	;39b0a
 	dc.w	$0128	;39b0c
+lb_39b0e:
 	dc.w	$0201	;39b0e
 	dc.w	$0000	;39b10
 	dc.w	$0000	;39b12
@@ -111454,6 +111452,7 @@ lb_302fe:
 	dc.w	$00f8	;39b2e
 	dc.w	$00a8	;39b30
 	dc.w	$0118	;39b32
+lb_39b34:
 	dc.w	$0108	;39b34
 	dc.w	$0000	;39b36
 	dc.w	$0000	;39b38
@@ -111473,6 +111472,7 @@ lb_302fe:
 	dc.w	$00e8	;39b54
 	dc.w	$0088	;39b56
 	dc.w	$0108	;39b58
+lb_39b5a:
 	dc.w	$0200	;39b5a
 	dc.w	$0000	;39b5c
 	dc.w	$0000	;39b5e
@@ -111492,6 +111492,7 @@ lb_302fe:
 	dc.w	$00f0	;39b7a
 	dc.w	$0078	;39b7c
 	dc.w	$0108	;39b7e
+lb_39b80:
 	dc.w	$0308	;39b80
 	dc.w	$0000	;39b82
 	dc.w	$0000	;39b84
@@ -111511,6 +111512,7 @@ lb_302fe:
 	dc.w	$0108	;39ba0
 	dc.w	$00c0	;39ba2
 	dc.w	$00f0	;39ba4
+lb_39ba6:
 	dc.w	$0308	;39ba6
 	dc.w	$0000	;39ba8
 	dc.w	$0000	;39baa
@@ -111528,6 +111530,7 @@ lb_302fe:
 	dc.w	$00e8	;39bc2
 	dc.w	$0000	;39bc4
 	dc.w	$0170	;39bc6
+lb_39bc8:
 	dc.w	$0201	;39bc8
 	dc.w	$0000	;39bca
 	dc.w	$0000	;39bcc
@@ -111547,6 +111550,7 @@ lb_302fe:
 	dc.w	$00b8	;39be8
 	dc.w	$00a0	;39bea
 	dc.w	$0110	;39bec
+lb_39bee:
 	dc.w	$0308	;39bee
 	dc.w	$0000	;39bf0
 	dc.w	$0000	;39bf2
@@ -111564,6 +111568,7 @@ lb_302fe:
 	dc.w	$0150	;39c0a
 	dc.w	$00d8	;39c0c
 	dc.w	$00d8	;39c0e
+lb_39c10:
 	dc.w	$010c	;39c10
 	dc.w	$0000	;39c12
 	dc.w	$0000	;39c14
@@ -111583,6 +111588,7 @@ lb_302fe:
 	dc.w	$00a8	;39c30
 	dc.w	$00f0	;39c32
 	dc.w	$00b0	;39c34
+lb_39c36:
 	dc.w	$0201	;39c36
 	dc.w	$0000	;39c38
 	dc.w	$0000	;39c3a
@@ -111602,6 +111608,7 @@ lb_302fe:
 	dc.w	$00e8	;39c56
 	dc.w	$0090	;39c58
 	dc.w	$00f0	;39c5a
+lb_39c5c:
 	dc.w	$010c	;39c5c
 	dc.w	$0000	;39c5e
 	dc.w	$0000	;39c60
@@ -111621,6 +111628,7 @@ lb_302fe:
 	dc.w	$00e8	;39c7c
 	dc.w	$0098	;39c7e
 	dc.w	$00e8	;39c80
+lb_39c82:
 	dc.w	$0108	;39c82
 	dc.w	$0000	;39c84
 	dc.w	$0000	;39c86
@@ -111640,6 +111648,7 @@ lb_302fe:
 	dc.w	$00e0	;39ca2
 	dc.w	$00a8	;39ca4
 	dc.w	$00e8	;39ca6
+lb_39ca8:
 	dc.w	$0108	;39ca8
 	dc.w	$0000	;39caa
 	dc.w	$0000	;39cac
@@ -111659,6 +111668,7 @@ lb_302fe:
 	dc.w	$00a8	;39cc8
 	dc.w	$00b0	;39cca
 	dc.w	$00e0	;39ccc
+lb_39cce:
 	dc.w	$0200	;39cce
 	dc.w	$0000	;39cd0
 	dc.w	$0000	;39cd2
@@ -111678,6 +111688,7 @@ lb_302fe:
 	dc.w	$00c8	;39cee
 	dc.w	$00a8	;39cf0
 	dc.w	$00d8	;39cf2
+lb_39cf4:
 	dc.w	$0200	;39cf4
 	dc.w	$0000	;39cf6
 	dc.w	$0000	;39cf8
@@ -111697,6 +111708,7 @@ lb_302fe:
 	dc.w	$00a0	;39d14
 	dc.w	$00a8	;39d16
 	dc.w	$00d8	;39d18
+lb_39d1a:
 	dc.w	$0201	;39d1a
 	dc.w	$1a20	;39d1c
 	dc.w	$1a20	;39d1e
@@ -111716,6 +111728,7 @@ lb_302fe:
 	dc.w	$00c8	;39d3a
 	dc.w	$0040	;39d3c
 	dc.w	$00a0	;39d3e
+lb_39d40:
 	dc.w	$0201	;39d40
 	dc.w	$e52a	;39d42
 	dc.w	$1ad6	;39d44
@@ -111735,6 +111748,7 @@ lb_302fe:
 	dc.w	$00b8	;39d60
 	dc.w	$00f0	;39d62
 	dc.w	$00b0	;39d64
+lb_39d66:
 	dc.w	$010c	;39d66
 	dc.w	$1a20	;39d68
 	dc.w	$1a20	;39d6a
@@ -111754,6 +111768,7 @@ lb_302fe:
 	dc.w	$00b8	;39d86
 	dc.w	$0070	;39d88
 	dc.w	$00c0	;39d8a
+lb_39d8c:
 	dc.w	$010c	;39d8c
 	dc.w	$e52a	;39d8e
 	dc.w	$1ad6	;39d90
@@ -111773,6 +111788,7 @@ lb_302fe:
 	dc.w	$00b0	;39dac
 	dc.w	$00e8	;39dae
 	dc.w	$00a8	;39db0
+lb_39db2:
 	dc.w	$0108	;39db2
 	dc.w	$1a20	;39db4
 	dc.w	$1a20	;39db6
@@ -111792,6 +111808,7 @@ lb_302fe:
 	dc.w	$00b0	;39dd2
 	dc.w	$0078	;39dd4
 	dc.w	$00b8	;39dd6
+lb_39dd8:
 	dc.w	$0108	;39dd8
 	dc.w	$e52a	;39dda
 	dc.w	$1ad6	;39ddc
@@ -111811,6 +111828,7 @@ lb_302fe:
 	dc.w	$00a8	;39df8
 	dc.w	$00e0	;39dfa
 	dc.w	$00a0	;39dfc
+lb_39dfe:
 	dc.w	$0200	;39dfe
 	dc.w	$1a20	;39e00
 	dc.w	$1a20	;39e02
@@ -111830,6 +111848,7 @@ lb_302fe:
 	dc.w	$0080	;39e1e
 	dc.w	$0088	;39e20
 	dc.w	$00a8	;39e22
+lb_39e24:
 	dc.w	$0200	;39e24
 	dc.w	$e52a	;39e26
 	dc.w	$1ad6	;39e28
@@ -111849,6 +111868,7 @@ lb_302fe:
 	dc.w	$00a0	;39e44
 	dc.w	$00d8	;39e46
 	dc.w	$0098	;39e48
+lb_39e4a:
 	dc.w	$0908	;39e4a
 	dc.w	$0000	;39e4c
 	dc.w	$0000	;39e4e
@@ -111868,6 +111888,7 @@ lb_302fe:
 	dc.w	$00a0	;39e6a
 	dc.w	$00f0	;39e6c
 	dc.w	$0080	;39e6e
+lb_39e70:
 	dc.w	$0908	;39e70
 	dc.w	$0000	;39e72
 	dc.w	$0000	;39e74
@@ -111887,6 +111908,7 @@ lb_302fe:
 	dc.w	$0080	;39e90
 	dc.w	$0040	;39e92
 	dc.w	$00a0	;39e94
+lb_39e96:
 	dc.w	$0308	;39e96
 	dc.w	$0000	;39e98
 	dc.w	$0000	;39e9a
@@ -111908,6 +111930,7 @@ lb_302fe:
 	dc.w	$0040	;39eba
 	dc.w	$00a8	;39ebc
 	dc.w	$00c8	;39ebe
+lb_39ec0:
 	dc.w	$0308	;39ec0
 	dc.w	$0000	;39ec2
 	dc.w	$0000	;39ec4
@@ -111925,6 +111948,7 @@ lb_302fe:
 	dc.w	$0000	;39edc
 	dc.w	$0150	;39ede
 	dc.w	$0000	;39ee0
+lb_39ee2:
 	dc.w	$0308	;39ee2
 	dc.w	$0000	;39ee4
 	dc.w	$0000	;39ee6
@@ -111942,6 +111966,7 @@ lb_302fe:
 	dc.w	$0000	;39efe
 	dc.w	$0060	;39f00
 	dc.w	$0000	;39f02
+lb_39f04:
 	dc.w	$005c	;39f04
 	dc.l	lb_3a076	;39f06
 	dc.l	lb_3a098	;39f0a
@@ -113907,6 +113932,7 @@ lb_3ae38:
 	dc.w	$0018	;3ae58
 	dc.w	$0038	;3ae5a
 	dc.w	$0018	;3ae5c
+lb_3ae5e:
 	dc.w	$01d8	;3ae5e
 	dc.l	lb_3b5c0	;3ae60
 	dc.l	lb_3b5e6	;3ae64
@@ -124522,7 +124548,7 @@ lb_401e6:
 lb_4020c:
 	TST.B	44(A2)			;4020c: 4a2a002c
 	BEQ.S	lb_4027a		;40210: 6768
-	PEA	$007fb794		;40212: 4879007fb794
+	PEA	EXT_7fb794		;40212: 4879007fb794
 	MOVE.L	A2,-(A7)		;40218: 2f0a
 	JSR	lb_4c19c		;4021a: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;40220: 2f0a
@@ -124559,7 +124585,7 @@ lb_4027a:
 lb_4027e:
 	MOVE.L	A2,-(A7)		;4027e: 2f0a
 	MOVEA.L	8(A7),A2		;40280: 246f0008
-	PEA	$007fbb74		;40284: 4879007fbb74
+	PEA	EXT_7fbb74		;40284: 4879007fbb74
 	MOVE.L	A2,-(A7)		;4028a: 2f0a
 	JSR	lb_4c19c		;4028c: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;40292: 2f0a
@@ -124570,7 +124596,7 @@ lb_4027e:
 	BEQ.S	lb_402d6		;402a4: 6730
 	CMPI.B	#$25,37(A2)		;402a6: 0c2a00250025
 	BNE.S	lb_402b6		;402ac: 6608
-	MOVE.L	#$00052b8a,D0		;402ae: 203c00052b8a
+	MOVE.L	#lb_52b8a,D0		;402ae: 203c00052b8a
 	BRA.S	lb_402bc		;402b4: 6006
 lb_402b6:
 	MOVE.L	#$00052b38,D0		;402b6: 203c00052b38
@@ -124600,7 +124626,7 @@ lb_402da:
 	ADDI.L	#$00000080,D0		;40310: 068000000080
 	ASR.L	#8,D0			;40316: e080
 	MOVE.W	D0,EXT_00f7		;40318: 33c0007fbb78
-	MOVE.L	#$007f8400,D3		;4031e: 263c007f8400
+	MOVE.L	#EXT_7f8400,D3		;4031e: 263c007f8400
 	CLR.W	D4			;40324: 4244
 	LEA	EXT_00bc,A3		;40326: 47f9007fb794
 	LEA	EXT_00f5,A4		;4032c: 49f9007fbb74
@@ -124841,7 +124867,7 @@ lb_40586:
 	PEA	10.W			;405a4: 4878000a
 	JSR	lb_4ff76		;405a8: 4eb90004ff76
 	CLR.L	-(A7)			;405ae: 42a7
-	PEA	$007c0004		;405b0: 4879007c0004
+	PEA	EXT_7c0004		;405b0: 4879007c0004
 	JSR	lb_531e0		;405b6: 4eb9000531e0
 	PEA	2.W			;405bc: 48780002
 	JSR	lb_4ff76		;405c0: 4eb90004ff76
@@ -124894,7 +124920,7 @@ lb_4064c:
 	PEA	12.W			;40658: 4878000c
 	JSR	(A3)			;4065c: 4e93
 	PEA	1260.W			;4065e: 487804ec
-	PEA	$0005b000		;40662: 48790005b000
+	PEA	lb_5b000		;40662: 48790005b000
 	JSR	lb_4261a		;40668: 4eb90004261a
 	JSR	lb_4f60e		;4066e: 4eb90004f60e
 	JSR	lb_4f356		;40674: 4eb90004f356
@@ -124912,7 +124938,7 @@ lb_4064c:
 lb_406a2:
 	MOVE.L	#$0001292c,EXT_00b5	;406a2: 23fc0001292c007fb782
 	PEA	1260.W			;406ac: 487804ec
-	PEA	$0005be6a		;406b0: 48790005be6a
+	PEA	lb_5be6a		;406b0: 48790005be6a
 	JSR	lb_4261a		;406b6: 4eb90004261a
 	CLR.B	EXT_00ce		;406bc: 4239007fbafc
 	MOVEQ	#0,D0			;406c2: 7000
@@ -124926,7 +124952,7 @@ lb_406a2:
 	PEA	palette_base_7c0000		;406e4: 4879007c0000
 	JSR	lb_531e0		;406ea: 4eb9000531e0
 	PEA	$0000fc1f		;406f0: 48790000fc1f
-	PEA	$007c02cc		;406f6: 4879007c02cc
+	PEA	EXT_7c02cc		;406f6: 4879007c02cc
 	JSR	lb_531e0		;406fc: 4eb9000531e0
 	LEA	28(A7),A7		;40702: 4fef001c
 	BRA.W	lb_407f8		;40706: 600000f0
@@ -124958,7 +124984,7 @@ lb_40736:
 lb_40770:
 	JSR	lb_10c8e		;40770: 4eb900010c8e
 	PEA	1260.W			;40776: 487804ec
-	PEA	$0005c3cc		;4077a: 48790005c3cc
+	PEA	lb_5c3cc		;4077a: 48790005c3cc
 	JSR	lb_4261a		;40780: 4eb90004261a
 	JSR	lb_4f60e		;40786: 4eb90004f60e
 	JSR	lb_4f3d0		;4078c: 4eb90004f3d0
@@ -125018,10 +125044,10 @@ lb_40822:
 	MOVE.B	3(A0,D0.W),D6		;40856: 1c300003
 	MOVEQ	#9,D5			;4085a: 7a09
 	CLR.L	-(A7)			;4085c: 42a7
-	PEA	$007c034c		;4085e: 4879007c034c
+	PEA	EXT_7c034c		;4085e: 4879007c034c
 	JSR	(A3)			;40864: 4e93
 	CLR.L	-(A7)			;40866: 42a7
-	PEA	$007c030c		;40868: 4879007c030c
+	PEA	EXT_7c030c		;40868: 4879007c030c
 	JSR	(A3)			;4086e: 4e93
 	CLR.B	D4			;40870: 4204
 	LEA	lb_10338,A2		;40872: 45f900010338
@@ -125067,10 +125093,10 @@ lb_408c0:
 	PEA	18432.W			;408da: 48784800
 	JSR	lb_45a40		;408de: 4eb900045a40
 	PEA	31744.W			;408e4: 48787c00
-	PEA	$007c034c		;408e8: 4879007c034c
+	PEA	EXT_7c034c		;408e8: 4879007c034c
 	JSR	(A3)			;408ee: 4e93
 	PEA	1023.W			;408f0: 487803ff
-	PEA	$007c030c		;408f4: 4879007c030c
+	PEA	EXT_7c030c		;408f4: 4879007c030c
 	JSR	(A3)			;408fa: 4e93
 	PEA	109.W			;408fc: 4878006d
 	JSR	lb_4ff76		;40900: 4eb90004ff76
@@ -125344,7 +125370,7 @@ lb_40c20:
 	TST.L	D0			;40c28: 4a80
 	ADDQ.L	#4,A7			;40c2a: 588f
 	BEQ.W	lb_40dd8		;40c2c: 670001aa
-	PEA	$007fbb74		;40c30: 4879007fbb74
+	PEA	EXT_7fbb74		;40c30: 4879007fbb74
 	MOVE.L	A2,-(A7)		;40c36: 2f0a
 	JSR	lb_4c19c		;40c38: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;40c3e: 2f0a
@@ -125371,10 +125397,10 @@ lb_40c20:
 	MOVE.W	#$0001,40(A2)		;40c92: 357c00010028
 	TST.L	D1			;40c98: 4a81
 	BGE.S	lb_40ca4		;40c9a: 6c08
-	MOVE.L	#$0000eec0,D0		;40c9c: 203c0000eec0
+	MOVE.L	#lb_0eec0,D0		;40c9c: 203c0000eec0
 	BRA.S	lb_40caa		;40ca2: 6006
 lb_40ca4:
-	MOVE.L	#$0000ef00,D0		;40ca4: 203c0000ef00
+	MOVE.L	#lb_0ef00,D0		;40ca4: 203c0000ef00
 lb_40caa:
 	MOVE.L	D0,20(A2)		;40caa: 25400014
 	MOVE.L	#lb_40dde,(A2)		;40cae: 24bc00040dde
@@ -125408,10 +125434,10 @@ lb_40cc0:
 	CLR.W	96(A2)			;40cfc: 426a0060
 	TST.W	56(A2)			;40d00: 4a6a0038
 	BLT.S	lb_40d0e		;40d04: 6d08
-	MOVE.L	#$0000ef6c,D0		;40d06: 203c0000ef6c
+	MOVE.L	#lb_0ef6c,D0		;40d06: 203c0000ef6c
 	BRA.S	lb_40d14		;40d0c: 6006
 lb_40d0e:
-	MOVE.L	#$0000ef8c,D0		;40d0e: 203c0000ef8c
+	MOVE.L	#lb_0ef8c,D0		;40d0e: 203c0000ef8c
 lb_40d14:
 	MOVE.L	D0,20(A2)		;40d14: 25400014
 	BRA.W	lb_40dce		;40d18: 600000b4
@@ -125547,7 +125573,7 @@ lb_40e9a:
 	BNE.S	lb_40e2a		;40ea0: 6688
 	TST.W	60(A2)			;40ea2: 4a6a003c
 	BGE.S	lb_40e2a		;40ea6: 6c82
-	PEA	$007fb794		;40ea8: 4879007fb794
+	PEA	EXT_7fb794		;40ea8: 4879007fb794
 	MOVE.L	A2,-(A7)		;40eae: 2f0a
 	JSR	lb_4c19c		;40eb0: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;40eb6: 2f0a
@@ -125576,7 +125602,7 @@ lb_40e9a:
 lb_40f0a:
 	MOVE.W	#$001e,38(A2)		;40f0a: 357c001e0026
 lb_40f10:
-	MOVE.L	#$00040c0e,(A2)		;40f10: 24bc00040c0e
+	MOVE.L	#lb_40c0e,(A2)		;40f10: 24bc00040c0e
 lb_40f16:
 	MOVEA.L	(A7)+,A2		;40f16: 245f
 	RTS				;40f18: 4e75
@@ -125683,8 +125709,7 @@ lb_41018:
 	ORI.B	#$2c,-(A2)		;41030: 0022002c
 	ORI.W	#$002c,D0		;41034: 0040002c
 	ORI.W	#$2579,D0		;41038: 00402579
-	DC.W	$0001			;4103c
-	DC.W	$0894			;4103e
+	dc.l	lb_10894	;4103c
 	DC.W	$0030			;41040
 	BRA.S	lb_41082		;41042: 603e
 	MOVE.L	lb_10898,48(A2)	;41044: 2579000108980030
@@ -125693,7 +125718,7 @@ lb_41018:
 	BRA.S	lb_41082		;41056: 602a
 	MOVE.B	#$87,37(A2)		;41058: 157c00870025
 	MOVE.L	#lb_4112e,(A2)		;4105e: 24bc0004112e
-	MOVE.L	#$0005250c,20(A2)	;41064: 257c0005250c0014
+	MOVE.L	#lb_5250c,20(A2)	;41064: 257c0005250c0014
 	MOVEQ	#1,D4			;4106c: 7801
 	TST.B	D3			;4106e: 4a03
 	BEQ.S	lb_41082		;41070: 6710
@@ -125978,7 +126003,7 @@ lb_41388:
 lb_413a6:
 	MOVEM.L	D2-D3,-(A7)		;413a6: 48e73000
 	MOVE.L	#$00000080,D2		;413aa: 243c00000080
-	MOVE.L	#$007c0200,D1		;413b0: 223c007c0200
+	MOVE.L	#EXT_7c0200,D1		;413b0: 223c007c0200
 	CLR.W	D3			;413b6: 4243
 lb_413b8:
 	CLR.L	-(A7)			;413b8: 42a7
@@ -126043,7 +126068,7 @@ lb_41448:
 	MOVE.L	D2,-(A7)		;41448: 2f02
 	MOVE.W	10(A7),D0		;4144a: 302f000a
 	MOVE.W	14(A7),D1		;4144e: 322f000e
-	MOVE.L	#$000128d4,D2		;41452: 243c000128d4
+	MOVE.L	#lb_128d4,D2		;41452: 243c000128d4
 	CMPI.W	#$0001,D0		;41458: 0c400001
 	BLT.S	lb_4146c		;4145c: 6d0e
 	CMPI.W	#$0004,D0		;4145e: 0c400004
@@ -126107,14 +126132,14 @@ lb_414a6:
 	BRA.S	lb_41512		;41506: 600a
 lb_41508:
 	PEA	1260.W			;41508: 487804ec
-	PEA	$007d9580		;4150c: 4879007d9580
+	PEA	EXT_7d9580		;4150c: 4879007d9580
 lb_41512:
 	JSR	lb_4ee52		;41512: 4eb90004ee52
 	MOVE.L	D0,(A2)			;41518: 2480
 	ADDQ.L	#8,A7			;4151a: 508f
 	JSR	lb_4cb0c		;4151c: 4eb90004cb0c
 	MOVEA.L	D0,A2			;41522: 2440
-	MOVE.L	#$0004efaa,(A2)		;41524: 24bc0004efaa
+	MOVE.L	#lb_4efaa,(A2)		;41524: 24bc0004efaa
 	MOVE.W	EXT_00b0,D0		;4152a: 3039007fb77a
 	EXT.L	D0			;41530: 48c0
 	MOVE.L	D0,-(A7)		;41532: 2f00
@@ -126309,14 +126334,14 @@ lb_41750:
 	LEA	EXT_0074,A2		;41796: 45f9007f8400
 	CLR.W	D5			;4179c: 4245
 	LEA	lb_11cf8,A1		;4179e: 43f900011cf8
-	MOVE.L	#$0000e430,D1		;417a4: 223c0000e430
+	MOVE.L	#lb_0e430,D1		;417a4: 223c0000e430
 lb_417aa:
 	MOVE.L	D1,20(A2)		;417aa: 25410014
 	MOVE.W	#$0001,40(A2)		;417ae: 357c00010028
 	MOVE.L	#$00046000,12(A2)	;417b4: 257c00046000000c
 	CMPA.L	A4,A2			;417bc: b5cc
 	BNE.S	lb_417d8		;417be: 6618
-	MOVE.L	#$000418b0,(A2)		;417c0: 24bc000418b0
+	MOVE.L	#lb_418b0,(A2)		;417c0: 24bc000418b0
 	MOVE.L	D3,4(A2)		;417c6: 25430004
 	MOVE.L	#$0000b000,8(A2)	;417ca: 257c0000b0000008
 	CLR.W	56(A2)			;417d2: 426a0038
@@ -126386,7 +126411,7 @@ lb_41884:
 	LEA	lb_418b0(PC),A0		;41884: 41fa002a
 	CMPA.L	(A1),A0			;41888: b1d1
 	BNE.S	lb_41892		;4188a: 6606
-	MOVE.L	#$0004d5c6,(A1)		;4188c: 22bc0004d5c6
+	MOVE.L	#lb_4d5c6,(A1)		;4188c: 22bc0004d5c6
 lb_41892:
 	ADDA.L	D2,A1			;41892: d3c2
 	ADDQ.W	#1,D3			;41894: 5243
@@ -126766,7 +126791,7 @@ lb_41c98:
 	SUBQ.W	#1,40(A2)		;41ca4: 536a0028
 	BGT.W	lb_41e9c		;41ca8: 6e0001f2
 	MOVEQ	#-1,D2			;41cac: 74ff
-	MOVE.L	#$0000a000,D3		;41cae: 263c0000a000
+	MOVE.L	#lb_0a000,D3		;41cae: 263c0000a000
 lb_41cb4:
 	MOVEA.L	20(A2),A1		;41cb4: 226a0014
 	ADDQ.L	#1,20(A2)		;41cb8: 52aa0014
@@ -127354,10 +127379,10 @@ lb_4234a:
 	MOVEM.L	D2-D3/D7/A2-A5,-(A7)	;4234e: 48e7313c
 	MOVEA.L	8(A6),A2		;42352: 246e0008
 	LEA	EXT_00bc,A4		;42356: 49f9007fb794
-	MOVE.L	#$007fb796,D3		;4235c: 263c007fb796
+	MOVE.L	#EXT_7fb796,D3		;4235c: 263c007fb796
 	SUBQ.W	#1,38(A2)		;42362: 536a0026
 	BGT.W	lb_42432		;42366: 6e0000ca
-	PEA	$007fbb74		;4236a: 4879007fbb74
+	PEA	EXT_7fbb74		;4236a: 4879007fbb74
 	MOVE.L	A2,-(A7)		;42370: 2f0a
 	JSR	lb_4c19c		;42372: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;42378: 2f0a
@@ -127409,10 +127434,10 @@ lb_423a6:
 	CMP.W	(A5),D0			;423fc: b055
 	LEA	12(A7),A7		;423fe: 4fef000c
 	BCC.S	lb_4240e		;42402: 640a
-	MOVE.L	#$0000f2b6,20(A3)	;42404: 277c0000f2b60014
+	MOVE.L	#lb_0f2b6,20(A3)	;42404: 277c0000f2b60014
 	BRA.S	lb_42416		;4240c: 6008
 lb_4240e:
-	MOVE.L	#$0000f27e,20(A3)	;4240e: 277c0000f27e0014
+	MOVE.L	#lb_0f27e,20(A3)	;4240e: 277c0000f27e0014
 lb_42416:
 	MOVE.W	#$0001,40(A3)		;42416: 377c00010028
 	MOVE.L	#lb_4243c,(A3)		;4241c: 26bc0004243c
@@ -128139,8 +128164,8 @@ lb_42b02:
 	LEA	4(A4),A2		;42b34: 45ec0004
 	LEA	10(A4),A3		;42b38: 47ec000a
 	LEA	16(A4),A4		;42b3c: 49ec0010
-	MOVE.L	#$00010972,D2		;42b40: 243c00010972
-	MOVE.L	#$00010976,D3		;42b46: 263c00010976
+	MOVE.L	#lb_10972,D2		;42b40: 243c00010972
+	MOVE.L	#lb_10976,D3		;42b46: 263c00010976
 lb_42b4c:
 	MOVEA.L	D2,A5			;42b4c: 2a42
 	MOVE.B	(A5),D0			;42b4e: 1015
@@ -128174,8 +128199,8 @@ lb_42b82:
 	LEA	4(A4),A2		;42b9c: 45ec0004
 	LEA	10(A4),A3		;42ba0: 47ec000a
 	LEA	16(A4),A4		;42ba4: 49ec0010
-	MOVE.L	#$00010966,D2		;42ba8: 243c00010966
-	MOVE.L	#$00010968,D3		;42bae: 263c00010968
+	MOVE.L	#lb_10966,D2		;42ba8: 243c00010966
+	MOVE.L	#lb_10968,D3		;42bae: 263c00010968
 lb_42bb4:
 	MOVEA.L	D2,A5			;42bb4: 2a42
 	MOVE.B	(A5),D0			;42bb6: 1015
@@ -128239,7 +128264,7 @@ lb_42c40:
 	MOVEM.L	D2-D7/A2-A5,-(A7)	;42c44: 48e73f3c
 	MOVEA.L	8(A6),A2		;42c48: 246e0008
 	LEA	lb_120bc,A3		;42c4c: 47f9000120bc
-	MOVE.L	#$00013eda,D6		;42c52: 2c3c00013eda
+	MOVE.L	#lb_13eda,D6		;42c52: 2c3c00013eda
 	LEA	lb_0a566,A0		;42c58: 41f90000a566
 	CMPA.L	52(A2),A0		;42c5e: b1ea0034
 	BEQ.S	lb_42c86		;42c62: 6722
@@ -128867,8 +128892,8 @@ lb_4330c:
 lb_43352:
 	LINK.W	A6,#-16			;43352: 4e56fff0
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;43356: 48e73e3c
-	MOVE.L	#$007fbb54,D6		;4335a: 2c3c007fbb54
-	MOVE.L	#$007fb744,-4(A6)	;43360: 2d7c007fb744fffc
+	MOVE.L	#EXT_7fbb54,D6		;4335a: 2c3c007fbb54
+	MOVE.L	#EXT_7fb744,-4(A6)	;43360: 2d7c007fb744fffc
 	TST.W	EXT_0096		;43368: 4a79007fb740
 	BLT.W	lb_43b0e		;4336e: 6d00079e
 	MOVE.W	EXT_00b6,D3		;43372: 3639007fb786
@@ -128879,7 +128904,7 @@ lb_43352:
 	BSR.W	lb_45c6c		;4338a: 610028e0
 	MOVE.W	D0,EXT_00f4		;4338e: 33c0007fbb72
 	MOVEA.L	D6,A2			;43394: 2446
-	MOVE.L	#$007da000,(A2)		;43396: 24bc007da000
+	MOVE.L	#EXT_7da000,(A2)		;43396: 24bc007da000
 	MOVEA.L	(A2),A0			;4339c: 2052
 	MOVEA.L	(A2),A1			;4339e: 2252
 	CLR.W	D0			;433a0: 4240
@@ -128891,12 +128916,12 @@ lb_43352:
 	BNE.S	lb_433cc		;433b8: 6612
 	MOVE.W	#$0001,EXT_00e6		;433ba: 33fc0001007fbb52
 	MOVEA.L	D6,A0			;433c2: 2046
-	MOVE.L	#$007da008,(A0)		;433c4: 20bc007da008
+	MOVE.L	#EXT_7da008,(A0)		;433c4: 20bc007da008
 	BRA.S	lb_433dc		;433ca: 6010
 lb_433cc:
 	MOVE.W	#$0201,EXT_00e6		;433cc: 33fc0201007fbb52
 	MOVEA.L	D6,A0			;433d4: 2046
-	MOVE.L	#$007db008,(A0)		;433d6: 20bc007db008
+	MOVE.L	#EXT_7db008,(A0)		;433d6: 20bc007db008
 lb_433dc:
 	CMPI.W	#$0004,EXT_00af		;433dc: 0c790004007fb778
 	BNE.S	lb_433f4		;433e4: 660e
@@ -129117,7 +129142,7 @@ lb_43600:
 	SUB.L	D1,D0			;4365c: 9081
 	MOVE.L	D0,-(A7)		;4365e: 2f00
 	PEA	21512.W			;43660: 48785408
-	PEA	$0000a228		;43664: 48790000a228
+	PEA	lb_0a228		;43664: 48790000a228
 	BSR.W	lb_44228		;4366a: 61000bbc
 	LEA	12(A7),A7		;4366e: 4fef000c
 lb_43672:
@@ -129197,7 +129222,7 @@ lb_4370c:
 	MOVE.W	D5,D0			;4372e: 3005
 	MOVE.L	D0,-(A7)		;43730: 2f00
 	PEA	21514.W			;43732: 4878540a
-	PEA	$0000a120		;43736: 48790000a120
+	PEA	lb_0a120		;43736: 48790000a120
 	BSR.W	lb_44228		;4373c: 61000aea
 	LEA	12(A7),A7		;43740: 4fef000c
 	BRA.W	lb_43a96		;43744: 60000350
@@ -129254,7 +129279,7 @@ lb_437b8:
 	SUB.L	D1,D0			;437e0: 9081
 	MOVE.L	D0,-(A7)		;437e2: 2f00
 	PEA	21513.W			;437e4: 48785409
-	PEA	$0000a43a		;437e8: 48790000a43a
+	PEA	lb_0a43a		;437e8: 48790000a43a
 	BRA.W	lb_4389e		;437ee: 600000ae
 lb_437f2:
 	MOVEA.L	-4(A6),A0		;437f2: 206efffc
@@ -129275,7 +129300,7 @@ lb_437f2:
 	SUB.L	D2,D0			;43824: 9082
 	MOVE.L	D0,-(A7)		;43826: 2f00
 	PEA	21512.W			;43828: 48785408
-	PEA	$0000a172		;4382c: 48790000a172
+	PEA	lb_0a172		;4382c: 48790000a172
 	BSR.W	lb_44228		;43832: 610009f4
 	LEA	12(A7),A7		;43836: 4fef000c
 lb_4383a:
@@ -129287,7 +129312,7 @@ lb_4383a:
 	SUB.L	D2,D0			;4384c: 9082
 	MOVE.L	D0,-(A7)		;4384e: 2f00
 	PEA	21513.W			;43850: 48785409
-	PEA	$0000a426		;43854: 48790000a426
+	PEA	lb_0a426		;43854: 48790000a426
 	BRA.S	lb_4389e		;4385a: 6042
 lb_4385c:
 	MOVEA.L	-4(A6),A0		;4385c: 206efffc
@@ -129298,7 +129323,7 @@ lb_4385c:
 	SUB.L	D2,D0			;4386e: 9082
 	MOVE.L	D0,-(A7)		;43870: 2f00
 	PEA	21513.W			;43872: 48785409
-	PEA	$0000a21c		;43876: 48790000a21c
+	PEA	lb_0a21c		;43876: 48790000a21c
 	BRA.S	lb_4389e		;4387c: 6020
 lb_4387e:
 	MOVEA.L	-4(A6),A0		;4387e: 206efffc
@@ -129309,7 +129334,7 @@ lb_4387e:
 	SUB.L	D2,D0			;43890: 9082
 	MOVE.L	D0,-(A7)		;43892: 2f00
 	PEA	21515.W			;43894: 4878540b
-	PEA	$0000a430		;43898: 48790000a430
+	PEA	lb_0a430		;43898: 48790000a430
 lb_4389e:
 	BSR.W	lb_44228		;4389e: 61000988
 	LEA	12(A7),A7		;438a2: 4fef000c
@@ -129347,7 +129372,7 @@ lb_438ee:
 	MOVEQ	#0,D2			;438f4: 7400
 	MOVE.W	D4,D2			;438f6: 3404
 	MOVE.L	D2,-(A7)		;438f8: 2f02
-	PEA	$0000a13c		;438fa: 48790000a13c
+	PEA	lb_0a13c		;438fa: 48790000a13c
 	BSR.W	lb_44228		;43900: 61000926
 	MOVEQ	#0,D0			;43904: 7000
 	MOVE.W	D5,D0			;43906: 3005
@@ -129356,7 +129381,7 @@ lb_438ee:
 	MOVE.W	D4,D1			;4390c: 3204
 	ADDI.L	#$00001000,D1		;4390e: 068100001000
 	MOVE.L	D1,-(A7)		;43914: 2f01
-	PEA	$0000a160		;43916: 48790000a160
+	PEA	lb_0a160		;43916: 48790000a160
 	BSR.W	lb_44228		;4391c: 6100090a
 	LEA	24(A7),A7		;43920: 4fef0018
 lb_43924:
@@ -129364,7 +129389,7 @@ lb_43924:
 	SUBI.W	#$0500,D5		;43928: 04450500
 	PEA	1.W			;4392c: 48780001
 	PEA	2.W			;43930: 48780002
-	PEA	$007fbb58		;43934: 4879007fbb58
+	PEA	EXT_7fbb58		;43934: 4879007fbb58
 	MOVE.L	EXT_00ea,D0		;4393a: 2039007fbb62
 	MOVEQ	#16,D1			;43940: 7210
 	LSR.L	D1,D0			;43942: e2a8
@@ -129502,7 +129527,7 @@ lb_43b18:
 	LINK.W	A6,#-24			;43b18: 4e56ffe8
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;43b1c: 48e73e3c
 	MOVEA.L	8(A6),A2		;43b20: 246e0008
-	MOVE.L	#$007fbb54,D5		;43b24: 2a3c007fbb54
+	MOVE.L	#EXT_7fbb54,D5		;43b24: 2a3c007fbb54
 	LEA	EXT_0099,A4		;43b2a: 49f9007fb744
 	MOVE.W	34(A2),-10(A6)		;43b30: 3d6a0022fff6
 	ADDQ.W	#2,-10(A6)		;43b36: 546efff6
@@ -129839,7 +129864,7 @@ lb_43ed0:
 	MOVEQ	#0,D0			;43efc: 7000
 	MOVE.B	1(A0),D0		;43efe: 10280001
 	MOVE.W	D0,-18(A6)		;43f02: 3d40ffee
-	MOVE.L	#$0000a55e,D4		;43f06: 283c0000a55e
+	MOVE.L	#lb_0a55e,D4		;43f06: 283c0000a55e
 	LEA	EXT_00e6,A4		;43f0c: 49f9007fbb52
 	BRA.S	lb_43f76		;43f12: 6062
 lb_43f14:
@@ -129923,7 +129948,7 @@ lb_43fd0:
 	MOVEQ	#8,D3			;43ff0: 7608
 	CLR.W	-20(A6)			;43ff2: 426effec
 	LEA	22(A1),A4		;43ff6: 49e90016
-	MOVE.L	#$0000a730,D6		;43ffa: 2c3c0000a730
+	MOVE.L	#lb_0a730,D6		;43ffa: 2c3c0000a730
 	MOVEQ	#0,D0			;44000: 7000
 	MOVE.W	-6(A6),D0		;44002: 302efffa
 	MOVE.W	D0,D4			;44006: 3800
@@ -130107,7 +130132,7 @@ lb_441ba:
 	ADDI.L	#$00000980,D0		;441d6: 068000000980
 	MOVE.L	D0,-(A7)		;441dc: 2f00
 	PEA	18442.W			;441de: 4878480a
-	PEA	$0000a168		;441e2: 48790000a168
+	PEA	lb_0a168		;441e2: 48790000a168
 	BSR.S	lb_44228		;441e8: 613e
 	MOVEQ	#0,D0			;441ea: 7000
 	MOVE.W	D2,D0			;441ec: 3002
@@ -130123,7 +130148,7 @@ lb_441ba:
 	MOVE.W	D2,D0			;44210: 3002
 	MOVE.L	D0,-(A7)		;44212: 2f00
 	PEA	28427.W			;44214: 48786f0b
-	PEA	$0000a266		;44218: 48790000a266
+	PEA	lb_0a266		;44218: 48790000a266
 	BSR.S	lb_44228		;4421e: 6108
 	LEA	36(A7),A7		;44220: 4fef0024
 	MOVE.L	(A7)+,D2		;44224: 241f
@@ -130208,7 +130233,7 @@ lb_4430c:
 	MOVEM.L	D2-D7/A2-A5,-(A7)	;44310: 48e73f3c
 	MOVEA.L	8(A6),A0		;44314: 206e0008
 	MOVE.W	14(A6),D2		;44318: 342e000e
-	MOVE.L	#$007fbb54,D4		;4431c: 283c007fbb54
+	MOVE.L	#EXT_7fbb54,D4		;4431c: 283c007fbb54
 	TST.W	40(A0)			;44322: 4a680028
 	BLE.W	lb_4446a		;44326: 6f000142
 	MOVE.W	38(A0),D0		;4432a: 30280026
@@ -130228,7 +130253,7 @@ lb_4430c:
 	MOVE.W	-6(A6),D7		;4435a: 3e2efffa
 	ADD.W	D2,D7			;4435e: de42
 	MOVE.W	D7,-6(A6)		;44360: 3d47fffa
-	MOVE.L	#$0000a3a6,D5		;44364: 2a3c0000a3a6
+	MOVE.L	#lb_0a3a6,D5		;44364: 2a3c0000a3a6
 	MOVEA.L	D5,A1			;4436a: 2245
 	MOVE.W	-6(A6),D7		;4436c: 3e2efffa
 	ADD.W	2(A1),D7		;44370: de690002
@@ -130236,7 +130261,7 @@ lb_4430c:
 	MOVE.W	-4(A6),D7		;44378: 3e2efffc
 	ADD.W	4(A1),D7		;4437c: de690004
 	MOVE.W	D7,-4(A6)		;44380: 3d47fffc
-	MOVE.L	#$007f8400,D6		;44384: 2c3c007f8400
+	MOVE.L	#EXT_7f8400,D6		;44384: 2c3c007f8400
 	CLR.W	-8(A6)			;4438a: 426efff8
 	LEA	lb_10ae6,A3		;4438e: 47f900010ae6
 	MOVEQ	#0,D2			;44394: 7400
@@ -130980,9 +131005,9 @@ lb_44c30:
 lb_44c36:
 	LINK.W	A6,#-48			;44c36: 4e56ffd0
 	MOVEM.L	D2-D7/A2-A5,-(A7)	;44c3a: 48e73f3c
-	MOVE.L	#$007fb744,D4		;44c3e: 283c007fb744
-	MOVE.L	#$007fbb54,D6		;44c44: 2c3c007fbb54
-	MOVE.L	#$007f8400,D5		;44c4a: 2a3c007f8400
+	MOVE.L	#EXT_7fb744,D4		;44c3e: 283c007fb744
+	MOVE.L	#EXT_7fbb54,D6		;44c44: 2c3c007fbb54
+	MOVE.L	#EXT_7f8400,D5		;44c4a: 2a3c007f8400
 	BTST	#7,unk_600013		;44c50: 0839000700600013
 	BEQ.S	lb_44c5e		;44c58: 6704
 	MOVEQ	#3,D0			;44c5a: 7003
@@ -130992,10 +131017,10 @@ lb_44c5e:
 lb_44c60:
 	MOVE.W	D0,-46(A6)		;44c60: 3d40ffd2
 	CLR.W	-22(A6)			;44c64: 426effea
-	MOVE.L	#$007fb730,-44(A6)	;44c68: 2d7c007fb730ffd4
-	MOVE.L	#$007fb700,-28(A6)	;44c70: 2d7c007fb700ffe4
-	MOVE.L	#$00010ae6,-32(A6)	;44c78: 2d7c00010ae6ffe0
-	MOVE.L	#$007fb6f4,-16(A6)	;44c80: 2d7c007fb6f4fff0
+	MOVE.L	#EXT_7fb730,-44(A6)	;44c68: 2d7c007fb730ffd4
+	MOVE.L	#EXT_7fb700,-28(A6)	;44c70: 2d7c007fb700ffe4
+	MOVE.L	#lb_10ae6,-32(A6)	;44c78: 2d7c00010ae6ffe0
+	MOVE.L	#EXT_7fb6f4,-16(A6)	;44c80: 2d7c007fb6f4fff0
 	LEA	lb_0a008,A3		;44c88: 47f90000a008
 	MOVE.L	#$0000a010,D3		;44c8e: 263c0000a010
 	MOVE.L	#$0000a000,D2		;44c94: 243c0000a000
@@ -131298,7 +131323,7 @@ lb_44ff2:
 	MOVE.W	-20(A6),D0		;45018: 302effec
 	EXT.L	D0			;4501c: 48c0
 	MOVE.L	D0,-(A7)		;4501e: 2f00
-	PEA	$0000a14e		;45020: 48790000a14e
+	PEA	lb_0a14e		;45020: 48790000a14e
 	BRA.W	lb_45360		;45026: 60000338
 lb_4502a:
 	LEA	lb_418b0,A1		;4502a: 43f9000418b0
@@ -131318,7 +131343,7 @@ lb_4502a:
 	MOVE.W	-20(A6),D0		;45050: 302effec
 	EXT.L	D0			;45054: 48c0
 	MOVE.L	D0,-(A7)		;45056: 2f00
-	PEA	$0000a188		;45058: 48790000a188
+	PEA	lb_0a188		;45058: 48790000a188
 	BRA.W	lb_45360		;4505e: 60000300
 lb_45062:
 	MOVEA.L	D4,A0			;45062: 2044
@@ -131335,7 +131360,7 @@ lb_45070:
 	MOVE.W	-20(A6),D0		;45082: 302effec
 	EXT.L	D0			;45086: 48c0
 	MOVE.L	D0,-(A7)		;45088: 2f00
-	PEA	$0000a190		;4508a: 48790000a190
+	PEA	lb_0a190		;4508a: 48790000a190
 	BRA.W	lb_45360		;45090: 600002ce
 lb_45094:
 	MOVE.W	-8(A6),D1		;45094: 322efff8
@@ -131370,7 +131395,7 @@ lb_450be:
 	MOVE.W	-20(A6),D0		;450f2: 302effec
 	EXT.L	D0			;450f6: 48c0
 	MOVE.L	D0,-(A7)		;450f8: 2f00
-	PEA	$0000a198		;450fa: 48790000a198
+	PEA	lb_0a198		;450fa: 48790000a198
 	BRA.W	lb_45360		;45100: 6000025e
 lb_45104:
 	CMPI.W	#$0004,EXT_00af		;45104: 0c790004007fb778
@@ -131385,7 +131410,7 @@ lb_45104:
 	CMPA.L	(A0),A1			;4512a: b3d0
 	BEQ.S	lb_451aa		;4512c: 677c
 lb_4512e:
-	MOVE.L	#$0000a180,-4(A6)	;4512e: 2d7c0000a180fffc
+	MOVE.L	#lb_0a180,-4(A6)	;4512e: 2d7c0000a180fffc
 	MOVEA.L	D6,A2			;45136: 2446
 	MOVEA.L	(A2),A0			;45138: 2052
 	MOVEA.L	-4(A6),A2		;4513a: 246efffc
@@ -131569,7 +131594,7 @@ lb_45324:
 	MOVE.W	-20(A6),D0		;45352: 302effec
 	EXT.L	D0			;45356: 48c0
 	MOVE.L	D0,-(A7)		;45358: 2f00
-	PEA	$0000a12c		;4535a: 48790000a12c
+	PEA	lb_0a12c		;4535a: 48790000a12c
 lb_45360:
 	BSR.W	lb_44228		;45360: 6100eec6
 lb_45364:
@@ -131594,7 +131619,7 @@ lb_4539a:
 	LINK.W	A6,#-4			;4539a: 4e56fffc
 	MOVEM.L	D2-D7/A2-A4,-(A7)	;4539e: 48e73f38
 	LEA	EXT_00e7,A4		;453a2: 49f9007fbb54
-	MOVE.L	#$007fb744,D4		;453a8: 283c007fb744
+	MOVE.L	#EXT_7fb744,D4		;453a8: 283c007fb744
 	MOVEA.L	D4,A0			;453ae: 2044
 	CMPI.W	#$fffd,(A0)		;453b0: 0c50fffd
 	BNE.S	lb_453be		;453b4: 6608
@@ -131670,7 +131695,7 @@ lb_45466:
 lb_4547c:
 	PEA	1.W			;4547c: 48780001
 	PEA	2.W			;45480: 48780002
-	PEA	$007fbb58		;45484: 4879007fbb58
+	PEA	EXT_7fbb58		;45484: 4879007fbb58
 	MOVE.L	D1,-(A7)		;4548a: 2f01
 	JSRW	lb_0011c		;4548c: 4eb8011c
 	CMPI.B	#$20,EXT_00e8		;45490: 0c390020007fbb58
@@ -131789,7 +131814,7 @@ lb_455fe:
 	MOVE.W	#$4400,D5		;4560e: 3a3c4400
 	BRA.S	lb_4561a		;45612: 6006
 lb_45614:
-	MOVE.L	#$0000a402,D1		;45614: 223c0000a402
+	MOVE.L	#lb_0a402,D1		;45614: 223c0000a402
 lb_4561a:
 	TST.L	D1			;4561a: 4a81
 	BEQ.S	lb_45656		;4561c: 6738
@@ -132139,7 +132164,7 @@ lb_459ec:
 	MOVE.W	D2,D0			;459f8: 3002
 	ADD.L	D0,D0			;459fa: d080
 	MOVEA.L	D0,A0			;459fc: 2040
-	ADDA.L	#$007dbf80,A0		;459fe: d1fc007dbf80
+	ADDA.L	#EXT_7dbf80,A0		;459fe: d1fc007dbf80
 	MOVE.W	D2,D4			;45a04: 3802
 	BRA.S	lb_45a0c		;45a06: 6004
 lb_45a08:
@@ -132153,7 +132178,7 @@ lb_45a0c:
 	MOVE.W	D5,D0			;45a14: 3005
 	ASL.L	#3,D0			;45a16: e780
 	MOVEA.L	D0,A0			;45a18: 2040
-	ADDA.L	#$007da000,A0		;45a1a: d1fc007da000
+	ADDA.L	#EXT_7da000,A0		;45a1a: d1fc007da000
 	BRA.S	lb_45a26		;45a20: 6004
 lb_45a22:
 	ADDQ.L	#8,A0			;45a22: 5088
@@ -132195,7 +132220,7 @@ lb_45a66:
 	MOVE.W	D3,D0			;45a68: 3003
 	ASL.L	#3,D0			;45a6a: e780
 	MOVEA.L	D0,A0			;45a6c: 2040
-	ADDA.L	#$007da000,A0		;45a6e: d1fc007da000
+	ADDA.L	#EXT_7da000,A0		;45a6e: d1fc007da000
 	BRA.S	lb_45a7e		;45a74: 6008
 lb_45a76:
 	SUB.W	D2,6(A0)		;45a76: 95680006
@@ -132231,7 +132256,7 @@ lb_45a8e:
 	AND.L	D0,D3			;45ac8: c680
 	SUB.L	D3,D2			;45aca: 9483
 	ADD.L	D2,D2			;45acc: d482
-	ADDI.L	#$007d9f80,D2		;45ace: 0682007d9f80
+	ADDI.L	#EXT_7d9f80,D2		;45ace: 0682007d9f80
 	MOVEA.L	D2,A1			;45ad4: 2242
 	MOVE.L	A2,D0			;45ad6: 200a
 	SUBI.L	#$007da000,D0		;45ad8: 0480007da000
@@ -132277,7 +132302,7 @@ lb_45b24:
 	SUB.L	D0,D1			;45b3e: 9280
 	MOVE.L	D1,-(A7)		;45b40: 2f01
 	PEA	21512.W			;45b42: 48785408
-	PEA	$0000a448		;45b46: 48790000a448
+	PEA	lb_0a448		;45b46: 48790000a448
 	BSR.W	lb_44228		;45b4c: 6100e6da
 	MOVE.L	#$ffffc200,D1		;45b50: 223cffffc200
 	MOVEQ	#0,D0			;45b56: 7000
@@ -132285,7 +132310,7 @@ lb_45b24:
 	SUB.L	D0,D1			;45b5a: 9280
 	MOVE.L	D1,-(A7)		;45b5c: 2f01
 	PEA	22539.W			;45b5e: 4878580b
-	PEA	$0000a266		;45b62: 48790000a266
+	PEA	lb_0a266		;45b62: 48790000a266
 	BSR.W	lb_44228		;45b68: 6100e6be
 	MOVE.L	#$ffffca00,D1		;45b6c: 223cffffca00
 	MOVEQ	#0,D0			;45b72: 7000
@@ -132446,7 +132471,7 @@ lb_45cea:
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;45cee: 48e73e3c
 	MOVEA.L	8(A6),A2		;45cf2: 246e0008
 	LEA	EXT_00e7,A4		;45cf6: 49f9007fbb54
-	MOVE.L	#$007fbb52,-4(A6)	;45cfc: 2d7c007fbb52fffc
+	MOVE.L	#EXT_7fbb52,-4(A6)	;45cfc: 2d7c007fbb52fffc
 	CLR.W	D5			;45d04: 4245
 	MOVEQ	#0,D4			;45d06: 7800
 	MOVE.B	36(A2),D4		;45d08: 182a0024
@@ -132703,7 +132728,7 @@ lb_45fdc:
 	TST.B	44(A2)			;45fec: 4a2a002c
 	ADDQ.L	#4,A7			;45ff0: 588f
 	BEQ.S	lb_4604c		;45ff2: 6758
-	PEA	$007fb794		;45ff4: 4879007fb794
+	PEA	EXT_7fb794		;45ff4: 4879007fb794
 	MOVE.L	A2,-(A7)		;45ffa: 2f0a
 	JSR	lb_4c19c		;45ffc: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;46002: 2f0a
@@ -132733,7 +132758,7 @@ lb_4604c:
 lb_46052:
 	MOVE.L	A2,-(A7)		;46052: 2f0a
 	MOVEA.L	8(A7),A2		;46054: 246f0008
-	PEA	$007fbb74		;46058: 4879007fbb74
+	PEA	EXT_7fbb74		;46058: 4879007fbb74
 	MOVE.L	A2,-(A7)		;4605e: 2f0a
 	JSR	lb_4c19c		;46060: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;46066: 2f0a
@@ -132744,10 +132769,10 @@ lb_46052:
 	BEQ.S	lb_460aa		;46078: 6730
 	CMPI.B	#$22,37(A2)		;4607a: 0c2a00220025
 	BNE.S	lb_4608a		;46080: 6608
-	MOVE.L	#$00052996,D0		;46082: 203c00052996
+	MOVE.L	#lb_52996,D0		;46082: 203c00052996
 	BRA.S	lb_46090		;46088: 6006
 lb_4608a:
-	MOVE.L	#$000529f8,D0		;4608a: 203c000529f8
+	MOVE.L	#lb_529f8,D0		;4608a: 203c000529f8
 lb_46090:
 	MOVE.L	D0,20(A2)		;46090: 25400014
 	MOVE.L	#lb_45fdc,(A2)		;46094: 24bc00045fdc
@@ -132851,7 +132876,7 @@ lb_46194:
 	ADDI.L	#$00000080,D0		;461ca: 068000000080
 	ASR.L	#8,D0			;461d0: e080
 	MOVE.W	D0,EXT_00f7		;461d2: 33c0007fbb78
-	MOVE.L	#$007f8400,D3		;461d8: 263c007f8400
+	MOVE.L	#EXT_7f8400,D3		;461d8: 263c007f8400
 	CLR.W	D4			;461de: 4244
 	LEA	EXT_00bc,A3		;461e0: 47f9007fb794
 	LEA	EXT_00f5,A4		;461e6: 49f9007fbb74
@@ -133121,18 +133146,18 @@ lb_464b2:
 	MOVEA.L	8(A6),A2		;464ba: 246e0008
 	CMPI.W	#$fffd,EXT_0099		;464be: 0c79fffd007fb744
 	BEQ.S	lb_464d0		;464c6: 6708
-	MOVE.L	#$007f8400,D6		;464c8: 2c3c007f8400
+	MOVE.L	#EXT_7f8400,D6		;464c8: 2c3c007f8400
 	BRA.S	lb_464d6		;464ce: 6006
 lb_464d0:
-	MOVE.L	#$007f8580,D6		;464d0: 2c3c007f8580
+	MOVE.L	#EXT_7f8580,D6		;464d0: 2c3c007f8580
 lb_464d6:
 	MOVE.W	#$7fff,-4(A6)		;464d6: 3d7c7ffffffc
 	CLR.L	-8(A6)			;464dc: 42aefff8
 	CLR.W	-2(A6)			;464e0: 426efffe
-	MOVE.L	#$007fb794,D3		;464e4: 263c007fb794
+	MOVE.L	#EXT_7fb794,D3		;464e4: 263c007fb794
 	LEA	EXT_00bc,A3		;464ea: 47f9007fb794
 	LEA	EXT_00f5,A4		;464f0: 49f9007fbb74
-	MOVE.L	#$007fb74c,D2		;464f6: 243c007fb74c
+	MOVE.L	#EXT_7fb74c,D2		;464f6: 243c007fb74c
 lb_464fc:
 	MOVE.L	D6,-(A7)		;464fc: 2f06
 	JSR	lb_4d0d8		;464fe: 4eb90004d0d8
@@ -133718,7 +133743,7 @@ lb_46c4a:
 	MOVEQ	#0,D0			;46c4a: 7000
 	BRA.W	lb_46e1a		;46c4c: 600001cc
 lb_46c50:
-	MOVE.L	#$007fb8a4,D3		;46c50: 263c007fb8a4
+	MOVE.L	#EXT_7fb8a4,D3		;46c50: 263c007fb8a4
 	MOVE.L	84(A2),D0		;46c56: 202a0054
 	ADDI.L	#$00000080,D0		;46c5a: 068000000080
 	ASR.L	#8,D0			;46c60: e080
@@ -134022,8 +134047,8 @@ lb_46fea:
 lb_46ff0:
 	LINK.W	A6,#-16			;46ff0: 4e56fff0
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;46ff4: 48e73e3c
-	MOVE.L	#$00041c98,-4(A6)	;46ff8: 2d7c00041c98fffc
-	MOVE.L	#$0000e35c,-10(A6)	;47000: 2d7c0000e35cfff6
+	MOVE.L	#lb_41c98,-4(A6)	;46ff8: 2d7c00041c98fffc
+	MOVE.L	#lb_0e35c,-10(A6)	;47000: 2d7c0000e35cfff6
 	MOVE.W	EXT_00ae,D0		;47008: 3039007fb776
 	EXT.L	D0			;4700e: 48c0
 	ASL.L	#2,D0			;47010: e580
@@ -134042,10 +134067,10 @@ lb_46ff0:
 	CLR.W	-14(A6)			;4704a: 426efff2
 	CLR.W	EXT_009f		;4704e: 4279007fb750
 	LEA	lb_52d24,A4		;47054: 49f900052d24
-	MOVE.L	#$00052d9a,D6		;4705a: 2c3c00052d9a
-	MOVE.L	#$00052b38,D5		;47060: 2a3c00052b38
-	MOVE.L	#$00052b8a,D4		;47066: 283c00052b8a
-	MOVE.L	#$00052996,D3		;4706c: 263c00052996
+	MOVE.L	#lb_52d9a,D6		;4705a: 2c3c00052d9a
+	MOVE.L	#lb_52b38,D5		;47060: 2a3c00052b38
+	MOVE.L	#lb_52b8a,D4		;47066: 283c00052b8a
+	MOVE.L	#lb_52996,D3		;4706c: 263c00052996
 	BRA.W	lb_47dde		;47072: 60000d6a
 lb_47076:
 	MOVE.B	(A3)+,D2		;47076: 141b
@@ -134243,10 +134268,10 @@ lb_4726a:
 	MOVE.L	#lb_4118a,(A2)		;4731e: 24bc0004118a
 	CMPI.B	#$37,-5(A6)		;47324: 0c2e0037fffb
 	BNE.S	lb_47334		;4732a: 6608
-	MOVE.L	#$0000eaf6,D0		;4732c: 203c0000eaf6
+	MOVE.L	#lb_0eaf6,D0		;4732c: 203c0000eaf6
 	BRA.S	lb_4733a		;47332: 6006
 lb_47334:
-	MOVE.L	#$0000eb32,D0		;47334: 203c0000eb32
+	MOVE.L	#lb_0eb32,D0		;47334: 203c0000eb32
 lb_4733a:
 	MOVE.L	D0,20(A2)		;4733a: 25400014
 	MOVE.B	#$08,44(A2)		;4733e: 157c0008002c
@@ -134258,7 +134283,7 @@ lb_4733a:
 	MOVE.L	(A3)+,88(A2)		;47360: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47364: 255b005c
 	MOVE.L	#lb_4cbce,(A2)		;47368: 24bc0004cbce
-	MOVE.L	#$0000f7d0,20(A2)	;4736e: 257c0000f7d00014
+	MOVE.L	#lb_0f7d0,20(A2)	;4736e: 257c0000f7d00014
 	MOVE.L	A2,-(A7)		;47376: 2f0a
 	MOVEA.L	-4(A6),A5		;47378: 2a6efffc
 	JSR	(A5)			;4737c: 4e95
@@ -134270,7 +134295,7 @@ lb_47390:
 	BRA.W	lb_47daa		;47396: 60000a12
 	MOVE.L	(A3)+,88(A2)		;4739a: 255b0058
 	MOVE.L	(A3)+,92(A2)		;4739e: 255b005c
-	MOVE.L	#$0004f850,(A2)		;473a2: 24bc0004f850
+	MOVE.L	#lb_4f850,(A2)		;473a2: 24bc0004f850
 	MOVE.B	#$04,44(A2)		;473a8: 157c0004002c
 	MOVE.B	#$04,45(A2)		;473ae: 157c0004002d
 	MOVE.B	#$06,46(A2)		;473b4: 157c0006002e
@@ -134286,7 +134311,7 @@ lb_47390:
 	MOVE.B	#$08,45(A2)		;473e6: 157c0008002d
 	MOVE.B	#$10,46(A2)		;473ec: 157c0010002e
 	MOVE.B	#$08,47(A2)		;473f2: 157c0008002f
-	MOVE.L	#$0000f976,20(A2)	;473f8: 257c0000f9760014
+	MOVE.L	#lb_0f976,20(A2)	;473f8: 257c0000f9760014
 	BRA.W	lb_47da2		;47400: 600009a0
 	MOVE.L	(A3)+,88(A2)		;47404: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47408: 255b005c
@@ -134320,7 +134345,7 @@ lb_4742e:
 	MOVE.L	(A3)+,88(A2)		;47490: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47494: 255b005c
 	MOVE.L	#lb_4fc74,(A2)		;47498: 24bc0004fc74
-	MOVE.L	#$0000fa46,20(A2)	;4749e: 257c0000fa460014
+	MOVE.L	#lb_0fa46,20(A2)	;4749e: 257c0000fa460014
 	MOVE.L	A2,-(A7)		;474a6: 2f0a
 	MOVEA.L	-4(A6),A5		;474a8: 2a6efffc
 	JSR	(A5)			;474ac: 4e95
@@ -134398,16 +134423,16 @@ lb_475ee:
 	CMPI.B	#$1b,-5(A6)		;475ee: 0c2e001bfffb
 	BNE.S	lb_47606		;475f4: 6610
 	MOVE.L	#lb_426a8,(A2)		;475f6: 24bc000426a8
-	MOVE.L	#$0000ab70,48(A2)	;475fc: 257c0000ab700030
+	MOVE.L	#lb_0ab70,48(A2)	;475fc: 257c0000ab700030
 	BRA.S	lb_47636		;47604: 6030
 lb_47606:
 	MOVE.L	#lb_426f8,(A2)		;47606: 24bc000426f8
 	CMPI.B	#$1d,-5(A6)		;4760c: 0c2e001dfffb
 	BNE.S	lb_4761e		;47612: 660a
-	MOVE.L	#$0000fc98,20(A2)	;47614: 257c0000fc980014
+	MOVE.L	#lb_0fc98,20(A2)	;47614: 257c0000fc980014
 	BRA.S	lb_47626		;4761c: 6008
 lb_4761e:
-	MOVE.L	#$0000fd38,20(A2)	;4761e: 257c0000fd380014
+	MOVE.L	#lb_0fd38,20(A2)	;4761e: 257c0000fd380014
 lb_47626:
 	MOVE.L	A2,-(A7)		;47626: 2f0a
 	MOVEA.L	-4(A6),A5		;47628: 2a6efffc
@@ -134423,7 +134448,7 @@ lb_47636:
 	MOVE.L	(A3)+,88(A2)		;47652: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47656: 255b005c
 	MOVE.L	#lb_51b96,(A2)		;4765a: 24bc00051b96
-	MOVE.L	#$000526aa,20(A2)	;47660: 257c000526aa0014
+	MOVE.L	#lb_526aa,20(A2)	;47660: 257c000526aa0014
 	CLR.B	44(A2)			;47668: 422a002c
 	CLR.B	45(A2)			;4766c: 422a002d
 	MOVE.B	#$02,46(A2)		;47670: 157c0002002e
@@ -134433,7 +134458,7 @@ lb_47636:
 	MOVE.L	(A3)+,88(A2)		;47686: 255b0058
 	MOVE.L	(A3)+,92(A2)		;4768a: 255b005c
 	MOVE.L	#lb_47ed2,(A2)		;4768e: 24bc00047ed2
-	MOVE.L	#$00052766,20(A2)	;47694: 257c000527660014
+	MOVE.L	#lb_52766,20(A2)	;47694: 257c000527660014
 	MOVE.B	#$0c,44(A2)		;4769c: 157c000c002c
 	MOVE.B	#$0c,45(A2)		;476a2: 157c000c002d
 	CLR.B	46(A2)			;476a8: 422a002e
@@ -134443,7 +134468,7 @@ lb_47636:
 	MOVE.L	(A3)+,88(A2)		;476bc: 255b0058
 	MOVE.L	(A3)+,92(A2)		;476c0: 255b005c
 	MOVE.L	#lb_469a2,(A2)		;476c4: 24bc000469a2
-	MOVE.L	#$0005285e,20(A2)	;476ca: 257c0005285e0014
+	MOVE.L	#lb_5285e,20(A2)	;476ca: 257c0005285e0014
 	MOVE.L	A2,-(A7)		;476d2: 2f0a
 	MOVEA.L	-4(A6),A5		;476d4: 2a6efffc
 	JSR	(A5)			;476d8: 4e95
@@ -134468,13 +134493,13 @@ lb_47636:
 	BRA.W	lb_47daa		;47730: 60000678
 	MOVE.L	(A3)+,88(A2)		;47734: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47738: 255b005c
-	MOVE.L	#$000515e8,(A2)		;4773c: 24bc000515e8
+	MOVE.L	#lb_515e8,(A2)		;4773c: 24bc000515e8
 	CMPI.B	#$2b,-5(A6)		;47742: 0c2e002bfffb
 	BNE.S	lb_47752		;47748: 6608
-	MOVE.L	#$00012bd4,D0		;4774a: 203c00012bd4
+	MOVE.L	#lb_12bd4,D0		;4774a: 203c00012bd4
 	BRA.S	lb_47758		;47750: 6006
 lb_47752:
-	MOVE.L	#$00012bfe,D0		;47752: 203c00012bfe
+	MOVE.L	#lb_12bfe,D0		;47752: 203c00012bfe
 lb_47758:
 	MOVE.L	D0,20(A2)		;47758: 25400014
 	MOVE.B	#$10,44(A2)		;4775c: 157c0010002c
@@ -134491,7 +134516,7 @@ lb_4776e:
 	MOVE.L	D3,D0			;4778e: 2003
 	BRA.S	lb_47798		;47790: 6006
 lb_47792:
-	MOVE.L	#$000529f8,D0		;47792: 203c000529f8
+	MOVE.L	#lb_529f8,D0		;47792: 203c000529f8
 lb_47798:
 	MOVE.L	D0,20(A2)		;47798: 25400014
 	CLR.B	44(A2)			;4779c: 422a002c
@@ -134576,7 +134601,7 @@ lb_47830:
 	CMPI.B	#$4e,-5(A6)		;478da: 0c2e004efffb
 	ADDQ.L	#4,A7			;478e0: 588f
 	BNE.S	lb_478ee		;478e2: 660a
-	MOVE.L	#$0004c78c,(A2)		;478e4: 24bc0004c78c
+	MOVE.L	#lb_4c78c,(A2)		;478e4: 24bc0004c78c
 	BRA.W	lb_47dac		;478ea: 600004c0
 lb_478ee:
 	CMPI.B	#$45,-5(A6)		;478ee: 0c2e0045fffb
@@ -134584,7 +134609,7 @@ lb_478ee:
 	MOVE.L	#lb_11902,(A2)		;478f6: 24bc00011902
 	BRA.W	lb_47dac		;478fc: 600004ae
 lb_47900:
-	MOVE.L	#$0001169a,(A2)		;47900: 24bc0001169a
+	MOVE.L	#lb_1169a,(A2)		;47900: 24bc0001169a
 	BRA.W	lb_47cd6		;47906: 600003ce
 	MOVE.W	(A3)+,38(A2)		;4790a: 355b0026
 	MOVE.W	(A3)+,74(A2)		;4790e: 355b004a
@@ -134643,7 +134668,7 @@ lb_4799a:
 	MOVE.L	(A3)+,88(A2)		;479e4: 255b0058
 	MOVE.L	(A3)+,92(A2)		;479e8: 255b005c
 	MOVE.L	#lb_48458,(A2)		;479ec: 24bc00048458
-	MOVE.L	#$0000f336,20(A2)	;479f2: 257c0000f3360014
+	MOVE.L	#lb_0f336,20(A2)	;479f2: 257c0000f3360014
 	MOVE.B	#$0c,44(A2)		;479fa: 157c000c002c
 	MOVE.B	#$0c,45(A2)		;47a00: 157c000c002d
 	MOVE.B	#$18,46(A2)		;47a06: 157c0018002e
@@ -134652,7 +134677,7 @@ lb_4799a:
 	MOVE.L	(A3)+,88(A2)		;47a16: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47a1a: 255b005c
 	MOVE.L	#lb_4e17e,(A2)		;47a1e: 24bc0004e17e
-	MOVE.L	#$0000f170,20(A2)	;47a24: 257c0000f1700014
+	MOVE.L	#lb_0f170,20(A2)	;47a24: 257c0000f1700014
 	MOVE.B	#$03,44(A2)		;47a2c: 157c0003002c
 	MOVE.B	#$03,45(A2)		;47a32: 157c0003002d
 	CLR.B	46(A2)			;47a38: 422a002e
@@ -134662,7 +134687,7 @@ lb_4799a:
 	MOVE.L	(A3)+,88(A2)		;47a4c: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47a50: 255b005c
 	MOVE.L	#lb_46e24,(A2)		;47a54: 24bc00046e24
-	MOVE.L	#$0000f0e2,20(A2)	;47a5a: 257c0000f0e20014
+	MOVE.L	#lb_0f0e2,20(A2)	;47a5a: 257c0000f0e20014
 	MOVE.B	#$10,44(A2)		;47a62: 157c0010002c
 	MOVE.B	#$10,45(A2)		;47a68: 157c0010002d
 	CLR.B	46(A2)			;47a6e: 422a002e
@@ -134670,7 +134695,7 @@ lb_4799a:
 	MOVE.L	(A3)+,88(A2)		;47a76: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47a7a: 255b005c
 	MOVE.L	#lb_45fbc,(A2)		;47a7e: 24bc00045fbc
-	MOVE.L	#$0000f066,20(A2)	;47a84: 257c0000f0660014
+	MOVE.L	#lb_0f066,20(A2)	;47a84: 257c0000f0660014
 	MOVE.B	#$0a,44(A2)		;47a8c: 157c000a002c
 	MOVE.B	#$0a,45(A2)		;47a92: 157c000a002d
 	MOVE.B	#$10,46(A2)		;47a98: 157c0010002e
@@ -134679,7 +134704,7 @@ lb_4799a:
 	BRA.W	lb_47da2		;47aaa: 600002f6
 	MOVE.L	(A3)+,88(A2)		;47aae: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47ab2: 255b005c
-	MOVE.L	#$00040c0e,(A2)		;47ab6: 24bc00040c0e
+	MOVE.L	#lb_40c0e,(A2)		;47ab6: 24bc00040c0e
 	MOVE.B	#$04,44(A2)		;47abc: 157c0004002c
 	MOVE.B	#$04,45(A2)		;47ac2: 157c0004002d
 	MOVE.B	#$0c,46(A2)		;47ac8: 157c000c002e
@@ -134691,7 +134716,7 @@ lb_4799a:
 	MOVE.L	(A3)+,88(A2)		;47ae6: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47aea: 255b005c
 	MOVE.L	#lb_4809c,(A2)		;47aee: 24bc0004809c
-	MOVE.L	#$0000efac,20(A2)	;47af4: 257c0000efac0014
+	MOVE.L	#lb_0efac,20(A2)	;47af4: 257c0000efac0014
 	MOVE.B	#$04,44(A2)		;47afc: 157c0004002c
 	MOVE.B	#$04,45(A2)		;47b02: 157c0004002d
 	MOVE.B	#$20,46(A2)		;47b08: 157c0020002e
@@ -134699,7 +134724,7 @@ lb_4799a:
 	BRA.W	lb_47da2		;47b14: 6000028c
 	MOVE.L	(A3)+,88(A2)		;47b18: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47b1c: 255b005c
-	MOVE.L	#$0004e28a,(A2)		;47b20: 24bc0004e28a
+	MOVE.L	#lb_4e28a,(A2)		;47b20: 24bc0004e28a
 	MOVE.W	#$fff4,62(A2)		;47b26: 357cfff4003e
 	MOVE.B	#$08,44(A2)		;47b2c: 157c0008002c
 	MOVE.B	#$08,45(A2)		;47b32: 157c0008002d
@@ -134711,7 +134736,7 @@ lb_4799a:
 	BRA.W	lb_47daa		;47b52: 60000256
 	MOVE.L	(A3)+,88(A2)		;47b56: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47b5a: 255b005c
-	MOVE.L	#$0004f92e,(A2)		;47b5e: 24bc0004f92e
+	MOVE.L	#lb_4f92e,(A2)		;47b5e: 24bc0004f92e
 	MOVE.B	#$04,44(A2)		;47b64: 157c0004002c
 	MOVE.B	#$04,45(A2)		;47b6a: 157c0004002d
 	MOVE.B	#$0c,46(A2)		;47b70: 157c000c002e
@@ -134723,7 +134748,7 @@ lb_4799a:
 	MOVE.L	(A3)+,88(A2)		;47b8e: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47b92: 255b005c
 	MOVE.L	#lb_505c2,(A2)		;47b96: 24bc000505c2
-	MOVE.L	#$00012eb4,20(A2)	;47b9c: 257c00012eb40014
+	MOVE.L	#lb_12eb4,20(A2)	;47b9c: 257c00012eb40014
 	ADDI.L	#$00003000,12(A2)	;47ba4: 06aa00003000000c
 	MOVE.W	#$ffff,74(A2)		;47bac: 357cffff004a
 	MOVE.B	#$10,44(A2)		;47bb2: 157c0010002c
@@ -134742,7 +134767,7 @@ lb_47be0:
 	MOVE.L	(A3)+,88(A2)		;47be6: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47bea: 255b005c
 	MOVE.L	#lb_4ce4c,(A2)		;47bee: 24bc0004ce4c
-	MOVE.L	#$0001308e,20(A2)	;47bf4: 257c0001308e0014
+	MOVE.L	#lb_1308e,20(A2)	;47bf4: 257c0001308e0014
 	MOVE.L	A2,-(A7)		;47bfc: 2f0a
 	MOVEA.L	-4(A6),A5		;47bfe: 2a6efffc
 	JSR	(A5)			;47c02: 4e95
@@ -134769,7 +134794,7 @@ lb_47c54:
 	MOVE.L	(A3)+,88(A2)		;47c66: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47c6a: 255b005c
 	MOVE.L	#lb_512b8,(A2)		;47c6e: 24bc000512b8
-	MOVE.L	#$0000ed7e,20(A2)	;47c74: 257c0000ed7e0014
+	MOVE.L	#lb_0ed7e,20(A2)	;47c74: 257c0000ed7e0014
 	MOVE.B	#$07,44(A2)		;47c7c: 157c0007002c
 	MOVE.B	#$07,45(A2)		;47c82: 157c0007002d
 	MOVE.B	#$40,46(A2)		;47c88: 157c0040002e
@@ -134791,7 +134816,7 @@ lb_47c54:
 	SUBQ.W	#1,D2			;47cc2: 5342
 	MOVE.W	D2,74(A2)		;47cc4: 3542004a
 	MOVE.W	74(A2),EXT_00ed		;47cc8: 33ea004a007fbb66
-	MOVE.L	#$0004c78c,(A2)		;47cd0: 24bc0004c78c
+	MOVE.L	#lb_4c78c,(A2)		;47cd0: 24bc0004c78c
 lb_47cd6:
 	MOVE.W	#$fff4,62(A2)		;47cd6: 357cfff4003e
 	BRA.W	lb_47dac		;47cdc: 600000ce
@@ -134811,7 +134836,7 @@ lb_47d06:
 	MOVE.L	#lb_4e702,(A2)		;47d06: 24bc0004e702
 	BRA.W	lb_47da2		;47d0c: 60000094
 	MOVE.W	#$fffc,38(A2)		;47d10: 357cfffc0026
-	MOVE.L	#$0000e8ba,20(A2)	;47d16: 257c0000e8ba0014
+	MOVE.L	#lb_0e8ba,20(A2)	;47d16: 257c0000e8ba0014
 	MOVE.L	-4(A6),(A2)		;47d1e: 24aefffc
 	MOVE.B	#$01,44(A2)		;47d22: 157c0001002c
 	MOVE.B	#$01,45(A2)		;47d28: 157c0001002d
@@ -134821,7 +134846,7 @@ lb_47d06:
 	MOVEQ	#0,D0			;47d3a: 7000
 	MOVE.B	D2,D0			;47d3c: 1002
 	MOVE.W	D0,38(A2)		;47d3e: 35400026
-	MOVE.L	#$0000e8d6,20(A2)	;47d42: 257c0000e8d60014
+	MOVE.L	#lb_0e8d6,20(A2)	;47d42: 257c0000e8d60014
 	MOVE.L	-4(A6),(A2)		;47d4a: 24aefffc
 	MOVE.B	#$11,44(A2)		;47d4e: 157c0011002c
 	MOVE.B	#$11,45(A2)		;47d54: 157c0011002d
@@ -134836,7 +134861,7 @@ lb_47d06:
 	ASL.W	#2,D0			;47d76: e540
 	LEA	lb_11592,A0		;47d78: 41f900011592
 	MOVE.L	0(A0,D0.W),20(A2)	;47d7e: 257000000014
-	MOVE.L	#$0004c78c,(A2)		;47d84: 24bc0004c78c
+	MOVE.L	#lb_4c78c,(A2)		;47d84: 24bc0004c78c
 	MOVE.B	#$0c,44(A2)		;47d8a: 157c000c002c
 	MOVE.B	#$0c,45(A2)		;47d90: 157c000c002d
 	MOVE.B	#$0c,46(A2)		;47d96: 157c000c002e
@@ -134886,7 +134911,7 @@ lb_47dfe:
 	CMPA.W	#$0000,A4		;47e16: b8fc0000
 	BEQ.W	lb_47ecc		;47e1a: 670000b0
 	MOVE.L	#$00000080,D2		;47e1e: 243c00000080
-	MOVE.L	#$007fb8a4,D6		;47e24: 2c3c007fb8a4
+	MOVE.L	#EXT_7fb8a4,D6		;47e24: 2c3c007fb8a4
 	CLR.W	D4			;47e2a: 4244
 	MOVE.W	D4,D5			;47e2c: 3a04
 	MOVE.W	#$ffc4,EXT_0094		;47e2e: 33fcffc4007fb73c
@@ -135147,7 +135172,7 @@ lb_48122:
 	PEA	81.W			;4812c: 48780051
 	JSR	lb_4ff76		;48130: 4eb90004ff76
 	MOVE.W	#$0001,40(A2)		;48136: 357c00010028
-	MOVE.L	#$0000f004,20(A2)	;4813c: 257c0000f0040014
+	MOVE.L	#lb_0f004,20(A2)	;4813c: 257c0000f0040014
 	MOVE.L	#lb_48220,(A2)		;48144: 24bc00048220
 	CLR.B	36(A2)			;4814a: 422a0024
 	CLR.W	74(A2)			;4814e: 426a004a
@@ -135188,7 +135213,7 @@ lb_481a0:
 	JSR	lb_4ff76		;481a4: 4eb90004ff76
 	ADDQ.L	#4,A7			;481aa: 588f
 lb_481ac:
-	MOVE.L	#$0000efac,20(A2)	;481ac: 257c0000efac0014
+	MOVE.L	#lb_0efac,20(A2)	;481ac: 257c0000efac0014
 	CLR.W	D0			;481b4: 4240
 	MOVE.W	D0,58(A2)		;481b6: 3540003a
 	MOVE.W	D0,56(A2)		;481ba: 35400038
@@ -135302,7 +135327,7 @@ lb_482f6:
 	ADDI.L	#$00000600,D0		;4830c: 068000000600
 	CMP.L	12(A2),D0		;48312: b0aa000c
 	BGT.W	lb_4826c		;48316: 6e00ff54
-	PEA	$007fb794		;4831a: 4879007fb794
+	PEA	EXT_7fb794		;4831a: 4879007fb794
 	MOVE.L	A2,-(A7)		;48320: 2f0a
 	JSR	lb_4c19c		;48322: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;48328: 2f0a
@@ -135332,7 +135357,7 @@ lb_4837c:
 	MOVE.W	#$001e,38(A2)		;4837c: 357c001e0026
 lb_48382:
 	MOVE.L	#lb_4809c,(A2)		;48382: 24bc0004809c
-	MOVE.L	#$0000efac,20(A2)	;48388: 257c0000efac0014
+	MOVE.L	#lb_0efac,20(A2)	;48388: 257c0000efac0014
 lb_48390:
 	MOVEA.L	(A7)+,A2		;48390: 245f
 	RTS				;48392: 4e75
@@ -135414,7 +135439,7 @@ lb_4846a:
 	TST.L	D0			;48472: 4a80
 	ADDQ.L	#4,A7			;48474: 588f
 	BEQ.W	lb_485f0		;48476: 67000178
-	PEA	$007fbb74		;4847a: 4879007fbb74
+	PEA	EXT_7fbb74		;4847a: 4879007fbb74
 	MOVE.L	A2,-(A7)		;48480: 2f0a
 	JSR	lb_4c19c		;48482: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;48488: 2f0a
@@ -135474,7 +135499,7 @@ lb_48526:
 	TST.L	D1			;48544: 4a81
 	BNE.S	lb_48558		;48546: 6610
 	CLR.W	96(A2)			;48548: 426a0060
-	MOVE.L	#$0000f336,20(A2)	;4854c: 257c0000f3360014
+	MOVE.L	#lb_0f336,20(A2)	;4854c: 257c0000f3360014
 	BRA.W	lb_485e2		;48554: 6000008c
 lb_48558:
 	CLR.W	D2			;48558: 4242
@@ -136044,9 +136069,9 @@ lb_48c5c:
 	MOVE.B	D0,EXT_0080		;48c84: 13c0007fb6ec
 	PEA	189.W			;48c8a: 487800bd
 	JSR	lb_4ff76		;48c8e: 4eb90004ff76
-	MOVE.L	#$000128f8,EXT_00b5	;48c94: 23fc000128f8007fb782
+	MOVE.L	#lb_128f8,EXT_00b5	;48c94: 23fc000128f8007fb782
 	PEA	1260.W			;48c9e: 487804ec
-	PEA	$0005b16c		;48ca2: 48790005b16c
+	PEA	lb_5b16c		;48ca2: 48790005b16c
 	JSR	lb_4261a		;48ca8: 4eb90004261a
 	JSR	lb_4f60e		;48cae: 4eb90004f60e
 	JSR	lb_4f3d0		;48cb4: 4eb90004f3d0
@@ -136054,7 +136079,7 @@ lb_48c5c:
 	PEA	palette_base_7c0000		;48cbc: 4879007c0000
 	JSR	lb_531e0		;48cc2: 4eb9000531e0
 	CLR.L	-(A7)			;48cc8: 42a7
-	PEA	$007c0004		;48cca: 4879007c0004
+	PEA	EXT_7c0004		;48cca: 4879007c0004
 	JSR	lb_531e0		;48cd0: 4eb9000531e0
 	JSR	lb_4167e		;48cd6: 4eb90004167e
 	CLR.W	EXT_00b0		;48cdc: 4279007fb77a
@@ -136365,7 +136390,7 @@ lb_490c8:
 	MOVEM.L	D2-D6/A2-A4,-(A7)	;490cc: 48e73e38
 	MOVEA.L	8(A6),A4		;490d0: 286e0008
 	MOVE.W	14(A6),D6		;490d4: 3c2e000e
-	MOVE.L	#$007fbbd4,-4(A6)	;490d8: 2d7c007fbbd4fffc
+	MOVE.L	#EXT_7fbbd4,-4(A6)	;490d8: 2d7c007fbbd4fffc
 	MOVEA.L	-4(A6),A0		;490e0: 206efffc
 	TST.W	(A0)			;490e4: 4a50
 	BEQ.S	lb_490ee		;490e6: 6706
@@ -136496,7 +136521,7 @@ lb_4925e:
 	LINK.W	A6,#-8			;4925e: 4e56fff8
 	MOVEM.L	D2-D7/A2-A4,-(A7)	;49262: 48e73f38
 	LEA	EXT_008a,A0		;49266: 41f9007fb70c
-	MOVE.L	#$007fb746,D3		;4926c: 263c007fb746
+	MOVE.L	#EXT_7fb746,D3		;4926c: 263c007fb746
 	MOVEA.L	D3,A1			;49272: 2243
 	TST.W	(A1)			;49274: 4a51
 	BEQ.S	lb_49282		;49276: 670a
@@ -136638,8 +136663,8 @@ lb_493ec:
 lb_493f2:
 	LINK.W	A6,#-8			;493f2: 4e56fff8
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;493f6: 48e73e3c
-	MOVE.L	#$007fb6ec,-4(A6)	;493fa: 2d7c007fb6ecfffc
-	MOVE.L	#$007fb776,D6		;49402: 2c3c007fb776
+	MOVE.L	#EXT_7fb6ec,-4(A6)	;493fa: 2d7c007fb6ecfffc
+	MOVE.L	#EXT_7fb776,D6		;49402: 2c3c007fb776
 	MOVEQ	#10,D2			;49408: 740a
 	MOVEQ	#1,D3			;4940a: 7601
 	MOVEQ	#2,D4			;4940c: 7802
@@ -136651,7 +136676,7 @@ lb_493f2:
 lb_49426:
 	CMPI.B	#$09,36(A4)		;49426: 0c2c00090024
 	BNE.S	lb_494a2		;4942c: 6674
-	MOVE.L	#$0004d5c6,(A4)		;4942e: 28bc0004d5c6
+	MOVE.L	#lb_4d5c6,(A4)		;4942e: 28bc0004d5c6
 	MOVE.W	-6(A6),D0		;49434: 302efffa
 	MOVEA.L	-4(A6),A1		;49438: 226efffc
 	TST.B	0(A1,D0.W)		;4943c: 4a310000
@@ -137163,7 +137188,7 @@ lb_499de:
 	MOVE.L	84(A2),4(A2)		;49a22: 256a00540004
 	MOVE.L	88(A2),8(A2)		;49a28: 256a00580008
 	MOVE.L	96(A2),16(A2)		;49a2e: 256a00600010
-	PEA	$007fb794		;49a34: 4879007fb794
+	PEA	EXT_7fb794		;49a34: 4879007fb794
 	MOVE.L	A2,-(A7)		;49a3a: 2f0a
 	JSR	lb_4c19c		;49a3c: 4eb90004c19c
 	MOVE.W	EXT_00bd,D0		;49a42: 3039007fb796
@@ -137617,8 +137642,8 @@ lb_49f7e:
 lb_49f82:
 	MOVEA.L	4(A7),A0		;49f82: 206f0004
 	CLR.W	38(A0)			;49f86: 42680026
-	MOVE.L	#$00049faa,(A0)		;49f8a: 20bc00049faa
-	MOVE.L	#$0000e4ca,20(A0)	;49f90: 217c0000e4ca0014
+	MOVE.L	#lb_49faa,(A0)		;49f8a: 20bc00049faa
+	MOVE.L	#lb_0e4ca,20(A0)	;49f90: 217c0000e4ca0014
 	MOVE.W	#$0001,40(A0)		;49f98: 317c00010028
 	MOVE.L	A0,-(A7)		;49f9e: 2f08
 	JSR	lb_41c98		;49fa0: 4eb900041c98
@@ -137660,7 +137685,7 @@ lb_49fd8:
 	LEA	12(A7),A7		;4a006: 4fef000c
 lb_4a00a:
 	MOVE.L	#lb_4a03c,(A2)		;4a00a: 24bc0004a03c
-	MOVE.L	#$0000e376,20(A2)	;4a010: 257c0000e3760014
+	MOVE.L	#lb_0e376,20(A2)	;4a010: 257c0000e3760014
 	MOVE.W	#$0001,40(A2)		;4a018: 357c00010028
 	MOVE.L	A2,-(A7)		;4a01e: 2f0a
 	JSR	lb_41c98		;4a020: 4eb900041c98
@@ -137717,14 +137742,14 @@ lb_4a0a8:
 	BEQ.S	lb_4a0ec		;4a0b4: 6736
 	MOVE.L	A2,-(A7)		;4a0b6: 2f0a
 	BSR.S	lb_4a11e		;4a0b8: 6164
-	MOVE.L	#$0004a0f0,(A2)		;4a0ba: 24bc0004a0f0
+	MOVE.L	#lb_4a0f0,(A2)		;4a0ba: 24bc0004a0f0
 	CMPI.W	#$0022,112(A2)		;4a0c0: 0c6a00220070
 	ADDQ.L	#4,A7			;4a0c6: 588f
 	BNE.S	lb_4a0d4		;4a0c8: 660a
 	MOVE.L	#$0000e576,20(A2)	;4a0ca: 257c0000e5760014
 	BRA.S	lb_4a0dc		;4a0d2: 6008
 lb_4a0d4:
-	MOVE.L	#$0000e4de,20(A2)	;4a0d4: 257c0000e4de0014
+	MOVE.L	#lb_0e4de,20(A2)	;4a0d4: 257c0000e4de0014
 lb_4a0dc:
 	MOVE.W	#$0001,40(A2)		;4a0dc: 357c00010028
 	MOVE.L	A2,-(A7)		;4a0e2: 2f0a
@@ -137852,7 +137877,7 @@ lb_4a22a:
 	MOVE.B	#$04,36(A0)		;4a22e: 117c00040024
 	ADDI.L	#$00007800,12(A0)	;4a234: 06a800007800000c
 	MOVE.L	#lb_4a25c,(A0)		;4a23c: 20bc0004a25c
-	MOVE.L	#$0000e430,20(A0)	;4a242: 217c0000e4300014
+	MOVE.L	#lb_0e430,20(A0)	;4a242: 217c0000e4300014
 	MOVE.W	#$0001,40(A0)		;4a24a: 317c00010028
 	MOVE.L	A0,-(A7)		;4a250: 2f08
 	JSR	lb_41c98		;4a252: 4eb900041c98
@@ -137869,7 +137894,7 @@ lb_4a25c:
 	BNE.S	lb_4a2b4		;4a274: 663e
 	CMPI.W	#$0001,40(A2)		;4a276: 0c6a00010028
 	BNE.S	lb_4a2b4		;4a27c: 6636
-	PEA	$007fb794		;4a27e: 4879007fb794
+	PEA	EXT_7fb794		;4a27e: 4879007fb794
 	MOVE.L	A2,-(A7)		;4a284: 2f0a
 	JSR	lb_4c19c		;4a286: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4a28c: 2f0a
@@ -137905,7 +137930,7 @@ lb_4a2d6:
 lb_4a2da:
 	MOVEA.L	4(A7),A0		;4a2da: 206f0004
 	MOVE.L	#lb_4a2fe,(A0)		;4a2de: 20bc0004a2fe
-	MOVE.L	#$0000e68c,20(A0)	;4a2e4: 217c0000e68c0014
+	MOVE.L	#lb_0e68c,20(A0)	;4a2e4: 217c0000e68c0014
 	MOVE.W	#$0001,40(A0)		;4a2ec: 317c00010028
 	MOVE.L	A0,-(A7)		;4a2f2: 2f08
 	JSR	lb_41c98		;4a2f4: 4eb900041c98
@@ -137967,7 +137992,7 @@ lb_4a38c:
 	CLR.W	112(A2)			;4a392: 426a0070
 	CLR.W	114(A2)			;4a396: 426a0072
 	MOVE.L	#lb_4a3c2,(A2)		;4a39a: 24bc0004a3c2
-	MOVE.L	#$0000e6fe,20(A2)	;4a3a0: 257c0000e6fe0014
+	MOVE.L	#lb_0e6fe,20(A2)	;4a3a0: 257c0000e6fe0014
 	MOVE.W	#$0001,40(A2)		;4a3a8: 357c00010028
 	MOVE.L	A2,-(A7)		;4a3ae: 2f0a
 	JSR	lb_41c98		;4a3b0: 4eb900041c98
@@ -138029,7 +138054,7 @@ lb_4a44c:
 	MOVE.B	#$06,36(A2)		;4a474: 157c00060024
 	PEA	130.W			;4a47a: 48780082
 	JSR	(A4)			;4a47e: 4e94
-	MOVE.L	#$0004a67e,(A2)		;4a480: 24bc0004a67e
+	MOVE.L	#lb_4a67e,(A2)		;4a480: 24bc0004a67e
 	MOVE.W	#$000f,40(A2)		;4a486: 357c000f0028
 	MOVE.L	A2,-(A7)		;4a48c: 2f0a
 	JSR	lb_4da4c		;4a48e: 4eb90004da4c
@@ -138274,7 +138299,7 @@ lb_4a72e:
 	ADD.L	D1,D0			;4a766: d081
 	LSL.L	#7,D0			;4a768: ef88
 	MOVE.L	D0,108(A0)		;4a76a: 2140006c
-	MOVE.L	#$0004a78c,(A0)		;4a76e: 20bc0004a78c
+	MOVE.L	#lb_4a78c,(A0)		;4a76e: 20bc0004a78c
 	MOVE.B	#$01,36(A0)		;4a774: 117c00010024
 	CLR.W	60(A0)			;4a77a: 4268003c
 	PEA	104.W			;4a77e: 48780068
@@ -138340,7 +138365,7 @@ lb_4a802:
 	ADDQ.L	#8,A7			;4a83e: 508f
 	BLE.W	lb_4a90e		;4a840: 6f0000cc
 	CLR.W	60(A2)			;4a844: 426a003c
-	MOVE.L	#$0004a914,(A2)		;4a848: 24bc0004a914
+	MOVE.L	#lb_4a914,(A2)		;4a848: 24bc0004a914
 	SUBA.L	A0,A0			;4a84e: 91c8
 	MOVE.L	A0,52(A2)		;4a850: 25480034
 	MOVE.L	A0,48(A2)		;4a854: 25480030
@@ -138529,7 +138554,7 @@ lb_4aa3e:
 	JSR	lb_4d94a		;4aa64: 4eb90004d94a
 	MOVE.L	D0,96(A2)		;4aa6a: 25400060
 	MOVE.L	D0,16(A2)		;4aa6e: 25400010
-	PEA	$007fb794		;4aa72: 4879007fb794
+	PEA	EXT_7fb794		;4aa72: 4879007fb794
 	MOVE.L	A2,-(A7)		;4aa78: 2f0a
 	JSR	lb_4c19c		;4aa7a: 4eb90004c19c
 	MOVE.W	(A3),D0			;4aa80: 3013
@@ -138561,7 +138586,7 @@ lb_4aac4:
 	MOVE.L	A2,-(A7)		;4aad2: 2f0a
 	BSR.W	lb_49cd2		;4aad4: 6100f1fc
 	CLR.B	127(A2)			;4aad8: 422a007f
-	MOVE.L	#$0004aaf4,(A2)		;4aadc: 24bc0004aaf4
+	MOVE.L	#lb_4aaf4,(A2)		;4aadc: 24bc0004aaf4
 	MOVE.B	#$0a,121(A2)		;4aae2: 157c000a0079
 	ADDQ.L	#8,A7			;4aae8: 508f
 lb_4aaea:
@@ -138607,7 +138632,7 @@ lb_4ab54:
 	CMPI.B	#$06,36(A2)		;4ab5a: 0c2a00060024
 	BEQ.S	lb_4ab86		;4ab60: 6724
 	MOVE.L	#lb_4ab8a,(A2)		;4ab62: 24bc0004ab8a
-	MOVE.L	#$0000e780,20(A2)	;4ab68: 257c0000e7800014
+	MOVE.L	#lb_0e780,20(A2)	;4ab68: 257c0000e7800014
 	MOVE.W	#$0001,40(A2)		;4ab70: 357c00010028
 	MOVE.L	A2,-(A7)		;4ab76: 2f0a
 	JSR	lb_41c98		;4ab78: 4eb900041c98
@@ -138642,7 +138667,7 @@ lb_4abbe:
 	MOVE.W	18(A7),D2		;4abc6: 342f0012
 	CMPI.B	#$02,37(A2)		;4abca: 0c2a00020025
 	BHI.S	lb_4ac0e		;4abd0: 623c
-	MOVE.L	#$0000e3ca,20(A2)	;4abd2: 257c0000e3ca0014
+	MOVE.L	#lb_0e3ca,20(A2)	;4abd2: 257c0000e3ca0014
 	CLR.B	44(A2)			;4abda: 422a002c
 	CLR.W	38(A2)			;4abde: 426a0026
 	MOVE.W	#$0001,40(A2)		;4abe2: 357c00010028
@@ -138666,11 +138691,11 @@ lb_4ac14:
 	MOVEA.L	8(A7),A2		;4ac16: 246f0008
 	CLR.W	112(A2)			;4ac1a: 426a0070
 	CLR.W	114(A2)			;4ac1e: 426a0072
-	MOVE.L	#$0000e3f0,20(A2)	;4ac22: 257c0000e3f00014
+	MOVE.L	#lb_0e3f0,20(A2)	;4ac22: 257c0000e3f00014
 	MOVE.W	#$0001,40(A2)		;4ac2a: 357c00010028
 	MOVE.L	A2,-(A7)		;4ac30: 2f0a
 	JSR	lb_41c98		;4ac32: 4eb900041c98
-	MOVE.L	#$0004ac48,(A2)		;4ac38: 24bc0004ac48
+	MOVE.L	#lb_4ac48,(A2)		;4ac38: 24bc0004ac48
 	CLR.B	127(A2)			;4ac3e: 422a007f
 	ADDQ.L	#4,A7			;4ac42: 588f
 	MOVEA.L	(A7)+,A2		;4ac44: 245f
@@ -139222,7 +139247,7 @@ lb_4b2ba:
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;4b2be: 48e73e3c
 	MOVEA.L	8(A6),A2		;4b2c2: 246e0008
 	LEA	EXT_0108,A3		;4b2c6: 47f9007fbbe2
-	MOVE.L	#$0004ff76,D2		;4b2cc: 243c0004ff76
+	MOVE.L	#lb_4ff76,D2		;4b2cc: 243c0004ff76
 	MOVE.B	36(A2),D4		;4b2d2: 182a0024
 	MOVEQ	#0,D0			;4b2d6: 7000
 	MOVE.B	37(A2),D0		;4b2d8: 102a0025
@@ -139395,7 +139420,7 @@ lb_4b4dc:
 	CMPI.L	#$00003000,D5		;4b4e8: 0c8500003000
 	BLT.S	lb_4b502		;4b4ee: 6d12
 lb_4b4f0:
-	MOVE.L	#$0000e35c,20(A2)	;4b4f0: 257c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A2)	;4b4f0: 257c0000e35c0014
 	SUBA.L	A0,A0			;4b4f8: 91c8
 	MOVE.L	A0,52(A2)		;4b4fa: 25480034
 	MOVE.L	A0,48(A2)		;4b4fe: 25480030
@@ -140664,7 +140689,7 @@ lb_4c244:
 	MOVEA.L	40(A7),A2		;4c248: 246f0028
 	MOVE.W	46(A7),D2		;4c24c: 342f002e
 	LEA	lb_0dcfa,A4		;4c250: 49f90000dcfa
-	MOVE.L	#$0004e5a8,D3		;4c256: 263c0004e5a8
+	MOVE.L	#lb_4e5a8,D3		;4c256: 263c0004e5a8
 	MOVE.L	8(A2),D4		;4c25c: 282a0008
 	MOVE.L	12(A2),D1		;4c260: 222a000c
 	MOVE.W	56(A2),D0		;4c264: 302a0038
@@ -141109,7 +141134,7 @@ lb_4c78e:
 	LEA	EXT_007c,A3		;4c79a: 47f9007fb400
 	CLR.W	D5			;4c7a0: 4245
 	LEA	EXT_00b6,A4		;4c7a2: 49f9007fb786
-	MOVE.L	#$007fb580,D4		;4c7a8: 283c007fb580
+	MOVE.L	#EXT_7fb580,D4		;4c7a8: 283c007fb580
 	BRA.W	lb_4c838		;4c7ae: 60000088
 lb_4c7b2:
 	MOVEA.L	(A3)+,A2		;4c7b2: 245b
@@ -141268,7 +141293,7 @@ lb_4c94a:
 	MOVEM.L	D2-D4/A2-A4,-(A7)	;4c94a: 48e73838
 	MOVEQ	#-64,D2			;4c94e: 74c0
 	LEA	EXT_007c,A2		;4c950: 45f9007fb400
-	MOVE.L	#$007f8500,D3		;4c956: 263c007f8500
+	MOVE.L	#EXT_7f8500,D3		;4c956: 263c007f8500
 	LEA	EXT_00b6,A3		;4c95c: 47f9007fb786
 	LEA	EXT_007d,A4		;4c962: 49f9007fb580
 	BRA.S	lb_4c9b8		;4c968: 604e
@@ -141328,7 +141353,7 @@ lb_4c9dc:
 	MOVE.L	A2,EXT_007d		;4c9f0: 23ca007fb580
 	MOVEQ	#3,D4			;4c9f6: 7803
 lb_4c9f8:
-	MOVE.L	#$0004c78c,(A3)		;4c9f8: 26bc0004c78c
+	MOVE.L	#lb_4c78c,(A3)		;4c9f8: 26bc0004c78c
 	MOVE.L	A3,-(A7)		;4c9fe: 2f0b
 	BSR.S	lb_4ca20		;4ca00: 611e
 	MOVE.L	A3,(A2)+		;4ca02: 24cb
@@ -141345,11 +141370,11 @@ lb_4c9f8:
 lb_4ca20:
 	MOVEA.L	4(A7),A0		;4ca20: 206f0004
 	MOVE.L	A0,D0			;4ca24: 2008
-	SUBI.L	#$007f8400,D0		;4ca26: 0480007f8400
+	SUBI.L	#EXT_7f8400,D0		;4ca26: 0480007f8400
 	ASR.L	#7,D0			;4ca2c: ee80
 	MOVE.B	D0,73(A0)		;4ca2e: 11400049
 	CLR.L	28(A0)			;4ca32: 42a8001c
-	MOVE.L	#$0000e35c,20(A0)	;4ca36: 217c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A0)	;4ca36: 217c0000e35c0014
 	MOVE.B	#$ff,37(A0)		;4ca3e: 117c00ff0025
 	CLR.W	40(A0)			;4ca44: 42680028
 	CLR.W	78(A0)			;4ca48: 4268004e
@@ -141483,7 +141508,7 @@ lb_4cb92:
 	RTS				;4cb96: 4e75
 lb_4cb98:
 	MOVEA.L	4(A7),A1		;4cb98: 226f0004
-	MOVE.L	#$0004cb48,(A1)		;4cb9c: 22bc0004cb48
+	MOVE.L	#lb_4cb48,(A1)		;4cb9c: 22bc0004cb48
 	MOVE.L	A1,-(A7)		;4cba2: 2f09
 	BSR.W	lb_4ca20		;4cba4: 6100fe7a
 	ADDQ.L	#4,A7			;4cba8: 588f
@@ -141533,7 +141558,7 @@ lb_4cbfa:
 	CMPI.L	#$ffffe200,D1		;4cc2e: 0c81ffffe200
 	BLE.S	lb_4cc6c		;4cc34: 6f36
 	MOVE.W	#$0001,40(A2)		;4cc36: 357c00010028
-	MOVE.L	#$0000f7ee,20(A2)	;4cc3c: 257c0000f7ee0014
+	MOVE.L	#lb_0f7ee,20(A2)	;4cc3c: 257c0000f7ee0014
 	MOVE.L	#lb_4ccbe,(A2)		;4cc44: 24bc0004ccbe
 	CLR.B	36(A2)			;4cc4a: 422a0024
 	BRA.S	lb_4ccb8		;4cc4e: 6068
@@ -141624,12 +141649,12 @@ lb_4cd30:
 	BLE.S	lb_4cd4a		;4cd36: 6f12
 	CMPI.W	#$0080,60(A2)		;4cd38: 0c6a0080003c
 	BGE.S	lb_4cd4a		;4cd3e: 6c0a
-	MOVE.L	#$0000b16c,48(A2)	;4cd40: 257c0000b16c0030
+	MOVE.L	#lb_0b16c,48(A2)	;4cd40: 257c0000b16c0030
 	BRA.S	lb_4cd5a		;4cd48: 6010
 lb_4cd4a:
 	CMPI.W	#$ff80,60(A2)		;4cd4a: 0c6aff80003c
 	BGT.S	lb_4cd5a		;4cd50: 6e08
-	MOVE.L	#$0000b174,48(A2)	;4cd52: 257c0000b1740030
+	MOVE.L	#lb_0b174,48(A2)	;4cd52: 257c0000b1740030
 lb_4cd5a:
 	CLR.L	-(A7)			;4cd5a: 42a7
 	PEA	192.W			;4cd5c: 487800c0
@@ -141657,7 +141682,7 @@ lb_4cda6:
 	BNE.S	lb_4cdf8		;4cdac: 664a
 	TST.W	60(A2)			;4cdae: 4a6a003c
 	BGE.S	lb_4cdf8		;4cdb2: 6c44
-	PEA	$007fb794		;4cdb4: 4879007fb794
+	PEA	EXT_7fb794		;4cdb4: 4879007fb794
 	MOVE.L	A2,-(A7)		;4cdba: 2f0a
 	JSR	lb_4c19c		;4cdbc: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4cdc2: 2f0a
@@ -141685,7 +141710,7 @@ lb_4cdf8:
 	BEQ.S	lb_4ce48		;4ce0e: 6738
 	TST.W	74(A2)			;4ce10: 4a6a004a
 	BEQ.S	lb_4ce2a		;4ce14: 6714
-	MOVE.L	#$0000f7d0,20(A2)	;4ce16: 257c0000f7d00014
+	MOVE.L	#lb_0f7d0,20(A2)	;4ce16: 257c0000f7d00014
 	MOVE.L	#lb_4cbce,(A2)		;4ce1e: 24bc0004cbce
 	CLR.L	84(A2)			;4ce24: 42aa0054
 	BRA.S	lb_4ce48		;4ce28: 601e
@@ -142063,7 +142088,7 @@ lb_4d21a:
 	BNE.S	lb_4d25a		;4d246: 6612
 	BTST	#7,unk_600013		;4d248: 0839000700600013
 	BNE.S	lb_4d25a		;4d250: 6608
-	MOVE.L	#$0004c78c,(A2)		;4d252: 24bc0004c78c
+	MOVE.L	#lb_4c78c,(A2)		;4d252: 24bc0004c78c
 	BRA.S	lb_4d260		;4d258: 6006
 lb_4d25a:
 	MOVE.L	#lb_4d2ba,(A2)		;4d25a: 24bc0004d2ba
@@ -142215,8 +142240,8 @@ lb_4d408:
 	BNE.S	lb_4d490		;4d412: 667c
 lb_4d414:
 	MOVE.B	#$0e,36(A2)		;4d414: 157c000e0024
-	MOVE.L	#$0004d58c,(A2)		;4d41a: 24bc0004d58c
-	MOVE.L	#$0000e430,20(A2)	;4d420: 257c0000e4300014
+	MOVE.L	#lb_4d58c,(A2)		;4d41a: 24bc0004d58c
+	MOVE.L	#lb_0e430,20(A2)	;4d420: 257c0000e4300014
 	MOVEQ	#0,D1			;4d428: 7200
 	MOVE.B	37(A2),D1		;4d42a: 122a0025
 	LEA	lb_11cf8,A0		;4d42e: 41f900011cf8
@@ -142339,7 +142364,7 @@ lb_4d58c:
 	LEA	EXT_0099,A1		;4d590: 43f9007fb744
 	CMPI.W	#$0002,(A1)		;4d596: 0c510002
 	BNE.S	lb_4d5a4		;4d59a: 6608
-	MOVE.L	#$0004d5c6,(A0)		;4d59c: 20bc0004d5c6
+	MOVE.L	#lb_4d5c6,(A0)		;4d59c: 20bc0004d5c6
 	BRA.S	lb_4d5c4		;4d5a2: 6020
 lb_4d5a4:
 	CMPI.W	#$0004,(A1)		;4d5a4: 0c510004
@@ -142400,7 +142425,7 @@ lb_4d63c:
 	MOVE.L	D0,-(A7)		;4d64c: 2f00
 	JSRW	lb_001bc		;4d64e: 4eb801bc
 	CLR.B	44(A2)			;4d652: 422a002c
-	MOVE.L	#$0004d6c0,(A2)		;4d656: 24bc0004d6c0
+	MOVE.L	#lb_4d6c0,(A2)		;4d656: 24bc0004d6c0
 	MOVE.W	(A3),124(A2)		;4d65c: 3553007c
 	CMPI.W	#$0011,(A3)		;4d660: 0c530011
 	ADDQ.L	#8,A7			;4d664: 508f
@@ -142571,16 +142596,16 @@ lb_4d7fe:
 	CMPI.W	#$0005,EXT_0099		;4d810: 0c790005007fb744
 	BNE.W	lb_4d940		;4d818: 66000126
 lb_4d81c:
-	MOVE.L	#$007f8400,D4		;4d81c: 283c007f8400
+	MOVE.L	#EXT_7f8400,D4		;4d81c: 283c007f8400
 	LEA	lb_133b0,A1		;4d822: 43f9000133b0
 	ADDQ.L	#6,A1			;4d828: 5c89
 	MOVE.L	A1,D5			;4d82a: 2a09
-	MOVE.L	#$007c020c,-6(A6)	;4d82c: 2d7c007c020cfffa
+	MOVE.L	#EXT_7c020c,-6(A6)	;4d82c: 2d7c007c020cfffa
 	CLR.W	-2(A6)			;4d834: 426efffe
 	MOVE.L	#$00000070,D3		;4d838: 263c00000070
 	LEA	EXT_0080,A4		;4d83e: 49f9007fb6ec
 	LEA	lb_11d04,A2		;4d844: 45f900011d04
-	MOVE.L	#$007fb778,D2		;4d84a: 243c007fb778
+	MOVE.L	#EXT_7fb778,D2		;4d84a: 243c007fb778
 	LEA	EXT_0092,A3		;4d850: 47f9007fb73a
 lb_4d856:
 	MOVEQ	#0,D0			;4d856: 7000
@@ -143486,7 +143511,7 @@ lb_4e17e:
 	BNE.W	lb_4e260		;4e192: 660000cc
 	CMPI.W	#$0001,40(A2)		;4e196: 0c6a00010028
 	BNE.W	lb_4e260		;4e19c: 660000c2
-	PEA	$007fb794		;4e1a0: 4879007fb794
+	PEA	EXT_7fb794		;4e1a0: 4879007fb794
 	MOVE.L	A2,-(A7)		;4e1a6: 2f0a
 	JSR	lb_4c19c		;4e1a8: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4e1ae: 2f0a
@@ -143566,7 +143591,7 @@ lb_4e28a:
 lb_4e2ae:
 	CMPI.W	#$0001,40(A2)		;4e2ae: 0c6a00010028
 	BNE.S	lb_4e2f0		;4e2b4: 663a
-	PEA	$007fb794		;4e2b6: 4879007fb794
+	PEA	EXT_7fb794		;4e2b6: 4879007fb794
 	MOVE.L	A2,-(A7)		;4e2bc: 2f0a
 	JSR	lb_4c19c		;4e2be: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4e2c4: 2f0a
@@ -144102,7 +144127,7 @@ lb_4e8a4:
 	MOVE.B	37(A2),D1		;4e8b2: 122a0025
 	SUB.W	D1,D0			;4e8b6: 9041
 	MOVE.W	D0,38(A3)		;4e8b8: 37400026
-	MOVE.L	#$0000e7b2,20(A3)	;4e8bc: 277c0000e7b20014
+	MOVE.L	#lb_0e7b2,20(A3)	;4e8bc: 277c0000e7b20014
 	MOVE.W	#$0001,40(A3)		;4e8c4: 377c00010028
 	MOVE.L	A3,-(A7)		;4e8ca: 2f0b
 	JSR	lb_41c98		;4e8cc: 4eb900041c98
@@ -144159,7 +144184,7 @@ lb_4e95c:
 	LEA	lb_11df2,A0		;4e97a: 41f900011df2
 	MOVE.L	0(A0,D0.W),48(A1)	;4e980: 237000000030
 	CLR.L	52(A1)			;4e986: 42a90034
-	MOVE.L	#$0004e9c8,(A1)		;4e98a: 22bc0004e9c8
+	MOVE.L	#lb_4e9c8,(A1)		;4e98a: 22bc0004e9c8
 	MOVE.W	#$0078,40(A1)		;4e990: 337c00780028
 	MOVE.L	A2,84(A1)		;4e996: 234a0054
 	MOVE.B	37(A2),D0		;4e99a: 102a0025
@@ -144250,10 +144275,10 @@ lb_4ea8a:
 	MOVE.L	#$0000ebd6,D0		;4ea94: 203c0000ebd6
 	BRA.S	lb_4eaa2		;4ea9a: 6006
 lb_4ea9c:
-	MOVE.L	#$0000eb6e,D0		;4ea9c: 203c0000eb6e
+	MOVE.L	#lb_0eb6e,D0		;4ea9c: 203c0000eb6e
 lb_4eaa2:
 	MOVE.L	D0,20(A3)		;4eaa2: 27400014
-	MOVE.L	#$0004eadc,(A3)		;4eaa6: 26bc0004eadc
+	MOVE.L	#lb_4eadc,(A3)		;4eaa6: 26bc0004eadc
 	MOVE.L	A2,84(A3)		;4eaac: 274a0054
 	CLR.B	44(A3)			;4eab0: 422b002c
 	MOVE.W	#$0001,40(A3)		;4eab4: 377c00010028
@@ -144308,7 +144333,7 @@ lb_4eb46:
 	MOVEM.L	D2-D7/A2-A5,-(A7)	;4eb4a: 48e73f3c
 	MOVEA.L	8(A6),A2		;4eb4e: 246e0008
 	MOVE.L	12(A6),D0		;4eb52: 202e000c
-	MOVE.L	#$007fb776,D6		;4eb56: 2c3c007fb776
+	MOVE.L	#EXT_7fb776,D6		;4eb56: 2c3c007fb776
 	LEA	EXT_00b6,A3		;4eb5c: 47f9007fb786
 	MOVE.L	4(A2),D1		;4eb62: 222a0004
 	ADD.L	D0,D1			;4eb66: d280
@@ -144330,7 +144355,7 @@ lb_4eb46:
 	ANDI.W	#$ffff,D0		;4eb9a: 0240ffff
 	MOVE.W	D0,EXT_00af		;4eb9e: 33c0007fb778
 lb_4eba4:
-	MOVE.L	#$007d8000,D3		;4eba4: 263c007d8000
+	MOVE.L	#EXT_7d8000,D3		;4eba4: 263c007d8000
 	MOVEQ	#31,D2			;4ebaa: 741f
 	MOVEA.L	D6,A4			;4ebac: 2846
 	MOVE.W	(A4),D1			;4ebae: 3214
@@ -144356,11 +144381,11 @@ lb_4eba4:
 	MOVEQ	#63,D1			;4ebfe: 723f
 	AND.L	D1,D4			;4ec00: c881
 	ADD.L	D4,D4			;4ec02: d884
-	ADDI.L	#$007d8000,D4		;4ec04: 0684007d8000
+	ADDI.L	#EXT_7d8000,D4		;4ec04: 0684007d8000
 	MOVEQ	#0,D1			;4ec0a: 7200
 	MOVE.W	D0,D1			;4ec0c: 3200
 	ASL.L	#2,D1			;4ec0e: e581
-	ADDI.L	#$007d9580,D1		;4ec10: 0681007d9580
+	ADDI.L	#EXT_7d9580,D1		;4ec10: 0681007d9580
 	MOVEA.L	D1,A3			;4ec16: 2641
 	MOVE.L	A3,EXT_00db		;4ec18: 23cb007fbb1a
 	MOVE.L	EXT_00db,D1		;4ec1e: 2239007fbb1a
@@ -144383,7 +144408,7 @@ lb_4ec6c:
 	MOVE.L	(A3)+,-(A7)		;4ec6e: 2f1b
 	JSR	lb_4252e		;4ec70: 4eb90004252e
 	ADDQ.L	#2,D4			;4ec76: 5484
-	CMPI.L	#$007d807e,D4		;4ec78: 0c84007d807e
+	CMPI.L	#EXT_7d807e,D4		;4ec78: 0c84007d807e
 	ADDQ.L	#8,A7			;4ec7e: 508f
 	BLS.S	lb_4ec84		;4ec80: 6302
 	MOVE.L	D3,D4			;4ec82: 2803
@@ -144520,7 +144545,7 @@ lb_4edf2:
 lb_4ee52:
 	MOVEM.L	D2-D5/A2,-(A7)		;4ee52: 48e73c20
 	MOVEA.L	24(A7),A2		;4ee56: 246f0018
-	MOVE.L	#$007d8000,D3		;4ee5a: 263c007d8000
+	MOVE.L	#EXT_7d8000,D3		;4ee5a: 263c007d8000
 	MOVEQ	#31,D2			;4ee60: 741f
 	MOVE.L	A2,D5			;4ee62: 2a0a
 	SUBI.L	#$007d9580,D5		;4ee64: 0485007d9580
@@ -144528,14 +144553,14 @@ lb_4ee52:
 	ANDI.W	#$003f,D5		;4ee6c: 0245003f
 	EXT.L	D5			;4ee70: 48c5
 	ADD.L	D5,D5			;4ee72: da85
-	ADDI.L	#$007d8000,D5		;4ee74: 0685007d8000
+	ADDI.L	#EXT_7d8000,D5		;4ee74: 0685007d8000
 	CLR.W	D4			;4ee7a: 4244
 lb_4ee7c:
 	MOVE.L	D5,-(A7)		;4ee7c: 2f05
 	MOVE.L	(A2)+,-(A7)		;4ee7e: 2f1a
 	JSR	lb_4252e		;4ee80: 4eb90004252e
 	ADDQ.L	#2,D5			;4ee86: 5485
-	CMPI.L	#$007d807e,D5		;4ee88: 0c85007d807e
+	CMPI.L	#EXT_7d807e,D5		;4ee88: 0c85007d807e
 	ADDQ.L	#8,A7			;4ee8e: 508f
 	BLS.S	lb_4ee94		;4ee90: 6302
 	MOVE.L	D3,D5			;4ee92: 2a03
@@ -144560,7 +144585,7 @@ lb_4eea4:
 	JSR	lb_4d99c		;4eed0: 4eb90004d99c
 	MOVE.W	D0,EXT_00b4		;4eed6: 33c0007fb780
 	JSR	lb_42492		;4eedc: 4eb900042492
-	MOVE.L	#$007d9580,EXT_00db	;4eee2: 23fc007d9580007fbb1a
+	MOVE.L	#EXT_7d9580,EXT_00db	;4eee2: 23fc007d9580007fbb1a
 	JSR	lb_414a6		;4eeec: 4eb9000414a6
 	CLR.W	EXT_009b		;4eef2: 4279007fb748
 	CLR.W	EXT_009c		;4eef8: 4279007fb74a
@@ -144877,7 +144902,7 @@ lb_4f210:
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;4f210: 48e73e3c
 	MOVE.W	42(A7),D2		;4f214: 342f002a
 	LEA	EXT_00b6,A4		;4f218: 49f9007fb786
-	MOVE.L	#$007fbb1e,D5		;4f21e: 2a3c007fbb1e
+	MOVE.L	#EXT_7fbb1e,D5		;4f21e: 2a3c007fbb1e
 	MOVEQ	#0,D6			;4f224: 7c00
 	TST.W	D2			;4f226: 4a42
 	BGE.S	lb_4f27e		;4f228: 6c54
@@ -144904,7 +144929,7 @@ lb_4f236:
 	MOVEQ	#63,D1			;4f254: 723f
 	AND.L	D1,D0			;4f256: c081
 	ADD.L	D0,D0			;4f258: d080
-	ADDI.L	#$007d8000,D0		;4f25a: 0680007d8000
+	ADDI.L	#EXT_7d8000,D0		;4f25a: 0680007d8000
 	SUBQ.L	#4,(A2)			;4f260: 5992
 	MOVE.L	D0,-(A7)		;4f262: 2f00
 	MOVEA.L	(A2),A0			;4f264: 2052
@@ -144943,7 +144968,7 @@ lb_4f292:
 	MOVEQ	#63,D1			;4f2ae: 723f
 	AND.L	D1,D0			;4f2b0: c081
 	ADD.L	D0,D0			;4f2b2: d080
-	ADDI.L	#$007d8000,D0		;4f2b4: 0680007d8000
+	ADDI.L	#EXT_7d8000,D0		;4f2b4: 0680007d8000
 	MOVE.L	D0,-(A7)		;4f2ba: 2f00
 	MOVEA.L	D5,A5			;4f2bc: 2a45
 	MOVEA.L	(A5),A0			;4f2be: 2055
@@ -144968,9 +144993,9 @@ lb_4f2e4:
 	RTS				;4f2ea: 4e75
 lb_4f2ec:
 	JSR	lb_48c00		;4f2ec: 4eb900048c00
-	MOVE.L	#$00012912,EXT_00b5	;4f2f2: 23fc00012912007fb782
+	MOVE.L	#lb_12912,EXT_00b5	;4f2f2: 23fc00012912007fb782
 	PEA	1260.W			;4f2fc: 487804ec
-	PEA	$0005b934		;4f300: 48790005b934
+	PEA	lb_5b934		;4f300: 48790005b934
 	JSR	lb_4261a		;4f306: 4eb90004261a
 	JSR	lb_4f3d0		;4f30c: 4eb90004f3d0
 	JSR	lb_4f60e		;4f312: 4eb90004f60e
@@ -144978,7 +145003,7 @@ lb_4f2ec:
 	PEA	palette_base_7c0000		;4f31a: 4879007c0000
 	JSR	lb_531e0		;4f320: 4eb9000531e0
 	CLR.L	-(A7)			;4f326: 42a7
-	PEA	$007c0004		;4f328: 4879007c0004
+	PEA	EXT_7c0004		;4f328: 4879007c0004
 	JSR	lb_531e0		;4f32e: 4eb9000531e0
 	JSR	lb_41750		;4f334: 4eb900041750
 	LEA	24(A7),A7		;4f33a: 4fef0018
@@ -144991,13 +145016,13 @@ lb_4f340:
 	RTS				;4f354: 4e75
 lb_4f356:
 	MOVE.L	#palette_base_7c0000,D0		;4f356: 203c007c0000
-	MOVE.L	#$00013890,D1		;4f35c: 223c00013890
+	MOVE.L	#lb_13890,D1		;4f35c: 223c00013890
 	PEA	64.W			;4f362: 48780040
 	MOVE.L	D0,-(A7)		;4f366: 2f00
 	MOVE.L	D1,-(A7)		;4f368: 2f01
 	JSR	set_palette_part_531c2		;4f36a: 4eb9000531c2
-	MOVE.L	#$007c0300,D0		;4f370: 203c007c0300
-	MOVE.L	#$00013810,D1		;4f376: 223c00013810
+	MOVE.L	#EXT_7c0300,D0		;4f370: 203c007c0300
+	MOVE.L	#lb_13810,D1		;4f376: 223c00013810
 	PEA	64.W			;4f37c: 48780040
 	MOVE.L	D0,-(A7)		;4f380: 2f00
 	MOVE.L	D1,-(A7)		;4f382: 2f01
@@ -145074,7 +145099,7 @@ lb_4f442:
 	ASL.W	#5,D0			;4f47a: eb40
 	LEA	lb_13baa,A4		;4f47c: 49f900013baa
 	ADDA.W	D0,A4			;4f482: d8c0
-	MOVE.L	#$007c0040,D1		;4f484: 223c007c0040
+	MOVE.L	#EXT_7c0040,D1		;4f484: 223c007c0040
 	PEA	16.W			;4f48a: 48780010
 	MOVE.L	D1,-(A7)		;4f48e: 2f01
 	MOVE.L	A4,-(A7)		;4f490: 2f0c
@@ -145083,12 +145108,12 @@ lb_4f442:
 	ASL.W	#4,D0			;4f49a: e940
 	LEA	lb_13a9a,A4		;4f49c: 49f900013a9a
 	ADDA.W	D0,A4			;4f4a2: d8c0
-	MOVE.L	#$007c0080,D1		;4f4a4: 223c007c0080
+	MOVE.L	#EXT_7c0080,D1		;4f4a4: 223c007c0080
 	PEA	8.W			;4f4aa: 48780008
 	MOVE.L	D1,-(A7)		;4f4ae: 2f01
 	MOVE.L	A4,-(A7)		;4f4b0: 2f0c
 	JSR	set_palette_part_531c2		;4f4b2: 4eb9000531c2
-	MOVE.L	#$007c0310,D1		;4f4b8: 223c007c0310
+	MOVE.L	#EXT_7c0310,D1		;4f4b8: 223c007c0310
 	LEA	10(A4),A0		;4f4be: 41ec000a
 	MOVEQ	#0,D0			;4f4c2: 7000
 	MOVE.W	(A0),D0			;4f4c4: 3010
@@ -145136,7 +145161,7 @@ lb_4f442:
 	CMPI.W	#$000d,(A3)		;4f518: 0c53000d
 	LEA	100(A7),A7		;4f51c: 4fef0064
 	BNE.S	lb_4f564		;4f520: 6642
-	MOVE.L	#$007c0398,D1		;4f522: 223c007c0398
+	MOVE.L	#EXT_7c0398,D1		;4f522: 223c007c0398
 	MOVEA.L	A4,A0			;4f528: 204c
 	ADDQ.L	#8,A0			;4f52a: 5088
 	MOVEQ	#0,D0			;4f52c: 7000
@@ -145179,7 +145204,7 @@ lb_4f570:
 lb_4f57e:
 	LEA	lb_13a68,A4		;4f57e: 49f900013a68
 lb_4f584:
-	MOVE.L	#$007c00a0,D1		;4f584: 223c007c00a0
+	MOVE.L	#EXT_7c00a0,D1		;4f584: 223c007c00a0
 	PEA	8.W			;4f58a: 48780008
 	MOVE.L	D1,-(A7)		;4f58e: 2f01
 	MOVE.L	A4,-(A7)		;4f590: 2f0c
@@ -145223,13 +145248,13 @@ lb_4f5e6:
 	RTS				;4f60c: 4e75
 lb_4f60e:
 	MOVE.L	#palette_part_2,D1		;4f60e: 223c007c0200
-	MOVE.L	#$000133b0,D0		;4f614: 203c000133b0
+	MOVE.L	#lb_133b0,D0		;4f614: 203c000133b0
 	PEA	64.W			;4f61a: 48780040
 	MOVE.L	D1,-(A7)		;4f61e: 2f01
 	MOVE.L	D0,-(A7)		;4f620: 2f00
 	JSR	set_palette_part_531c2		;4f622: 4eb9000531c2
 	MOVE.L	D0,D1			;4f628: 2200
-	MOVE.L	#$00013430,D0		;4f62a: 203c00013430
+	MOVE.L	#lb_13430,D0		;4f62a: 203c00013430
 	PEA	32.W			;4f630: 48780020
 	MOVE.L	D1,-(A7)		;4f634: 2f01
 	MOVE.L	D0,-(A7)		;4f636: 2f00
@@ -145252,16 +145277,16 @@ lb_4f66c:
 	MOVE.L	A2,-(A7)		;4f66c: 2f0a
 	LEA	lb_531e0,A2		;4f66e: 45f9000531e0
 	PEA	1023.W			;4f674: 487803ff
-	PEA	$007c030c		;4f678: 4879007c030c
+	PEA	EXT_7c030c		;4f678: 4879007c030c
 	JSR	(A2)			;4f67e: 4e92
 	PEA	31744.W			;4f680: 48787c00
-	PEA	$007c034c		;4f684: 4879007c034c
+	PEA	EXT_7c034c		;4f684: 4879007c034c
 	JSR	(A2)			;4f68a: 4e92
 	PEA	$0000fc1f		;4f68c: 48790000fc1f
-	PEA	$007c038c		;4f692: 4879007c038c
+	PEA	EXT_7c038c		;4f692: 4879007c038c
 	JSR	(A2)			;4f698: 4e92
 	PEA	32544.W			;4f69a: 48787f20
-	PEA	$007c03cc		;4f69e: 4879007c03cc
+	PEA	EXT_7c03cc		;4f69e: 4879007c03cc
 	JSR	(A2)			;4f6a4: 4e92
 	LEA	32(A7),A7		;4f6a6: 4fef0020
 	MOVEA.L	(A7)+,A2		;4f6aa: 245f
@@ -145310,7 +145335,7 @@ lb_4f71a:
 lb_4f748:
 	MOVEQ	#8,D3			;4f748: 7608
 	MOVEQ	#7,D2			;4f74a: 7407
-	MOVE.L	#$00013990,D5		;4f74c: 2a3c00013990
+	MOVE.L	#lb_13990,D5		;4f74c: 2a3c00013990
 	MOVE.W	(A2),D4			;4f752: 3812
 	ASR.W	#2,D4			;4f754: e444
 	ANDI.W	#$0007,D4		;4f756: 02440007
@@ -145385,7 +145410,7 @@ lb_4f7ea:
 	DIVU	#$000c,D3		;4f7fc: 86fc000c
 	SWAP	D3			;4f800: 4843
 	ANDI.W	#$ffff,D3		;4f802: 0243ffff
-	MOVE.L	#$007c03c4,D1		;4f806: 223c007c03c4
+	MOVE.L	#EXT_7c03c4,D1		;4f806: 223c007c03c4
 	LEA	lb_13810,A0		;4f80c: 41f900013810
 	LEA	96(A0),A2		;4f812: 45e80060
 	ADDQ.L	#2,A2			;4f816: 548a
@@ -145508,7 +145533,7 @@ lb_4f946:
 	TST.L	D0			;4f94a: 4a80
 	ADDQ.L	#4,A7			;4f94c: 588f
 	BEQ.W	lb_4fae4		;4f94e: 67000194
-	PEA	$007fbb74		;4f952: 4879007fbb74
+	PEA	EXT_7fbb74		;4f952: 4879007fbb74
 	MOVE.L	A2,-(A7)		;4f958: 2f0a
 	JSR	lb_4c19c		;4f95a: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4f960: 2f0a
@@ -145773,7 +145798,7 @@ lb_4fc86:
 	TST.L	D0			;4fc8e: 4a80
 	ADDQ.L	#4,A7			;4fc90: 588f
 	BEQ.S	lb_4fd10		;4fc92: 677c
-	PEA	$007fbb74		;4fc94: 4879007fbb74
+	PEA	EXT_7fbb74		;4fc94: 4879007fbb74
 	MOVE.L	A2,-(A7)		;4fc9a: 2f0a
 	JSR	lb_4c19c		;4fc9c: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4fca2: 2f0a
@@ -146110,11 +146135,11 @@ lb_500c0:
 lb_500c6:
 	MOVEM.L	D2-D3/A2-A5,-(A7)	;500c6: 48e7303c
 	MOVEA.L	28(A7),A2		;500ca: 246f001c
-	MOVE.L	#$007fb796,D2		;500ce: 243c007fb796
+	MOVE.L	#EXT_7fb796,D2		;500ce: 243c007fb796
 	LEA	EXT_00bc,A4		;500d4: 49f9007fb794
 	SUBQ.W	#1,38(A2)		;500da: 536a0026
 	BGT.W	lb_50204		;500de: 6e000124
-	PEA	$007fbb74		;500e2: 4879007fbb74
+	PEA	EXT_7fbb74		;500e2: 4879007fbb74
 	MOVE.L	A2,-(A7)		;500e8: 2f0a
 	JSR	lb_4c19c		;500ea: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;500f0: 2f0a
@@ -146168,7 +146193,7 @@ lb_5012a:
 	LEA	12(A7),A7		;5017c: 4fef000c
 	BEQ.S	lb_5019a		;50180: 6718
 	SUBI.L	#$00014800,4(A3)	;50182: 04ab000148000004
-	MOVE.L	#$0000ff3e,20(A3)	;5018a: 277c0000ff3e0014
+	MOVE.L	#lb_0ff3e,20(A3)	;5018a: 277c0000ff3e0014
 	MOVE.W	#$0800,56(A3)		;50192: 377c08000038
 	BRA.S	lb_501b0		;50198: 6016
 lb_5019a:
@@ -146225,7 +146250,7 @@ lb_5023a:
 	CLR.W	56(A2)			;5025e: 426a0038
 	MOVEQ	#-1,D2			;50262: 74ff
 lb_50264:
-	PEA	$007fb794		;50264: 4879007fb794
+	PEA	EXT_7fb794		;50264: 4879007fb794
 	MOVE.L	A2,-(A7)		;5026a: 2f0a
 	JSR	lb_4c19c		;5026c: 4eb90004c19c
 	TST.B	44(A2)			;50272: 4a2a002c
@@ -146249,7 +146274,7 @@ lb_502a0:
 	TST.W	D2			;502a8: 4a42
 	ADDQ.L	#4,A7			;502aa: 588f
 	BEQ.S	lb_502d0		;502ac: 6722
-	MOVE.L	#$0000ff7a,20(A2)	;502ae: 257c0000ff7a0014
+	MOVE.L	#lb_0ff7a,20(A2)	;502ae: 257c0000ff7a0014
 	MOVE.W	#$0001,40(A2)		;502b6: 357c00010028
 	MOVE.L	A2,-(A7)		;502bc: 2f0a
 	JSR	lb_41c98		;502be: 4eb900041c98
@@ -146273,7 +146298,7 @@ lb_502d6:
 	BRA.S	lb_5036a		;502f6: 6072
 lb_502f8:
 	MOVE.B	44(A2),47(A2)		;502f8: 156a002c002f
-	PEA	$007fb794		;502fe: 4879007fb794
+	PEA	EXT_7fb794		;502fe: 4879007fb794
 	MOVE.L	A2,-(A7)		;50304: 2f0a
 	JSR	lb_4c19c		;50306: 4eb90004c19c
 	TST.B	44(A2)			;5030c: 4a2a002c
@@ -146297,7 +146322,7 @@ lb_50334:
 	MOVE.L	D0,-(A7)		;50336: 2f00
 	MOVE.L	D3,-(A7)		;50338: 2f03
 	JSR	lb_49dea		;5033a: 4eb900049dea
-	PEA	$007fb794		;50340: 4879007fb794
+	PEA	EXT_7fb794		;50340: 4879007fb794
 	MOVE.L	D3,-(A7)		;50346: 2f03
 	JSR	lb_4c19c		;50348: 4eb90004c19c
 	EXT.L	D2			;5034e: 48c2
@@ -146315,7 +146340,7 @@ lb_50370:
 	LINK.W	A6,#-4			;50370: 4e56fffc
 	MOVEM.L	D2-D6/A2-A3,-(A7)	;50374: 48e73e30
 	MOVEA.L	8(A6),A2		;50378: 246e0008
-	PEA	$007fbb74		;5037c: 4879007fbb74
+	PEA	EXT_7fbb74		;5037c: 4879007fbb74
 	MOVE.L	A2,-(A7)		;50382: 2f0a
 	JSR	lb_4c19c		;50384: 4eb90004c19c
 	MOVEA.L	84(A2),A3		;5038a: 266a0054
@@ -146358,7 +146383,7 @@ lb_503f2:
 	MOVE.L	A3,D0			;503f2: 200b
 	BEQ.S	lb_50460		;503f4: 676a
 	MOVEQ	#-1,D5			;503f6: 7aff
-	PEA	$007fbb7a		;503f8: 4879007fbb7a
+	PEA	EXT_7fbb7a		;503f8: 4879007fbb7a
 	MOVE.L	A3,-(A7)		;503fe: 2f0b
 	JSR	lb_4c19c		;50400: 4eb90004c19c
 	MOVE.W	EXT_00f8,D2		;50406: 3439007fbb7a
@@ -146864,10 +146889,10 @@ lb_509c6:
 	MOVEQ	#4,D2			;509da: 7404
 	PEA	174.W			;509dc: 487800ae
 	JSR	lb_4ff76		;509e0: 4eb90004ff76
-	MOVE.L	#$007f8400,D5		;509e6: 2a3c007f8400
+	MOVE.L	#EXT_7f8400,D5		;509e6: 2a3c007f8400
 	CLR.W	-2(A6)			;509ec: 426efffe
-	MOVE.L	#$007fb794,D4		;509f0: 283c007fb794
-	MOVE.L	#$0000ff08,D3		;509f6: 263c0000ff08
+	MOVE.L	#EXT_7fb794,D4		;509f0: 283c007fb794
+	MOVE.L	#lb_0ff08,D3		;509f6: 263c0000ff08
 	LEA	EXT_009d,A3		;509fc: 47f9007fb74c
 	ADDQ.L	#4,A7			;50a02: 588f
 lb_50a04:
@@ -146959,7 +146984,7 @@ lb_50b30:
 	JSR	lb_41c98		;50b32: 4eb900041c98
 	MOVE.L	A2,-(A7)		;50b38: 2f0a
 	JSR	lb_4da4c		;50b3a: 4eb90004da4c
-	PEA	$007fb794		;50b40: 4879007fb794
+	PEA	EXT_7fb794		;50b40: 4879007fb794
 	MOVE.L	A2,-(A7)		;50b46: 2f0a
 	JSR	lb_4c19c		;50b48: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;50b4e: 2f0a
@@ -146984,7 +147009,7 @@ lb_50b92:
 	TST.W	D2			;50b92: 4a42
 	BEQ.S	lb_50bb8		;50b94: 6722
 	CLR.B	44(A2)			;50b96: 422a002c
-	MOVE.L	#$0000ff24,20(A2)	;50b9a: 257c0000ff240014
+	MOVE.L	#lb_0ff24,20(A2)	;50b9a: 257c0000ff240014
 	MOVE.W	#$0001,40(A2)		;50ba2: 357c00010028
 	MOVE.L	A2,-(A7)		;50ba8: 2f0a
 	JSR	lb_41c98		;50baa: 4eb900041c98
@@ -147002,7 +147027,7 @@ lb_50bbe:
 	MOVE.L	#lb_50c0e,(A1)		;50bd2: 22bc00050c0e
 	CLR.B	36(A1)			;50bd8: 42290024
 	MOVE.L	#$0000ca00,48(A1)	;50bdc: 237c0000ca000030
-	MOVE.L	#$0000cbd8,52(A1)	;50be4: 237c0000cbd80034
+	MOVE.L	#lb_0cbd8,52(A1)	;50be4: 237c0000cbd80034
 	MOVE.L	#$ffffd000,4(A1)	;50bec: 237cffffd0000004
 	MOVE.L	4(A1),D0		;50bf4: 20290004
 	ADDQ.L	#1,D0			;50bf8: 5280
@@ -147055,7 +147080,7 @@ lb_50c8a:
 	MOVE.W	#$0140,34(A0)		;50ca6: 317c01400022
 	BRA.S	lb_50cfa		;50cac: 604c
 lb_50cae:
-	CMPI.L	#$00012000,4(A0)	;50cae: 0ca8000120000004
+	CMPI.L	#lb_12000,4(A0)	;50cae: 0ca8000120000004
 	BGE.S	lb_50cfe		;50cb6: 6c46
 	MOVE.W	6(A0),D0		;50cb8: 30280006
 	EOR.W	D1,D0			;50cbc: b340
@@ -147495,9 +147520,9 @@ lb_51192:
 	CLR.W	D5			;51192: 4245
 	MOVEA.L	A0,A3			;51194: 2648
 	MOVEA.L	A1,A4			;51196: 2849
-	MOVE.L	#$007fb778,D4		;51198: 283c007fb778
-	MOVE.L	#$0001221a,D2		;5119e: 243c0001221a
-	MOVE.L	#$0001222a,D3		;511a4: 263c0001222a
+	MOVE.L	#EXT_7fb778,D4		;51198: 283c007fb778
+	MOVE.L	#lb_1221a,D2		;5119e: 243c0001221a
+	MOVE.L	#lb_1222a,D3		;511a4: 263c0001222a
 lb_511aa:
 	EXT.L	D5			;511aa: 48c5
 	MOVE.L	D5,-(A7)		;511ac: 2f05
@@ -147634,7 +147659,7 @@ lb_5133e:
 	BNE.S	lb_5138e		;51342: 664a
 	MOVE.B	#$01,36(A2)		;51344: 157c00010024
 	CLR.W	40(A2)			;5134a: 426a0028
-	MOVE.L	#$0000ed9e,20(A2)	;5134e: 257c0000ed9e0014
+	MOVE.L	#lb_0ed9e,20(A2)	;5134e: 257c0000ed9e0014
 	BRA.S	lb_5138e		;51356: 6036
 lb_51358:
 	CLR.W	D4			;51358: 4244
@@ -147653,7 +147678,7 @@ lb_51358:
 	BNE.S	lb_5138e		;5137c: 6610
 	CLR.B	36(A2)			;5137e: 422a0024
 	CLR.W	40(A2)			;51382: 426a0028
-	MOVE.L	#$0000ed7e,20(A2)	;51386: 257c0000ed7e0014
+	MOVE.L	#lb_0ed7e,20(A2)	;51386: 257c0000ed7e0014
 lb_5138e:
 	MOVE.L	A3,D0			;5138e: 200b
 	BEQ.S	lb_513b2		;51390: 6720
@@ -147740,7 +147765,7 @@ lb_51438:
 	MOVE.L	12(A2),68(A3)		;5147e: 276a000c0044
 	MOVE.L	16(A2),16(A3)		;51484: 276a00100010
 	MOVE.L	#lb_514ea,(A3)		;5148a: 26bc000514ea
-	MOVE.L	#$0000edea,20(A3)	;51490: 277c0000edea0014
+	MOVE.L	#lb_0edea,20(A3)	;51490: 277c0000edea0014
 	MOVE.L	A2,28(A3)		;51498: 274a001c
 	MOVE.B	#$05,44(A3)		;5149c: 177c0005002c
 	MOVE.B	#$05,45(A3)		;514a2: 177c0005002d
@@ -147792,7 +147817,7 @@ lb_51516:
 	CLR.B	44(A2)			;5154e: 422a002c
 	BRA.S	lb_51598		;51552: 6044
 lb_51554:
-	PEA	$007fb794		;51554: 4879007fb794
+	PEA	EXT_7fb794		;51554: 4879007fb794
 	MOVE.L	A2,-(A7)		;5155a: 2f0a
 	JSR	lb_4c19c		;5155c: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;51562: 2f0a
@@ -147861,13 +147886,13 @@ lb_51602:
 	BEQ.S	lb_51654		;51626: 672c
 	CMPI.B	#$2b,37(A2)		;51628: 0c2a002b0025
 	BNE.S	lb_51638		;5162e: 6608
-	MOVE.L	#$00012c28,D0		;51630: 203c00012c28
+	MOVE.L	#lb_12c28,D0		;51630: 203c00012c28
 	BRA.S	lb_5163e		;51636: 6006
 lb_51638:
-	MOVE.L	#$00012c64,D0		;51638: 203c00012c64
+	MOVE.L	#lb_12c64,D0		;51638: 203c00012c64
 lb_5163e:
 	MOVE.L	D0,20(A2)		;5163e: 25400014
-	MOVE.L	#$0005165e,(A2)		;51642: 24bc0005165e
+	MOVE.L	#lb_5165e,(A2)		;51642: 24bc0005165e
 	CLR.B	36(A2)			;51648: 422a0024
 	MOVE.L	A2,-(A7)		;5164c: 2f0a
 	BSR.S	lb_5165e		;5164e: 610e
@@ -147891,13 +147916,13 @@ lb_5165e:
 	BEQ.S	lb_516aa		;5167e: 672a
 	CMPI.B	#$2b,37(A2)		;51680: 0c2a002b0025
 	BNE.S	lb_51690		;51686: 6608
-	MOVE.L	#$00012bd4,D0		;51688: 203c00012bd4
+	MOVE.L	#lb_12bd4,D0		;51688: 203c00012bd4
 	BRA.S	lb_51696		;5168e: 6006
 lb_51690:
-	MOVE.L	#$00012bfe,D0		;51690: 203c00012bfe
+	MOVE.L	#lb_12bfe,D0		;51690: 203c00012bfe
 lb_51696:
 	MOVE.L	D0,20(A2)		;51696: 25400014
-	MOVE.L	#$000515e8,(A2)		;5169a: 24bc000515e8
+	MOVE.L	#lb_515e8,(A2)		;5169a: 24bc000515e8
 	MOVE.L	A2,-(A7)		;516a0: 2f0a
 	JSR	lb_41c98		;516a2: 4eb900041c98
 	BRA.S	lb_516d8		;516a8: 602e
@@ -147951,13 +147976,13 @@ lb_51712:
 	CLR.W	98(A2)			;51720: 426a0062
 	CMPI.B	#$2b,37(A2)		;51724: 0c2a002b0025
 	BNE.S	lb_51734		;5172a: 6608
-	MOVE.L	#$00012bd4,D0		;5172c: 203c00012bd4
+	MOVE.L	#lb_12bd4,D0		;5172c: 203c00012bd4
 	BRA.S	lb_5173a		;51732: 6006
 lb_51734:
-	MOVE.L	#$00012bfe,D0		;51734: 203c00012bfe
+	MOVE.L	#lb_12bfe,D0		;51734: 203c00012bfe
 lb_5173a:
 	MOVE.L	D0,20(A2)		;5173a: 25400014
-	MOVE.L	#$000515e8,(A2)		;5173e: 24bc000515e8
+	MOVE.L	#lb_515e8,(A2)		;5173e: 24bc000515e8
 lb_51744:
 	MOVEA.L	(A7)+,A2		;51744: 245f
 	RTS				;51746: 4e75
@@ -148076,7 +148101,7 @@ lb_5189a:
 	MOVE.L	8(A2),D0		;518e0: 202a0008
 	ADDI.L	#$00001800,D0		;518e4: 068000001800
 	MOVE.L	D0,8(A3)		;518ea: 27400008
-	MOVE.L	#$00012df0,20(A3)	;518ee: 277c00012df00014
+	MOVE.L	#lb_12df0,20(A3)	;518ee: 277c00012df00014
 	BRA.S	lb_5191c		;518f6: 6024
 lb_518f8:
 	MOVE.L	4(A2),D0		;518f8: 202a0004
@@ -148085,7 +148110,7 @@ lb_518f8:
 	MOVE.L	8(A2),D0		;51906: 202a0008
 	ADDI.L	#$00001800,D0		;5190a: 068000001800
 	MOVE.L	D0,8(A3)		;51910: 27400008
-	MOVE.L	#$00012db4,20(A3)	;51914: 277c00012db40014
+	MOVE.L	#lb_12db4,20(A3)	;51914: 277c00012db40014
 lb_5191c:
 	MOVE.L	12(A2),D0		;5191c: 202a000c
 	ADDI.L	#$00001000,D0		;51920: 068000001000
@@ -148150,9 +148175,9 @@ lb_519c6:
 	CLR.W	98(A0)			;519fa: 42680062
 	CLR.W	60(A2)			;519fe: 426a003c
 	MOVE.B	#$06,36(A2)		;51a02: 157c00060024
-	MOVE.L	#$00012e2c,20(A2)	;51a08: 257c00012e2c0014
+	MOVE.L	#lb_12e2c,20(A2)	;51a08: 257c00012e2c0014
 lb_51a10:
-	PEA	$007fb794		;51a10: 4879007fb794
+	PEA	EXT_7fb794		;51a10: 4879007fb794
 	MOVE.L	A2,-(A7)		;51a16: 2f0a
 	JSR	lb_4c19c		;51a18: 4eb90004c19c
 	CMPI.W	#$fffd,EXT_0099		;51a1e: 0c79fffd007fb744
@@ -148186,7 +148211,7 @@ lb_51a60:
 	MOVE.L	D2,-(A7)		;51a78: 2f02
 	JSR	lb_4a0a8		;51a7a: 4eb90004a0a8
 	MOVE.B	#$06,36(A2)		;51a80: 157c00060024
-	MOVE.L	#$00012e2c,20(A2)	;51a86: 257c00012e2c0014
+	MOVE.L	#lb_12e2c,20(A2)	;51a86: 257c00012e2c0014
 	CLR.B	44(A2)			;51a8e: 422a002c
 	ADDQ.L	#4,A7			;51a92: 588f
 	MOVEM.L	(A7)+,D2/A2-A3		;51a94: 4cdf0c04
@@ -148196,8 +148221,8 @@ lb_51a9a:
 	MOVE.L	32(A7),D3		;51a9e: 262f0020
 	MOVEQ	#43,D0			;51aa2: 702b
 	LEA	EXT_007c,A4		;51aa4: 49f9007fb400
-	MOVE.L	#$00012ca0,D5		;51aaa: 2a3c00012ca0
-	MOVE.L	#$00012cc0,D4		;51ab0: 283c00012cc0
+	MOVE.L	#lb_12ca0,D5		;51aaa: 2a3c00012ca0
+	MOVE.L	#lb_12cc0,D4		;51ab0: 283c00012cc0
 	LEA	EXT_0092,A1		;51ab6: 43f9007fb73a
 	LEA	EXT_007d,A2		;51abc: 45f9007fb580
 	BRA.S	lb_51b02		;51ac2: 603e
@@ -148613,7 +148638,7 @@ lb_51f24:
 	MOVEA.L	8(A7),A2		;51f26: 246f0008
 	MOVE.W	14(A7),D0		;51f2a: 302f000e
 	MOVE.B	#$05,36(A2)		;51f2e: 157c00050024
-	MOVE.L	#$00051f7a,(A2)		;51f34: 24bc00051f7a
+	MOVE.L	#lb_51f7a,(A2)		;51f34: 24bc00051f7a
 	MOVE.W	D0,38(A2)		;51f3a: 35400026
 	CMPI.W	#$0060,D0		;51f3e: 0c400060
 	BNE.S	lb_51f4a		;51f42: 6606
@@ -148655,7 +148680,7 @@ lb_51f7a:
 	SUBQ.W	#1,38(A2)		;51fac: 536a0026
 	ADDQ.L	#4,A7			;51fb0: 588f
 	BGE.S	lb_52018		;51fb2: 6c64
-	PEA	$007fb794		;51fb4: 4879007fb794
+	PEA	EXT_7fb794		;51fb4: 4879007fb794
 	MOVE.L	A2,-(A7)		;51fba: 2f0a
 	JSR	lb_4c19c		;51fbc: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;51fc2: 2f0a
@@ -149143,6 +149168,7 @@ lb_52416:
 	dc.w	$0300	;52506
 	dc.w	$0000	;52508
 	dc.w	$ff00	;5250a
+lb_5250c:
 	dc.w	$0300	;5250c
 	dc.w	$1afc	;5250e
 	dc.w	$000c	;52510
@@ -149354,6 +149380,7 @@ lb_52652:
 	dc.w	$227c	;526a4
 	dc.w	$0001	;526a6
 	dc.w	$ff00	;526a8
+lb_526aa:
 	dc.w	$0301	;526aa
 	dc.w	$0000	;526ac
 	dc.w	$0300	;526ae
@@ -149406,8 +149433,7 @@ lb_52652:
 	dc.w	$1b4c	;5270c
 	dc.w	$0006	;5270e
 	dc.w	$0500	;52710
-	dc.w	$0005	;52712
-	dc.w	$26aa	;52714
+	dc.l	lb_526aa	;52712
 	dc.w	$ff00	;52716
 lb_52718:
 	dc.w	$06ff	;52718
@@ -149449,6 +149475,7 @@ lb_52718:
 	dc.w	$0005	;52760
 	dc.w	$26aa	;52762
 	dc.w	$ff00	;52764
+lb_52766:
 	dc.w	$0f00	;52766
 	dc.w	$0300	;52768
 	dc.w	$2484	;5276a
@@ -149573,6 +149600,7 @@ lb_52718:
 	dc.w	$2374	;52858
 	dc.w	$0004	;5285a
 	dc.w	$ff00	;5285c
+lb_5285e:
 	dc.w	$0301	;5285e
 	dc.w	$0000	;52860
 	dc.w	$06ff	;52862
@@ -149734,6 +149762,7 @@ lb_52964:
 	dc.w	$0300	;52990
 	dc.w	$0000	;52992
 	dc.w	$ff00	;52994
+lb_52996:
 	dc.w	$06ff	;52996
 	dc.w	$0301	;52998
 	dc.w	$0000	;5299a
@@ -149783,6 +149812,7 @@ lb_52964:
 	dc.w	$0003	;529f2
 	dc.w	$0700	;529f4
 	dc.w	$ff00	;529f6
+lb_529f8:
 	dc.w	$06ff	;529f8
 	dc.w	$0301	;529fa
 	dc.w	$0000	;529fc
@@ -149944,6 +149974,7 @@ lb_52a26:
 	dc.w	$1ba4	;52b32
 	dc.w	$0004	;52b34
 	dc.w	$ff00	;52b36
+lb_52b38:
 	dc.w	$0300	;52b38
 	dc.w	$2044	;52b3a
 	dc.w	$0008	;52b3c
@@ -149985,6 +150016,7 @@ lb_52a26:
 	dc.w	$20b4	;52b84
 	dc.w	$001e	;52b86
 	dc.w	$0700	;52b88
+lb_52b8a:
 	dc.w	$0300	;52b8a
 	dc.w	$204c	;52b8c
 	dc.w	$0008	;52b8e
@@ -150250,6 +150282,7 @@ lb_52d24:
 	dc.w	$0005	;52d94
 	dc.w	$0700	;52d96
 	dc.w	$ff00	;52d98
+lb_52d9a:
 	dc.w	$06ff	;52d9a
 	dc.w	$0301	;52d9c
 	dc.w	$0000	;52d9e
@@ -158743,12 +158776,9 @@ lb_5642e:
 	dc.w	$0000	;56ffc
 lb_56ffe:
 	dc.w	$0000	;56ffe
-	dc.w	$0005	;57000
-	dc.w	$7040	;57002
-	dc.w	$0005	;57004
-	dc.w	$7822	;57006
-	dc.w	$0005	;57008
-	dc.w	$803e	;5700a
+	dc.l	lb_57040	;57000
+	dc.l	lb_57822	;57004
+	dc.l	lb_5803e	;57008
 	dc.w	$0000	;5700c
 	dc.w	$0000	;5700e
 	dc.w	$0000	;57010
@@ -158760,12 +158790,9 @@ lb_56ffe:
 	dc.w	$0000	;5701c
 	dc.w	$0000	;5701e
 lb_57020:
-	dc.w	$0005	;57020
-	dc.w	$7140	;57022
-	dc.w	$0005	;57024
-	dc.w	$7922	;57026
-	dc.w	$0005	;57028
-	dc.w	$813e	;5702a
+	dc.l	lb_57140	;57020
+	dc.l	lb_57922	;57024
+	dc.l	lb_5813e	;57028
 	dc.w	$0000	;5702c
 	dc.w	$0000	;5702e
 	dc.w	$0000	;57030
@@ -158776,6 +158803,7 @@ lb_57020:
 	dc.w	$0000	;5703a
 	dc.w	$0000	;5703c
 	dc.w	$0000	;5703e
+lb_57040:
 	dc.w	$007f	;57040
 	dc.w	$06e2	;57042
 	dc.w	$0000	;57044
@@ -158904,6 +158932,7 @@ lb_57020:
 	dc.w	$0000	;5713a
 	dc.w	$0000	;5713c
 	dc.w	$0000	;5713e
+lb_57140:
 	dc.w	$cbcf	;57140
 	dc.w	$cbcf	;57142
 	dc.w	$0bcf	;57144
@@ -159785,6 +159814,7 @@ lb_57020:
 	dc.w	$cfcf	;5781c
 	dc.w	$cfcf	;5781e
 	dc.w	$cfcf	;57820
+lb_57822:
 	dc.w	$007f	;57822
 	dc.w	$071c	;57824
 	dc.w	$0000	;57826
@@ -159913,6 +159943,7 @@ lb_57020:
 	dc.w	$0000	;5791c
 	dc.w	$0000	;5791e
 	dc.w	$0000	;57920
+lb_57922:
 	dc.w	$cfcf	;57922
 	dc.w	$cfcf	;57924
 	dc.w	$cfcf	;57926
@@ -160823,6 +160854,7 @@ lb_57020:
 	dc.w	$cfcf	;58038
 	dc.w	$cfcf	;5803a
 	dc.w	$cfcf	;5803c
+lb_5803e:
 	dc.w	$007f	;5803e
 	dc.w	$11a8	;58040
 	dc.w	$0000	;58042
@@ -160951,6 +160983,7 @@ lb_57020:
 	dc.w	$0000	;58138
 	dc.w	$0000	;5813a
 	dc.w	$0000	;5813c
+lb_5813e:
 	dc.w	$cfcf	;5813e
 	dc.w	$cfcf	;58140
 	dc.w	$cfcf	;58142
@@ -166936,6 +166969,7 @@ lb_57020:
 	dc.w	$0000	;5affa
 	dc.w	$0000	;5affc
 	dc.w	$0000	;5affe
+lb_5b000:
 	dc.w	$7ad1	;5b000
 	dc.w	$7ad9	;5b002
 	dc.w	$7ae1	;5b004
@@ -167118,6 +167152,7 @@ lb_57020:
 	dc.w	$8783	;5b166
 	dc.w	$0778	;5b168
 	dc.w	$8777	;5b16a
+lb_5b16c:
 	dc.w	$5790	;5b16c
 	dc.w	$4f91	;5b16e
 	dc.w	$4f91	;5b170
@@ -168114,6 +168149,7 @@ lb_57020:
 	dc.w	$3801	;5b92e
 	dc.w	$3801	;5b930
 	dc.w	$3801	;5b932
+lb_5b934:
 	dc.w	$5790	;5b934
 	dc.w	$4f91	;5b936
 	dc.w	$4f91	;5b938
@@ -168781,6 +168817,7 @@ lb_57020:
 	dc.w	$3801	;5be64
 	dc.w	$3801	;5be66
 	dc.w	$3801	;5be68
+lb_5be6a:
 	dc.w	$0797	;5be6a
 	dc.w	$8797	;5be6c
 	dc.w	$0797	;5be6e
@@ -169470,6 +169507,7 @@ lb_57020:
 	dc.w	$3801	;5c3c6
 	dc.w	$3801	;5c3c8
 	dc.w	$3801	;5c3ca
+lb_5c3cc:
 	dc.w	$5790	;5c3cc
 	dc.w	$4f91	;5c3ce
 	dc.w	$4f91	;5c3d0
@@ -170226,6 +170264,7 @@ lb_57020:
 	dc.w	$3801	;5c9ae
 	dc.w	$3801	;5c9b0
 	dc.w	$3801	;5c9b2
+lb_5c9b4:
 	dc.w	$0143	;5c9b4
 	dc.w	$0001	;5c9b6
 	dc.w	$07bf	;5c9b8
@@ -173520,6 +173559,7 @@ lb_57020:
 	dc.w	$0ad1	;5e36a
 	dc.w	$0400	;5e36c
 	dc.w	$0ad2	;5e36e
+lb_5e370:
 	dc.w	$4201	;5e370
 	dc.w	$0ad6	;5e372
 	dc.w	$07c9	;5e374
@@ -176274,6 +176314,7 @@ lb_57020:
 	dc.w	$0e6f	;5f8ee
 	dc.w	$0e70	;5f8f0
 	dc.w	$0000	;5f8f2
+lb_5f8f4:
 	dc.w	$9205	;5f8f4
 	dc.w	$87c3	;5f8f6
 	dc.w	$0001	;5f8f8
@@ -179118,6 +179159,7 @@ lb_57020:
 	dc.w	$1315	;60f26
 	dc.w	$9315	;60f28
 	dc.w	$0000	;60f2a
+lb_60f2c:
 	dc.w	$0a46	;60f2c
 	dc.w	$0001	;60f2e
 	dc.w	$1316	;60f30
@@ -182458,6 +182500,7 @@ lb_57020:
 	dc.w	$0e6c	;6293e
 	dc.w	$0200	;62940
 	dc.w	$1696	;62942
+lb_62944:
 	dc.w	$0e01	;62944
 	dc.w	$0001	;62946
 	dc.w	$1697	;62948
@@ -185732,6 +185775,7 @@ lb_57020:
 	dc.w	$1684	;642d2
 	dc.w	$0001	;642d4
 	dc.w	$0000	;642d6
+lb_642d8:
 	dc.w	$8443	;642d8
 	dc.w	$195a	;642da
 	dc.w	$995a	;642dc
@@ -186927,6 +186971,7 @@ lb_57020:
 	dc.w	$0000	;64c28
 	dc.w	$2a00	;64c2a
 	dc.w	$0000	;64c2c
+lb_64c2e:
 	dc.w	$0243	;64c2e
 	dc.w	$0001	;64c30
 	dc.w	$07cd	;64c32
@@ -191993,6 +192038,7 @@ lb_57020:
 	dc.w	$1fda	;673bc
 	dc.w	$0200	;673be
 	dc.w	$1fdb	;673c0
+lb_673c2:
 	dc.w	$0342	;673c2
 	dc.w	$0001	;673c4
 	dc.w	$07e4	;673c6
@@ -197403,6 +197449,7 @@ lb_57020:
 	dc.w	$0e6f	;69e00
 	dc.w	$0e6c	;69e02
 	dc.w	$0000	;69e04
+lb_69e06:
 	dc.w	$0446	;69e06
 	dc.w	$0001	;69e08
 	dc.w	$1316	;69e0a
@@ -202121,6 +202168,7 @@ lb_57020:
 	dc.w	$a97e	;6c2dc
 	dc.w	$297e	;6c2de
 	dc.w	$a97e	;6c2e0
+lb_6c2e2:
 	dc.w	$8242	;6c2e2
 	dc.w	$07ce	;6c2e4
 	dc.w	$87e1	;6c2e6
@@ -206658,6 +206706,7 @@ lb_57020:
 	dc.w	$0ae0	;6e64e
 	dc.w	$2d27	;6e650
 	dc.w	$0000	;6e652
+lb_6e654:
 	dc.w	$8643	;6e654
 	dc.w	$195a	;6e656
 	dc.w	$995a	;6e658
@@ -207864,6 +207913,7 @@ lb_57020:
 	dc.w	$0000	;6efba
 	dc.w	$2a00	;6efbc
 	dc.w	$0000	;6efbe
+lb_6efc0:
 	dc.w	$4242	;6efc0
 	dc.w	$1aa3	;6efc2
 	dc.w	$1aa3	;6efc4
@@ -214430,6 +214480,7 @@ lb_57020:
 	dc.w	$08be	;72306
 	dc.w	$0400	;72308
 	dc.w	$0805	;7230a
+lb_7230c:
 	dc.w	$0b43	;7230c
 	dc.w	$0001	;7230e
 	dc.w	$07cd	;72310
@@ -218859,6 +218910,7 @@ lb_57020:
 	dc.w	$3468	;745a0
 	dc.w	$0700	;745a2
 	dc.w	$3465	;745a4
+lb_745a6:
 	dc.w	$0343	;745a6
 	dc.w	$0001	;745a8
 	dc.w	$07cd	;745aa
@@ -223589,6 +223641,7 @@ lb_57020:
 	dc.w	$36f1	;76a94
 	dc.w	$0400	;76a96
 	dc.w	$36f0	;76a98
+lb_76a9a:
 	dc.w	$4342	;76a9a
 	dc.w	$0adb	;76a9c
 	dc.w	$0add	;76a9e
@@ -229173,6 +229226,7 @@ lb_57020:
 	dc.w	$3a95	;79634
 	dc.w	$0100	;79636
 	dc.w	$0e6c	;79638
+lb_7963a:
 	dc.w	$aa00	;7963a
 	dc.w	$195a	;7963c
 	dc.w	$995a	;7963e
@@ -230321,6 +230375,7 @@ lb_57020:
 	dc.w	$0000	;79f2c
 	dc.w	$2a00	;79f2e
 	dc.w	$0000	;79f30
+lb_79f32:
 	dc.w	$8518	;79f32
 	dc.w	$0001	;79f34
 	dc.w	$87c1	;79f36
