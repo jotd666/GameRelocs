@@ -347,6 +347,7 @@ EXT_7fb796	EQU	$7FB796
 EXT_7f8500	EQU	$7F8500
 EXT_7fb730	EQU	$7FB730
 EXT_7fbb7a	EQU	$7FBB7A
+
 ; external end
 
 ;	map(0x000000, 0x07ffff).rom();
@@ -356,22 +357,22 @@ EXT_7fbb7a	EQU	$7FBB7A
 ;	map(0x600010, 0x600011).portr("600010");
 ;	map(0x600012, 0x600013).portr("600012");
 ;	map(0x600020, 0x600021).portr("600020");
-;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
-;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
+;	map(0x600031, 0x600031).r(m_jsa, FUNC(atari_jsa_iii_device::main_response_r));
+;	map(0x600041, 0x600041).w(m_jsa, FUNC(atari_jsa_iii_device::main_command_w));
 ;
-;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
+;	map(0x600050, 0x600051).w(FUNC(marblmd2_state::latch_w));
 ;
-;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
+;	map(0x600060, 0x600061).w("eeprom", FUNC(eeprom_parallel_28xx_device::unlock_write16));
 ;
-;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
+;	map(0x601000, 0x601fff).rw("eeprom", FUNC(eeprom_parallel_28xx_device::read), FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
 ;
 ;	map(0x607000, 0x607001).nopw();
 ;
-;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
-;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
+;	map(0x7c0000, 0x7c03ff).rw("palette", FUNC(palette_device::read8), FUNC(palette_device::write8)).umask16(0xff00).share("palette");
+;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, FUNC(atari_vad_device::control_read), FUNC(atari_vad_device::control_write));
 ;
 ;	map(0x7d0000, 0x7d7fff).ram();
-;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
+;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
 ;	map(0x7da000, 0x7dbeff).ram().share("vad:mob");
 ;	map(0x7dbf00, 0x7dbf7f).ram().share("vad:eof");
 ;	map(0x7dbf80, 0x7dbfff).ram().share("vad:mob:slip");
@@ -474,22 +475,22 @@ JSRW:MACRO
 ;	map(0x600010, 0x600011).portr("600010");
 ;	map(0x600012, 0x600013).portr("600012");
 ;	map(0x600020, 0x600021).portr("600020");
-;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
-;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
+;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
+;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
 ;
-;	map(0x600050, 0x600051).w(LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
+;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
 ;
-;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
+;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
 ;
-;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
+;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
 ;
 ;	map(0x607000, 0x607001).nopw();
 ;
-;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
-;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
+;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
+;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
 ;
 ;	map(0x7d0000, 0x7d7fff).ram();
-;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
+;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
 ;	map(0x7da000, 0x7dbeff).ram().share("vad:mob");
 ;	map(0x7dbf00, 0x7dbf7f).ram().share("vad:eof");
 ;	map(0x7dbf80, 0x7dbfff).ram().share("vad:mob:slip");
@@ -21735,7 +21736,7 @@ lb_0cc38:
 	BLS.S	lb_0cc6a		;0cc66: 6302
 	MOVEQ	#-1,D3			;0cc68: 76ff
 lb_0cc6a:
-	PEA	$007fb794		;0cc6a: 4879007fb794
+	PEA	EXT_7fb794		;0cc6a: 4879007fb794
 	MOVE.L	A2,-(A7)		;0cc70: 2f0a
 	JSR	lb_4c19c		;0cc72: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;0cc78: 2f0a
@@ -23974,6 +23975,7 @@ lb_0e4de:
 	dc.w	$0301	;0e570
 	dc.w	$0000	;0e572
 	dc.w	$ff00	;0e574
+lb_0e576:
 	dc.w	$0c8e	;0e576
 	dc.w	$0301	;0e578
 	dc.w	$0000	;0e57a
@@ -24050,6 +24052,7 @@ lb_0e4de:
 	dc.w	$0301	;0e608
 	dc.w	$0000	;0e60a
 	dc.w	$ff00	;0e60c
+lb_0e60e:
 	dc.w	$0cab	;0e60e
 	dc.w	$0d05	;0e610
 	dc.w	$0301	;0e612
@@ -24084,6 +24087,7 @@ lb_0e4de:
 	dc.w	$0004	;0e64c
 	dc.w	$0d00	;0e64e
 	dc.w	$ff00	;0e650
+lb_0e652:
 	dc.w	$0cab	;0e652
 	dc.w	$0d00	;0e654
 	dc.w	$0301	;0e656
@@ -24137,6 +24141,7 @@ lb_0e68c:
 	dc.w	$0005	;0e6b4
 	dc.w	$0500	;0e6b6
 	dc.l	lb_0e354	;0e6b8
+lb_0e6bc:
 	dc.w	$0301	;0e6bc
 	dc.w	$0000	;0e6be
 	dc.w	$0300	;0e6c0
@@ -24204,6 +24209,7 @@ lb_0e6fe:
 	dc.w	$0300	;0e73a
 	dc.w	$0000	;0e73c
 	dc.w	$ff00	;0e73e
+lb_0e740:
 	dc.w	$0301	;0e740
 	dc.w	$0000	;0e742
 	dc.w	$0300	;0e744
@@ -24536,6 +24542,7 @@ lb_0e9c0:
 	dc.w	$0300	;0e9cc
 	dc.w	$0000	;0e9ce
 	dc.w	$ff00	;0e9d0
+lb_0e9d2:
 	dc.w	$0300	;0e9d2
 	dc.w	$0de8	;0e9d4
 	dc.w	$0008	;0e9d6
@@ -24564,6 +24571,7 @@ lb_0e9c0:
 	dc.w	$0e2a	;0ea04
 	dc.w	$0008	;0ea06
 	dc.w	$ff00	;0ea08
+lb_0ea0a:
 	dc.w	$0300	;0ea0a
 	dc.w	$0de8	;0ea0c
 	dc.w	$0008	;0ea0e
@@ -25467,6 +25475,7 @@ lb_0f0e2:
 	dc.w	$101c	;0f0e6
 	dc.w	$003c	;0f0e8
 	dc.w	$ff00	;0f0ea
+lb_0f0ec:
 	dc.w	$0f10	;0f0ec
 	dc.w	$0300	;0f0ee
 	dc.w	$1024	;0f0f0
@@ -25500,6 +25509,7 @@ lb_0f0e2:
 	dc.w	$1024	;0f128
 	dc.w	$0002	;0f12a
 	dc.w	$ff00	;0f12c
+lb_0f12e:
 	dc.w	$0f10	;0f12e
 	dc.w	$0300	;0f130
 	dc.w	$1074	;0f132
@@ -25570,6 +25580,7 @@ lb_0f170:
 	dc.w	$0002	;0f1b2
 	dc.w	$0700	;0f1b4
 	dc.w	$ff00	;0f1b6
+lb_0f1b8:
 	dc.w	$0300	;0f1b8
 	dc.w	$0c30	;0f1ba
 	dc.w	$0008	;0f1bc
@@ -25598,6 +25609,7 @@ lb_0f170:
 	dc.w	$0300	;0f1ea
 	dc.w	$0000	;0f1ec
 	dc.w	$ff00	;0f1ee
+lb_0f1f0:
 	dc.w	$0300	;0f1f0
 	dc.w	$0c10	;0f1f2
 	dc.w	$0008	;0f1f4
@@ -25911,6 +25923,7 @@ lb_0f41c:
 	dc.w	$1000	;0f450
 	dc.w	$0006	;0f452
 	dc.w	$ff00	;0f454
+lb_0f456:
 	dc.w	$0300	;0f456
 	dc.w	$12fc	;0f458
 	dc.w	$000f	;0f45a
@@ -25943,6 +25956,7 @@ lb_0f41c:
 	dc.w	$138c	;0f490
 	dc.w	$0008	;0f492
 	dc.w	$ff00	;0f494
+lb_0f496:
 	dc.w	$0300	;0f496
 	dc.w	$1314	;0f498
 	dc.w	$000f	;0f49a
@@ -26351,6 +26365,7 @@ lb_0f79e:
 	dc.w	$0300	;0f7a4
 	dc.w	$0f8c	;0f7a6
 	dc.w	$ff00	;0f7a8
+lb_0f7aa:
 	dc.w	$0300	;0f7aa
 	dc.w	$11cc	;0f7ac
 	dc.w	$0006	;0f7ae
@@ -26557,6 +26572,7 @@ lb_0f91c:
 	dc.w	$0004	;0f934
 	dc.w	$0700	;0f936
 	dc.w	$ff00	;0f938
+lb_0f93a:
 	dc.w	$0d00	;0f93a
 	dc.w	$0300	;0f93c
 	dc.w	$10cc	;0f93e
@@ -26822,6 +26838,7 @@ lb_0fb00:
 	dc.w	$0300	;0fb30
 	dc.w	$0000	;0fb32
 	dc.w	$ff00	;0fb34
+lb_0fb36:
 	dc.w	$0a00	;0fb36
 	dc.w	$0000	;0fb38
 	dc.w	$0000	;0fb3a
@@ -26904,6 +26921,7 @@ lb_0fba2:
 	dc.w	$1000	;0fbd2
 	dc.w	$0001	;0fbd4
 	dc.w	$0900	;0fbd6
+lb_0fbd8:
 	dc.w	$0300	;0fbd8
 	dc.w	$17dc	;0fbda
 	dc.w	$0006	;0fbdc
@@ -29285,7 +29303,7 @@ lb_113fa:
 	dc.w	$3880	;11406
 	dc.w	$4d48	;11408
 	dc.w	$2000	;1140a
-	dc.l	lb_109a0	;1140c
+	dc.l	$109a0	;1140c
 	dc.w	$4245	;11410
 	dc.w	$2000	;11412
 	dc.w	$0000	;11414
@@ -29337,7 +29355,7 @@ lb_1144c:
 	dc.w	$f5d0	;1146e
 	dc.w	$504d	;11470
 	dc.w	$2000	;11472
-	dc.l	lb_2d2a8	;11474
+	dc.l	$2d2a8	;11474  185000 high score
 	dc.w	$4142	;11478
 	dc.w	$2000	;1147a
 	dc.w	$0002	;1147c
@@ -85597,7 +85615,6 @@ lb_2d298:
 	dc.w	$8000	;2d2a2
 	dc.w	$05f8	;2d2a4
 	dc.w	$0018	;2d2a6
-lb_2d2a8:
 	dc.w	$0658	;2d2a8
 	dc.w	$0078	;2d2aa
 	dc.w	$0004	;2d2ac
@@ -124397,7 +124414,7 @@ lb_3fffe:
 lb_40024:
 	CMPI.W	#$0001,40(A2)		;40024: 0c6a00010028
 	BNE.S	lb_40066		;4002a: 663a
-	PEA	$007fb794		;4002c: 4879007fb794
+	PEA	EXT_7fb794		;4002c: 4879007fb794
 	MOVE.L	A2,-(A7)		;40032: 2f0a
 	JSR	lb_4c19c		;40034: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4003a: 2f0a
@@ -125200,7 +125217,7 @@ lb_40a0e:
 	MOVE.L	D0,D0			;40a20: 2000
 	ADDQ.L	#8,A7			;40a22: 508f
 	BEQ.S	lb_40a62		;40a24: 673c
-	MOVE.L	#$0000f1b8,20(A2)	;40a26: 257c0000f1b80014
+	MOVE.L	#lb_0f1b8,20(A2)	;40a26: 257c0000f1b80014
 	MOVE.W	#$0001,40(A2)		;40a2e: 357c00010028
 	MOVEQ	#0,D1			;40a34: 7200
 	MOVE.B	73(A2),D1		;40a36: 122a0049
@@ -125223,7 +125240,7 @@ lb_40a66:
 	MOVEA.L	8(A6),A2		;40a6c: 246e0008
 	MOVE.L	A2,-(A7)		;40a70: 2f0a
 	JSR	lb_41c98		;40a72: 4eb900041c98
-	PEA	$007fbb74		;40a78: 4879007fbb74
+	PEA	EXT_7fbb74		;40a78: 4879007fbb74
 	MOVE.L	A2,-(A7)		;40a7e: 2f0a
 	JSR	lb_4c19c		;40a80: 4eb90004c19c
 	CMPI.B	#$0d,37(A2)		;40a86: 0c2a000d0025
@@ -125256,7 +125273,7 @@ lb_40acc:
 	MOVEQ	#3,D2			;40adc: 7403
 	LEA	EXT_0074,A2		;40ade: 45f9007f8400
 	CLR.W	D3			;40ae4: 4243
-	MOVE.L	#$007fb794,D5		;40ae6: 2a3c007fb794
+	MOVE.L	#EXT_7fb794,D5		;40ae6: 2a3c007fb794
 	LEA	EXT_00bc,A3		;40aec: 47f9007fb794
 	LEA	EXT_00f5,A4		;40af2: 49f9007fbb74
 lb_40af8:
@@ -126685,7 +126702,7 @@ lb_41b08:
 	MOVEQ	#-64,D0			;41b60: 70c0
 	CMP.L	D2,D0			;41b62: b082
 	BGE.S	lb_41bc8		;41b64: 6c62
-	PEA	$007fbb74		;41b66: 4879007fbb74
+	PEA	EXT_7fbb74		;41b66: 4879007fbb74
 	MOVE.L	A2,-(A7)		;41b6c: 2f0a
 	JSR	lb_4c19c		;41b6e: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;41b74: 2f0a
@@ -126752,7 +126769,7 @@ lb_41c20:
 	TST.B	72(A2)			;41c2c: 4a2a0048
 	BEQ.S	lb_41c74		;41c30: 6742
 	SUBI.L	#$00003000,12(A2)	;41c32: 04aa00003000000c
-	PEA	$007fb794		;41c3a: 4879007fb794
+	PEA	EXT_7fb794		;41c3a: 4879007fb794
 	MOVE.L	A2,-(A7)		;41c40: 2f0a
 	JSR	lb_4c19c		;41c42: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;41c48: 2f0a
@@ -127121,7 +127138,7 @@ lb_4205c:
 	ADDQ.L	#4,A7			;4206c: 588f
 	BEQ.S	lb_42094		;4206e: 6724
 	MOVE.W	#$003c,98(A2)		;42070: 357c003c0062
-	MOVE.L	#$0000e35c,20(A2)	;42076: 257c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A2)	;42076: 257c0000e35c0014
 	MOVE.L	#lb_420c4,(A2)		;4207e: 24bc000420c4
 	MOVE.W	#$0001,40(A2)		;42084: 357c00010028
 	MOVE.L	A2,-(A7)		;4208a: 2f0a
@@ -127194,7 +127211,7 @@ lb_42136:
 	ADDQ.L	#4,A7			;42146: 588f
 	BEQ.S	lb_4216e		;42148: 6724
 	MOVE.W	#$0001,98(A2)		;4214a: 357c00010062
-	MOVE.L	#$0000e35c,20(A2)	;42150: 257c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A2)	;42150: 257c0000e35c0014
 	MOVE.L	#lb_420c4,(A2)		;42158: 24bc000420c4
 	MOVE.W	#$0001,40(A2)		;4215e: 357c00010028
 	MOVE.L	A2,-(A7)		;42164: 2f0a
@@ -129655,7 +129672,7 @@ lb_43c8e:
 lb_43c9c:
 	TST.W	D3			;43c9c: 4a43
 	BEQ.W	lb_43d20		;43c9e: 67000080
-	MOVE.L	#$0000a576,D4		;43ca2: 283c0000a576
+	MOVE.L	#lb_0a576,D4		;43ca2: 283c0000a576
 	MOVEA.L	D5,A5			;43ca8: 2a45
 	MOVEA.L	(A5),A0			;43caa: 2055
 	MOVEA.L	D4,A5			;43cac: 2a44
@@ -132259,10 +132276,10 @@ lb_45a8e:
 	ADDI.L	#EXT_7d9f80,D2		;45ace: 0682007d9f80
 	MOVEA.L	D2,A1			;45ad4: 2242
 	MOVE.L	A2,D0			;45ad6: 200a
-	SUBI.L	#$007da000,D0		;45ad8: 0480007da000
+	SUBI.L	#vad_mob_7da000,D0		;45ad8: 0480007da000
 	ASR.L	#3,D0			;45ade: e680
 	CLR.W	D2			;45ae0: 4242
-	MOVE.L	#$007d9ffe,D1		;45ae2: 223c007d9ffe
+	MOVE.L	#playfield_end_7d9ffe,D1		;45ae2: 223c007d9ffe
 	LEA	EXT_0024,A0		;45ae8: 41f9007d9f80
 	BRA.S	lb_45afa		;45aee: 600a
 lb_45af0:
@@ -132716,7 +132733,7 @@ lb_45fbc:
 	TST.L	D0			;45fca: 4a80
 	ADDQ.L	#4,A7			;45fcc: 588f
 	BEQ.S	lb_45fd8		;45fce: 6708
-	MOVE.L	#$0000f066,20(A2)	;45fd0: 257c0000f0660014
+	MOVE.L	#lb_0f066,20(A2)	;45fd0: 257c0000f0660014
 lb_45fd8:
 	MOVEA.L	(A7)+,A2		;45fd8: 245f
 	RTS				;45fda: 4e75
@@ -132993,7 +133010,7 @@ lb_46308:
 	MOVEA.L	84(A2),A3		;46308: 266a0054
 	CMPA.W	#$0000,A3		;4630c: b6fc0000
 	BEQ.S	lb_4638e		;46310: 677c
-	PEA	$007fb794		;46312: 4879007fb794
+	PEA	EXT_7fb794		;46312: 4879007fb794
 	MOVE.L	A3,-(A7)		;46318: 2f0b
 	JSR	lb_4c19c		;4631a: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;46320: 2f0a
@@ -133310,13 +133327,13 @@ lb_4667a:
 	CMPA.W	#$0000,A3		;4669c: b6fc0000
 	BEQ.W	lb_4672a		;466a0: 67000088
 lb_466a4:
-	MOVE.L	#$00041c98,(A3)		;466a4: 26bc00041c98
+	MOVE.L	#lb_41c98,(A3)		;466a4: 26bc00041c98
 	CMPI.W	#$0001,38(A2)		;466aa: 0c6a00010026
 	BNE.S	lb_466bc		;466b0: 660a
-	MOVE.L	#$0000e9d2,20(A3)	;466b2: 277c0000e9d20014
+	MOVE.L	#lb_0e9d2,20(A3)	;466b2: 277c0000e9d20014
 	BRA.S	lb_466c4		;466ba: 6008
 lb_466bc:
-	MOVE.L	#$0000ea0a,20(A3)	;466bc: 277c0000ea0a0014
+	MOVE.L	#lb_0ea0a,20(A3)	;466bc: 277c0000ea0a0014
 lb_466c4:
 	MOVE.W	#$0001,40(A3)		;466c4: 377c00010028
 	MOVE.L	16(A2),16(A3)		;466ca: 276a00100010
@@ -133574,7 +133591,7 @@ lb_46a1a:
 	CMPI.W	#$0022,112(A1)		;46a1a: 0c6900220070
 	BEQ.S	lb_46a58		;46a20: 6736
 	MOVE.W	#$0001,40(A2)		;46a22: 357c00010028
-	MOVE.L	#$0005287a,20(A2)	;46a28: 257c0005287a0014
+	MOVE.L	#lb_5287a,20(A2)	;46a28: 257c0005287a0014
 	MOVE.L	#lb_46aba,(A2)		;46a30: 24bc00046aba
 	CLR.B	36(A2)			;46a36: 422a0024
 	BRA.S	lb_46ab4		;46a3a: 6078
@@ -133685,7 +133702,7 @@ lb_46b7e:
 	BNE.S	lb_46bd0		;46b84: 664a
 	TST.W	60(A2)			;46b86: 4a6a003c
 	BGE.S	lb_46bd0		;46b8a: 6c44
-	PEA	$007fb794		;46b8c: 4879007fb794
+	PEA	EXT_7fb794		;46b8c: 4879007fb794
 	MOVE.L	A2,-(A7)		;46b92: 2f0a
 	JSR	lb_4c19c		;46b94: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;46b9a: 2f0a
@@ -133713,12 +133730,12 @@ lb_46bd0:
 	BEQ.S	lb_46c20		;46be6: 6738
 	TST.W	74(A2)			;46be8: 4a6a004a
 	BEQ.S	lb_46c02		;46bec: 6714
-	MOVE.L	#$0005285e,20(A2)	;46bee: 257c0005285e0014
+	MOVE.L	#lb_5285e,20(A2)	;46bee: 257c0005285e0014
 	MOVE.L	#lb_469a2,(A2)		;46bf6: 24bc000469a2
 	CLR.L	84(A2)			;46bfc: 42aa0054
 	BRA.S	lb_46c20		;46c00: 601e
 lb_46c02:
-	MOVE.L	#$00052838,20(A2)	;46c02: 257c000528380014
+	MOVE.L	#lb_52838,20(A2)	;46c02: 257c000528380014
 	MOVE.W	#$0001,40(A2)		;46c0a: 357c00010028
 	MOVE.W	#$ffff,74(A2)		;46c10: 357cffff004a
 	MOVE.L	A2,-(A7)		;46c16: 2f0a
@@ -133905,7 +133922,7 @@ lb_46e24:
 	TST.L	D0			;46e34: 4a80
 	ADDQ.L	#4,A7			;46e36: 588f
 	BEQ.S	lb_46eae		;46e38: 6774
-	PEA	$007fbb74		;46e3a: 4879007fbb74
+	PEA	EXT_7fbb74		;46e3a: 4879007fbb74
 	MOVE.L	A2,-(A7)		;46e40: 2f0a
 	JSR	lb_4c19c		;46e42: 4eb90004c19c
 	MOVE.L	84(A2),D2		;46e48: 242a0054
@@ -133931,10 +133948,10 @@ lb_46e78:
 	MOVE.L	4(A2),D0		;46e7c: 202a0004
 	CMP.L	4(A0),D0		;46e80: b0a80004
 	BGE.S	lb_46e90		;46e84: 6c0a
-	MOVE.L	#$0000f12e,20(A2)	;46e86: 257c0000f12e0014
+	MOVE.L	#lb_0f12e,20(A2)	;46e86: 257c0000f12e0014
 	BRA.S	lb_46e98		;46e8e: 6008
 lb_46e90:
-	MOVE.L	#$0000f0ec,20(A2)	;46e90: 257c0000f0ec0014
+	MOVE.L	#lb_0f0ec,20(A2)	;46e90: 257c0000f0ec0014
 lb_46e98:
 	MOVE.W	#$0001,40(A2)		;46e98: 357c00010028
 	MOVE.L	A2,-(A7)		;46e9e: 2f0a
@@ -133952,7 +133969,7 @@ lb_46eb4:
 	TST.L	D0			;46ec2: 4a80
 	ADDQ.L	#4,A7			;46ec4: 588f
 	BEQ.S	lb_46ee8		;46ec6: 6720
-	MOVE.L	#$0000f0e2,20(A2)	;46ec8: 257c0000f0e20014
+	MOVE.L	#lb_0f0e2,20(A2)	;46ec8: 257c0000f0e20014
 	MOVE.W	#$0001,40(A2)		;46ed0: 357c00010028
 	MOVE.L	A2,-(A7)		;46ed6: 2f0a
 	JSR	lb_41c98		;46ed8: 4eb900041c98
@@ -133960,7 +133977,7 @@ lb_46eb4:
 	ADDQ.L	#4,A7			;46ee4: 588f
 	BRA.S	lb_46f48		;46ee6: 6060
 lb_46ee8:
-	PEA	$007fb794		;46ee8: 4879007fb794
+	PEA	EXT_7fb794		;46ee8: 4879007fb794
 	MOVE.L	A2,-(A7)		;46eee: 2f0a
 	JSR	lb_4c19c		;46ef0: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;46ef6: 2f0a
@@ -134036,7 +134053,7 @@ lb_46f72:
 	JSR	lb_4d9de		;46fc2: 4eb90004d9de
 	MOVE.L	D0,68(A2)		;46fc8: 25400044
 	MOVE.L	D0,12(A2)		;46fcc: 2540000c
-	MOVE.L	#$0000fb36,20(A2)	;46fd0: 257c0000fb360014
+	MOVE.L	#lb_0fb36,20(A2)	;46fd0: 257c0000fb360014
 	MOVE.W	#$0001,40(A2)		;46fd8: 357c00010028
 	MOVE.L	A2,-(A7)		;46fde: 2f0a
 	JSR	lb_41c98		;46fe0: 4eb900041c98
@@ -134336,7 +134353,7 @@ lb_4742e:
 	MOVE.L	(A3)+,88(A2)		;47460: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47464: 255b005c
 	MOVE.L	#lb_46f4c,(A2)		;47468: 24bc00046f4c
-	MOVE.L	#$0000fb36,20(A2)	;4746e: 257c0000fb360014
+	MOVE.L	#lb_0fb36,20(A2)	;4746e: 257c0000fb360014
 	CLR.B	44(A2)			;47476: 422a002c
 	MOVE.B	#$04,45(A2)		;4747a: 157c0004002d
 	MOVE.B	#$14,46(A2)		;47480: 157c0014002e
@@ -134358,7 +134375,7 @@ lb_4742e:
 	MOVE.L	(A3)+,88(A2)		;474d0: 255b0058
 	MOVE.L	(A3)+,92(A2)		;474d4: 255b005c
 	MOVE.L	#lb_46394,(A2)		;474d8: 24bc00046394
-	MOVE.L	#$0000fbd8,20(A2)	;474de: 257c0000fbd80014
+	MOVE.L	#lb_0fbd8,20(A2)	;474de: 257c0000fbd80014
 	MOVE.B	#$08,45(A2)		;474e6: 157c0008002d
 	MOVE.B	#$02,46(A2)		;474ec: 157c0002002e
 	MOVE.W	#$fff4,62(A2)		;474f2: 357cfff4003e
@@ -134648,7 +134665,7 @@ lb_47976:
 	MOVE.L	(A3)+,88(A2)		;47984: 255b0058
 	MOVE.L	(A3)+,92(A2)		;47988: 255b005c
 	MOVE.L	#lb_51d10,(A2)		;4798c: 24bc00051d10
-	MOVE.L	#$0000f1f0,20(A2)	;47992: 257c0000f1f00014
+	MOVE.L	#lb_0f1f0,20(A2)	;47992: 257c0000f1f00014
 lb_4799a:
 	MOVE.B	#$06,44(A2)		;4799a: 157c0006002c
 	MOVE.B	#$06,45(A2)		;479a0: 157c0006002d
@@ -134658,7 +134675,7 @@ lb_4799a:
 	MOVE.L	(A3)+,88(A2)		;479b4: 255b0058
 	MOVE.L	(A3)+,92(A2)		;479b8: 255b005c
 	MOVE.L	#lb_40a0e,(A2)		;479bc: 24bc00040a0e
-	MOVE.L	#$0000f1b8,20(A2)	;479c2: 257c0000f1b80014
+	MOVE.L	#lb_0f1b8,20(A2)	;479c2: 257c0000f1b80014
 	BRA.S	lb_4799a		;479ca: 60ce
 	MOVE.W	34(A2),78(A2)		;479cc: 356a0022004e
 	MOVE.L	(A3)+,88(A2)		;479d2: 255b0058
@@ -134990,7 +135007,7 @@ lb_47ed2:
 	ADDQ.L	#8,A7			;47ee6: 508f
 	BEQ.S	lb_47f08		;47ee8: 671e
 	MOVE.L	#lb_47f0c,(A2)		;47eea: 24bc00047f0c
-	MOVE.L	#$00052766,20(A2)	;47ef0: 257c000527660014
+	MOVE.L	#lb_52766,20(A2)	;47ef0: 257c000527660014
 	MOVE.W	#$0001,40(A2)		;47ef8: 357c00010028
 	MOVE.L	A2,-(A7)		;47efe: 2f0a
 	JSR	lb_41c98		;47f00: 4eb900041c98
@@ -135007,7 +135024,7 @@ lb_47f0c:
 	ADDQ.L	#4,A7			;47f1e: 588f
 	BEQ.S	lb_47f4a		;47f20: 6728
 	MOVE.L	#lb_47ed2,(A2)		;47f22: 24bc00047ed2
-	PEA	$007fbb74		;47f28: 4879007fbb74
+	PEA	EXT_7fbb74		;47f28: 4879007fbb74
 	MOVE.L	A2,-(A7)		;47f2e: 2f0a
 	JSR	lb_4c19c		;47f30: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;47f36: 2f0a
@@ -135031,7 +135048,7 @@ lb_47f4a:
 lb_47f72:
 	TST.B	46(A2)			;47f72: 4a2a002e
 	BEQ.S	lb_47fd2		;47f76: 675a
-	PEA	$007fb794		;47f78: 4879007fb794
+	PEA	EXT_7fb794		;47f78: 4879007fb794
 	MOVE.L	A2,-(A7)		;47f7e: 2f0a
 	JSR	lb_4c19c		;47f80: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;47f86: 2f0a
@@ -135045,7 +135062,7 @@ lb_47f72:
 	PEA	50.W			;47fa2: 48780032
 	MOVE.L	A3,-(A7)		;47fa6: 2f0b
 	JSR	lb_49dea		;47fa8: 4eb900049dea
-	PEA	$007fb794		;47fae: 4879007fb794
+	PEA	EXT_7fb794		;47fae: 4879007fb794
 	MOVE.L	A3,-(A7)		;47fb4: 2f0b
 	JSR	lb_4c19c		;47fb6: 4eb90004c19c
 	PEA	4.W			;47fbc: 48780004
@@ -135475,10 +135492,10 @@ lb_484ee:
 	MOVE.L	4(A2),D0		;484fc: 202a0004
 	CMP.L	4(A1),D0		;48500: b0a90004
 	BLE.S	lb_48510		;48504: 6f0a
-	MOVE.L	#$0000f456,20(A2)	;48506: 257c0000f4560014
+	MOVE.L	#lb_0f456,20(A2)	;48506: 257c0000f4560014
 	BRA.S	lb_48518		;4850e: 6008
 lb_48510:
-	MOVE.L	#$0000f496,20(A2)	;48510: 257c0000f4960014
+	MOVE.L	#lb_0f496,20(A2)	;48510: 257c0000f4960014
 lb_48518:
 	MOVE.L	#lb_485f6,(A2)		;48518: 24bc000485f6
 	CLR.B	36(A2)			;4851e: 422a0024
@@ -135614,7 +135631,7 @@ lb_48666:
 	MOVE.L	#lb_48458,(A2)		;486aa: 24bc00048458
 	TST.W	74(A2)			;486b0: 4a6a004a
 	BNE.S	lb_48718		;486b4: 6662
-	MOVE.L	#$0000f336,20(A2)	;486b6: 257c0000f3360014
+	MOVE.L	#lb_0f336,20(A2)	;486b6: 257c0000f3360014
 	MOVE.W	#$0001,40(A2)		;486be: 357c00010028
 	BRA.S	lb_48718		;486c4: 6052
 lb_486c6:
@@ -135622,7 +135639,7 @@ lb_486c6:
 	BNE.S	lb_48718		;486cc: 664a
 	TST.W	60(A2)			;486ce: 4a6a003c
 	BGE.S	lb_48718		;486d2: 6c44
-	PEA	$007fb794		;486d4: 4879007fb794
+	PEA	EXT_7fb794		;486d4: 4879007fb794
 	MOVE.L	A2,-(A7)		;486da: 2f0a
 	JSR	lb_4c19c		;486dc: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;486e2: 2f0a
@@ -136962,7 +136979,7 @@ lb_49746:
 	MOVE.L	84(A2),4(A2)		;49770: 256a00540004
 	MOVE.L	88(A2),8(A2)		;49776: 256a00580008
 	MOVE.L	96(A2),16(A2)		;4977c: 256a00600010
-	PEA	$007fb794		;49782: 4879007fb794
+	PEA	EXT_7fb794		;49782: 4879007fb794
 	MOVE.L	A2,-(A7)		;49788: 2f0a
 	JSR	lb_4c19c		;4978a: 4eb90004c19c
 	MOVE.W	EXT_00bd,D0		;49790: 3039007fb796
@@ -136983,7 +137000,7 @@ lb_49746:
 	TST.L	D0			;497c8: 4a80
 	LEA	36(A7),A7		;497ca: 4fef0024
 	BNE.S	lb_497f8		;497ce: 6628
-	PEA	$007fb794		;497d0: 4879007fb794
+	PEA	EXT_7fb794		;497d0: 4879007fb794
 	MOVE.L	A2,-(A7)		;497d6: 2f0a
 	JSR	lb_4c19c		;497d8: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;497de: 2f0a
@@ -137251,7 +137268,7 @@ lb_49acc:
 	MOVE.L	84(A2),4(A2)		;49af2: 256a00540004
 	MOVE.L	88(A2),8(A2)		;49af8: 256a00580008
 	MOVE.L	96(A2),16(A2)		;49afe: 256a00600010
-	PEA	$007fb794		;49b04: 4879007fb794
+	PEA	EXT_7fb794		;49b04: 4879007fb794
 	MOVE.L	A2,-(A7)		;49b0a: 2f0a
 	JSR	lb_4c19c		;49b0c: 4eb90004c19c
 	MOVE.W	EXT_00bd,D0		;49b12: 3039007fb796
@@ -137746,7 +137763,7 @@ lb_4a0a8:
 	CMPI.W	#$0022,112(A2)		;4a0c0: 0c6a00220070
 	ADDQ.L	#4,A7			;4a0c6: 588f
 	BNE.S	lb_4a0d4		;4a0c8: 660a
-	MOVE.L	#$0000e576,20(A2)	;4a0ca: 257c0000e5760014
+	MOVE.L	#lb_0e576,20(A2)	;4a0ca: 257c0000e5760014
 	BRA.S	lb_4a0dc		;4a0d2: 6008
 lb_4a0d4:
 	MOVE.L	#lb_0e4de,20(A2)	;4a0d4: 257c0000e4de0014
@@ -137843,10 +137860,10 @@ lb_4a1b2:
 	CMPI.B	#$02,37(A2)		;4a1cc: 0c2a00020025
 	ADDQ.L	#4,A7			;4a1d2: 588f
 	BHI.S	lb_4a1e0		;4a1d4: 620a
-	MOVE.L	#$0000e60e,20(A2)	;4a1d6: 257c0000e60e0014
+	MOVE.L	#lb_0e60e,20(A2)	;4a1d6: 257c0000e60e0014
 	BRA.S	lb_4a1e8		;4a1de: 6008
 lb_4a1e0:
-	MOVE.L	#$0000e652,20(A2)	;4a1e0: 257c0000e6520014
+	MOVE.L	#lb_0e652,20(A2)	;4a1e0: 257c0000e6520014
 lb_4a1e8:
 	MOVE.W	#$0001,40(A2)		;4a1e8: 357c00010028
 	MOVE.L	A2,-(A7)		;4a1ee: 2f0a
@@ -137961,7 +137978,7 @@ lb_4a328:
 	MOVE.L	A2,-(A7)		;4a336: 2f0a
 	BSR.W	lb_4a11e		;4a338: 6100fde4
 	MOVE.L	#lb_4a35e,(A2)		;4a33c: 24bc0004a35e
-	MOVE.L	#$0000e6bc,20(A2)	;4a342: 257c0000e6bc0014
+	MOVE.L	#lb_0e6bc,20(A2)	;4a342: 257c0000e6bc0014
 	MOVE.W	#$0001,40(A2)		;4a34a: 357c00010028
 	MOVE.L	A2,-(A7)		;4a350: 2f0a
 	JSR	lb_41c98		;4a352: 4eb900041c98
@@ -138104,7 +138121,7 @@ lb_4a508:
 	JSR	(A4)			;4a522: 4e94
 	ADDQ.L	#4,A7			;4a524: 588f
 lb_4a526:
-	MOVE.L	#$0000e740,20(A2)	;4a526: 257c0000e7400014
+	MOVE.L	#lb_0e740,20(A2)	;4a526: 257c0000e7400014
 	MOVE.W	#$0001,40(A2)		;4a52e: 357c00010028
 	MOVE.L	A2,-(A7)		;4a534: 2f0a
 	JSR	lb_41c98		;4a536: 4eb900041c98
@@ -138829,7 +138846,7 @@ lb_4ad84:
 lb_4ada6:
 	PEA	116.W			;4ada6: 48780074
 	JSR	lb_4ff76		;4adaa: 4eb90004ff76
-	PEA	$007fb794		;4adb0: 4879007fb794
+	PEA	EXT_7fb794		;4adb0: 4879007fb794
 	MOVE.L	A2,-(A7)		;4adb6: 2f0a
 	JSR	lb_4c19c		;4adb8: 4eb90004c19c
 	MOVE.L	12(A2),D0		;4adbe: 202a000c
@@ -139790,7 +139807,7 @@ lb_4b91a:
 	MOVEM.L	D2-D6/A2-A5,-(A7)	;4b91e: 48e73e3c
 	MOVEA.L	8(A6),A2		;4b922: 246e0008
 	LEA	EXT_00bd,A3		;4b926: 47f9007fb796
-	MOVE.L	#$007fb794,D2		;4b92c: 243c007fb794
+	MOVE.L	#EXT_7fb794,D2		;4b92c: 243c007fb794
 	MOVEQ	#0,D0			;4b932: 7000
 	MOVE.B	37(A2),D0		;4b934: 102a0025
 	MOVE.L	D0,-(A7)		;4b938: 2f00
@@ -141110,7 +141127,7 @@ lb_4c736:
 	MOVE.W	#$ffd8,62(A2)		;4c74a: 357cffd8003e
 	MOVE.L	A2,-(A7)		;4c750: 2f0a
 	JSR	lb_41c98		;4c752: 4eb900041c98
-	MOVE.L	#$00041c98,(A2)		;4c758: 24bc00041c98
+	MOVE.L	#lb_41c98,(A2)		;4c758: 24bc00041c98
 	ADDQ.L	#4,A7			;4c75e: 588f
 	MOVEA.L	(A7)+,A2		;4c760: 245f
 	RTS				;4c762: 4e75
@@ -141200,7 +141217,7 @@ lb_4c84a:
 	MOVE.B	#$ff,D3			;4c852: 163c00ff
 	LEA	EXT_007c,A3		;4c856: 47f9007fb400
 	CLR.W	D4			;4c85c: 4244
-	MOVE.L	#$007f8580,D5		;4c85e: 2a3c007f8580
+	MOVE.L	#EXT_7f8580,D5		;4c85e: 2a3c007f8580
 	LEA	EXT_007d,A4		;4c864: 49f9007fb580
 	BRA.S	lb_4c8dc		;4c86a: 6070
 lb_4c86c:
@@ -141715,7 +141732,7 @@ lb_4cdf8:
 	CLR.L	84(A2)			;4ce24: 42aa0054
 	BRA.S	lb_4ce48		;4ce28: 601e
 lb_4ce2a:
-	MOVE.L	#$0000f7aa,20(A2)	;4ce2a: 257c0000f7aa0014
+	MOVE.L	#lb_0f7aa,20(A2)	;4ce2a: 257c0000f7aa0014
 	MOVE.W	#$0001,40(A2)		;4ce32: 357c00010028
 	MOVE.W	#$ffff,74(A2)		;4ce38: 357cffff004a
 	MOVE.L	A2,-(A7)		;4ce3e: 2f0a
@@ -141899,7 +141916,7 @@ lb_4d020:
 lb_4d03e:
 	TST.B	72(A2)			;4d03e: 4a2a0048
 	BEQ.W	lb_4d0d4		;4d042: 67000090
-	PEA	$007fb794		;4d046: 4879007fb794
+	PEA	EXT_7fb794		;4d046: 4879007fb794
 	MOVE.L	A2,-(A7)		;4d04c: 2f0a
 	JSR	lb_4c19c		;4d04e: 4eb90004c19c
 	BTST	#0,75(A2)		;4d054: 082a0000004b
@@ -142094,7 +142111,7 @@ lb_4d25a:
 	MOVE.L	#lb_4d2ba,(A2)		;4d25a: 24bc0004d2ba
 lb_4d260:
 	CLR.W	40(A2)			;4d260: 426a0028
-	MOVE.L	#$0000e35c,20(A2)	;4d264: 257c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A2)	;4d264: 257c0000e35c0014
 	MOVEQ	#0,D0			;4d26c: 7000
 	MOVE.L	D0,52(A2)		;4d26e: 25400034
 	MOVE.L	D0,48(A2)		;4d272: 25400030
@@ -142355,7 +142372,7 @@ lb_4d566:
 lb_4d572:
 	MOVE.B	#$0e,36(A2)		;4d572: 157c000e0024
 	MOVE.L	#$0004d5c6,(A2)		;4d578: 24bc0004d5c6
-	MOVE.L	#$0000e35c,20(A2)	;4d57e: 257c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A2)	;4d57e: 257c0000e35c0014
 lb_4d586:
 	MOVEM.L	(A7)+,D2-D4/A2-A4	;4d586: 4cdf1c1c
 	RTS				;4d58a: 4e75
@@ -143762,7 +143779,7 @@ lb_4e470:
 	TST.B	72(A2)			;4e476: 4a2a0048
 	BEQ.S	lb_4e4ca		;4e47a: 674e
 	SUBI.L	#$00005000,12(A2)	;4e47c: 04aa00005000000c
-	PEA	$007fb794		;4e484: 4879007fb794
+	PEA	EXT_7fb794		;4e484: 4879007fb794
 	MOVE.L	A2,-(A7)		;4e48a: 2f0a
 	JSR	lb_4c19c		;4e48c: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4e492: 2f0a
@@ -144548,7 +144565,7 @@ lb_4ee52:
 	MOVE.L	#EXT_7d8000,D3		;4ee5a: 263c007d8000
 	MOVEQ	#31,D2			;4ee60: 741f
 	MOVE.L	A2,D5			;4ee62: 2a0a
-	SUBI.L	#$007d9580,D5		;4ee64: 0485007d9580
+	SUBI.L	#EXT_7d9580,D5		;4ee64: 0485007d9580
 	ASR.L	#2,D5			;4ee6a: e485
 	ANDI.W	#$003f,D5		;4ee6c: 0245003f
 	EXT.L	D5			;4ee70: 48c5
@@ -145512,7 +145529,7 @@ lb_4f8fc:
 	MOVE.L	A2,-(A7)		;4f902: 2f0a
 	MOVEA.L	8(A7),A2		;4f904: 246f0008
 	CLR.B	44(A2)			;4f908: 422a002c
-	MOVE.L	#$0000f93a,20(A2)	;4f90c: 257c0000f93a0014
+	MOVE.L	#lb_0f93a,20(A2)	;4f90c: 257c0000f93a0014
 	MOVE.W	#$0001,40(A2)		;4f914: 357c00010028
 	MOVE.L	A2,-(A7)		;4f91a: 2f0a
 	JSR	lb_41c98		;4f91c: 4eb900041c98
@@ -145565,7 +145582,7 @@ lb_4f98c:
 	CMPI.W	#$0022,112(A0)		;4f9b6: 0c6800220070
 	BEQ.S	lb_4f9da		;4f9bc: 671c
 	MOVE.W	#$0001,40(A2)		;4f9be: 357c00010028
-	MOVE.L	#$00052f1a,20(A2)	;4f9c4: 257c00052f1a0014
+	MOVE.L	#lb_52f1a,20(A2)	;4f9c4: 257c00052f1a0014
 	MOVE.L	#lb_4faea,(A2)		;4f9cc: 24bc0004faea
 	CLR.B	36(A2)			;4f9d2: 422a0024
 	BRA.W	lb_4fade		;4f9d6: 60000106
@@ -145595,7 +145612,7 @@ lb_4f9da:
 	BHI.S	lb_4fa2c		;4fa14: 6216
 	CLR.W	96(A2)			;4fa16: 426a0060
 	MOVE.W	#$0001,40(A2)		;4fa1a: 357c00010028
-	MOVE.L	#$00052f00,20(A2)	;4fa20: 257c00052f000014
+	MOVE.L	#lb_52f00,20(A2)	;4fa20: 257c00052f000014
 	BRA.W	lb_4fade		;4fa28: 600000b4
 lb_4fa2c:
 	MOVE.W	96(A2),D0		;4fa2c: 302a0060
@@ -145738,7 +145755,7 @@ lb_4fbc2:
 	BNE.S	lb_4fc12		;4fbc8: 6648
 	TST.W	60(A2)			;4fbca: 4a6a003c
 	BGE.S	lb_4fc12		;4fbce: 6c42
-	PEA	$007fb794		;4fbd0: 4879007fb794
+	PEA	EXT_7fb794		;4fbd0: 4879007fb794
 	MOVE.L	A2,-(A7)		;4fbd6: 2f0a
 	JSR	lb_4c19c		;4fbd8: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4fbde: 2f0a
@@ -145767,11 +145784,11 @@ lb_4fc12:
 	TST.W	74(A2)			;4fc2a: 4a6a004a
 	BEQ.S	lb_4fc3e		;4fc2e: 670e
 	ADDQ.B	#1,36(A2)		;4fc30: 522a0024
-	MOVE.L	#$00052f8e,20(A2)	;4fc34: 257c00052f8e0014
+	MOVE.L	#lb_52f8e,20(A2)	;4fc34: 257c00052f8e0014
 	BRA.S	lb_4fc6e		;4fc3c: 6030
 lb_4fc3e:
 	CLR.W	38(A2)			;4fc3e: 426a0026
-	MOVE.L	#$0004f92e,(A2)		;4fc42: 24bc0004f92e
+	MOVE.L	#lb_4f92e,(A2)		;4fc42: 24bc0004f92e
 	BRA.S	lb_4fc6e		;4fc48: 6024
 	MOVE.L	A2,-(A7)		;4fc4a: 2f0a
 	JSR	(A0)			;4fc4c: 4e90
@@ -145831,7 +145848,7 @@ lb_4fcd2:
 	TST.W	98(A2)			;4fcf8: 4a6a0062
 	ADDQ.L	#4,A7			;4fcfc: 588f
 	BEQ.S	lb_4fd0a		;4fcfe: 670a
-	MOVE.L	#$0000e35c,20(A2)	;4fd00: 257c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A2)	;4fd00: 257c0000e35c0014
 	BRA.S	lb_4fd10		;4fd08: 6006
 lb_4fd0a:
 	MOVE.L	#lb_4fd16,(A2)		;4fd0a: 24bc0004fd16
@@ -145951,7 +145968,7 @@ lb_4fec4:
 	MOVEQ	#-1,D2			;4fec4: 74ff
 	BRA.S	lb_4ff20		;4fec6: 6058
 lb_4fec8:
-	PEA	$007fb794		;4fec8: 4879007fb794
+	PEA	EXT_7fb794		;4fec8: 4879007fb794
 	MOVE.L	A2,-(A7)		;4fece: 2f0a
 	JSR	lb_4c19c		;4fed0: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;4fed6: 2f0a
@@ -145966,7 +145983,7 @@ lb_4fec8:
 	PEA	60.W			;4fef4: 4878003c
 	MOVE.L	A3,-(A7)		;4fef8: 2f0b
 	JSR	lb_49dea		;4fefa: 4eb900049dea
-	PEA	$007fb794		;4ff00: 4879007fb794
+	PEA	EXT_7fb794		;4ff00: 4879007fb794
 	MOVE.L	A3,-(A7)		;4ff06: 2f0b
 	JSR	lb_4c19c		;4ff08: 4eb90004c19c
 	PEA	3.W			;4ff0e: 48780003
@@ -146743,7 +146760,7 @@ lb_50794:
 	MOVE.W	#$001e,38(A2)		;507f2: 357c001e0026
 	BRA.S	lb_5085c		;507f8: 6062
 lb_507fa:
-	PEA	$007fb794		;507fa: 4879007fb794
+	PEA	EXT_7fb794		;507fa: 4879007fb794
 	MOVE.L	A2,-(A7)		;50800: 2f0a
 	JSR	lb_4c19c		;50802: 4eb90004c19c
 	MOVE.L	A2,-(A7)		;50808: 2f0a
@@ -146996,7 +147013,7 @@ lb_50b30:
 	PEA	40.W			;50b64: 48780028
 	MOVE.L	D3,-(A7)		;50b68: 2f03
 	JSR	lb_49dea		;50b6a: 4eb900049dea
-	PEA	$007fb794		;50b70: 4879007fb794
+	PEA	EXT_7fb794		;50b70: 4879007fb794
 	MOVE.L	D3,-(A7)		;50b76: 2f03
 	JSR	lb_4c19c		;50b78: 4eb90004c19c
 	PEA	5.W			;50b7e: 48780005
@@ -147856,7 +147873,7 @@ lb_515c8:
 	SUBI.W	#$0200,74(A0)		;515d4: 04680200004a
 	BRA.S	lb_515e6		;515da: 600a
 lb_515dc:
-	MOVE.L	#$00041c98,(A0)		;515dc: 20bc00041c98
+	MOVE.L	#lb_41c98,(A0)		;515dc: 20bc00041c98
 	CLR.W	74(A0)			;515e2: 4268004a
 lb_515e6:
 	RTS				;515e6: 4e75
@@ -147965,7 +147982,7 @@ lb_516de:
 	TST.L	D0			;516fe: 4a80
 	ADDQ.L	#8,A7			;51700: 508f
 	BEQ.S	lb_51712		;51702: 670e
-	MOVE.L	#$0000e35c,20(A2)	;51704: 257c0000e35c0014
+	MOVE.L	#lb_0e35c,20(A2)	;51704: 257c0000e35c0014
 	MOVE.W	#$0001,40(A2)		;5170c: 357c00010028
 lb_51712:
 	MOVE.L	A2,-(A7)		;51712: 2f0a
@@ -148467,7 +148484,7 @@ lb_51d10:
 	MOVE.L	D0,D0			;51d22: 2000
 	ADDQ.L	#8,A7			;51d24: 508f
 	BEQ.S	lb_51d64		;51d26: 673c
-	MOVE.L	#$0000f1f0,20(A2)	;51d28: 257c0000f1f00014
+	MOVE.L	#lb_0f1f0,20(A2)	;51d28: 257c0000f1f00014
 	MOVE.W	#$0001,40(A2)		;51d30: 357c00010028
 	MOVEQ	#0,D1			;51d36: 7200
 	MOVE.B	73(A2),D1		;51d38: 122a0049
@@ -148490,7 +148507,7 @@ lb_51d68:
 	MOVEA.L	8(A6),A2		;51d6e: 246e0008
 	MOVE.L	A2,-(A7)		;51d72: 2f0a
 	JSR	lb_41c98		;51d74: 4eb900041c98
-	PEA	$007fbb74		;51d7a: 4879007fbb74
+	PEA	EXT_7fbb74		;51d7a: 4879007fbb74
 	MOVE.L	A2,-(A7)		;51d80: 2f0a
 	JSR	lb_4c19c		;51d82: 4eb90004c19c
 	CMPI.B	#$09,37(A2)		;51d88: 0c2a00090025
@@ -148520,7 +148537,7 @@ lb_51dc8:
 	MOVE.L	12(A6),D3		;51dd4: 262e000c
 	LEA	EXT_0074,A2		;51dd8: 45f9007f8400
 	CLR.W	D2			;51dde: 4242
-	MOVE.L	#$007fb794,D5		;51de0: 2a3c007fb794
+	MOVE.L	#EXT_7fb794,D5		;51de0: 2a3c007fb794
 	LEA	EXT_00bc,A3		;51de6: 47f9007fb794
 	LEA	EXT_00f5,A4		;51dec: 49f9007fbb74
 lb_51df2:
@@ -149581,6 +149598,7 @@ lb_52766:
 	dc.w	$252c	;52832
 	dc.w	$0028	;52834
 	dc.w	$0700	;52836
+lb_52838:
 	dc.w	$0300	;52838
 	dc.w	$2324	;5283a
 	dc.w	$0008	;5283c
@@ -149615,6 +149633,7 @@ lb_5285e:
 	dc.w	$0008	;52874
 	dc.w	$0700	;52876
 	dc.w	$ff00	;52878
+lb_5287a:
 	dc.w	$0300	;5287a
 	dc.w	$2324	;5287c
 	dc.w	$0004	;5287e
@@ -150466,6 +150485,7 @@ lb_52ec4:
 	dc.w	$25fc	;52efa
 	dc.w	$0002	;52efc
 	dc.w	$ff00	;52efe
+lb_52f00:
 	dc.w	$0300	;52f00
 	dc.w	$2674	;52f02
 	dc.w	$000a	;52f04
@@ -150479,6 +150499,7 @@ lb_52ec4:
 	dc.w	$25fc	;52f14
 	dc.w	$0006	;52f16
 	dc.w	$ff00	;52f18
+lb_52f1a:
 	dc.w	$0ca5	;52f1a
 	dc.w	$0300	;52f1c
 	dc.w	$2684	;52f1e
@@ -150537,6 +150558,7 @@ lb_52ec4:
 	dc.w	$0002	;52f88
 	dc.w	$0700	;52f8a
 	dc.w	$ff00	;52f8c
+lb_52f8e:
 	dc.w	$0300	;52f8e
 	dc.w	$26dc	;52f90
 	dc.w	$0004	;52f92
