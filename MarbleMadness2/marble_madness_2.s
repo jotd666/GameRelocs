@@ -363,22 +363,22 @@ EXT_7c0110	EQU	$7C0110
 ;	map(0x600010, 0x600011).portr("600010");
 ;	map(0x600012, 0x600013).portr("600012");
 ;	map(0x600020, 0x600021).portr("600020");
-;	map(0x600031, 0x600031).r(m_jsa, FUNC(atari_jsa_iii_device::main_response_r));
-;	map(0x600041, 0x600041).w(m_jsa, FUNC(atari_jsa_iii_device::main_command_w));
+;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
+;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
 ;
-;	map(0x600050, 0x600051).w(FUNC(marblmd2_state::latch_w));
+;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
 ;
-;	map(0x600060, 0x600061).w("eeprom", FUNC(eeprom_parallel_28xx_device::unlock_write16));
+;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
 ;
-;	map(0x601000, 0x601fff).rw("eeprom", FUNC(eeprom_parallel_28xx_device::read), FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
+;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
 ;
 ;	map(0x607000, 0x607001).nopw();
 ;
-;	map(0x7c0000, 0x7c03ff).rw("palette", FUNC(palette_device::read8), FUNC(palette_device::write8)).umask16(0xff00).share("palette");
-;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, FUNC(atari_vad_device::control_read), FUNC(atari_vad_device::control_write));
+;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
+;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
 ;
 ;	map(0x7d0000, 0x7d7fff).ram();
-;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
+;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
 ;	map(0x7da000, 0x7dbeff).ram().share("vad:mob");
 ;	map(0x7dbf00, 0x7dbf7f).ram().share("vad:eof");
 ;	map(0x7dbf80, 0x7dbfff).ram().share("vad:mob:slip");
@@ -481,22 +481,22 @@ JSRW:MACRO
 ;	map(0x600010, 0x600011).portr("600010");
 ;	map(0x600012, 0x600013).portr("600012");
 ;	map(0x600020, 0x600021).portr("600020");
-;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
-;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
+;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
+;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
 ;
-;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
+;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
 ;
-;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
+;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
 ;
-;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
+;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
 ;
 ;	map(0x607000, 0x607001).nopw();
 ;
-;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
-;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
+;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
+;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
 ;
 ;	map(0x7d0000, 0x7d7fff).ram();
-;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
+;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
 ;	map(0x7da000, 0x7dbeff).ram().share("vad:mob");
 ;	map(0x7dbf00, 0x7dbf7f).ram().share("vad:eof");
 ;	map(0x7dbf80, 0x7dbfff).ram().share("vad:mob:slip");
@@ -23444,10 +23444,10 @@ lb_0dffc:
 	MOVEA.L	8(A6),A0		;0e000: 206e0008
 	CMPI.B	#$34,37(A0)		;0e004: 0c2800340025
 	BNE.S	lb_0e014		;0e00a: 6608
-	MOVE.L	#$000108f6,D0		;0e00c: 203c000108f6
+	MOVE.L	#lb_108f6,D0		;0e00c: 203c000108f6
 	BRA.S	lb_0e01a		;0e012: 6006
 lb_0e014:
-	MOVE.L	#$000108fe,D0		;0e014: 203c000108fe
+	MOVE.L	#lb_108fe,D0		;0e014: 203c000108fe
 lb_0e01a:
 	PEA	4.W			;0e01a: 48780004
 	MOVE.L	D0,-(A7)		;0e01e: 2f00
@@ -23490,10 +23490,10 @@ lb_0e09e:
 	MOVEA.L	8(A6),A0		;0e0a2: 206e0008
 	CMPI.B	#$25,37(A0)		;0e0a6: 0c2800250025
 	BNE.S	lb_0e0b6		;0e0ac: 6608
-	MOVE.L	#$00010926,D0		;0e0ae: 203c00010926
+	MOVE.L	#lb_10926,D0		;0e0ae: 203c00010926
 	BRA.S	lb_0e0bc		;0e0b4: 6006
 lb_0e0b6:
-	MOVE.L	#$0001092e,D0		;0e0b6: 203c0001092e
+	MOVE.L	#lb_1092e,D0		;0e0b6: 203c0001092e
 lb_0e0bc:
 	PEA	4.W			;0e0bc: 48780004
 	MOVE.L	D0,-(A7)		;0e0c0: 2f00
@@ -23510,10 +23510,10 @@ lb_0e0e0:
 	MOVEA.L	8(A6),A0		;0e0e4: 206e0008
 	CMPI.B	#$27,37(A0)		;0e0e8: 0c2800270025
 	BNE.S	lb_0e0f8		;0e0ee: 6608
-	MOVE.L	#$00010936,D0		;0e0f0: 203c00010936
+	MOVE.L	#lb_10936,D0		;0e0f0: 203c00010936
 	BRA.S	lb_0e0fe		;0e0f6: 6006
 lb_0e0f8:
-	MOVE.L	#$0001093e,D0		;0e0f8: 203c0001093e
+	MOVE.L	#lb_1093e,D0		;0e0f8: 203c0001093e
 lb_0e0fe:
 	PEA	4.W			;0e0fe: 48780004
 	MOVE.L	D0,-(A7)		;0e102: 2f00
@@ -23530,7 +23530,7 @@ lb_0e122:
 	MOVEA.L	8(A6),A0		;0e126: 206e0008
 	CMPI.B	#$23,37(A0)		;0e12a: 0c2800230025
 	BNE.S	lb_0e13a		;0e130: 6608
-	MOVE.L	#$00010916,D0		;0e132: 203c00010916
+	MOVE.L	#lb_10916,D0		;0e132: 203c00010916
 	BRA.S	lb_0e140		;0e138: 6006
 lb_0e13a:
 	MOVE.L	#lb_1091e,D0		;0e13a: 203c0001091e
@@ -28181,10 +28181,12 @@ lb_10864:
 	dc.w	$3d3f	;1086e
 	dc.w	$4143	;10870
 	dc.w	$4547	;10872
+lb_10874:
 	dc.w	$14f4	;10874
 	dc.w	$3414	;10876
 	dc.w	$1434	;10878
 	dc.w	$f414	;1087a
+lb_1087c:
 	dc.w	$0c14	;1087c
 	dc.w	$ec34	;1087e
 	dc.w	$cc14	;10880
@@ -28252,10 +28254,12 @@ lb_108e6:
 	dc.w	$0d0e	;108f0
 	dc.w	$0f10	;108f2
 	dc.w	$1100	;108f4
+lb_108f6:
 	dc.w	$04f4	;108f6
 	dc.w	$0cfc	;108f8
 	dc.w	$fc0c	;108fa
 	dc.w	$f404	;108fc
+lb_108fe:
 	dc.w	$fcf4	;108fe
 	dc.w	$0c04	;10900
 	dc.w	$040c	;10902
@@ -28270,6 +28274,7 @@ lb_1090e:
 	dc.w	$1200	;10910
 	dc.w	$0012	;10912
 	dc.w	$ee00	;10914
+lb_10916:
 	dc.w	$fcfc	;10916
 	dc.w	$0404	;10918
 	dc.w	$ec1c	;1091a
@@ -28279,18 +28284,22 @@ lb_1091e:
 	dc.w	$fc04	;10920
 	dc.w	$141c	;10922
 	dc.w	$1c14	;10924
+lb_10926:
 	dc.w	$fcfc	;10926
 	dc.w	$0404	;10928
 	dc.w	$ec1c	;1092a
 	dc.w	$e414	;1092c
+lb_1092e:
 	dc.w	$04fc	;1092e
 	dc.w	$fc04	;10930
 	dc.w	$141c	;10932
 	dc.w	$1c14	;10934
+lb_10936:
 	dc.w	$fcfc	;10936
 	dc.w	$0404	;10938
 	dc.w	$f414	;1093a
 	dc.w	$ec0c	;1093c
+lb_1093e:
 	dc.w	$04fc	;1093e
 	dc.w	$fc04	;10940
 	dc.w	$0c14	;10942
@@ -28311,7 +28320,9 @@ lb_10968:
 	dc.w	$02fe	;10968
 lb_1096a:
 	dc.w	$0000	;1096a
+lb_1096c:
 	dc.w	$0303	;1096c
+lb_1096e:
 	dc.w	$03fd	;1096e
 lb_10970:
 	dc.w	$0000	;10970
@@ -33378,6 +33389,7 @@ lb_13890:
 	dc.w	$2db0	;1390c
 lb_1390e:
 	dc.w	$31ae	;1390e
+lb_13910:
 	dc.w	$1094	;13910
 	dc.w	$1094	;13912
 	dc.w	$4631	;13914
@@ -33478,6 +33490,7 @@ lb_139c0:
 	dc.w	$ccaa	;139ca
 	dc.w	$54ec	;139cc
 	dc.w	$5d0d	;139ce
+lb_139d0:
 	dc.w	$d812	;139d0
 	dc.w	$e88a	;139d2
 	dc.w	$f922	;139d4
@@ -34814,14 +34827,12 @@ lb_143b8:
 	dc.w	$00a8	;1445a
 	dc.w	$02c0	;1445c
 	dc.l	lb_1459c	;1445e
-	dc.w	$0001	;14462
-	dc.w	$44e6	;14464
+	dc.l	lb_144e6	;14462
 	dc.w	$1100	;14466
 	dc.w	$0118	;14468
 	dc.w	$0358	;1446a
 	dc.l	lb_145d2	;1446c
-	dc.w	$0001	;14470
-	dc.w	$44ec	;14472
+	dc.l	lb_144ec	;14470
 	dc.w	$1200	;14474
 	dc.w	$0028	;14476
 	dc.w	$00c8	;14478
@@ -34877,9 +34888,11 @@ lb_144e0:
 	dc.w	$0002	;144e0
 	dc.w	$0100	;144e2
 	dc.w	$0200	;144e4
+lb_144e6:
 	dc.w	$0002	;144e6
 	dc.w	$00a8	;144e8
 	dc.w	$02c0	;144ea
+lb_144ec:
 	dc.w	$0002	;144ec
 	dc.w	$0118	;144ee
 	dc.w	$0358	;144f0
@@ -35261,8 +35274,7 @@ lb_14730:
 	dc.w	$0040	;147d2
 	dc.w	$02d0	;147d4
 	dc.l	lb_14974	;147d6
-	dc.w	$0001	;147da
-	dc.w	$48c0	;147dc
+	dc.l	lb_148c0	;147da
 	dc.w	$0f00	;147de
 	dc.w	$0148	;147e0
 	dc.w	$0168	;147e2
@@ -35287,32 +35299,27 @@ lb_14730:
 	dc.w	$0030	;14818
 	dc.w	$0290	;1481a
 	dc.l	lb_149dc	;1481c
-	dc.w	$0001	;14820
-	dc.w	$48ee	;14822
+	dc.l	lb_148ee	;14820
 	dc.w	$0f00	;14824
 	dc.w	$0098	;14826
 	dc.w	$02a8	;14828
 	dc.l	lb_149dc	;1482a
-	dc.w	$0001	;1482e
-	dc.w	$48f8	;14830
+	dc.l	lb_148f8	;1482e
 	dc.w	$0f00	;14832
 	dc.w	$00b8	;14834
 	dc.w	$02a8	;14836
 	dc.l	lb_149dc	;14838
-	dc.w	$0001	;1483c
-	dc.w	$4902	;1483e
+	dc.l	lb_14902	;1483c
 	dc.w	$0f00	;14840
 	dc.w	$0020	;14842
 	dc.w	$0330	;14844
 	dc.l	lb_149dc	;14846
-	dc.w	$0001	;1484a
-	dc.w	$490c	;1484c
+	dc.l	lb_1490c	;1484a
 	dc.w	$0f00	;1484e
 	dc.w	$0130	;14850
 	dc.w	$0330	;14852
 	dc.l	lb_149dc	;14854
-	dc.w	$0001	;14858
-	dc.w	$4916	;1485a
+	dc.l	lb_14916	;14858
 	dc.w	$0e00	;1485c
 	dc.w	$00d8	;1485e
 	dc.w	$0368	;14860
@@ -35389,26 +35396,31 @@ lb_148e4:
 	dc.w	$01d0	;148e8
 	dc.w	$00a8	;148ea
 	dc.w	$0178	;148ec
+lb_148ee:
 	dc.w	$0004	;148ee
 	dc.w	$0030	;148f0
 	dc.w	$0290	;148f2
 	dc.w	$0098	;148f4
 	dc.w	$0228	;148f6
+lb_148f8:
 	dc.w	$0004	;148f8
 	dc.w	$0098	;148fa
 	dc.w	$02a8	;148fc
 	dc.w	$0028	;148fe
 	dc.w	$0238	;14900
+lb_14902:
 	dc.w	$0004	;14902
 	dc.w	$00b8	;14904
 	dc.w	$02a8	;14906
 	dc.w	$0128	;14908
 	dc.w	$0238	;1490a
+lb_1490c:
 	dc.w	$0004	;1490c
 	dc.w	$0020	;1490e
 	dc.w	$0330	;14910
 	dc.w	$00b0	;14912
 	dc.w	$02a0	;14914
+lb_14916:
 	dc.w	$0004	;14916
 	dc.w	$0130	;14918
 	dc.w	$0330	;1491a
@@ -125254,10 +125266,10 @@ lb_40a66:
 	CMPI.B	#$0d,37(A2)		;40a86: 0c2a000d0025
 	LEA	12(A7),A7		;40a8c: 4fef000c
 	BNE.S	lb_40a9a		;40a90: 6608
-	MOVE.L	#$00010874,D0		;40a92: 203c00010874
+	MOVE.L	#lb_10874,D0		;40a92: 203c00010874
 	BRA.S	lb_40aa0		;40a98: 6006
 lb_40a9a:
-	MOVE.L	#$0001087c,D0		;40a9a: 203c0001087c
+	MOVE.L	#lb_1087c,D0		;40a9a: 203c0001087c
 lb_40aa0:
 	PEA	4.W			;40aa0: 48780004
 	MOVE.L	D0,-(A7)		;40aa4: 2f00
@@ -128254,8 +128266,8 @@ lb_42be8:
 	LEA	4(A4),A2		;42bea: 45ec0004
 	LEA	10(A4),A3		;42bee: 47ec000a
 	LEA	16(A4),A4		;42bf2: 49ec0010
-	MOVE.L	#$0001096c,D2		;42bf6: 243c0001096c
-	MOVE.L	#$0001096e,D3		;42bfc: 263c0001096e
+	MOVE.L	#lb_1096c,D2		;42bf6: 243c0001096c
+	MOVE.L	#lb_1096e,D3		;42bfc: 263c0001096e
 lb_42c02:
 	MOVEA.L	D2,A5			;42c02: 2a42
 	MOVE.B	(A5),D0			;42c04: 1015
@@ -134229,62 +134241,85 @@ lb_47262:
 	MOVE.W	lb_47262+2(PC,D0.W),D0	;47262: 303b0000
 	JMP	lb_4726a(PC,D0.W)	;47266: 4efb0002
 lb_4726a:
-	DC.W	$09bc			;4726a
-	DC.W	$09fc			;4726c
-	DC.W	$08ae			;4726e
-	DC.W	$087c			;47270
-	DC.W	$0844			;47272
-	DC.W	$080c			;47274
-	BTST	D3,(A2)+		;47276: 071a
-	BTST	D3,(A2)+		;47278: 071a
-	BCLR	D3,2018(A4)		;4727a: 07ac07e2
-	MOVEP.L	1866(A2),D3		;4727e: 074a074a
-	BCHG	D3,-(A2)		;47282: 0762
-	DC.W	$077a			;47284
-	DC.W	$00f6			;47286
-	DC.W	$0130			;47288
-	BCHG	D0,410(A0)		;4728a: 0168019a
-	DC.W	$01f0			;4728e
-	DC.W	$0226			;47290
-	ANDI.W	#$0298,-(A6)		;47292: 02660298
-	DC.W	$02ee			;47296
-	DC.W	$0330			;47298
-	BCHG	D1,(A0)+		;4729a: 0358
-	BCHG	D1,(A0)+		;4729c: 0358
-	BCHG	D1,(A0)+		;4729e: 0358
-	BSET	D1,1052(A0)		;472a0: 03e8041c
-	SUBI.W	#$048c,(A2)		;472a4: 0452048c
-	MOVEP.W	1294(A6),D2		;472a8: 050e050e
-	BCHG	D2,(A2)			;472ac: 0552
-	BCHG	D2,(A2)			;472ae: 0552
-	DC.W	$0570			;472b0
-	DC.W	$0570			;472b2
-	BCLR	D2,1450(A2)		;472b4: 05aa05aa
-	DC.W	$04ca			;472b8
-	DC.W	$04ca			;472ba
-	BCHG	D5,D2			;472bc: 0b42
-	BTST	D4,-(A4)		;472be: 0924
-	DC.W	$097c			;472c0
-	DC.W	$08ec			;472c2
-	DC.W	$0a3c			;472c4
-	EORI.L	#$0ad00b42,-(A6)	;472c6: 0aa60ad00b42
-	DC.W	$0afe			;472cc
-	DC.W	$0afe			;472ce
-	DC.W	$0afe			;472d0
-	ORI.L	#$00a80b42,2882(A0)	;472d2: 00a800a80b420b42
-	BCHG	D5,D2			;472da: 0b42
-	BCHG	D5,D2			;472dc: 0b42
-	BCHG	D5,D2			;472de: 0b42
-	BCHG	D5,D2			;472e0: 0b42
-	BCHG	D5,D2			;472e2: 0b42
-	DC.W	$060a			;472e4
-	DC.W	$060a			;472e6
-	ADDI.L	#$06a006a0,-(A0)	;472e8: 06a006a006a0
-	ADDI.W	#$0b42,D6		;472ee: 06460b42
-	ORI.L	#$06460646,(A2)+	;472f2: 009a06460646
-	ADDI.W	#$06a0,D6		;472f8: 064606a0
-	ADDI.L	#$06a00646,-(A0)	;472fc: 06a006a00646
-	ADDI.L	#$255b005c,-(A0)	;47302: 06a0255b005c
+	dc.w	$09bc	;4726a
+	dc.w	$09fc	;4726c
+	dc.w	$08ae	;4726e
+	dc.w	$087c	;47270
+	dc.w	$0844	;47272
+	dc.w	$080c	;47274
+	dc.w	$071a	;47276
+	dc.w	$071a	;47278
+	dc.w	$07ac	;4727a
+	dc.w	$07e2	;4727c
+	dc.w	$074a	;4727e
+	dc.w	$074a	;47280
+	dc.w	$0762	;47282
+	dc.w	$077a	;47284
+	dc.w	$00f6	;47286
+	dc.w	$0130	;47288
+	dc.w	$0168	;4728a
+	dc.w	$019a	;4728c
+	dc.w	$01f0	;4728e
+	dc.w	$0226	;47290
+	dc.w	$0266	;47292
+	dc.w	$0298	;47294
+	dc.w	$02ee	;47296
+	dc.w	$0330	;47298
+	dc.w	$0358	;4729a
+	dc.w	$0358	;4729c
+	dc.w	$0358	;4729e
+	dc.w	$03e8	;472a0
+	dc.w	$041c	;472a2
+	dc.w	$0452	;472a4
+	dc.w	$048c	;472a6
+	dc.w	$050e	;472a8
+	dc.w	$050e	;472aa
+	dc.w	$0552	;472ac
+	dc.w	$0552	;472ae
+	dc.w	$0570	;472b0
+	dc.w	$0570	;472b2
+	dc.w	$05aa	;472b4
+	dc.w	$05aa	;472b6
+	dc.w	$04ca	;472b8
+	dc.w	$04ca	;472ba
+	dc.w	$0b42	;472bc
+	dc.w	$0924	;472be
+	dc.w	$097c	;472c0
+	dc.w	$08ec	;472c2
+	dc.w	$0a3c	;472c4
+	dc.w	$0aa6	;472c6
+	dc.w	$0ad0	;472c8
+	dc.w	$0b42	;472ca
+	dc.w	$0afe	;472cc
+	dc.w	$0afe	;472ce
+	dc.w	$0afe	;472d0
+	dc.w	$00a8	;472d2
+	dc.w	$00a8	;472d4
+	dc.w	$0b42	;472d6
+	dc.w	$0b42	;472d8
+	dc.w	$0b42	;472da
+	dc.w	$0b42	;472dc
+	dc.w	$0b42	;472de
+	dc.w	$0b42	;472e0
+	dc.w	$0b42	;472e2
+	dc.w	$060a	;472e4
+	dc.w	$060a	;472e6
+	dc.w	$06a0	;472e8
+	dc.w	$06a0	;472ea
+	dc.w	$06a0	;472ec
+	dc.w	$0646	;472ee
+	dc.w	$0b42	;472f0
+	dc.w	$009a	;472f2
+	dc.w	$0646	;472f4
+	dc.w	$0646	;472f6
+	dc.w	$0646	;472f8
+	dc.w	$06a0	;472fa
+	dc.w	$06a0	;472fc
+	dc.w	$06a0	;472fe
+	dc.w	$0646	;47300
+	dc.w	$06a0	;47302
+	dc.w	$255b	;47304
+	dc.w	$005c	;47306
 	MOVE.L	#lb_4e394,(A2)		;47308: 24bc0004e394
 	BRA.W	lb_47dac		;4730e: 60000a9c
 	MOVE.W	(A3)+,56(A2)		;47312: 355b0038
@@ -138039,7 +138074,7 @@ lb_4a3c2:
 	BNE.S	lb_4a3f8		;4a3e4: 6612
 	MOVE.B	#$09,36(A2)		;4a3e6: 157c00090024
 	CLR.B	44(A2)			;4a3ec: 422a002c
-	MOVE.L	#$0004d5c6,(A2)		;4a3f0: 24bc0004d5c6
+	MOVE.L	#lb_4d5c6,(A2)		;4a3f0: 24bc0004d5c6
 	BRA.S	lb_4a402		;4a3f6: 600a
 lb_4a3f8:
 	MOVE.L	A2,-(A7)		;4a3f8: 2f0a
@@ -138245,7 +138280,7 @@ lb_4a616:
 	BNE.S	lb_4a676		;4a668: 660c
 	TST.W	-2(A6)			;4a66a: 4a6efffe
 	BNE.S	lb_4a676		;4a66e: 6606
-	MOVE.L	#$0004d5c6,(A2)		;4a670: 24bc0004d5c6
+	MOVE.L	#lb_4d5c6,(A2)		;4a670: 24bc0004d5c6
 lb_4a676:
 	MOVEA.L	-12(A6),A2		;4a676: 246efff4
 	UNLK	A6			;4a67a: 4e5e
@@ -142379,7 +142414,7 @@ lb_4d566:
 	MOVE.B	D3,0(A0,D0.W)		;4d56e: 11830000
 lb_4d572:
 	MOVE.B	#$0e,36(A2)		;4d572: 157c000e0024
-	MOVE.L	#$0004d5c6,(A2)		;4d578: 24bc0004d5c6
+	MOVE.L	#lb_4d5c6,(A2)		;4d578: 24bc0004d5c6
 	MOVE.L	#lb_0e35c,20(A2)	;4d57e: 257c0000e35c0014
 lb_4d586:
 	MOVEM.L	(A7)+,D2-D4/A2-A4	;4d586: 4cdf1c1c
@@ -142396,7 +142431,7 @@ lb_4d5a4:
 	BNE.S	lb_4d5c4		;4d5a8: 661a
 	CMPI.W	#$0005,(A1)		;4d5aa: 0c510005
 	BGT.S	lb_4d5c4		;4d5ae: 6e14
-	MOVE.L	#$0004d5c6,(A0)		;4d5b0: 20bc0004d5c6
+	MOVE.L	#lb_4d5c6,(A0)		;4d5b0: 20bc0004d5c6
 	MOVE.B	#$0e,36(A0)		;4d5b6: 117c000e0024
 	MOVE.L	#lb_0e35c,20(A0)	;4d5bc: 217c0000e35c0014
 lb_4d5c4:
@@ -145055,7 +145090,7 @@ lb_4f356:
 	LEA	24(A7),A7		;4f38a: 4fef0018
 	RTS				;4f38e: 4e75
 	MOVE.L	#palette_base_7c0000,D0		;4f390: 203c007c0000
-	MOVE.L	#$00013910,D1		;4f396: 223c00013910
+	MOVE.L	#lb_13910,D1		;4f396: 223c00013910
 	PEA	128.W			;4f39c: 48780080
 	MOVE.L	D0,-(A7)		;4f3a0: 2f00
 	MOVE.L	D1,-(A7)		;4f3a2: 2f01
@@ -145063,7 +145098,7 @@ lb_4f356:
 	LEA	12(A7),A7		;4f3aa: 4fef000c
 	RTS				;4f3ae: 4e75
 	MOVE.L	#palette_base_7c0000,D0		;4f3b0: 203c007c0000
-	MOVE.L	#$00013910,D1		;4f3b6: 223c00013910
+	MOVE.L	#lb_13910,D1		;4f3b6: 223c00013910
 	PEA	128.W			;4f3bc: 48780080
 	MOVE.L	D0,-(A7)		;4f3c0: 2f00
 	MOVE.L	D1,-(A7)		;4f3c2: 2f01
@@ -145388,7 +145423,7 @@ lb_4f75e:
 	BRA.S	lb_4f75e		;4f78c: 60d0
 lb_4f78e:
 	MOVEQ	#8,D2			;4f78e: 7408
-	MOVE.L	#$000139d0,D5		;4f790: 2a3c000139d0
+	MOVE.L	#lb_139d0,D5		;4f790: 2a3c000139d0
 	MOVE.W	(A2),D1			;4f796: 3212
 	ASR.W	#2,D1			;4f798: e441
 	MOVEQ	#0,D4			;4f79a: 7800
@@ -148521,10 +148556,10 @@ lb_51d68:
 	CMPI.B	#$09,37(A2)		;51d88: 0c2a00090025
 	LEA	12(A7),A7		;51d8e: 4fef000c
 	BNE.S	lb_51d9c		;51d92: 6608
-	MOVE.L	#$00010874,D0		;51d94: 203c00010874
+	MOVE.L	#lb_10874,D0		;51d94: 203c00010874
 	BRA.S	lb_51da2		;51d9a: 6006
 lb_51d9c:
-	MOVE.L	#$0001087c,D0		;51d9c: 203c0001087c
+	MOVE.L	#lb_1087c,D0		;51d9c: 203c0001087c
 lb_51da2:
 	PEA	4.W			;51da2: 48780004
 	MOVE.L	D0,-(A7)		;51da6: 2f00
