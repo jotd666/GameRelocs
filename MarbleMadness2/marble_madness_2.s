@@ -144361,7 +144361,7 @@ lb_4ea74:
 lb_4ea8a:
 	CMPI.W	#$0004,EXT_00af		;4ea8a: 0c790004007fb778
 	BNE.S	lb_4ea9c		;4ea92: 6608
-	MOVE.L	#$0000ebd6,D0		;4ea94: 203c0000ebd6
+	MOVE.L	#lb_0ebd6,D0		;4ea94: 203c0000ebd6
 	BRA.S	lb_4eaa2		;4ea9a: 6006
 lb_4ea9c:
 	MOVE.L	#lb_0eb6e,D0		;4ea9c: 203c0000eb6e
