@@ -363,22 +363,22 @@ EXT_7c0110	EQU	$7C0110
 ;	map(0x600010, 0x600011).portr("600010");
 ;	map(0x600012, 0x600013).portr("600012");
 ;	map(0x600020, 0x600021).portr("600020");
-;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
-;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
+;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
+;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
 ;
-;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
+;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
 ;
-;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
+;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
 ;
-;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
+;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
 ;
 ;	map(0x607000, 0x607001).nopw();
 ;
-;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
-;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
+;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
+;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
 ;
 ;	map(0x7d0000, 0x7d7fff).ram();
-;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
+;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
 ;	map(0x7da000, 0x7dbeff).ram().share("vad:mob");
 ;	map(0x7dbf00, 0x7dbf7f).ram().share("vad:eof");
 ;	map(0x7dbf80, 0x7dbfff).ram().share("vad:mob:slip");
@@ -481,22 +481,22 @@ JSRW:MACRO
 ;	map(0x600010, 0x600011).portr("600010");
 ;	map(0x600012, 0x600013).portr("600012");
 ;	map(0x600020, 0x600021).portr("600020");
-;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
-;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
+;	map(0x600031, 0x600031).r(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_response_r));
+;	map(0x600041, 0x600041).w(m_jsa, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_jsa_iii_device::main_command_w));
 ;
-;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
+;	map(0x600050, 0x600051).w(LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(marblmd2_state::latch_w));
 ;
-;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
+;	map(0x600060, 0x600061).w("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::unlock_write16));
 ;
-;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
+;	map(0x601000, 0x601fff).rw("eeprom", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(eeprom_parallel_28xx_device::write)).umask16(0x00ff);
 ;
 ;	map(0x607000, 0x607001).nopw();
 ;
-;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
-;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
+;	map(0x7c0000, 0x7c03ff).rw("palette", LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::read8), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(palette_device::write8)).umask16(0xff00).share("palette");
+;	map(0x7cffc0, 0x7cffff).ram().rw(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_read), LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::control_write));
 ;
 ;	map(0x7d0000, 0x7d7fff).ram();
-;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
+;	map(0x7d8000, 0x7d9fff).ram().w(m_vad, LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_LAB_FUNC(atari_vad_device::playfield_latched_lsb_w)).share("vad:playfield");
 ;	map(0x7da000, 0x7dbeff).ram().share("vad:mob");
 ;	map(0x7dbf00, 0x7dbf7f).ram().share("vad:eof");
 ;	map(0x7dbf80, 0x7dbfff).ram().share("vad:mob:slip");
@@ -9969,11 +9969,13 @@ lb_06152:
 	MOVE.W	lb_0616c(PC,D0.W),D0	;06164: 303b0006
 	JMP	lb_0616c(PC,D0.W)	;06168: 4efb0002
 lb_0616c:
-	DC.W	$000e			;0616c
-	ORI.W	#$00d0,D4		;0616e: 004400d0
-	BCHG	D0,D4			;06172: 0144
-	BCHG	D0,388(A6)		;06174: 016e0184
-	BCLR	D0,(A2)+		;06178: 019a
+	dc.w	$000e	;0616c
+	dc.w	$0044	;0616e
+	dc.w	$00d0	;06170
+	dc.w	$0144	;06172
+	dc.w	$016e	;06174
+	dc.w	$0184	;06176
+	dc.w	$019a	;06178
 	BTST	#7,-3(A6)		;0617a: 082e0007fffd
 	BEQ.S	lb_06186		;06180: 6704
 	ADD.W	D4,6(A3)		;06182: d96b0006
@@ -16544,6 +16546,7 @@ lb_0a3ce:
 	dc.w	$08ca	;0a3d4
 	dc.w	$0000	;0a3d6
 	dc.w	$0000	;0a3d8
+lb_0a3da:
 	dc.w	$0119	;0a3da
 	dc.w	$ce00	;0a3dc
 	dc.w	$f981	;0a3de
@@ -16572,6 +16575,7 @@ lb_0a402:
 	dc.w	$f951	;0a406
 	dc.w	$0990	;0a408
 	dc.w	$0000	;0a40a
+lb_0a40c:
 	dc.w	$0111	;0a40c
 	dc.w	$de00	;0a40e
 	dc.w	$f981	;0a410
@@ -131877,12 +131881,12 @@ lb_455dc:
 	EXT.W	D0			;455ec: 4880
 	CMP.W	EXT_00c2,D0		;455ee: b079007fb8a0
 	BNE.S	lb_455fe		;455f4: 6608
-	MOVE.L	#$0000a3da,D1		;455f6: 223c0000a3da
+	MOVE.L	#lb_0a3da,D1		;455f6: 223c0000a3da
 	BRA.S	lb_4561a		;455fc: 601c
 lb_455fe:
 	CMPI.W	#$ffff,EXT_00bf		;455fe: 0c79ffff007fb89a
 	BNE.S	lb_45614		;45606: 660c
-	MOVE.L	#$0000a40c,D1		;45608: 223c0000a40c
+	MOVE.L	#lb_0a40c,D1		;45608: 223c0000a40c
 	MOVE.W	#$4400,D5		;4560e: 3a3c4400
 	BRA.S	lb_4561a		;45612: 6006
 lb_45614:
@@ -135469,9 +135473,10 @@ lb_48394:
 	MOVE.W	lb_483bc(PC,D0.W),D0	;483b4: 303b0006
 	JMP	lb_483bc(PC,D0.W)	;483b8: 4efb0002
 lb_483bc:
-	DC.W	$0008			;483bc
-	ORI.W	#$0032,-(A0)		;483be: 00600032
-	DC.W	$0024			;483c2
+	dc.w	$0008	;483bc
+	dc.w	$0060	;483be
+	dc.w	$0032	;483c0
+	dc.w	$0024	;483c2
 	JSRW	lb_00164		;483c4: 4eb80164
 	MOVE.L	D0,D2			;483c8: 2400
 	MOVEQ	#-1,D0			;483ca: 70ff
@@ -140103,9 +140108,11 @@ lb_4bb50:
 	MOVE.W	lb_4bb84(PC,D0.W),D0	;4bb7c: 303b0006
 	JMP	lb_4bb84(PC,D0.W)	;4bb80: 4efb0002
 lb_4bb84:
-	DC.W	$000a			;4bb84
-	ORI.B	#$1c,(A4)		;4bb86: 0014001c
-	ORI.B	#$26,(A6)+		;4bb8a: 001e0026
+	dc.w	$000a	;4bb84
+	dc.w	$0014	;4bb86
+	dc.w	$001c	;4bb88
+	dc.w	$001e	;4bb8a
+	dc.w	$0026	;4bb8c
 	MOVE.W	D2,D0			;4bb8e: 3002
 	EXT.L	D0			;4bb90: 48c0
 	NEG.L	D0			;4bb92: 4480
@@ -140863,26 +140870,32 @@ lb_4c306:
 	CMPI.W	#$0004,D0		;4c306: 0c400004
 	BCS.W	lb_4c6b0		;4c30a: 650003a4
 	CMPI.W	#$0015,D0		;4c30e: 0c400015
-	BHI.S	lb_4c340+2		;4c312: 622e
+	BHI.S	lb_4c342		;4c312: 622e
 	ADD.W	D0,D0			;4c314: d040
 lb_4c316:
 	MOVE.W	lb_4c316(PC,D0.W),D0	;4c316: 303b00fe
 	JMP	lb_4c31e(PC,D0.W)	;4c31a: 4efb0002
 lb_4c31e:
-	BTST	D1,914(A0)		;4c31e: 03280392
-	ANDI.L	#$02440204,(A6)		;4c322: 029602440204
-	BCLR	D1,(A2)			;4c328: 0392
-	BCLR	D1,(A2)			;4c32a: 0392
-	BCLR	D1,(A2)			;4c32c: 0392
-	BCLR	D1,(A2)			;4c32e: 0392
-	BCLR	D1,(A2)			;4c330: 0392
-	BCLR	D1,(A2)			;4c332: 0392
-	ORI.W	#$02dc,(A0)		;4c334: 005002dc
-	ORI.L	#$00e00392,(A2)+	;4c338: 009a00e00392
-	BCLR	D1,(A2)			;4c33e: 0392
-lb_4c340:
-	ORI.W	#$0c40,(A0)		;4c340: 00500c40
-	DC.W	$0020			;4c344
+	dc.w	$0328	;4c31e
+	dc.w	$0392	;4c320
+	dc.w	$0296	;4c322
+	dc.w	$0244	;4c324
+	dc.w	$0204	;4c326
+	dc.w	$0392	;4c328
+	dc.w	$0392	;4c32a
+	dc.w	$0392	;4c32c
+	dc.w	$0392	;4c32e
+	dc.w	$0392	;4c330
+	dc.w	$0392	;4c332
+	dc.w	$0050	;4c334
+	dc.w	$02dc	;4c336
+	dc.w	$009a	;4c338
+	dc.w	$00e0	;4c33a
+	dc.w	$0392	;4c33c
+	dc.w	$0392	;4c33e
+	dc.w	$0050	;4c340
+lb_4c342:
+	CMPI.W  #$20,D0         ;4c342: 0C400020
 	BEQ.W	lb_4c496		;4c346: 6700014e
 	CMPI.W	#$002e,D0		;4c34a: 0c40002e
 	BNE.W	lb_4c6b0		;4c34e: 66000360
@@ -145789,10 +145802,13 @@ lb_4faea:
 	MOVE.W	lb_4fb10(PC,D0.W),D0	;4fb08: 303b0006
 	JMP	lb_4fb10(PC,D0.W)	;4fb0c: 4efb0002
 lb_4fb10:
-	DC.W	$000c			;4fb10
-	ORI.W	#$0050,D0		;4fb12: 00400050
-	ORI.W	#$010e,(A0)		;4fb16: 0050010e
-	BTST	D0,lb_52a26(PC)		;4fb1a: 013a2f0a
+	dc.w	$000c	;4fb10
+	dc.w	$0040	;4fb12
+	dc.w	$0050	;4fb14
+	dc.w	$0050	;4fb16
+	dc.w	$010e	;4fb18
+	dc.w	$013a	;4fb1a
+	move.l  A2,-(A7)		;4fb1c: 2f0a
 	JSR	(A0)			;4fb1e: 4e90
 	TST.B	72(A2)			;4fb20: 4a2a0048
 	ADDQ.L	#4,A7			;4fb24: 588f
@@ -148106,8 +148122,10 @@ lb_51748:
 	MOVE.W	lb_51766(PC,D0.W),D0	;5175e: 303b0006
 	JMP	lb_51766(PC,D0.W)	;51762: 4efb0002
 lb_51766:
-	DC.W	$0008			;51766
-	ORI.W	#$00c2,294(A6)		;51768: 006e00c20126
+	dc.w	$0008	;51766
+	dc.w	$006e	;51768
+	dc.w	$00c2	;5176a
+	dc.w	$0126	;5176c
 	MOVE.L	A2,-(A7)		;5176e: 2f0a
 	JSR	lb_41c98		;51770: 4eb900041c98
 	TST.B	72(A2)			;51776: 4a2a0048
